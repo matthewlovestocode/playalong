@@ -9,9 +9,11 @@ instrument). Pick a tune, set the tempo, and follow the cursor as you play.
 - Tempo control from 30 to 200 bpm, changeable while playing
 - Metronome, one-bar count-in, loop, and a switch to mute the melody so you
   can play it yourself
-- Complete classical pieces with their repeats and first/second endings
+- A library split by genre — classical, old-time and bluegrass fiddle, Celtic
+  fiddle, folk songs, hymns and carols, and études — with complete pieces,
+  repeats and first/second endings
 - Over a hundred scales and arpeggios in every key, generated in code
-- A Learn section: five lessons on reading sheet music, with examples you
+- A Learn section: six lessons on reading sheet music and holding the bow, with examples you
   can play
 - A Compose page: click notes onto a staff, play the tune back, and download
   it as MusicXML
@@ -41,6 +43,7 @@ notation, and are converted to MusicXML by
   slug: "frere-jacques",
   title: "Frère Jacques",
   composer: "Traditional (French round)",
+  genre: "folk",      // which shelf on the home page; see `genres`
   key: "D major",
   fifths: 2,          // two sharps
   time: [4, 4],
@@ -76,6 +79,15 @@ happy to release under this project's license). Most melodies written by
 composers who died more than 70 years ago qualify, but modern arrangements and
 editions of them may not.
 
+Fiddle and bluegrass tunes need extra care, because many "standards" are not
+old. Traditional tunes are safe when transcribed from a collection printed
+before 1928 (Howe's, Ryan's Mammoth Collection, Ditson's *Old Time Jigs and
+Reels*). Songs with a named writer are safe if they were published in the US
+before 1931. Tunes written in the bluegrass era are not: anything by Bill
+Monroe, Earl Scruggs's "Foggy Mountain Breakdown", "Orange Blossom Special",
+"Rocky Top", "Ashokan Farewell" and the like are still under copyright, and
+so are modern fakebook and website transcriptions of traditional tunes.
+
 ## How it works
 
 | File | Role |
@@ -108,4 +120,6 @@ with `pnpm build` and publish `out`.
 
 [MIT](LICENSE). The bundled tunes are public-domain music; [SOURCES.md](SOURCES.md)
 lists where each transcription came from. One (the Pachelbel Canon) is taken
-from Creative Commons Attribution editions and is credited on its page.
+from Creative Commons Attribution editions and is credited on its page. The
+photograph in the "Holding the bow" lesson is by Martin Morgenstern and is
+licensed CC BY-SA 3.0, not MIT; see SOURCES.md.

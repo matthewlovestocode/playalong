@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Player from "@/components/Player";
 import { tuneToMusicXml } from "@/lib/musicxml";
-import { allTunes, getTune } from "@/lib/tunes";
+import { allTunes, genres, getTune } from "@/lib/tunes";
 
 export function generateStaticParams() {
   return allTunes.map((tune) => ({ slug: tune.slug }));
@@ -28,18 +28,26 @@ export default function TunePage({ params }: PageProps<"/tune/[slug]">) {
 async function TuneView({ params }: { params: Promise<{ slug: string }> }) {
   const tune = getTune((await params).slug);
   if (!tune) notFound();
+  const genre = genres.find((g) => g.id === tune.genre);
 
   return (
     <div className="flex flex-col gap-5">
       <div>
         <Link
-          href={tune.group ? `/scales#${tune.group}` : "/"}
+          href={
+            tune.group
+              ? `/scales#${tune.group}`
+              : genre
+                ? `/#${genre.id}`
+                : "/"
+          }
           className="text-sm text-muted hover:text-ink"
         >
-          {tune.group ? "← All scales" : "← All tunes"}
+          {tune.group ? "← All scales" : `← ${genre?.title ?? "All tunes"}`}
         </Link>
         <p className="mt-2 text-sm text-muted">
-          {tune.group ? "Scale" : tune.level} · {tune.key} · {tune.time[0]}/
+          {tune.group ? "Scale" : tune.level}
+          {genre && ` · ${genre.title}`} · {tune.key} · {tune.time[0]}/
           {tune.time[1]}
         </p>
         {tune.source && (

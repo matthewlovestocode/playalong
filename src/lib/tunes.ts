@@ -23,10 +23,48 @@ import { scales } from "./scales";
  * the pickup to the next strain. "[1" and "[2" open first and second endings.
  * There is no da capo sign: write the return out in full.
  */
+/** The styles the tune library is split into on the home page. */
+export const genres = [
+  {
+    id: "classical",
+    title: "Classical",
+    blurb: "Concertos, sonatas, partitas and well-loved themes.",
+  },
+  {
+    id: "fiddle",
+    title: "Old-time and bluegrass",
+    blurb: "American fiddle tunes: reels, breakdowns, hornpipes and waltzes.",
+  },
+  {
+    id: "celtic",
+    title: "Celtic fiddle",
+    blurb: "Irish and Scottish jigs and reels.",
+  },
+  {
+    id: "folk",
+    title: "Folk songs",
+    blurb: "Traditional songs and nursery tunes.",
+  },
+  {
+    id: "holiday",
+    title: "Hymns and carols",
+    blurb: "Christmas carols and hymn tunes.",
+  },
+  {
+    id: "etude",
+    title: "Études",
+    blurb: "Short studies written to build technique.",
+  },
+] as const;
+
+export type Genre = (typeof genres)[number]["id"];
+
 export type Tune = {
   slug: string;
   title: string;
   composer: string;
+  /** Tunes only: the style it is listed under on the home page. */
+  genre?: Genre;
   /** Display name of the key, e.g. "A major". */
   key: string;
   /** Position on the circle of fifths: sharps are positive, flats negative. */
@@ -49,11 +87,12 @@ export type Tune = {
   notes: string;
 };
 
-export const tunes: Tune[] = [
+export const tunes: (Tune & { genre: Genre })[] = [
   {
     slug: "twinkle-twinkle-little-star",
     title: "Twinkle, Twinkle, Little Star",
     composer: "Traditional (French melody, 18th c.)",
+    genre: "folk",
     key: "A major",
     fifths: 3,
     time: [4, 4],
@@ -69,6 +108,7 @@ export const tunes: Tune[] = [
     slug: "frere-jacques",
     title: "Frère Jacques",
     composer: "Traditional (French round)",
+    genre: "folk",
     key: "D major",
     fifths: 2,
     time: [4, 4],
@@ -84,6 +124,7 @@ export const tunes: Tune[] = [
     slug: "au-clair-de-la-lune",
     title: "Au clair de la lune",
     composer: "Traditional (French folk song)",
+    genre: "folk",
     key: "D major",
     fifths: 2,
     time: [4, 4],
@@ -100,6 +141,7 @@ export const tunes: Tune[] = [
     slug: "lightly-row",
     title: "Lightly Row",
     composer: "Traditional (German folk song)",
+    genre: "folk",
     key: "A major",
     fifths: 3,
     time: [4, 4],
@@ -116,6 +158,7 @@ export const tunes: Tune[] = [
     slug: "ode-to-joy",
     title: "Ode to Joy",
     composer: "Ludwig van Beethoven",
+    genre: "classical",
     key: "D major",
     fifths: 2,
     time: [4, 4],
@@ -132,6 +175,7 @@ export const tunes: Tune[] = [
     slug: "amazing-grace",
     title: "Amazing Grace",
     composer: "Traditional (“New Britain”, 1829)",
+    genre: "holiday",
     key: "G major",
     fifths: 1,
     time: [3, 4],
@@ -150,6 +194,7 @@ export const tunes: Tune[] = [
     slug: "petzold-minuet-in-g",
     title: "Minuet in G, BWV Anh. 114",
     composer: "Christian Petzold (1677–1733)",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [3, 4],
@@ -172,6 +217,7 @@ export const tunes: Tune[] = [
     slug: "handel-see-the-conquering-hero-comes",
     title: "See, the Conqu’ring Hero Comes",
     composer: "George Frideric Handel (1685–1759), from Judas Maccabaeus",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [4, 4],
@@ -191,6 +237,7 @@ export const tunes: Tune[] = [
     slug: "bach-musette-in-d",
     title: "Musette in D, BWV Anh. 126",
     composer: "J. S. Bach (attrib.), Anna Magdalena Notebook",
+    genre: "classical",
     key: "D major",
     fifths: 2,
     time: [2, 4],
@@ -213,6 +260,7 @@ export const tunes: Tune[] = [
     slug: "brahms-lullaby",
     title: "Lullaby (Wiegenlied), Op. 49 No. 4",
     composer: "Johannes Brahms (1833–1897)",
+    genre: "classical",
     key: "D major",
     fifths: 2,
     time: [3, 4],
@@ -233,6 +281,7 @@ export const tunes: Tune[] = [
     slug: "tchaikovsky-old-french-song",
     title: "Old French Song, Op. 39 No. 16",
     composer: "Pyotr Ilyich Tchaikovsky (1840–1893)",
+    genre: "classical",
     key: "G minor",
     fifths: -2,
     time: [2, 4],
@@ -252,6 +301,7 @@ export const tunes: Tune[] = [
     slug: "schumann-happy-farmer",
     title: "The Happy Farmer, Op. 68 No. 10",
     composer: "Robert Schumann (1810–1856)",
+    genre: "classical",
     key: "F major",
     fifths: -1,
     time: [4, 4],
@@ -272,6 +322,7 @@ export const tunes: Tune[] = [
     slug: "haydn-surprise-symphony",
     title: "“Surprise” Symphony, Andante theme",
     composer: "Joseph Haydn, Symphony No. 94",
+    genre: "classical",
     key: "C major",
     fifths: 0,
     time: [2, 4],
@@ -295,6 +346,7 @@ export const tunes: Tune[] = [
     slug: "mozart-eine-kleine-nachtmusik-menuetto",
     title: "Eine kleine Nachtmusik, Menuetto and Trio",
     composer: "Wolfgang Amadeus Mozart, K. 525",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [3, 4],
@@ -329,6 +381,7 @@ export const tunes: Tune[] = [
     slug: "beethoven-minuet-in-g",
     title: "Minuet in G, WoO 10 No. 2",
     composer: "Ludwig van Beethoven",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [3, 4],
@@ -366,6 +419,7 @@ export const tunes: Tune[] = [
     slug: "pachelbel-canon-in-d",
     title: "Canon in D",
     composer: "Johann Pachelbel (1653–1706)",
+    genre: "classical",
     key: "D major",
     fifths: 2,
     time: [4, 4],
@@ -421,6 +475,7 @@ export const tunes: Tune[] = [
     slug: "gossec-gavotte",
     title: "Gavotte in D",
     composer: "François-Joseph Gossec (1734–1829)",
+    genre: "classical",
     key: "D major",
     fifths: 2,
     time: [4, 4],
@@ -459,6 +514,7 @@ export const tunes: Tune[] = [
     slug: "vivaldi-spring",
     title: "Spring, from The Four Seasons (opening theme)",
     composer: "Antonio Vivaldi (1678–1741), Op. 8 No. 1",
+    genre: "classical",
     key: "E major",
     fifths: 4,
     time: [4, 4],
@@ -482,6 +538,7 @@ export const tunes: Tune[] = [
     slug: "beethoven-fur-elise",
     title: "Für Elise, WoO 59",
     composer: "Ludwig van Beethoven",
+    genre: "classical",
     key: "A minor",
     fifths: 0,
     time: [3, 8],
@@ -593,6 +650,7 @@ export const tunes: Tune[] = [
     slug: "beethoven-turkish-march",
     title: "Turkish March (theme)",
     composer: "Ludwig van Beethoven, from The Ruins of Athens",
+    genre: "classical",
     key: "D major",
     fifths: 2,
     time: [2, 4],
@@ -614,6 +672,7 @@ export const tunes: Tune[] = [
     slug: "beethoven-sonatina-in-g",
     title: "Sonatina in G, 1st movement",
     composer: "Ludwig van Beethoven (attrib.), Anh. 5 No. 1",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [4, 4],
@@ -642,6 +701,7 @@ export const tunes: Tune[] = [
     slug: "beethoven-symphony-7-allegretto",
     title: "Symphony No. 7, Allegretto (theme)",
     composer: "Ludwig van Beethoven, Op. 92",
+    genre: "classical",
     key: "A minor",
     fifths: 0,
     time: [2, 4],
@@ -660,6 +720,7 @@ export const tunes: Tune[] = [
     slug: "mozart-rondo-alla-turca",
     title: "Rondo alla Turca",
     composer: "Wolfgang Amadeus Mozart, K. 331",
+    genre: "classical",
     key: "A minor",
     fifths: 0,
     time: [2, 4],
@@ -711,6 +772,7 @@ export const tunes: Tune[] = [
     slug: "mozart-minuet-in-f-k2",
     title: "Minuet in F, K. 2",
     composer: "Wolfgang Amadeus Mozart",
+    genre: "classical",
     key: "F major",
     fifths: -1,
     time: [3, 4],
@@ -727,6 +789,7 @@ export const tunes: Tune[] = [
     slug: "mozart-symphony-40",
     title: "Symphony No. 40 (opening theme)",
     composer: "Wolfgang Amadeus Mozart, K. 550",
+    genre: "classical",
     key: "G minor",
     fifths: -2,
     time: [4, 4],
@@ -745,6 +808,7 @@ export const tunes: Tune[] = [
     slug: "mozart-eine-kleine-nachtmusik-allegro",
     title: "Eine kleine Nachtmusik, Allegro",
     composer: "Wolfgang Amadeus Mozart, K. 525",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [4, 4],
@@ -794,6 +858,7 @@ export const tunes: Tune[] = [
     slug: "bach-bourree",
     title: "Bourrée I & II, from Cello Suite No. 3",
     composer: "Johann Sebastian Bach (1685–1750), BWV 1009",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [2, 2],
@@ -842,6 +907,7 @@ export const tunes: Tune[] = [
     slug: "bach-air",
     title: "Air (“on the G string”)",
     composer: "Johann Sebastian Bach (1685–1750), Orchestral Suite No. 3",
+    genre: "classical",
     key: "D major",
     fifths: 2,
     time: [4, 4],
@@ -865,6 +931,7 @@ export const tunes: Tune[] = [
     slug: "bach-jesu-joy-of-mans-desiring",
     title: "Jesu, Joy of Man’s Desiring",
     composer: "Johann Sebastian Bach (1685–1750), Cantata BWV 147",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [9, 8],
@@ -907,6 +974,7 @@ export const tunes: Tune[] = [
     slug: "bach-brandenburg-2-allegro",
     title: "Brandenburg Concerto No. 2, 1st movement",
     composer: "Johann Sebastian Bach (1685–1750), BWV 1047",
+    genre: "classical",
     key: "F major",
     fifths: -1,
     time: [2, 2],
@@ -962,6 +1030,7 @@ export const tunes: Tune[] = [
     slug: "bach-brandenburg-5-allegro",
     title: "Brandenburg Concerto No. 5, 1st movement",
     composer: "Johann Sebastian Bach (1685–1750), BWV 1050",
+    genre: "classical",
     key: "D major",
     fifths: 2,
     time: [2, 2],
@@ -1018,6 +1087,7 @@ export const tunes: Tune[] = [
     slug: "bach-brandenburg-5-affettuoso",
     title: "Brandenburg Concerto No. 5, 2nd movement",
     composer: "Johann Sebastian Bach (1685–1750), BWV 1050",
+    genre: "classical",
     key: "B minor",
     fifths: 2,
     time: [4, 4],
@@ -1045,6 +1115,7 @@ export const tunes: Tune[] = [
     slug: "bach-brandenburg-5-finale",
     title: "Brandenburg Concerto No. 5, 3rd movement",
     composer: "Johann Sebastian Bach (1685–1750), BWV 1050",
+    genre: "classical",
     key: "D major",
     fifths: 2,
     time: [2, 4],
@@ -1137,6 +1208,7 @@ export const tunes: Tune[] = [
     slug: "bach-brandenburg-4-allegro",
     title: "Brandenburg Concerto No. 4, 1st movement",
     composer: "Johann Sebastian Bach (1685–1750), BWV 1049",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [3, 8],
@@ -1223,6 +1295,7 @@ export const tunes: Tune[] = [
     slug: "bach-brandenburg-1-menuet",
     title: "Brandenburg Concerto No. 1, Menuet",
     composer: "Johann Sebastian Bach (1685–1750), BWV 1046",
+    genre: "classical",
     key: "F major",
     fifths: -1,
     time: [3, 4],
@@ -1243,6 +1316,7 @@ export const tunes: Tune[] = [
     slug: "bach-brandenburg-4-presto",
     title: "Brandenburg Concerto No. 4, 3rd movement",
     composer: "Johann Sebastian Bach (1685–1750), BWV 1049",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [2, 2],
@@ -1364,6 +1438,7 @@ export const tunes: Tune[] = [
     slug: "bach-brandenburg-3-allegro",
     title: "Brandenburg Concerto No. 3, 1st movement",
     composer: "Johann Sebastian Bach (1685–1750), BWV 1048",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [2, 2],
@@ -1413,6 +1488,7 @@ export const tunes: Tune[] = [
     slug: "bach-brandenburg-3-finale",
     title: "Brandenburg Concerto No. 3, 3rd movement",
     composer: "Johann Sebastian Bach (1685–1750), BWV 1048",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [12, 8],
@@ -1439,6 +1515,7 @@ export const tunes: Tune[] = [
     slug: "greensleeves",
     title: "Greensleeves",
     composer: "Traditional (English)",
+    genre: "folk",
     key: "A minor",
     fifths: 0,
     time: [6, 8],
@@ -1456,6 +1533,7 @@ export const tunes: Tune[] = [
     slug: "scarborough-fair",
     title: "Scarborough Fair",
     composer: "Traditional (English)",
+    genre: "folk",
     key: "E Dorian",
     fifths: 2,
     time: [3, 4],
@@ -1471,6 +1549,7 @@ export const tunes: Tune[] = [
     slug: "auld-lang-syne",
     title: "Auld Lang Syne",
     composer: "Traditional (Scottish)",
+    genre: "folk",
     key: "G major",
     fifths: 1,
     time: [4, 4],
@@ -1488,6 +1567,7 @@ export const tunes: Tune[] = [
     slug: "long-long-ago",
     title: "Long, Long Ago",
     composer: "Thomas Haynes Bayly",
+    genre: "folk",
     key: "D major",
     fifths: 2,
     time: [4, 4],
@@ -1504,6 +1584,7 @@ export const tunes: Tune[] = [
     slug: "can-can",
     title: "Can-Can",
     composer: "Jacques Offenbach",
+    genre: "classical",
     key: "D major",
     fifths: 2,
     time: [2, 4],
@@ -1518,6 +1599,7 @@ export const tunes: Tune[] = [
     slug: "shenandoah",
     title: "Shenandoah",
     composer: "Traditional (American)",
+    genre: "folk",
     key: "D major",
     fifths: 2,
     time: [4, 4],
@@ -1533,6 +1615,7 @@ export const tunes: Tune[] = [
     slug: "swallowtail-jig",
     title: "Swallowtail Jig",
     composer: "Traditional (Irish jig)",
+    genre: "celtic",
     key: "E Dorian",
     fifths: 2,
     time: [6, 8],
@@ -1549,6 +1632,7 @@ export const tunes: Tune[] = [
     slug: "irish-washerwoman",
     title: "The Irish Washerwoman",
     composer: "Traditional (Irish jig)",
+    genre: "celtic",
     key: "G major",
     fifths: 1,
     time: [6, 8],
@@ -1566,6 +1650,7 @@ export const tunes: Tune[] = [
     slug: "kesh-jig",
     title: "The Kesh Jig",
     composer: "Traditional (Irish jig)",
+    genre: "celtic",
     key: "G major",
     fifths: 1,
     time: [6, 8],
@@ -1582,6 +1667,7 @@ export const tunes: Tune[] = [
     slug: "drowsy-maggie",
     title: "Drowsy Maggie",
     composer: "Traditional (Irish reel)",
+    genre: "celtic",
     key: "E Dorian",
     fifths: 2,
     time: [4, 4],
@@ -1596,6 +1682,7 @@ export const tunes: Tune[] = [
     slug: "soldiers-joy",
     title: "Soldier's Joy",
     composer: "Traditional (fiddle tune)",
+    genre: "fiddle",
     key: "D major",
     fifths: 2,
     time: [4, 4],
@@ -1613,6 +1700,7 @@ export const tunes: Tune[] = [
     slug: "schubert-ave-maria",
     title: "Ave Maria (Ellens dritter Gesang), Op. 52 No. 6",
     composer: "Franz Schubert, D 839",
+    genre: "classical",
     key: "B-flat major",
     fifths: -2,
     time: [4, 4],
@@ -1647,6 +1735,7 @@ export const tunes: Tune[] = [
     slug: "dvorak-songs-my-mother-taught-me",
     title: "Songs My Mother Taught Me (Als die alte Mutter), Op. 55 No. 4",
     composer: "Antonín Dvořák",
+    genre: "classical",
     key: "D major",
     fifths: 2,
     time: [2, 4],
@@ -1671,6 +1760,7 @@ export const tunes: Tune[] = [
     slug: "mozart-eine-kleine-nachtmusik-romanze",
     title: "Eine kleine Nachtmusik, Romanze",
     composer: "Wolfgang Amadeus Mozart, K. 525",
+    genre: "classical",
     key: "C major",
     fifths: 0,
     time: [4, 4],
@@ -1725,6 +1815,7 @@ export const tunes: Tune[] = [
     slug: "mozart-eine-kleine-nachtmusik-rondo",
     title: "Eine kleine Nachtmusik, Rondo",
     composer: "Wolfgang Amadeus Mozart, K. 525",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [2, 2],
@@ -1793,6 +1884,7 @@ export const tunes: Tune[] = [
     slug: "haydn-emperor-quartet-poco-adagio",
     title: "Emperor Quartet, Poco adagio cantabile (theme and variations)",
     composer: "Joseph Haydn, Op. 76 No. 3",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [2, 2],
@@ -1858,6 +1950,7 @@ export const tunes: Tune[] = [
     slug: "beethoven-romance-in-f",
     title: "Romance No. 2 in F",
     composer: "Ludwig van Beethoven, Op. 50",
+    genre: "classical",
     key: "F major",
     fifths: -1,
     time: [4, 4],
@@ -1934,6 +2027,7 @@ export const tunes: Tune[] = [
     slug: "beethoven-romance-in-g",
     title: "Romance No. 1 in G",
     composer: "Ludwig van Beethoven, Op. 40",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [4, 4],
@@ -1997,6 +2091,7 @@ export const tunes: Tune[] = [
     slug: "telemann-canonic-sonata-1-allegro",
     title: "Canonic Sonata No. 1 in G, 3rd movement (Allegro)",
     composer: "Georg Philipp Telemann, TWV 40:118",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [2, 4],
@@ -2035,6 +2130,7 @@ export const tunes: Tune[] = [
     slug: "vivaldi-concerto-a-minor-allegro",
     title: "Concerto in A minor, Op. 3 No. 6, 1st movement (Allegro)",
     composer: "Antonio Vivaldi, RV 356",
+    genre: "classical",
     key: "A minor",
     fifths: 0,
     time: [4, 4],
@@ -2090,6 +2186,7 @@ export const tunes: Tune[] = [
     slug: "vivaldi-concerto-a-minor-largo",
     title: "Concerto in A minor, Op. 3 No. 6, 2nd movement (Largo)",
     composer: "Antonio Vivaldi, RV 356",
+    genre: "classical",
     key: "D minor",
     fifths: -1,
     time: [4, 4],
@@ -2117,6 +2214,7 @@ export const tunes: Tune[] = [
     slug: "vivaldi-concerto-a-minor-presto",
     title: "Concerto in A minor, Op. 3 No. 6, 3rd movement (Presto)",
     composer: "Antonio Vivaldi, RV 356",
+    genre: "classical",
     key: "A minor",
     fifths: 0,
     time: [2, 4],
@@ -2167,6 +2265,7 @@ export const tunes: Tune[] = [
     slug: "bach-partita-1-corrente",
     title: "Corrente from Partita No. 1",
     composer: "Johann Sebastian Bach, Partita No. 1 for solo violin, BWV 1002",
+    genre: "classical",
     key: "B minor",
     fifths: 2,
     time: [3, 4],
@@ -2202,6 +2301,7 @@ export const tunes: Tune[] = [
     slug: "bach-partita-1-tempo-di-borea",
     title: "Tempo di Borea (Bourrée) from Partita No. 1",
     composer: "Johann Sebastian Bach, Partita No. 1 for solo violin, BWV 1002",
+    genre: "classical",
     key: "B minor",
     fifths: 2,
     time: [2, 2],
@@ -2234,6 +2334,7 @@ export const tunes: Tune[] = [
     slug: "bach-partita-1-borea-double",
     title: "Double of the Tempo di Borea from Partita No. 1",
     composer: "Johann Sebastian Bach, Partita No. 1 for solo violin, BWV 1002",
+    genre: "classical",
     key: "B minor",
     fifths: 2,
     time: [2, 2],
@@ -2266,6 +2367,7 @@ export const tunes: Tune[] = [
     slug: "bach-double-concerto-vivace",
     title: "Concerto for Two Violins in D minor, 1st movement (Vivace), Violin 1",
     composer: "Johann Sebastian Bach, BWV 1043",
+    genre: "classical",
     key: "D minor",
     fifths: -1,
     time: [4, 4],
@@ -2323,6 +2425,7 @@ export const tunes: Tune[] = [
     slug: "bach-violin-concerto-e-major-allegro",
     title: "Violin Concerto in E major, 1st movement (Allegro)",
     composer: "Johann Sebastian Bach, BWV 1042",
+    genre: "classical",
     key: "E major",
     fifths: 4,
     time: [2, 2],
@@ -2423,6 +2526,7 @@ export const tunes: Tune[] = [
     slug: "boccherini-minuet",
     title: "Minuet from String Quintet in E, Op. 11 No. 5",
     composer: "Luigi Boccherini",
+    genre: "classical",
     key: "A major",
     fifths: 3,
     time: [3, 4],
@@ -2462,6 +2566,7 @@ export const tunes: Tune[] = [
     slug: "saint-saens-the-swan",
     title: "The Swan (Le cygne)",
     composer: "Camille Saint-Saëns, from The Carnival of the Animals",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [6, 4],
@@ -2489,6 +2594,7 @@ export const tunes: Tune[] = [
     slug: "dvorak-humoresque",
     title: "Humoresque, Op. 101 No. 7",
     composer: "Antonín Dvořák",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [2, 4],
@@ -2524,6 +2630,7 @@ export const tunes: Tune[] = [
     slug: "elgar-salut-damour",
     title: "Salut d'amour, Op. 12",
     composer: "Edward Elgar",
+    genre: "classical",
     key: "E major",
     fifths: 4,
     time: [2, 4],
@@ -2557,6 +2664,7 @@ export const tunes: Tune[] = [
     slug: "massenet-meditation",
     title: "Méditation from Thaïs",
     composer: "Jules Massenet",
+    genre: "classical",
     key: "D major",
     fifths: 2,
     time: [4, 4],
@@ -2607,6 +2715,7 @@ export const tunes: Tune[] = [
     slug: "handel-violin-sonata-in-d-affettuoso",
     title: "Violin Sonata in D major, 1st movement (Affettuoso)",
     composer: "George Frideric Handel, HWV 371",
+    genre: "classical",
     key: "D major",
     fifths: 2,
     time: [4, 4],
@@ -2629,6 +2738,7 @@ export const tunes: Tune[] = [
     slug: "handel-violin-sonata-in-d-allegro",
     title: "Violin Sonata in D major, 2nd movement (Allegro)",
     composer: "George Frideric Handel, HWV 371",
+    genre: "classical",
     key: "D major",
     fifths: 2,
     time: [4, 4],
@@ -2673,6 +2783,7 @@ export const tunes: Tune[] = [
     slug: "beethoven-spring-sonata-allegro",
     title: "“Spring” Sonata, 1st movement (Allegro)",
     composer: "Ludwig van Beethoven, Violin Sonata No. 5, Op. 24",
+    genre: "classical",
     key: "F major",
     fifths: -1,
     time: [4, 4],
@@ -2770,6 +2881,7 @@ export const tunes: Tune[] = [
     slug: "beethoven-spring-sonata-scherzo",
     title: "“Spring” Sonata, 3rd movement (Scherzo)",
     composer: "Ludwig van Beethoven, Violin Sonata No. 5, Op. 24",
+    genre: "classical",
     key: "F major",
     fifths: -1,
     time: [3, 4],
@@ -2804,6 +2916,7 @@ export const tunes: Tune[] = [
     slug: "bach-partita-3-bourree",
     title: "Bourrée from Partita No. 3",
     composer: "Johann Sebastian Bach, Partita No. 3 for solo violin, BWV 1006",
+    genre: "classical",
     key: "E major",
     fifths: 4,
     time: [2, 2],
@@ -2832,6 +2945,7 @@ export const tunes: Tune[] = [
     slug: "bach-partita-3-gavotte",
     title: "Gavotte en Rondeau from Partita No. 3",
     composer: "Johann Sebastian Bach, Partita No. 3 for solo violin, BWV 1006",
+    genre: "classical",
     key: "E major",
     fifths: 4,
     time: [2, 2],
@@ -2877,6 +2991,7 @@ export const tunes: Tune[] = [
     slug: "bach-partita-3-preludio",
     title: "Preludio from Partita No. 3",
     composer: "Johann Sebastian Bach, Partita No. 3 for solo violin, BWV 1006",
+    genre: "classical",
     key: "E major",
     fifths: 4,
     time: [3, 4],
@@ -2959,6 +3074,7 @@ export const tunes: Tune[] = [
     slug: "bach-partita-2-giga",
     title: "Giga from Partita No. 2",
     composer: "Johann Sebastian Bach, Partita No. 2 for solo violin, BWV 1004",
+    genre: "classical",
     key: "D minor",
     fifths: -1,
     time: [12, 8],
@@ -3014,6 +3130,7 @@ export const tunes: Tune[] = [
     slug: "bach-violin-concerto-a-minor-allegro",
     title: "Violin Concerto in A minor, 1st movement (Allegro)",
     composer: "Johann Sebastian Bach, BWV 1041",
+    genre: "classical",
     key: "A minor",
     fifths: 0,
     time: [2, 4],
@@ -3052,6 +3169,7 @@ export const tunes: Tune[] = [
     slug: "paganini-caprice-24",
     title: "Caprice No. 24 (theme and variations 1–10)",
     composer: "Niccolò Paganini, Op. 1",
+    genre: "classical",
     key: "A minor",
     fifths: 0,
     time: [2, 4],
@@ -3098,6 +3216,7 @@ export const tunes: Tune[] = [
     slug: "away-in-a-manger",
     title: "Away in a Manger",
     composer: "James R. Murray",
+    genre: "holiday",
     key: "G major",
     fifths: 1,
     time: [3, 4],
@@ -3113,6 +3232,7 @@ export const tunes: Tune[] = [
     slug: "bridal-chorus",
     title: "Bridal Chorus",
     composer: "Richard Wagner",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [2, 4],
@@ -3127,6 +3247,7 @@ export const tunes: Tune[] = [
     slug: "camptown-races",
     title: "Camptown Races",
     composer: "Stephen Foster",
+    genre: "folk",
     key: "D major",
     fifths: 2,
     time: [4, 4],
@@ -3141,6 +3262,7 @@ export const tunes: Tune[] = [
     slug: "good-king-wenceslas",
     title: "Good King Wenceslas",
     composer: "Traditional (Piae Cantiones, 1582)",
+    genre: "holiday",
     key: "G major",
     fifths: 1,
     time: [4, 4],
@@ -3155,6 +3277,7 @@ export const tunes: Tune[] = [
     slug: "happy-birthday-to-you",
     title: "Happy Birthday to You",
     composer: "Patty and Mildred J. Hill",
+    genre: "folk",
     key: "G major",
     fifths: 1,
     time: [3, 4],
@@ -3169,6 +3292,7 @@ export const tunes: Tune[] = [
     slug: "jingle-bells",
     title: "Jingle Bells",
     composer: "James Lord Pierpont",
+    genre: "holiday",
     key: "G major",
     fifths: 1,
     time: [4, 4],
@@ -3185,6 +3309,7 @@ export const tunes: Tune[] = [
     slug: "oh-susanna",
     title: "Oh! Susanna",
     composer: "Stephen Foster",
+    genre: "folk",
     key: "D major",
     fifths: 2,
     time: [4, 4],
@@ -3200,6 +3325,7 @@ export const tunes: Tune[] = [
     slug: "sakura-sakura",
     title: "Sakura Sakura",
     composer: "Traditional (Japanese)",
+    genre: "folk",
     key: "A minor",
     fifths: 0,
     time: [4, 4],
@@ -3214,6 +3340,7 @@ export const tunes: Tune[] = [
     slug: "silent-night",
     title: "Silent Night",
     composer: "Franz Xaver Gruber",
+    genre: "holiday",
     key: "C major",
     fifths: 0,
     time: [3, 4],
@@ -3229,6 +3356,7 @@ export const tunes: Tune[] = [
     slug: "angels-we-have-heard-on-high",
     title: "Angels We Have Heard on High",
     composer: "Traditional (French carol)",
+    genre: "holiday",
     key: "G major",
     fifths: 1,
     time: [4, 4],
@@ -3244,6 +3372,7 @@ export const tunes: Tune[] = [
     slug: "deck-the-halls",
     title: "Deck the Halls",
     composer: "Traditional (Welsh carol)",
+    genre: "holiday",
     key: "G major",
     fifths: 1,
     time: [4, 4],
@@ -3260,6 +3389,7 @@ export const tunes: Tune[] = [
     slug: "god-rest-ye-merry-gentlemen",
     title: "God Rest Ye Merry, Gentlemen",
     composer: "Traditional (English carol)",
+    genre: "holiday",
     key: "E minor",
     fifths: 1,
     time: [4, 4],
@@ -3276,6 +3406,7 @@ export const tunes: Tune[] = [
     slug: "hark-the-herald-angels-sing",
     title: "Hark! The Herald Angels Sing",
     composer: "Felix Mendelssohn",
+    genre: "holiday",
     key: "G major",
     fifths: 1,
     time: [4, 4],
@@ -3293,6 +3424,7 @@ export const tunes: Tune[] = [
     slug: "joy-to-the-world",
     title: "Joy to the World",
     composer: "Lowell Mason (attr. Handel)",
+    genre: "holiday",
     key: "D major",
     fifths: 2,
     time: [4, 4],
@@ -3309,6 +3441,7 @@ export const tunes: Tune[] = [
     slug: "londonderry-air",
     title: "Londonderry Air",
     composer: "Traditional (Irish air)",
+    genre: "folk",
     key: "D major",
     fifths: 2,
     time: [4, 4],
@@ -3326,6 +3459,7 @@ export const tunes: Tune[] = [
     slug: "o-christmas-tree",
     title: "O Christmas Tree",
     composer: "Traditional (German)",
+    genre: "holiday",
     key: "G major",
     fifths: 1,
     time: [3, 4],
@@ -3341,6 +3475,7 @@ export const tunes: Tune[] = [
     slug: "o-come-all-ye-faithful",
     title: "O Come, All Ye Faithful",
     composer: "John Francis Wade (attr.)",
+    genre: "holiday",
     key: "G major",
     fifths: 1,
     time: [4, 4],
@@ -3357,6 +3492,7 @@ export const tunes: Tune[] = [
     slug: "o-little-town-of-bethlehem",
     title: "O Little Town of Bethlehem",
     composer: "Lewis H. Redner",
+    genre: "holiday",
     key: "G major",
     fifths: 1,
     time: [4, 4],
@@ -3372,6 +3508,7 @@ export const tunes: Tune[] = [
     slug: "skye-boat-song",
     title: "Skye Boat Song",
     composer: "Traditional (Scottish air)",
+    genre: "folk",
     key: "G major",
     fifths: 1,
     time: [6, 8],
@@ -3387,6 +3524,7 @@ export const tunes: Tune[] = [
     slug: "the-first-noel",
     title: "The First Noel",
     composer: "Traditional (English carol)",
+    genre: "holiday",
     key: "D major",
     fifths: 2,
     time: [3, 4],
@@ -3402,6 +3540,7 @@ export const tunes: Tune[] = [
     slug: "we-three-kings",
     title: "We Three Kings",
     composer: "John Henry Hopkins Jr.",
+    genre: "holiday",
     key: "E minor",
     fifths: 1,
     time: [3, 4],
@@ -3418,6 +3557,7 @@ export const tunes: Tune[] = [
     slug: "we-wish-you-a-merry-christmas",
     title: "We Wish You a Merry Christmas",
     composer: "Traditional (English carol)",
+    genre: "holiday",
     key: "G major",
     fifths: 1,
     time: [3, 4],
@@ -3433,6 +3573,7 @@ export const tunes: Tune[] = [
     slug: "grieg-aases-death",
     title: "Åse's Death (Peer Gynt Suite No. 1)",
     composer: "Edvard Grieg, Op. 46 No. 2",
+    genre: "classical",
     key: "B minor",
     fifths: 2,
     time: [4, 4],
@@ -3455,6 +3596,7 @@ export const tunes: Tune[] = [
     slug: "tchaikovsky-march-of-the-wooden-soldiers",
     title: "March of the Wooden Soldiers (Album for the Young)",
     composer: "Pyotr Ilyich Tchaikovsky, Op. 39 No. 5",
+    genre: "classical",
     key: "D major",
     fifths: 2,
     time: [2, 4],
@@ -3481,6 +3623,7 @@ export const tunes: Tune[] = [
     slug: "bach-sheep-may-safely-graze",
     title: "Sheep May Safely Graze",
     composer: "Johann Sebastian Bach, from Cantata BWV 208",
+    genre: "classical",
     key: "Bb major",
     fifths: -2,
     time: [4, 4],
@@ -3525,6 +3668,7 @@ export const tunes: Tune[] = [
     slug: "brahms-waltz-in-a-flat",
     title: "Waltz in A-flat",
     composer: "Johannes Brahms, Op. 39 No. 15",
+    genre: "classical",
     key: "Ab major",
     fifths: -4,
     time: [3, 4],
@@ -3553,6 +3697,7 @@ export const tunes: Tune[] = [
     slug: "faure-apres-un-reve",
     title: "Après un rêve",
     composer: "Gabriel Fauré, Op. 7 No. 1",
+    genre: "classical",
     key: "C minor",
     fifths: -3,
     time: [3, 4],
@@ -3581,6 +3726,7 @@ export const tunes: Tune[] = [
     slug: "gounod-ave-maria",
     title: "Ave Maria (Méditation on Bach's Prelude in C)",
     composer: "Charles Gounod, after J. S. Bach",
+    genre: "classical",
     key: "C major",
     fifths: 0,
     time: [4, 4],
@@ -3604,6 +3750,7 @@ export const tunes: Tune[] = [
     slug: "schubert-die-forelle",
     title: "Die Forelle (The Trout)",
     composer: "Franz Schubert, D 550",
+    genre: "classical",
     key: "Db major",
     fifths: -5,
     time: [2, 4],
@@ -3634,6 +3781,7 @@ export const tunes: Tune[] = [
     slug: "schumann-traumerei",
     title: "Träumerei (Kinderszenen No. 7)",
     composer: "Robert Schumann, Op. 15 No. 7",
+    genre: "classical",
     key: "F major",
     fifths: -1,
     time: [4, 4],
@@ -3657,6 +3805,7 @@ export const tunes: Tune[] = [
     slug: "vivaldi-concerto-a-major-op3-no5-allegro",
     title: "Concerto in A major for two violins, Op. 3 No. 5, 1st movement (Allegro), violin 1",
     composer: "Antonio Vivaldi, RV 519",
+    genre: "classical",
     key: "A major",
     fifths: 3,
     time: [4, 4],
@@ -3712,6 +3861,7 @@ export const tunes: Tune[] = [
     slug: "vivaldi-concerto-a-major-op3-no5-allegro-3",
     title: "Concerto in A major for two violins, Op. 3 No. 5, 3rd movement (Allegro), violin 1",
     composer: "Antonio Vivaldi, RV 519",
+    genre: "classical",
     key: "A major",
     fifths: 3,
     time: [3, 4],
@@ -3784,6 +3934,7 @@ export const tunes: Tune[] = [
     slug: "vivaldi-concerto-g-major-op3-no3-allegro",
     title: "Concerto in G major, Op. 3 No. 3, 1st movement (Allegro)",
     composer: "Antonio Vivaldi, RV 310",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [4, 4],
@@ -3829,6 +3980,7 @@ export const tunes: Tune[] = [
     slug: "vivaldi-concerto-g-major-op3-no3-allegro-3",
     title: "Concerto in G major, Op. 3 No. 3, 3rd movement (Allegro)",
     composer: "Antonio Vivaldi, RV 310",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [3, 8],
@@ -3880,6 +4032,7 @@ export const tunes: Tune[] = [
     slug: "vivaldi-concerto-g-major-op3-no3-largo",
     title: "Concerto in G major, Op. 3 No. 3, 2nd movement (Largo)",
     composer: "Antonio Vivaldi, RV 310",
+    genre: "classical",
     key: "E minor",
     fifths: 1,
     time: [3, 4],
@@ -3909,6 +4062,7 @@ export const tunes: Tune[] = [
     slug: "bach-cello-suite-1-prelude",
     title: "Prelude from Cello Suite No. 1 (in violin range)",
     composer: "Johann Sebastian Bach, Cello Suite No. 1, BWV 1007 (transposed up two octaves)",
+    genre: "classical",
     key: "G major",
     fifths: 1,
     time: [4, 4],
@@ -3943,6 +4097,7 @@ export const tunes: Tune[] = [
     slug: "bach-double-concerto-allegro",
     title: "Concerto for Two Violins in D minor, 3rd movement (Allegro), Violin 1",
     composer: "Johann Sebastian Bach, BWV 1043",
+    genre: "classical",
     key: "D minor",
     fifths: -1,
     time: [3, 4],
@@ -4035,6 +4190,7 @@ export const tunes: Tune[] = [
     slug: "bach-partita-1-allemanda-double",
     title: "Double of the Allemanda from Partita No. 1",
     composer: "Johann Sebastian Bach, Partita No. 1 for solo violin, BWV 1002",
+    genre: "classical",
     key: "B minor",
     fifths: 2,
     time: [4, 4],
@@ -4062,6 +4218,7 @@ export const tunes: Tune[] = [
     slug: "bach-partita-1-corrente-double",
     title: "Double of the Corrente from Partita No. 1",
     composer: "Johann Sebastian Bach, Partita No. 1 for solo violin, BWV 1002",
+    genre: "classical",
     key: "B minor",
     fifths: 2,
     time: [3, 4],
@@ -4097,6 +4254,7 @@ export const tunes: Tune[] = [
     slug: "bach-partita-1-sarabande-double",
     title: "Double of the Sarabande from Partita No. 1",
     composer: "Johann Sebastian Bach, Partita No. 1 for solo violin, BWV 1002",
+    genre: "classical",
     key: "B minor",
     fifths: 2,
     time: [9, 8],
@@ -4128,6 +4286,7 @@ export const tunes: Tune[] = [
     slug: "bach-violin-concerto-e-major-adagio",
     title: "Violin Concerto in E major, 2nd movement (Adagio)",
     composer: "Johann Sebastian Bach, BWV 1042",
+    genre: "classical",
     key: "C# minor",
     fifths: 4,
     time: [3, 4],
@@ -4164,6 +4323,7 @@ export const tunes: Tune[] = [
     slug: "bach-violin-concerto-e-major-allegro-assai",
     title: "Violin Concerto in E major, 3rd movement (Allegro assai)",
     composer: "Johann Sebastian Bach, BWV 1042",
+    genre: "classical",
     key: "E major",
     fifths: 4,
     time: [3, 8],
@@ -4217,6 +4377,7 @@ export const tunes: Tune[] = [
     slug: "grieg-anitras-dance",
     title: "Anitra's Dance (Peer Gynt Suite No. 1)",
     composer: "Edvard Grieg, Op. 46 No. 3",
+    genre: "classical",
     key: "A minor",
     fifths: 0,
     time: [3, 4],
@@ -4253,6 +4414,7 @@ export const tunes: Tune[] = [
     slug: "vivaldi-concerto-a-major-op3-no5-largo",
     title: "Concerto in A major for two violins, Op. 3 No. 5, 2nd movement (Largo), violin 1",
     composer: "Antonio Vivaldi, RV 519",
+    genre: "classical",
     key: "A major",
     fifths: 3,
     time: [4, 4],
@@ -4278,6 +4440,7 @@ export const tunes: Tune[] = [
     slug: "sailors-hornpipe",
     title: "Sailor's Hornpipe (College Hornpipe)",
     composer: "Traditional (hornpipe)",
+    genre: "fiddle",
     key: "Bb major",
     fifths: -2,
     time: [4, 4],
@@ -4296,6 +4459,7 @@ export const tunes: Tune[] = [
     slug: "devils-dream",
     title: "Devil's Dream",
     composer: "Traditional (American reel)",
+    genre: "fiddle",
     key: "A major",
     fifths: 3,
     time: [4, 4],
@@ -4314,6 +4478,7 @@ export const tunes: Tune[] = [
     slug: "turkey-in-the-straw",
     title: "Turkey in the Straw (Old Zip Coon)",
     composer: "Traditional (American reel)",
+    genre: "fiddle",
     key: "C major",
     fifths: 0,
     time: [2, 4],
@@ -4332,6 +4497,7 @@ export const tunes: Tune[] = [
     slug: "arkansas-traveler",
     title: "Arkansas Traveler",
     composer: "Traditional (American reel)",
+    genre: "fiddle",
     key: "D major",
     fifths: 2,
     time: [2, 4],
@@ -4351,6 +4517,7 @@ export const tunes: Tune[] = [
     slug: "fishers-hornpipe",
     title: "Fisher's Hornpipe",
     composer: "Traditional (hornpipe)",
+    genre: "fiddle",
     key: "F major",
     fifths: -1,
     time: [4, 4],
@@ -4369,6 +4536,7 @@ export const tunes: Tune[] = [
     slug: "liverpool-hornpipe",
     title: "Liverpool Hornpipe",
     composer: "Traditional (hornpipe)",
+    genre: "fiddle",
     key: "D major",
     fifths: 2,
     time: [4, 4],
@@ -4387,6 +4555,7 @@ export const tunes: Tune[] = [
     slug: "ricketts-hornpipe",
     title: "Rickett's Hornpipe",
     composer: "Traditional (hornpipe)",
+    genre: "fiddle",
     key: "D major",
     fifths: 2,
     time: [4, 4],
@@ -4405,6 +4574,7 @@ export const tunes: Tune[] = [
     slug: "miss-mcleods-reel",
     title: "Miss McLeod's Reel",
     composer: "Traditional (reel)",
+    genre: "celtic",
     key: "G major",
     fifths: 1,
     time: [4, 4],
@@ -4423,6 +4593,7 @@ export const tunes: Tune[] = [
     slug: "flowers-of-edinburgh",
     title: "Flowers of Edinburgh",
     composer: "Traditional (Scottish reel)",
+    genre: "celtic",
     key: "G major",
     fifths: 1,
     time: [4, 4],
@@ -4441,6 +4612,7 @@ export const tunes: Tune[] = [
     slug: "st-patricks-day",
     title: "St. Patrick's Day in the Morning",
     composer: "Traditional (Irish jig)",
+    genre: "celtic",
     key: "G major",
     fifths: 1,
     time: [6, 8],
@@ -4456,9 +4628,219 @@ export const tunes: Tune[] = [
     `,
   },
   {
+    slug: "durangs-hornpipe",
+    title: "Durang's Hornpipe",
+    composer: "Traditional (American hornpipe, 1785)",
+    genre: "fiddle",
+    key: "D major",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 100,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/musiciansomnibus00howe/page/n46/mode/1up",
+    notes: `
+      A4 |: D4:e A4:e F#4:e A4:e D4:e A4:e F#4:e A4:e | B4:e C#5:e D5:e B4:e B4:e A4:e F#4:e A4:e | D4:e A4:e F#4:e A4:e D4:e A4:e F#4:e A4:e | A3:e E4:e C#4:e E4:e A3:e E4:e C#4:e E4:e |
+      D4:e A4:e F#4:e A4:e D4:e A4:e F#4:e A4:e | B4:e C#5:e D5:e B4:e B4:e A4:e F#4:e A4:e | F#5:e G5:e A5:e F#5:e B5:e G5:e E5:e C#5:e | D5 D5 D5 A4 :|:
+      D5:e E5:e F#5:e E5:e D5:e C#5:e B4:e A4:e | B4:e C#5:e D5:e C#5:e B4:e A4:e G4:e F#4:e | E4 E4 E5:e D5:e C#5:e B4:e | A4:e C#5:e E5:e C#5:e D5:e B4:e A4:e G#4:e |
+      A4:e G#4:e A4:e B4:e C#5:e B4:e C#5:e D5:e | E5:e D5:e E5:e F#5:e G5:e F#5:e G5:e E5:e | F#5:e G5:e A5:e F#5:e B5:e G5:e E5:e C#5:e | [1 D5 D5 D5 A4 :| [2 D5 D5 D5
+    `,
+  },
+  {
+    slug: "leather-britches",
+    title: "Leather Britches (Lord McDonald's Reel)",
+    composer: "Traditional (Scottish reel, played in old-time and bluegrass as Leather Britches)",
+    genre: "fiddle",
+    key: "G major",
+    fifths: 1,
+    time: [2, 2],
+    bpm: 144,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/OldTimeJigsAndReels/page/n24/mode/1up",
+    notes: `
+      B4:e | D5:q. E5:e D5:e B4:e G5:e B4:e | D5:e B4:e G5:e B4:e A5:e A4:e A4:e B4:e | D5:q. E5:e D5:e B4:e G5:e B4:e |
+      A4:e C5:e B4:e A4:e B4:e G4:e G4:e B4:e | B4:e D5:e D5:e E5:e D5:e B4:e G5:e B4:e | D5:e B4:e G5:e B4:e A5:e A4:e A4:e B4:e | B4:e D5:e D5:e E5:e D5:e B4:e G5:e B4:e |
+      A4:e C5:e B4:e A4:e B4:e G4:e G4:e :|: B4:e | D5:e G5:e B5:e G5:e A5:e G5:e B5:e G5:e | D5:e G5:e B5:e G5:e A5:e G5:e E5:e G5:e |
+      D5:e G5:e B5:e G5:e A5:e G5:e B5:e G5:e | D5:e E5:e D5:e C5:e B4:e G4:e G4:e E4:e | D4:e G4:e B4:e G4:e A4:e G4:e B4:e G4:e | D4:e G4:e B4:e G4:e A4:e G4:e E4:e G4:e |
+      B4:e A4:e G4:e F#4:e G4:e F#4:e E4:e D4:e | E4:e F#4:e G4:e A4:e B4:e G4:e G4:e :|
+    `,
+  },
+  {
+    slug: "come-haste-to-the-wedding",
+    title: "Haste to the Wedding",
+    composer: "Traditional (jig)",
+    genre: "celtic",
+    key: "D major",
+    fifths: 2,
+    time: [6, 8],
+    bpm: 144,
+    pickup: 0.5,
+    level: "Easy",
+    source: "https://archive.org/details/OldTimeJigsAndReels/page/n8/mode/1up",
+    notes: `
+      A4:e | A4:e F#4:e G4:e A4:e G5:e F#5:e | E5:e D5:e E5:e F#5:e D5:e B4:e | A4:e F#4:e A4:e A4:e D5:e F#4:e |
+      E4:e F#4:e E4:e E4 F#4:s G4:s | A4:e F#4:e G4:e A4:e G5:e F#5:e | E5:e D5:e E5:e F#5:e D5:e B4:e | A4:e F#4:e A4:e F#5:e A5:e F#5:e |
+      D5:e D5:e D5:e D5 F#5:s G5:s | A5:e F#5:e A5:e A5:e F#5:e A5:e | B5:e G5:e B5:e B5:e A5:e G5:e | F#5:e G5:e A5:e A5:e G5:e F#5:e |
+      E5:e F#5:e E5:e E5:e F#5:e G5:e | A5:q. F#5:q. | E5:e D5:e E5:e F#5:e D5:e B4:e | A4:e F#4:e A4:e F#5:e A5:e F#5:e |
+      D5:e D5:e D5:e D5
+    `,
+  },
+  {
+    slug: "fairy-dance",
+    title: "The Fairy Dance",
+    composer: "Nathaniel Gow (1766–1831), Scottish reel",
+    genre: "celtic",
+    key: "D major",
+    fifths: 2,
+    time: [2, 4],
+    bpm: 84,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/OldTimeJigsAndReels/page/n24/mode/1up",
+    notes: `
+      D5:s E5:s |: F#5:e F#5:s D5:s F#5:e F#5:s D5:s | G5:s F#5:s E5:s D5:s C#5:s D5:s E5:s G5:s | F#5:e F#5:s A5:s G5:s F#5:s E5:s D5:s |
+      C#5:s A4:s B4:s C#5:s D5:e D5:s E5:s | F#5:e F#5:s D5:s F#5:e F#5:s D5:s | G5:s F#5:s E5:s D5:s C#5:s D5:s E5:s G5:s | F#5:e F#5:s A5:s G5:s F#5:s E5:s D5:s |
+      C#5:s A4:s B4:s C#5:s D5:e :|: F#5:s G5:s | A5:e A5:e B5:e. F#5:s | G5:e G5:e A5:e. G5:s |
+      F#5:e F#5:s A5:s G5:s F#5:s E5:s D5:s | C#5:s A4:s B4:s C#5:s D5:s E5:s F#5:s G5:s | A5:e A5:e B5:e. F#5:s | G5:e G5:e A5:e. G5:s |
+      F#5:e F#5:s A5:s G5:s F#5:s E5:s D5:s | C#5:s A4:s B4:s C#5:s D5:e :|
+    `,
+  },
+  {
+    slug: "masons-apron",
+    title: "The Mason's Apron",
+    composer: "Traditional (Scottish/Irish reel)",
+    genre: "celtic",
+    key: "A major",
+    fifths: 3,
+    time: [2, 4],
+    bpm: 76,
+    pickup: 0.5,
+    level: "Advanced",
+    source: "https://archive.org/details/OldTimeJigsAndReels/page/n37/mode/1up",
+    notes: `
+      G#5:e | A5:s A4:s A4:s B4:s A4:s B4:s A4:s F#4:s | E4:s F#4:s A4:s B4:s C#5:e B4:s A4:s | D5:s B4:s B4:s C#5:s B4:s C#5:s B4:s A4:s |
+      B4:s C#5:s D5:s E5:s F#5:e E5:s D5:s | A5:s A4:s A4:s B4:s A4:s B4:s A4:s F#4:s | E4:s F#4:s G#4:s B4:s C#5:e B4:s A4:s | B4:s C#5:s D5:s E5:s F#5:s E5:s F#5:s A5:s |
+      A4:s3 A4:s3 A4:s3 C#5:s B4:s A4:e E5:e | C#5:s A4:s E5:s A4:s F#5:s A4:s E5:s A4:s | C#5:s A4:s E5:s A4:s F#5:s E5:s D5:s C#5:s | D5:s B4:s F#5:s B4:s B5:s B4:s F#5:s B4:s |
+      D5:s B4:s F#5:s B4:s F#5:e E5:s D5:s | C#5:s A4:s E5:s A4:s F#5:s A4:s E5:s A4:s | C#5:s A4:s E5:s A4:s F#5:s E5:s D5:s C#5:s | B4:s C#5:s D5:s E5:s F#5:s E5:s F#5:s A5:s |
+      A4:s3 A4:s3 A4:s3 C#5:s B4:s A4:e
+    `,
+  },
+  {
+    slug: "jordan-is-a-hard-road",
+    title: "Jordan Is a Hard Road to Travel",
+    composer: "Daniel Decatur Emmett (1853)",
+    genre: "fiddle",
+    key: "G major",
+    fifths: 1,
+    time: [4, 4],
+    bpm: 96,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/musiciansomnibus00howe/page/n50/mode/1up",
+    notes: `
+      D5 |: G5:e. G5:s G5:e. G5:s F#5 D5 | G5:e. G5:s G5:e. G5:s F#5 D5 | G5:e. F#5:s G5:e. F#5:s G5:e. B5:s A5:e. G5:s |
+      F#5:e D5:e r:h D5 | G5:e. F#5:s G5:e. E5:s F#5 D5 | E5:e. D5:s E5:e. C5:s D5 B4 | C5:e. B4:s C5:e. C5:s A4 D5:e. C5:s |
+      B4:e G4:e r:h D4 | G4:e. F#4:s G4:e. A4:s B4:e. C5:s D5:e. B4:s | C5:e. B4:s C5:e. E5:s D5:q. B4:e | G4:e. F#4:s G4:e. A4:s B4:e. C5:s D5:e. B4:s |
+      C5:e A4:e r:h D5 | G4:e. F#4:s G4:e. A4:s B4:e. C5:s D5:e. B4:s | C5:e. B4:s C5:e. E5:s G5:q. G5:e | F#5:e. D5:s D5:e. D5:s D5 D5:e. E5:s |
+      D5:e. B4:s A4:e. B4:s G4 :|
+    `,
+  },
+  {
+    slug: "hulls-victory",
+    title: "Hull's Victory",
+    composer: "Traditional (New England hornpipe, c. 1812)",
+    genre: "fiddle",
+    key: "F major",
+    fifths: -1,
+    time: [4, 4],
+    bpm: 108,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/musiciansomnibus00howe/page/n46/mode/1up",
+    notes: `
+      C5 |: F5:e C5:e F5:e A5:e F5:e C5:e F5:e G5:e | A5:e G5:e F5:e E5:e F5 F5 | C5 C5:e D5:e C5 C5:e Bb4:e |
+      A4:e Bb4:e G4:e A4:e F4 C5 | F5:e C5:e F5:e A5:e F5:e C5:e F5:e A5:e | G5 G5 G5 A5:e G5:e | F5:e E5:e D5:e C5:e Bb4:e C5:e D5:e Bb4:e |
+      C5 C5 C5 :|: C5 | F5:e E5:e F5:e G5:e A5:e G5:e F5:e E5:e | D5 Bb4 Bb4 E5:e F5:e |
+      G5:e F5:e G5:e A5:e Bb5:e A5:e G5:e F5:e | E5 C5 C5 D5:e E5:e | F5:e C5:e F5:e A5:e F5:e C5:e F5:e A5:e | G5:e C5:e G5:e Bb5:e G5:e C5:e G5:e Bb5:e |
+      A5:e G5:e F5:e A5:e G5:e F5:e E5:e G5:e | F5 F5 F5 :|
+    `,
+  },
+  {
+    slug: "listen-to-the-mocking-bird",
+    title: "Listen to the Mocking Bird",
+    composer: "Septimus Winner (as Alice Hawthorne, 1855)",
+    genre: "fiddle",
+    key: "G major",
+    fifths: 1,
+    time: [2, 4],
+    bpm: 72,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/musiciansomnibus00howe/page/n11/mode/1up",
+    notes: `
+      B4:s C5:s | D5:e D5:e F#5:e E5:s D5:s | D5:e G5 E5:s D5:s | D5:e F#5 E5:s D5:s |
+      D5:e G5 B4:s C5:s | D5:e D5:e F#5:e E5:s D5:s | D5:e G5 B4:s B4:s | C5:s E5:s E5:s E5:s E5:s D5:s C5:s A4:s |
+      G4:q. B4:s B4:s | B4:s A4:s A4:s A4:s A4:e A4:s A4:s | A4:s G4:s G4:s G4:s G4:e G4:s G4:s | A4:s A4:s A4:s A4:s A4:s C5:s B4:s A4:s |
+      B4:q. B4:s B4:s | B4:s A4:s A4:s A4:s A4:e A4:s A4:s | A4:s G4:s G4:s G4:s G4:e B4:s B4:s | C5:s E5:s E5:s E5:s E5:s D5:s D5:s F#4:s |
+      G4:q. D5:e | D5:e. D5:s F#5:e E5:s F#5:s | A5:e G5 F#5:s E5:s | D5:e F#5 E5:s D5:s |
+      D5:e G5 D5:e | D5:e D5:e F#5:e E5:s F#5:s | A5:e G5 B4:s B4:s | C5:s E5:s E5:s E5:s E5:s D5:s C5:s A4:s |
+      G4:q.
+    `,
+  },
+  {
+    slug: "golden-slippers",
+    title: "Oh! Dem Golden Slippers",
+    composer: "James A. Bland (1879)",
+    genre: "fiddle",
+    key: "G",
+    fifths: 1,
+    time: [2, 4],
+    bpm: 100,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/loc-american-sheet-mus-2023832435-oh-dem-golden-slippers",
+    notes: `
+      G4:s A4:s | B4:e B4:e B4:s A4:s G4:s A4:s | B4:e B4:e B4:e G4:s A4:s | B4:e B4:s B4:s B4:s A4:s B4:s C5:s |
+      B4:e A4:e A4:e F#4:s G4:s | A4:e A4:e A4:e F#4:s G4:s | A4:e A4:e A4:e F#4:s G4:s | A4:s A4:s C5:s C5:s B4:s B4:s A4:s A4:s |
+      G4 r:e G4:s A4:s | B4:e B4:e B4:s A4:s G4:s A4:s | B4:e B4:e B4:e G4:s A4:s | B4:e B4:s B4:s B4:s A4:s B4:s C5:s |
+      B4:e A4:e A4:e F#4:s G4:s | A4:e A4:e A4:e F#4:s G4:s | A4:e A4:e A4:e F#4:s G4:s | A4:s A4:s C5:s C5:s B4:s B4:s A4:s A4:s |
+      G4 r |: D4:q. G4:e | B4:e A4:e G4:s D4:e. | E4:q. A4:e |
+      C5:e A4:e E4:s E4:e. | F#4:e F#4:e F#4:s F#4:e G4:s | A4:e A4:e A4:e. F#4:s | G4:e F#4:e G4:e A4:e |
+      B4:q. r:e | D4:q. G4:e | B4:e A4:e G4:s D4:e. | E4:q. A4:e |
+      C5:e A4:e E4:s E4:e. | F#4:e F#4:e F#4:s F#4:e G4:s | A4:e A4:e C5:e. C5:s | B4:e. C5:s B4:e A4:e |
+      [1 G4:e E4:e D4:e B3:e :| [2 G4:q.
+    `,
+  },
+  {
+    slug: "red-wing",
+    title: "Red Wing",
+    composer: "Kerry Mills (1907), transposed from B♭ to G",
+    genre: "fiddle",
+    key: "G",
+    fifths: 1,
+    time: [2, 4],
+    bpm: 100,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/sm_redwing",
+    notes: `
+      D4:e |: G4:e G4:s F#4:s G4:e B4:e | D5:q. G4:e | C5:e C5:s E5:s G5:e E5:e |
+      D5:q. B4:e | C5:e C5:s B4:s A4:e C5:e | B4:e B4:s A4:s G4:e B4:e | A4:e E4:e F#4:e G4:e |
+      A4:s B4:s A4:s F#4:s D4:e D4:e | G4:e G4:s F#4:s G4:e B4:e | D5:q. G4:e | C5:e C5:s E5:s G5:e E5:e |
+      D5:q. B4:e | C5:e C5:s B4:s A4:e C5:e | B4:e B4:s A4:s G4:e B4:e | A4:e E4:e F#4:s E4:s D4:e |
+      [1 G4:q. D4:e :| [2 G4:q G5:e F#5:e | E5:q E5:e. D#5:s | E5:e G5:e F#5:e E5:e |
+      D5:q B4:q~ | B4:e D5:e E5:e D5:e | D5:q A4:q~ | A4:e D5:e E5:e D5:e |
+      D5:q B4:q~ | B4:q G5:e F#5:e | E5:q E5:e. D#5:s | E5:e G5:e F#5:e E5:e |
+      D5:q B4:q~ | B4:e D5:e E5:e D5:e | D5:q A4:q~ | A4:e C5:e B4:e A4:e |
+      G4:e C#4:s D4:s E4:e D4:e | G4:e r:e G5:e
+    `,
+  },
+  {
     slug: "wohlfahrt-op45-no1",
     title: "Study No. 1 from 60 Studies, Op. 45",
     composer: "Franz Wohlfahrt",
+    genre: "etude",
     key: "C major",
     fifths: 0,
     time: [4, 4],
@@ -4479,6 +4861,7 @@ export const tunes: Tune[] = [
     slug: "wohlfahrt-op45-no2",
     title: "Study No. 2 from 60 Studies, Op. 45",
     composer: "Franz Wohlfahrt",
+    genre: "etude",
     key: "C major",
     fifths: 0,
     time: [4, 4],
@@ -4499,6 +4882,7 @@ export const tunes: Tune[] = [
     slug: "wohlfahrt-op45-no3",
     title: "Study No. 3 from 60 Studies, Op. 45",
     composer: "Franz Wohlfahrt",
+    genre: "etude",
     key: "G major",
     fifths: 1,
     time: [2, 4],
@@ -4520,6 +4904,7 @@ export const tunes: Tune[] = [
     slug: "kayser-op20-no1",
     title: "Study No. 1 from 36 Studies, Op. 20",
     composer: "Heinrich Ernst Kayser",
+    genre: "etude",
     key: "C major",
     fifths: 0,
     time: [4, 4],
@@ -4543,6 +4928,7 @@ export const tunes: Tune[] = [
     slug: "kreutzer-etude-2",
     title: "Étude No. 2 in C major from 42 Études ou Caprices",
     composer: "Rodolphe Kreutzer",
+    genre: "etude",
     key: "C major",
     fifths: 0,
     time: [4, 4],
@@ -4569,6 +4955,7 @@ export const tunes: Tune[] = [
     slug: "mazas-op36-no1",
     title: "Étude spéciale No. 1 (Largo) from Op. 36",
     composer: "Jacques Féréol Mazas",
+    genre: "etude",
     key: "G major",
     fifths: 1,
     time: [4, 4],
@@ -4601,6 +4988,7 @@ export const tunes: Tune[] = [
     slug: "bach-badinerie",
     title: "Badinerie from Orchestral Suite No. 2",
     composer: "Johann Sebastian Bach, BWV 1067",
+    genre: "classical",
     key: "B minor",
     fifths: 2,
     time: [2, 4],
@@ -4626,6 +5014,7 @@ export const tunes: Tune[] = [
     slug: "bach-suite-2-menuet",
     title: "Menuet from Orchestral Suite No. 2",
     composer: "Johann Sebastian Bach, BWV 1067",
+    genre: "classical",
     key: "B minor",
     fifths: 2,
     time: [3, 4],
@@ -4645,6 +5034,7 @@ export const tunes: Tune[] = [
     slug: "bach-suite-3-gavotte",
     title: "Gavotte I & II from Orchestral Suite No. 3",
     composer: "Johann Sebastian Bach, BWV 1068",
+    genre: "classical",
     key: "D major",
     fifths: 2,
     time: [2, 2],
@@ -4682,6 +5072,7 @@ export const tunes: Tune[] = [
     slug: "bach-suite-3-bourree",
     title: "Bourrée from Orchestral Suite No. 3",
     composer: "Johann Sebastian Bach, BWV 1068",
+    genre: "classical",
     key: "D major",
     fifths: 2,
     time: [2, 2],
@@ -4705,6 +5096,7 @@ export const tunes: Tune[] = [
     slug: "bach-sonata-1-presto",
     title: "Presto from Sonata No. 1",
     composer: "Johann Sebastian Bach, Sonata No. 1 for solo violin, BWV 1001",
+    genre: "classical",
     key: "G minor",
     fifths: -1,
     time: [3, 8],
@@ -4734,6 +5126,109 @@ export const tunes: Tune[] = [
       C4:s Eb5:s C5:s Bb4:s A4:s G4:s | F#4:s D5:s A4:s F#4:s D4:s C4:s | Bb3:s D5:s Bb4:s A4:s G4:s F4:s | E4:s C4:s G4:s Bb3:s A3:s G4:s | F#4:s D4:s A4:s C4:s Bb3:s A4:s | G4:s Eb4:s Bb4:s D4:s C4:s Bb4:s |
       A4:s F4:s C5:s Eb4:s D4:s C5:s | Bb4:s G4:s D5:s F4:s E4:s D5:s | C5:s A4:s Eb5:s G4:s F#4:s Eb5:s | D5:s Bb4:s G5:s Bb4:s A4:s C5:s | Bb4:s G4:s F#4:s A4:s D4:s C4:s | Bb3:s G4:s F#4:s A4:s G4:s Bb4:s |
       C4:s A4:s G4:s Bb4:s A4:s C5:s | D4:s Bb4:s A4:s C5:s Bb4:s D5:s | Eb4:s C5:s B4:s D5:s C5:s Eb5:s | F#4:s Eb5:s D5:s C5:s Bb4:s A4:s | Bb4:s D5:s G5:s Bb5:s G5:s D5:s | Bb4:s G4:s D4:e F#5:e | G5:q. :|
+    `,
+  },
+  {
+    slug: "vivaldi-concerto-a-minor-op3-no8-allegro",
+    title: "Concerto in A minor for two violins, Op. 3 No. 8, 1st movement (Allegro), violin 1",
+    composer: "Antonio Vivaldi, RV 522",
+    genre: "classical",
+    key: "A minor",
+    fifths: 0,
+    time: [4, 4],
+    bpm: 80,
+    level: "Advanced",
+    source: "https://archive.org/details/lestroarmonicoop00viva_0/page/n35/mode/1up",
+    notes: `
+      A5:q G#5:q A5:s G5:s F5:s E5:s D5:s C5:s B4:s A4:s | E5:e E4:e E4:e F#4:s G#4:s A4:e A4:s B4:s C5:e C5:s D5:s | E5:e E4:e E4:e F#4:s G#4:s A4:e A4:s B4:s C5:e C5:s D5:s | E5:e E4:e r:e E5:e E5:s F5:s E5:e r:e E5:e |
+      E5:s F5:s E5:e r:e E5:e E5:s F5:s E5:e r:e E5:e | F5:s G5:s F5:s G5:s F5:s G5:s F5:s G5:s F5:e D5:e B4:e G4:e | E5:s F5:s E5:s F5:s E5:s F5:s E5:s F5:s E5:e C5:e A4:e F4:e | D5:s E5:s D5:s E5:s D5:s E5:s D5:s E5:s D5:e B4:e G#4:e E4:e |
+      C5:e A4:e r:e E5:e E5:e D5:e G#5:e D5:e | B5:e D5:e F5:e D5:e E5:e D5:e F5:e D5:e | G#5:e D5:e B5:e D5:e E5:e D5:e B5:e D5:e | E5:e D5:e F5:e D5:e G#5:e E5:e A5:e C5:e |
+      B4:e A5:e B4:e G#5:e A5:q r:e E5:e | F5:e Bb4:e F5:e Bb4:e E5:e Bb4:e E5:e Bb4:e | E5:e A4:e E5:e A4:e G#4:e E4:e A4:e C4:e | B3:e A4:e B3:e G#4:e A4:e. B4:s C5:e. D5:s |
+      E5:e A4:e A4:e E5:e F5:e F5:e F5:e E5:s D5:s | E5:e A4:e A4:e E5:e F5:e F5:e F5:e E5:s D5:s | E5:e A4:e r:e E5:e F5:s E5:s F5:e r:s D5:s G5:s F5:s | E5:s D5:s E5:e r:s C5:s F5:s E5:s D5:s C5:s D5:e r:s B4:s E5:s D5:s |
+      C5:s B4:s A4:s B4:s C5:s D5:s E5:s D5:s C5:s B4:s A4:s B4:s C5:s D5:s E5:s D5:s | C5:s B4:s A4:s B4:s C5:s D5:s E5:s D5:s C5:e A4:e r:e E5:e | F5:e Bb4:e F5:e Bb4:e E5:e Bb4:e E5:e Bb4:e | E5:e A4:e E5:e A4:e G#4:e E4:e A4:e C4:e |
+      B3:e A4:e B3:e G#4:e A4:e. G#4:s A4:e. B4:s | C5:q. C5:e D5:e D5:e D5:e C5:s B4:s | C5:q. C5:e D5:e D5:e D5:e C5:s B4:s | C5:q r:e C5:e D5:q r:e D5:e |
+      G4:q r:e C5:e F4:q r:e B4:e | E4:e. E5:s A5:s C5:s A5:s C5:s D5:s C5:s B4:s D5:s G5:s B4:s G5:s B4:s | C5:s B4:s A4:s C5:s F5:s A4:s F5:s A4:s B4:s A4:s G4:s B4:s E5:s G4:s E5:s G4:s | A4:s G4:s F4:s A4:s D5:s E5:s D5:s C5:s B4:s A4:s G4:s D5:s G5:s A5:s G5:s F5:s |
+      E5:s D5:s C5:s G4:s C5:s D5:s C5:s B4:s A4:s G4:s F4:s A4:s D5:s E5:s D5:s C5:s | B4:s A4:s G4:s B4:s C5:s E4:s C5:s E4:s F4:s C5:s F4:s C5:s G4:s C5:s G4:s C5:s | A4:s C5:s A4:s C5:s E4:s C5:s E4:s C5:s F4:s C5:s F4:s C5:s G4:s C5:s G4:s C5:s | A4:s C5:s A4:s C5:s E4:s C5:s E4:s C5:s F4:s C5:s F4:s C5:s G4:s B4:s G4:s B4:s |
+      C5:s G5:s C5:s G5:s C5:s G5:s C5:s G5:s C5:s A5:s C5:s A5:s C5:s A5:s C5:s A5:s | C5:s G5:s C5:s G5:s C5:s G5:s C5:s G5:s C5:s A5:s C5:s A5:s C5:s A5:s C5:s A5:s | G5:e C5:e r:e G5:e A5:s B5:s A5:s B5:s A5:s B5:s A5:s B5:s | A5:e F5:e D5:e B4:e G5:s A5:s G5:s A5:s G5:s A5:s G5:s A5:s |
+      G5:e E5:e C5:e A4:e F5:s G5:s F5:s G5:s F5:s G5:s F5:s G5:s | F5:e D5:e B4:e G4:e E5:s D5:s C5:s B4:s A4:s G4:s F4:s E4:s | G5:s F5:s E5:s D5:s C5:s B4:s A4:s G4:s A5:s G5:s F5:s E5:s D5:s C5:s B4:s A4:s | A5:e A4:e r:e A5:e A5:s C6:s C6:s F#5:s F#5:s A5:s A5:s D#5:s |
+      D#5:s F#5:s F#5:s A4:s A4:s C5:s C5:s F#4:s F#4:s A4:s A4:s D#4:s D#4:s F#4:s F#4:s B3:s | B3:q r:e F#5:e G5:e F#5:s E5:s D#5:e. E5:s | E5:q r:e E5:e F5:e E5:s D5:s C#5:e. D5:s | D5:e D5:e D5:s E5:s D5:e r:e E5:e E5:s F5:s E5:e |
+      r:e F5:e F5:s G5:s F5:e r:e G5:e G5:s A5:s G5:e | A5:q~ A5:s G5:s A5:s Bb5:s G5:q~ G5:s F5:s G5:s A5:s | F5:e E5:s D5:s C#5:e. D5:s D5:e D5:e F5:e A5:e | D6:q C#6:q D6:s C6:s Bb5:s A5:s G5:s F5:s E5:s D5:s |
+      A5:e A4:e A4:e B4:s C#5:s D5:e D5:s E5:s F5:e F5:s G5:s | A5:e A4:e A4:e B4:s C#5:s D5:e D5:s E5:s F5:e F5:s G5:s | A5:s A5:s E5:s A5:s C#5:s A5:s E5:s A5:s C#5:s A5:s E5:s A5:s C#5:s A5:s E5:s A5:s | D5:s A5:s F5:s A5:s D5:s A5:s F5:s A5:s D5:s A5:s F5:s A5:s D5:s A5:s F5:s A5:s |
+      D5:s Bb5:s F5:s Bb5:s D5:s Bb5:s F5:s Bb5:s D5:s Bb5:s F5:s Bb5:s D5:s Bb5:s F5:s Bb5:s | C5:s Bb5:s E5:s Bb5:s C5:s Bb5:s E5:s Bb5:s C5:s Bb5:s E5:s Bb5:s C5:s Bb5:s E5:s Bb5:s | C5:s A5:s F5:s A5:s C5:s A5:s F5:s A5:s C5:s A5:s F5:s A5:s C5:s A5:s F5:s A5:s | Bb4:s A5:s F5:s A5:s Bb4:s A5:s F5:s A5:s Bb4:s A5:s F5:s A5:s Bb4:s A5:s F5:s A5:s |
+      Bb4:s G5:s D5:s G5:s Bb4:s G5:s D5:s G5:s Bb4:s G5:s D5:s G5:s Bb4:s G5:s D5:s G5:s | C#5:e A4:e r:e E5:e E5:e D5:e G#5:e D5:e | B5:e D5:e F5:e D5:e E5:e D5:e B5:e D5:e | E5:e D5:e B5:e D5:e G#5:e E5:e A5:e C5:e |
+      B4:e A5:e B4:e G#5:e A4:e. B4:s C5:e. D5:s | E5:e A4:e A4:e E5:e F5:e F5:e F5:e E5:s D5:s | E5:e A4:e A4:e E5:e F5:e F5:e F5:e E5:s D5:s | E5:s A4:s B4:s C5:s D5:s E5:s F#5:s G#5:s A5:q G#5:q |
+      A5:s G5:s F5:s E5:s D5:s C5:s B4:s A4:s E5:e E4:e E4:e F#4:s G#4:s | A4:e A4:s B4:s C5:e C5:s D5:s E5:e E4:e E4:e F#4:s G#4:s | A4:e A4:s B4:s C5:e C5:s D5:s E5:s B4:s B4:s E5:s E5:s B4:s B4:s E5:s | E5:s B4:s B4:s E5:s E5:s B4:s B4:s E5:s E5:s C5:s C5:s E5:s E5:s C5:s C5:s E5:s |
+      E5:s C5:s C5:s E5:s E5:s C5:s C5:s E5:s F5:s C5:s C5:s F5:s F5:s C5:s C5:s F5:s | F5:s C5:s C5:s F5:s F5:s C5:s C5:s F5:s F5:s B4:s B4:s F5:s F5:s B4:s B4:s F5:s | F5:s B4:s B4:s F5:s F5:s B4:s B4:s F5:s E5:s B4:s B4:s E5:s E5:s B4:s B4:s E5:s | E5:s B4:s B4:s E5:s E5:s B4:s B4:s E5:s E5:s A4:s A4:s E5:s E5:s A4:s A4:s E5:s |
+      E5:s A4:s A4:s E5:s E5:s A4:s A4:s E5:s D5:s A4:s A4:s D5:s D5:s A4:s A4:s D5:s | D5:s A4:s A4:s D5:s D5:s A4:s A4:s D5:s G#4:e E4:e r:e E5:e | E5:s F5:s E5:e r:e E5:e E5:s F5:s E5:e r:e E5:e | E5:s F5:s E5:e r:e E5:e F5:s G5:s F5:s G5:s F5:s G5:s F5:s G5:s |
+      F5:e D5:e B4:e G4:e E5:s F5:s E5:s F5:s E5:s F5:s E5:s F5:s | E5:e C5:e A4:e F4:e D5:s E5:s D5:s E5:s D5:s E5:s D5:s E5:s | D5:e B4:e G#4:e E4:e C5:e A4:e r:e E5:e | F5:e Bb4:e F5:e Bb4:e E5:e Bb4:e E5:e Bb4:e |
+      E5:e A4:e E5:e A4:e G#4:e E4:e A4:e C4:e | B3:e A4:e B3:e G#4:e A3:e A4:e A4:s B4:s A4:e | r:e B4:e B4:s C5:s B4:e r:e C5:e C5:s D5:s C5:e | r:e D5:e D5:s E5:s D5:e E5:q~ E5:s D5:s E5:s F5:s |
+      D5:q~ D5:s C5:s D5:s E5:s C5:e B4:s A4:s G#4:e. A4:s | A4:q r:e E5:e F5:e Bb4:e F5:e Bb4:e | E5:e Bb4:e E5:e Bb4:e E5:e A4:e E5:e A4:e | G#4:e E4:e A4:e C4:e B3:e A4:e B3:e G#4:e |
+      A4:w |
+    `,
+  },
+  {
+    slug: "vivaldi-concerto-d-major-op3-no9-allegro",
+    title: "Concerto in D major, Op. 3 No. 9, 1st movement (Allegro)",
+    composer: "Antonio Vivaldi, RV 230",
+    genre: "classical",
+    key: "D major",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 80,
+    pickup: 0.25,
+    level: "Advanced",
+    source: "https://archive.org/details/lestroarmonicoop00viva_0/page/n39/mode/1up",
+    notes: `
+      F#5:s | F#5:q. r:s F#5:s F#5:e A5:s G5:s A5:e A5:e | D5:q. r:s D5:s D5:e F#5:s E5:s F#5:e F#5:e | B4:q. r:s B4:s B4:e D5:s C#5:s D5:e D5:e |
+      C#5:q r:e A5:e E5:s D5:s E5:s G5:s F#5:s E5:s F#5:s A5:s | G5:s F#5:s G5:s A5:s G5:s B5:s A5:s G5:s F#5:s E5:s F#5:s G5:s F#5:s A5:s G5:s F#5:s | E5:e A4:e r:e A5:e F#5:e A5:s G5:s A5:e A5:e | E5:e A5:s G5:s A5:e A5:e F#5:e A5:s G5:s A5:e A5:e |
+      E5:e A5:s G5:s A5:e A5:e F#5:s A5:s G5:s F#5:s E5:s D5:s C#5:s B4:s | A4:e D5:e A4:e C#5:e D5:e F#5:s E5:s D5:e E5:e | F#5:s G5:s F#5:s E5:s D5:e E5:e F#5:e G5:e A5:e G5:s F#5:s | E5:e A4:e r:s A5:s G5:s A5:s F#5:s G5:s E5:s F#5:s D5:s G5:s F#5:s G5:s |
+      E5:s F#5:s D5:s E5:s C#5:s F#5:s E5:s F#5:s D5:s E5:s C#5:s D5:s B4:s E5:s D5:s E5:s | C#5:s D5:s B4:s C#5:s A4:s E5:s D5:s E5:s F#5:s G#5:s E5:s F#5:s G#5:s A5:s F#5:s G#5:s | A5:s G#5:s A5:s B5:s A5:s G#5:s A5:s B5:s A5:s G#5:s A5:s B5:s A5:s G#5:s A5:s B5:s | A5:s G#5:s A5:s B5:s A5:s G#5:s A5:s B5:s A5:s G#5:s A5:s B5:s G#5:s A5:s B5:s G#5:s |
+      A5:q r:s A5:s G5:s F#5:s E5:s D5:s C#5:s E5:s F#5:s G5:s F#5:s G5:s | E5:s D5:s C#5:s E5:s F#5:s G5:s F#5:s G5:s E5:s D5:s C#5:s E5:s F#5:s G5:s F#5:s G5:s | E5:e A4:e r:s E5:s F#5:s E5:s D5:s C#5:s B4:s C#5:s D5:s E5:s D5:s E5:s | D5:s C#5:s B4:s C#5:s D5:s E5:s D5:s E5:s D5:s C#5:s B4:s C#5:s D5:s F#5:s E5:s D5:s |
+      C#5:s D5:s C#5:s B4:s A4:s A5:s B5:s A5:s G5:s F#5:s E5:s F#5:s G5:s A5:s G5:s A5:s | G5:s F#5:s E5:s F#5:s G5:s B5:s A5:s G5:s F#5:s E5:s D5:s E5:s F#5:s G5:s F#5:s G5:s | F#5:s E5:s D5:s E5:s F#5:s A5:s G5:s F#5:s E5:s D5:s C#5:s D5:s E5:s F#5:s E5:s F#5:s | E5:s D5:s C#5:s D5:s E5:s G5:s F#5:s E5:s D5:s F#5:s E5:s F#5:s C#5:s F#5:s E5:s F#5:s |
+      D5:s F#5:s E5:s F#5:s C#5:s F#5:s E5:s F#5:s D5:e B4:e F#5:e F#5:e | F#5:e G5:s F#5:s E5:e E5:e E5:e F#5:s E5:s D5:e D5:e | D5:s F#5:s E5:s D5:s C#5:q B4:q F#5:e F#5:e | F#5:s A5:s G5:s F#5:s E5:e E5:e E5:s G5:s F#5:s E5:s D5:e B5:s A5:s |
+      G5:s F#5:s E5:s D5:s C#5:e. B4:s B4:s F#5:s E5:s F#5:s D5:s E5:s C#5:s D5:s | B4:s B4:s C#5:s D5:s B4:s B4:s C#5:s D#5:s E5:s G5:s F#5:s G5:s E5:s F#5:s D5:s E5:s | C#5:s C#5:s D5:s E5:s C#5:s C#5:s D5:s E5:s F#5:s A5:s G5:s A5:s F#5:s G5:s E5:s F#5:s | D5:s D5:s E5:s F#5:s D5:s D5:s E5:s F#5:s G5:s A5:s B5:s A5:s G5:s A5:s F#5:s G5:s |
+      E5:s F#5:s G5:s F#5:s E5:s F#5:s D5:s E5:s C#5:s D5:s E5:s D5:s C#5:s D5:s B4:s C#5:s | A4:q r:s A5:s G5:s F#5:s E5:s D5:s C#5:s E5:s F#5:s G5:s F#5:s G5:s | E5:s D5:s C#5:s E5:s F#5:s G5:s F#5:s G5:s E5:s D5:s C#5:s E5:s F#5:s G5:s F#5:s G5:s | E5:e A4:e A5:e A5:e A5:e G5:s F#5:s G5:e G5:e |
+      G5:e F#5:s E5:s F#5:e F#5:e F#5:e E5:s D5:s E5:e E5:e | E5:e D5:s C#5:s D5:e D5:e D5:q C#5:q | D5:e A5:s G5:s A5:e A5:e E5:e A5:s G5:s A5:e A5:e | F#5:e A5:s G5:s A5:e A5:e E5:e A5:s G5:s A5:e A5:e |
+      F#5:s G5:s F#5:s E5:s D5:e F#5:e E5:s D5:s E5:s G5:s F#5:s E5:s F#5:s A5:s | G5:s F#5:s G5:s A5:s G5:s B5:s A5:s G5:s F#5:s E5:s F#5:s G5:s F#5:s A5:s G5:s F#5:s | E5:s D5:s C#5:s E5:s F#5:s E5:s D5:s F#5:s E5:s D5:s C#5:s E5:s F#5:s E5:s D5:s F#5:s | E5:s D5:s C#5:s E5:s D5:s C#5:s B4:s D5:s C#5:s B4:s A4:s C#5:s D5:s C#5:s B4:s D5:s |
+      C#5:s B4:s A4:s C#5:s D5:s C#5:s B4:s D5:s E5:s D5:s C#5:s E5:s F#5:s E5:s D5:s F#5:s | G5:s F#5:s E5:s F#5:s G5:s F#5:s G5:s E5:s A5:s G5:s A5:s B5:s A5:s G5:s A5:s B5:s | A5:s G5:s A5:s B5:s A5:s G5:s A5:s B5:s A5:s G5:s A5:s B5:s A5:s G5:s A5:s B5:s | A5:e G5:s F#5:s E5:s D5:s C#5:s B4:s C#5:e A4:e F#5:e F#5:e |
+      E5:e E5:s D5:s E5:e E5:e D5:e A5:s G5:s A5:e A5:e | E5:e A5:s G5:s A5:e A5:e F#5:e A5:s G5:s A5:e A5:e | E5:e A5:s G5:s A5:e A5:e F#5:s A5:s G5:s F#5:s E5:s D5:s C#5:s B4:s | A4:e D5:e A4:e C#5:e D5:h |
+    `,
+  },
+  {
+    slug: "vivaldi-concerto-e-major-op3-no12-allegro",
+    title: "Concerto in E major, Op. 3 No. 12, 1st movement (Allegro)",
+    composer: "Antonio Vivaldi, RV 265",
+    genre: "classical",
+    key: "E major",
+    fifths: 4,
+    time: [4, 4],
+    bpm: 80,
+    level: "Advanced",
+    source: "https://archive.org/details/lestroarmonicoop00viva_0/page/n49/mode/1up",
+    notes: `
+      E5:q r:s E5:s G#5:s A5:s B5:e B5:e B5:e B5:e | G#5:e E5:e r:s E5:s G#5:s A5:s B5:e B5:e B5:e B5:e | G#5:e E5:e r:s E5:s G#5:s A5:s B5:e A5:s G#5:s F#5:e E5:e | D#5:e B4:e r:s B4:s D#5:s E5:s F#5:e F#5:e F#5:e F#5:e |
+      D#5:e B4:e r:s B4:s D#5:s E5:s F#5:e F#5:e F#5:e F#5:e | D#5:e B4:e r:s B4:s D#5:s F#5:s B5:s B4:s D#5:s F#5:s B5:s B4:s D#5:s F#5:s | B5:e A#5:s G#5:s F#5:e E5:e D#5:e B5:e F#4:e A#5:e | B4:q r:s B4:s D#5:s F#5:s B5:e B5:e B5:e B5:e |
+      B5:e A5:s G#5:s A5:s B4:s D#5:s F#5:s A5:e A5:e A5:e A5:e | A5:e G#5:s F#5:s G#5:s B4:s E5:s F#5:s G#5:e G#5:e G#5:e G#5:e | G#5:e F#5:s E5:s F#5:s B4:s D#5:s E5:s F#5:e F#5:e F#5:e F#5:e | F#5:e E5:s D#5:s E5:s B4:s C#5:s D#5:s E5:e F#5:s G#5:s F#5:e E5:e |
+      D#5:s B4:s D#5:s B4:s D#5:s B4:s D#5:s B4:s F#5:s B4:s D#5:s B4:s D#5:s B4:s D#5:s B4:s | A5:s B4:s D#5:s B4:s D#5:s B4:s D#5:s B4:s F#5:s B4:s D#5:s B4:s D#5:s B4:s D#5:s B4:s | G#5:e F#5:s E5:s A5:e G#5:s F#5:s B5:e D#5:e E5:e G#4:e | A4:e E5:e B3:e D#5:e E5:q r:s E5:s G#5:s A5:s |
+      B5:e B5:e B5:e B5:e G#5:e E5:e r:s E5:s G#5:s A5:s | B5:e B5:e B5:e B5:e G#5:e E5:e r:s B5:s C#6:s B5:s | E6:s B5:s C#6:s B5:s E6:s B5:s C#6:s B5:s E6:s B5:s C#6:s B5:s E6:s D#6:s C#6:s B5:s | C#6:q r:s F#5:s G#5:s F#5:s B5:s F#5:s G#5:s F#5:s B5:s F#5:s G#5:s F#5:s |
+      B5:s F#5:s G#5:s F#5:s B5:s A5:s G#5:s F#5:s G#5:q r:s B4:s C#5:s B4:s | E5:s B4:s C#5:s B4:s E5:s B4:s C#5:s B4:s E5:s B4:s C#5:s B4:s E5:s D#5:s C#5:s B4:s | C#5:q r:s C#5:s D#5:s C#5:s F#5:s C#5:s D#5:s C#5:s F#5:s C#5:s D#5:s C#5:s | F#5:s C#5:s D#5:s C#5:s F#5:s E5:s D#5:s C#5:s D#5:q r:s D#5:s E5:s D#5:s |
+      G#5:s D#5:s E5:s D#5:s G#5:s D#5:s E5:s D#5:s G#5:s D#5:s E5:s D#5:s G#5:s F#5:s E5:s D#5:s | E5:s C#5:s B#4:s C#5:s E5:s C#5:s B#4:s C#5:s G#4:s C#5:s B#4:s C#5:s E5:s C#5:s B#4:s C#5:s | A4:s C#5:s B#4:s C#5:s E5:s C#5:s B#4:s C#5:s G#4:s C#5:s B#4:s C#5:s E5:s C#5:s B#4:s C#5:s | F#4:s C#5:s B#4:s C#5:s E5:s C#5:s B#4:s C#5:s D5:s C#5:s D5:s F#5:s F#5:s G#5:s A5:s F#5:s |
+      D5:s C#5:s D5:s F#5:s F#5:s G#5:s A5:s F#5:s D5:s C#5:s D5:s F#5:s F#5:s G#5:s A5:s F#5:s | D5:s C#5:s D5:s D5:s D5:s C#5:s B#4:s C#5:s B#4:s C#5:s D#5:s C#5:s B#4:s A#4:s G#4:s F#4:s | E4:e C#5:e G#4:e B#4:e C#5:q r:s C#5:s E5:s F#5:s | G#5:e G#5:e G#5:e G#5:e E5:e C#5:e r:s C#5:s E5:s F#5:s |
+      G#5:e G#5:e G#5:e G#5:e E5:e C#5:e r:q | E5:q r:s E5:s G#5:s A5:s B5:e B5:e B5:e B5:e | G#5:e E5:e r:s E5:s G#5:s A5:s B5:e B5:e B5:e B5:e | G#5:e E5:e r:s E5:s G#5:s A5:s B5:e A5:s G#5:s F#5:e E5:e |
+      D#5:e B4:e r:s B4:s D#5:s E5:s F#5:s G#5:s F#5:s G#5:s F#5:s G#5:s F#5:s G#5:s | F#5:s E5:s D#5:s C#5:s B4:s C#5:s D#5:s E5:s F#5:s G#5:s F#5:s G#5:s F#5:s G#5:s F#5:s G#5:s | F#5:s E5:s D#5:s C#5:s B4:s C#5:s D#5:s E5:s F#5:s G#5:s F#5:s G#5:s F#5:s G#5:s F#5:s G#5:s | F#5:e B4:e r:s D#5:s E5:s F#5:s G#5:s A5:s G#5:s A5:s G#5:s A5:s G#5:s A5:s |
+      G#5:s F#5:s E5:s D#5:s C#5:s D#5:s E5:s F#5:s G#5:s A5:s G#5:s A5:s G#5:s A5:s G#5:s A5:s | G#5:s F#5:s E5:s D#5:s C#5:s D#5:s E5:s F#5:s G#5:s A5:s G#5:s A5:s G#5:s A5:s G#5:s A5:s | G#5:e C#5:e r:s E5:s F#5:s G#5:s A5:e D#5:e D#5:s F#5:s G#5:s A5:s | B5:e E5:e E5:e B5:e C#6:e A5:e D#6:e B5:e |
+      E6:e E5:e r:s E5:s G#5:s E5:s A5:s A4:s C#5:s A4:s E5:s E4:s G#4:s E4:s | A4:s A3:s C#4:s A3:s E4:s G#4:s F#4:s E4:s A4:s C#5:s B4:s A4:s E5:s G#5:s F#5:s E5:s | A5:s C#5:s E4:s C#5:s A5:s G5:s F#5:s E5:s F#5:s A4:s D4:s A4:s F#5:s E5:s D5:s C#5:s | B4:s A4:s G#4:s B4:s E5:s D5:s C#5:s B4:s C#5:s E4:s A3:s E4:s C#5:s B4:s A4:s G#4:s |
+      F#4:s D#4:s B3:s D#4:s A4:s C#5:s B4:s A4:s G#4:s F#4:s E4:s B4:s E5:s B4:s C#5:s D5:s | E5:s A#4:s F#4:s A#4:s E5:s G#5:s F#5:s E5:s D#5:s C#5:s B4:s D#5:s F#5:s A5:s B5:s A5:s | D#5:s A5:s C#5:s A5:s B4:s A5:s C#5:s A5:s D#5:s A5:s C#5:s A5:s B4:s A5:s C#5:s A5:s | D#5:s A5:s C#5:s A5:s B4:s A5:s C#5:s A5:s D#5:s A5:s C#5:s A5:s D#5:s A5:s B4:s A5:s |
+      E4:s E5:s D#5:s E5:s B4:s E5:s A4:s E5:s G#4:s E5:s F#4:s E5:s E4:s E5:s F#4:s E5:s | G#4:s E5:s F#4:s E5:s E4:s E5:s F#4:s E5:s G#4:s E5:s F#4:s E5:s E4:s E5:s F#4:s E5:s | G#4:s E5:s F#4:s E5:s G#4:s E5:s E4:s E5:s A4:s A5:s G#5:s A5:s E5:s A5:s D5:s A5:s | C#5:s A5:s B4:s A5:s A4:s A5:s B4:s A5:s C#5:s A5:s B4:s A5:s A4:s A5:s B4:s A5:s |
+      C#5:s A5:s B4:s A5:s A4:s A5:s B4:s A5:s C#5:s A5:s B4:s A5:s C#5:s A5:s A4:s A5:s | F#5:e E5:e F#5:e E5:e F#5:e E5:e F#5:e E5:e | D5:s A4:s D5:s F#5:s A5:s A4:s D5:s F#5:s A5:s A4:s D5:s F#5:s A5:s F#5:s G5:s E5:s | D#5:s B5:s C#5:s B5:s B4:s B5:s C#5:s B5:s B5:e B5:e B5:e B5:e |
+      B5:e B5:e B5:e B5:e B5:e B5:e B5:e B5:e | G#5:e F#5:e G#5:e A5:e G#5:e F#5:e G#5:e A5:e | G5:e F#5:e G5:e A5:e G5:e F#5:e G5:e E5:e | E5:e E5:e E5:e E5:e E5:e E5:e E5:e E5:e |
+      E5:e E5:e E5:e E5:e E5:e E5:e E5:e E5:e | D#5:s B4:s C#5:s D#5:s E5:s F#5:s G#5:s A#5:s B5:s D#5:s C#5:s D#5:s B5:s D#5:s C#5:s D#5:s | B5:s C#5:s B4:s C#5:s B5:s C#5:s B4:s C#5:s A#5:s C#5:s B4:s C#5:s A#5:s C#5:s B4:s C#5:s | B4:s B5:s A#5:s G#5:s F#5:s E5:s D#5:s C#5:s B4:q r:s B4:s D#5:s E5:s |
+      F#5:e F#5:e F#5:e F#5:e D#5:e B4:e r:s B4:s D#5:s E5:s | F#5:e F#5:e F#5:e F#5:e D#5:e B4:e r:q | E5:q r:s E5:s G#5:s A5:s B5:e B5:e B5:e B5:e | G#5:e E5:e r:s E5:s G#5:s A5:s B5:e B5:e B5:e B5:e |
+      G#5:e E5:e r:s E5:s G#5:s A5:s B5:e A5:s G#5:s F#5:e E5:e | D#5:e B4:e r:s B4:s D#5:s F#5:s B5:s A5:s B5:e r:s B5:s C#6:s B5:s | E6:e A5:s G#5:s A5:s B4:s D#5:s F#5:s A5:s G#5:s A5:e r:s A5:s B5:s A5:s | D#6:e G#5:s F#5:s G#5:s B4:s E5:s F#5:s G#5:s F#5:s G#5:e r:s G#5:s A5:s G#5:s |
+      C#6:e F#5:s E5:s F#5:s B4:s D#5:s E5:s F#5:s E5:s F#5:e r:s F#5:s G#5:s F#5:s | B5:e E5:s D#5:s E5:s B4:s C#5:s D#5:s E5:e F#5:s G#5:s F#5:e E5:e | D#5:s C#5:s B4:s A4:s B4:s D#5:s C#5:s D#5:s E5:s C#5:s B4:s A4:s B4:s E5:s D#5:s E5:s | F#5:s C#5:s B4:s A4:s B4:s F#5:s E5:s F#5:s G#5:s C#5:s B4:s A4:s B4:s G#5:s F#5:s G#5:s |
+      A5:s C#5:s B4:s A4:s B4:s A5:s G#5:s A5:s B5:s C#5:s B4:s A4:s B4:s B5:s A5:s G#5:s | A5:s F#5:s E5:s F#5:s G#5:s E5:s D#5:s E5:s F#5:s D#5:s C#5:s D#5:s E5:s C#5:s B4:s C#5:s | D#5:s B4:s A4:s B4:s C#5:s A4:s G#4:s A4:s B4:s G#4:s F#4:s G#4:s A4:s F#4:s E4:s F#4:s | G#4:s E4:s G#4:s B4:s E5:q r:s G#4:s B4:s E5:s G#5:q |
+      r:s B4:s E5:s G#5:s B5:q r:s E5:s G#5:s B5:s E6:q | r:s E5:s G#5:s B5:s E6:s E5:s G#5:s B5:s E6:s E5:s G#5:s B5:s E6:s E5:s G#5:s B5:s | E6:s E5:s G#5:s B5:s E6:s E5:s G#5:s B5:s D#6:e B5:e r:s B4:s D#5:s E5:s | F#5:e F#5:e F#5:e F#5:e D#5:e B4:e r:s B4:s D#5:s F#5:s |
+      A5:e A5:e A5:e A5:e D#5:e B4:e r:s B4:s D#5:s F#5:s | G#5:e F#5:s E5:s A5:e G#5:s F#5:s B5:e D#5:e E5:e G#4:e | A4:e E5:e B3:e D#5:e E5:h |
     `,
   },
 ];

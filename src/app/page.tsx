@@ -1,13 +1,20 @@
 import Link from "next/link";
 import { scaleGroups, scales } from "@/lib/scales";
-import { tunes, type Tune } from "@/lib/tunes";
+import { genres, tunes, type Tune } from "@/lib/tunes";
 
-const groups: { id: string; title: string; levels: Tune["level"][] }[] = [
-  { id: "first-tunes", title: "First tunes", levels: ["Warm-up", "Beginner"] },
-  { id: "easy", title: "Easy classics", levels: ["Easy"] },
-  { id: "intermediate", title: "Intermediate", levels: ["Intermediate"] },
-  { id: "advanced", title: "Advanced", levels: ["Advanced"] },
+const levels: { title: string; levels: Tune["level"][] }[] = [
+  { title: "First tunes", levels: ["Warm-up", "Beginner"] },
+  { title: "Easy", levels: ["Easy"] },
+  { title: "Intermediate", levels: ["Intermediate"] },
+  { title: "Advanced", levels: ["Advanced"] },
 ];
+
+const shelves = genres
+  .map((genre) => ({
+    ...genre,
+    tunes: tunes.filter((tune) => tune.genre === genre.id),
+  }))
+  .filter((shelf) => shelf.tunes.length > 0);
 
 export default function Home() {
   return (
@@ -28,7 +35,7 @@ export default function Home() {
           >
             Learn to read sheet music
           </Link>{" "}
-          in five short lessons.
+          in six short lessons.
         </p>
       </section>
 
@@ -54,34 +61,74 @@ export default function Home() {
         </ul>
       </section>
 
-      {groups
-        .filter((group) =>
-          tunes.some((tune) => group.levels.includes(tune.level)),
-        )
-        .map((group) => (
-        <section key={group.title} aria-labelledby={group.id}>
-          <h2 id={group.id} className="mb-4 text-xl font-semibold">
-            {group.title}
-          </h2>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {tunes
-              .filter((tune) => group.levels.includes(tune.level))
-              .map((tune) => (
-                <li key={tune.slug}>
-                  <Link
-                    href={`/tune/${tune.slug}`}
-                    className="flex h-full flex-col rounded-xl border border-line bg-white p-5 transition hover:border-accent hover:shadow-sm"
-                  >
-                    <span className="text-lg font-semibold">{tune.title}</span>
-                    <span className="text-sm text-muted">{tune.composer}</span>
-                    <span className="mt-auto pt-3 text-sm text-muted">
-                      {tune.key} · {tune.time[0]}/{tune.time[1]} · {tune.bpm}{" "}
-                      bpm
-                    </span>
-                  </Link>
-                </li>
-              ))}
-          </ul>
+      <nav aria-label="Genres">
+        <h2 className="mb-1 text-xl font-semibold">Tunes by genre</h2>
+        <p className="mb-4 text-muted">
+          {tunes.length} tunes, each sorted from easiest to hardest.
+        </p>
+        <ul className="flex flex-wrap gap-2">
+          {shelves.map((shelf) => (
+            <li key={shelf.id}>
+              <a
+                href={`#${shelf.id}`}
+                className="inline-block rounded-full border border-line bg-white px-4 py-2 text-sm font-medium transition hover:border-accent"
+              >
+                {shelf.title}{" "}
+                <span className="text-muted">{shelf.tunes.length}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {shelves.map((shelf) => (
+        <section
+          key={shelf.id}
+          aria-labelledby={shelf.id}
+          className="flex scroll-mt-6 flex-col gap-5"
+        >
+          <div>
+            <h2 id={shelf.id} className="text-2xl font-semibold">
+              {shelf.title}
+            </h2>
+            <p className="mt-1 text-muted">{shelf.blurb}</p>
+          </div>
+          {levels
+            .map((level) => ({
+              ...level,
+              tunes: shelf.tunes.filter((tune) =>
+                level.levels.includes(tune.level),
+              ),
+            }))
+            .filter((level) => level.tunes.length > 0)
+            .map((level) => (
+              <div key={level.title}>
+                <h3 className="mb-3 text-sm font-semibold tracking-wide text-muted uppercase">
+                  {level.title}
+                </h3>
+                <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {level.tunes.map((tune) => (
+                    <li key={tune.slug}>
+                      <Link
+                        href={`/tune/${tune.slug}`}
+                        className="flex h-full flex-col rounded-xl border border-line bg-white p-5 transition hover:border-accent hover:shadow-sm"
+                      >
+                        <span className="text-lg font-semibold">
+                          {tune.title}
+                        </span>
+                        <span className="text-sm text-muted">
+                          {tune.composer}
+                        </span>
+                        <span className="mt-auto pt-3 text-sm text-muted">
+                          {tune.key} · {tune.time[0]}/{tune.time[1]} ·{" "}
+                          {tune.bpm} bpm
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
         </section>
       ))}
 
