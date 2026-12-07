@@ -2445,7 +2445,7 @@ export const tunes: Tune[] = [
       r:e A4:e A5:e A5:e A5:e r:e | r:e A4:e A5:e A5:e A5:e r:e | r:e A4:e A5:e A5:e A5:e A5:e |
       A5:e A4:q A4:e A4:e r:e |
       r:e A4:e A5:e A5:e A5:e r:e | r:e A4:e A5:e A5:e A5:e r:e | r:e A4:e A5:e A5:e A5:e A5:e |
-      A5:e r:e r:q r:q |
+      A5:e r:e r:q r:q | r:h. |
       r:e G5:s F#5:s E5:e E5:s D5:s C#5:e C#5:s B4:s | A4:e B4:s C#5:s D5:s E5:s F#5:s G5:s A5:e A4:e |
       F#5:e F#5:s G5:s A5:e G5:e F#5:e E5:e | D5:e C#5:e B4:e A4:e G4:e F#4:e |
       E4:e E4:q E4:q E4:e | F#4:e A4:e G4:q F#4:e E4:e | D4:e A3:e D4:e r:e :| A5:s G#5:s A5:s B5:s |
@@ -2585,7 +2585,7 @@ export const tunes: Tune[] = [
       F4:e.~ F4:t E4:t E4:q~ E4:e F4:q F4:e | F4:e.~ F4:t E4:t E4:q~ E4:e F4:q F4:e |
       F4:e.~ F4:t E4:t E4:q~ E4:e G4:q Bb4:e |
       Bb4:e. G4:s E4:s G4:s Bb4:s C#5:s E5:e F5:e F#5:e G5:e |
-      G5:e F#5:e F5:e E5:e G5:e A5:e A#5:e B5:e | B5:q. G5:e G5:e E5:q C#5:e |
+      G5:e F#5:e F5:e E5:e G5:e A5:e A#5:e B5:e | B5:q. G5:e~ G5:e E5:q C#5:e |
       F#5:h~ F#5:e D5:e A4:e3 D5:e3 F#5:e3 | B5:h C#6:q D6:q |
       D5:q. E5:e F#5:s3 G5:s3 F#5:s3 E5:s F#5:s A5:e A4:e | B4:h. C#5:e D5:e |
       F#5:e E5:e G5:h D#5:e E5:e | F#5:e G5:e A5:e B5:e B5:q B4:q |
@@ -2600,7 +2600,7 @@ export const tunes: Tune[] = [
       F#6:q. D6:e A5:e F#5:e D5:e A4:e | G4:q Bb4:h C#4:q~ |
       C#4:e C#4:s3 D4:s3 E4:s3 D4:h F#4:q | A4:q D5:q F#5:q A5:q |
       A6:w~ | A6:h D4:h | E4:q. F#4:e F#4:h~ | F#4:h E4:h | D4:w |
-      A5:w | A6:w | A6:w |
+      A5:w | A6:w~ | A6:w |
     `,
   },
   {
@@ -2614,12 +2614,12 @@ export const tunes: Tune[] = [
     level: "Advanced",
     source: "https://archive.org/details/sixsonatasforvio00hand",
     notes: `
-      r:e D4:e F#4:e A4:e E5:h~ | E5:e A4:e D5:e F#5:e B5:e. A5:s G5:s. F#5:t E5:s. D5:t | C#5:s. B4:t A4:e r:s A5:s A5:s G5:t A5:t B5:s. B4:t D5:s. A4:t G5:e. F#5:s |
+      r:e D4:e F#4:e A4:e E5:h~ | E5:e A4:e D5:e F#5:e B5:e. A5:s G5:s. F#5:t E5:s. D5:t | C#5:s. B4:t A4:e r:s A5:s A5:s G5:t A5:t B5:s. C#5:t D5:s. A4:t G5:e. F#5:s |
       F#5:q r:s F#5:s G5:s. A5:t E5:s. F#5:t G5:s. A5:t D5:s. F#5:t G5:s. A5:t | C#5:e E5:e~ E5:s. D5:t C#5:s B4:t A4:t G4:e F#4:e G#5:e F#5:t E5:t D5:t C#5:t |
       A4:q B5:e A5:t G#5:t F#5:t E5:t D5:e E5:e C#6:q~ | C#6:e A5:t G#5:t A5:t B5:t C#6:q~ C#6:s. F#5:t F#5:s E5:t F#5:t D6:e. C#6:t B5:t |
       G#5:s. E5:t B5:e B5:s E5:s D5:s. C#5:t D5:s. B5:t C#5:s. B4:t C#5:s. A5:t B4:s. A4:t | G#4:s E4:s D5:e~ D5:s. E4:t B4:s. D5:t C#5:s A5:s F#5:s E5:t D5:t C#5:e B4:s A4:s | A4:q r:q r:h | r:w |
-      r:e A3:e C#4:e E4:e B4:h~ | B4:e E4:e A4:e C#5:e F#5:e. E5:s D5:s. C#5:t B4:s. A4:t | G#4:s. F#4:t E4:e G#5:q E5:e B4:e~ B4:s B5:s A5:s. G#5:t |
-      A5:e C#5:e E5:q~ E5:s G5:s F#5:s. E5:t C#6:e. E5:s | D5:e D6:s. C#6:t B5:q~ B5:s. A5:t G5:s F#5:t E5:t D5:e C#5:s. B4:t | B4:e D5:s. C#5:t~ C#5:e E5:s. D5:t~ D5:e. E5:t3 F#5:t3 G5:t3 E5:e. F#5:s |
+      r:e A3:e C#4:e E4:e B4:h~ | B4:e E4:e A4:e C#5:e F#5:e. E5:s D5:s. C#5:t B4:s. A4:t | G#4:s. F#4:t E4:e G#5:q~ G#5:e B4:e~ B4:s B5:s A5:s. G#5:t |
+      A5:e C#5:e E5:q~ E5:s G5:s F#5:s. E5:t C#6:e. E5:s | D5:e D6:s. C#6:t B5:q~ B5:s. A5:t G5:s F#5:t E5:t D5:e C#5:s. B4:t | B4:e D5:s. C#5:t C#5:e E5:s. D5:t D5:e. E5:t3 F#5:t3 G5:t3 E5:e. F#5:s |
       F#5:e. C#6:s D6:e C#6:s3 B5:s3 A#5:s3 B5:e F#5:e~ F#5:e D#5:s. E5:t | E5:e. B5:s D5:e. C#5:s C#5:e. A5:s G5:e. F#5:s | F#5:e D4:e F#4:e A4:e C5:q~ C5:s A5:s F#5:s D5:s |
       B4:e G4:e B4:e D5:e B5:e. A5:s G5:s. F#5:t E5:s. D5:t | C#5:e A4:e C#5:e E5:e C#6:e. B5:s A5:s. G5:t F#5:s. E5:t | D5:s. C#5:t D5:e r:e D5:e G5:q. F#5:s E5:s |
       F#5:q. E5:s D5:s C#5:e D5:e r:e G4:e | F#4:e. E4:s E4:e. D4:s D4:e. A4:s G#4:s. B4:t D5:e | r:s B5:s C#6:s. D6:t G#5:e. A5:s A5:h |
@@ -2654,8 +2654,8 @@ export const tunes: Tune[] = [
       r:e C#5:e D5:e B4:e C5:q r:e A#4:e | B4:e G5:s F#5:s E5:s G5:s F#5:s E5:s A#5:s F#5:s G#5:s A#5:s B5:s F#5:s C#6:s F#5:s |
       D6:s F#5:s D5:s F#5:s B4:s F#5:s D5:s F#5:s B5:s E5:s G5:s E5:s B5:s E5:s G5:s E5:s | C#6:s A4:s C#5:s A4:s E5:s A4:s C#5:s A4:s A5:s D5:s F#5:s D5:s A5:s D5:s F#5:s D5:s |
       B5:s G4:s B4:s G4:s D5:s G4:s B4:s G4:s G5:s C#5:s E5:s C#5:s G5:s C#5:s E5:s C#5:s | A#5:e F#5:e A#5:e F#5:e C#6:q A#5:e F#5:e |
-      B5:q. C#6:s D6:s E5:q. C#6:e | D6:s C#6:s B5:s A#5:s B5:e E5:e D5:q C#5:e. B4:s | B4:s G5:s E5:s G5:s D5:s E5:s C#5:s D5:s B4:s D5:s C#5:s B4:s A4:s B4:s G4:s A4:s |
-      F#4:e D4:e F#4:e D4:e A4:h | G4:e E4:e G4:e E4:e B4:h | A4:e F#4:e A4:e F#4:e C#5:h |
+      B5:q. C#6:s D6:s E5:q. C#6:e | D6:s C#6:s B5:s A#5:s B5:e E5:e D5:q C#5:e. B4:s | B4:s F#5:s E5:s F#5:s D5:s E5:s C#5:s D5:s B4:s D5:s C#5:s B4:s A4:s B4:s G4:s A4:s |
+      F#4:e D4:e F#4:e D4:e A4:h | G4:e E4:e G4:e E4:e B4:h | A4:e F#4:e A4:e F#4:e D5:h |
       G#4:s D5:s B4:s D5:s G#4:s D5:s B4:s D5:s E5:s B5:s G#5:s B5:s E5:s B5:s G#5:s B5:s | A4:s E5:s C#5:s E5:s A4:s E5:s C#5:s E5:s E4:q r:q |
       A5:h F#5:e D5:e F#5:e D5:e | E5:e A4:e E5:e A4:e D5:e E5:s F#5:s G5:e G5:e | G5:e F#5:s E5:s F#5:e G5:s A5:s B5:e B5:e B5:e. A5:t B5:t |
       C#6:s E5:s A5:s E5:s C#6:s E5:s A5:s E5:s D6:s A4:s B4:s C#5:s D5:s E5:s F#5:s G5:s | E5:e A5:e F#5:e D5:e C#5:e E5:e C#5:e A4:e | D5:e B4:e D5:e F#5:e A5:e F#5:e D5:e F#4:e |
@@ -2719,7 +2719,7 @@ export const tunes: Tune[] = [
       D6:q G5:h F5:q | D5:q B4:q G4:q F4:q | Eb4:e3 B4:e3 C5:e3 Eb5:e3 B4:e3 C5:e3 Eb5:e3 B4:e3 C5:e3 Eb5:e3 B4:e3 C5:e3 |
       Eb5:e3 B4:e3 C5:e3 Eb5:e3 B4:e3 C5:e3 F#5:e3 B4:e3 C5:e3 G5:e3 B4:e3 C5:e3 | A5:q C6:h C6:q | A5:q F#5:q D5:q C5:q |
       G3:e3 F#4:e3 G4:e3 Bb4:e3 F#4:e3 G4:e3 Bb4:e3 F#4:e3 G4:e3 Bb4:e3 F#4:e3 G4:e3 | Bb4:e3 F#4:e3 G4:e3 Bb4:e3 F#4:e3 G4:e3 C#5:e3 F#4:e3 G4:e3 D5:e3 F#4:e3 G4:e3 | E5:q A5:h G5:q |
-      D4:q D5:h D5:q | Bb3:q D5:h D5:q | G#3:q F5:h F5:q |
+      D4:q F5:h F5:q | Bb3:q F5:h F5:q | G#3:q F5:h F5:q |
       E5:q r:q r:h | A5:s G#5:s A5:s G#5:s A5:s G#5:s A5:s G#5:s A5:s G#5:s A5:s G#5:s A5:s G#5:s A5:s G#5:s | A5:q r:q r:h |
       A5:s G#5:s A5:s G#5:s A5:s G#5:s A5:s G#5:s A5:s G#5:s A5:s G#5:s A5:s G#5:s A5:s G#5:s | A5:q r:q r:h | A4:s G#4:s A4:s G#4:s A4:s G#4:s A4:s G#4:s A4:s G#4:s A4:s G#4:s A4:s G#4:s A4:s G#4:s |
       A4:s G#4:s A4:s G#4:s A4:s G#4:s A4:s G#4:s A4:s G#4:s A4:s G#4:s A4:s G#4:s A4:s G#4:s | A4:s G#4:s A4:s G#4:s A4:s G#4:s A4:s G#4:s A4:s G#4:s A4:s G#4:s A4:s G#4:s A4:s G#4:s | A4:e C4:e F4:e C4:e A3:e C4:e F4:e C4:e |
@@ -2780,21 +2780,21 @@ export const tunes: Tune[] = [
     notes: `
       r:e A4:s Bb4:s |
       C5:q r:e. C5:s C5:q | D5:e r:e C5:e r:e r:q | Bb4:e r:e A4:e r:e r:q | G4:e r:e F4:e r:e r:e A4:s Bb4:s |
-      C5:q r:e. C5:s C5:q | F5:e r:e E5:e r:e r:q | D5:e r:e C5:e r:e r:q | B4:e r:e D5:e r:e r:e A5:s Bb5:s |
+      C5:q r:e. C5:s C5:q | F5:e r:e E5:e r:e r:q | D5:e r:e C5:e r:e r:q | B4:e r:e C5:e r:e r:e A5:s Bb5:s |
       C6:q r:e. C6:s C6:q | r:q D6:e r:e C6:e r:e | r:q Bb5:e r:e A5:e r:e | r:q G5:e r:e F5:e A5:s Bb5:s |
-      C6:q r:e. C6:s C6:q | r:q F6:e r:e E6:e r:e | r:q D6:e r:e C6:e r:e | r:q B5:e r:e D6:e r:e |
+      C6:q r:e. C6:s C6:q | r:q F6:e r:e E6:e r:e | r:q D6:e r:e C6:e r:e | r:q B5:e r:e C6:e r:e |
       |: r:h. | r:e A4:e C#5:e E5:e A5:e C#6:e | E6:q r:q r:q | r:e A4:e C#5:e E5:e A5:e Bb5:e |
       C6:q r:e. C6:s C6:q | r:q D6:e r:e C6:e r:e | r:q Bb5:e r:e A5:e r:e | r:q G5:e r:e F5:e r:e :|
       r:q G5:e r:e F5:e r:e | r:q G5:q r:q | r:q F5:q r:q |
       |: G3:e A3:e Bb3:e G3:e A3:e Bb3:e | C4:e D4:e E4:e F4:e G4:e A4:e | Bb4:e C5:e D5:e E5:e F5:e G5:e | A5:e Bb5:e C6:e D6:e E6:e F6:e |
       G6:e F6:e E6:e D6:e C6:e Bb5:e | A5:e G5:e F5:e E5:e D5:e C5:e | B4:e D5:e F5:e D5:e B4:e D5:e | C5:q C5:q r:q :|
       |: Eb6:h. | D6:h. | C6:h. | Bb5:q r:q r:q |
-      D4:e E4:e F#4:e D4:e E4:e F#4:e | G4:e A4:e Bb4:e C5:e D5:e E5:e | G5:e A5:e Bb5:e C6:e D6:e E6:e |
+      D4:e E4:e F#4:e D4:e E4:e F#4:e | G4:e Bb4:e C5:e D5:e E5:e F5:e | G5:e A5:e Bb5:e C6:e D6:e E6:e |
       [1 F6:q F6:q r:q :| [2 F6:q F6:q r:e A4:s Bb4:s |
       C5:q r:e. C5:s C5:q | D5:e r:e C5:e r:e r:q | Bb4:e r:e A4:e r:e r:q | G4:e r:e F4:e r:e r:e A4:s Bb4:s |
-      C5:q r:e. C5:s C5:q | F5:e r:e E5:e r:e r:q | D5:e r:e C5:e r:e r:q | B4:e r:e D5:e r:e r:e A5:s Bb5:s |
+      C5:q r:e. C5:s C5:q | F5:e r:e E5:e r:e r:q | D5:e r:e C5:e r:e r:q | B4:e r:e C5:e r:e r:e A5:s Bb5:s |
       C6:q r:e. C6:s C6:q | r:q D6:e r:e C6:e r:e | r:q Bb5:e r:e A5:e r:e | r:q G5:e r:e F5:e A5:s Bb5:s |
-      C6:q r:e. C6:s C6:q | r:q F6:e r:e E6:e r:e | r:q D6:e r:e C6:e r:e | r:q B5:e r:e D6:e r:e |
+      C6:q r:e. C6:s C6:q | r:q F6:e r:e E6:e r:e | r:q D6:e r:e C6:e r:e | r:q B5:e r:e C6:e r:e |
       r:h. | r:e A4:e C#5:e E5:e A5:e C#6:e | E6:q r:q r:q | r:e A4:e C#5:e E5:e A5:e Bb5:e |
       C6:q r:e. C6:s C6:q | r:q D6:e r:e C6:e r:e | r:q Bb5:e r:e A5:e r:e | r:q G5:e r:e F5:e r:e |
       r:q G5:e r:e F5:e r:e | r:q G5:q r:q | r:q F5:q r:q |
@@ -2863,7 +2863,7 @@ export const tunes: Tune[] = [
       G#5 F#5:e E5:e F#5 A5 | A5:h B5:e G#5:e A5:e F#5:e | B4:e F#5:s G#5:s A5:e F#5:e G#5:e E5:e F#5:e D#5:e | E5:e B4:e G#4:e E4:e G#4:e B4:e E5:e G#5:e |
       A4:e G#5:e F#5:e E5:e F#5:e G#5:e A5:e F#5:e | A5:h B4 G#5 | C#5 F#5 F#4 D#5 | E5:h G#5:e F#5:e G#5 |
       C#5:e B#4:e C#5 F#5:e E5:e F#5 | B#4:h E4:e G#4:e C#5:e E5:e | F#4:e A4:e D#5:e F#5:e G#4:e B4:e E#5:e G#5:e |
-      G#5 F#5 E5:e D#5:e E5:e C#5:e | D#5:e B4:e E5 D#5:e C#5:e E5 | E5:e D#5:e C#5:e B4:e D#5:e C#5:e D#5 |
+      G#5 F#5 E5:e D#5:e E5:e C#5:e | D#5:e B4:e E5 D#5:e C#5:e F#5 | E5:e D#5:e C#5:e B4:e D#5:e C#5:e D#5 |
       G#5:e F##5:e G#5 C#5:e B#4:e C#5 | A#5:h G#5:e F##5:e G#5:e B5:e | G#5:e F##5:e G#5:e B5:e G#5:e F##5:e G#5:e B5:e |
       E5:e C#5:e E5:e C#5:e A4:e C#5:e E5:e C#5:e | D#5:e B4:e D#5:e B4:e G#4:e B4:e D#5:e B4:e | E5:e C#5:e E5:e C#5:e A4:e C#5:e E5:e C#5:e |
       D#5:e B4:e D#5:e B4:e G#4:e B4:e D#5:e B4:e | D#5:e B4:e D#5:e B4:e C#5:e B4:e C#5:e B4:e | A#4:e C#5:e A#4:e C#5:e F##4:e A#4:e F##4:e A#4:e |
@@ -3029,7 +3029,7 @@ export const tunes: Tune[] = [
       C6:s B5:s A5:s G5:s F5:s D5:s C5:s D5:s | B5:s A5:s G5:s F5:s E5:s C5:s B4:s C5:s | A5:s G5:s F5:s E5:s D5:s B4:s A4:s B4:s | G#5:s A5:s G#5:s F#5:s E5:s D5:s C5:s B4:s | C5:s D5:s C5:s B4:s A4:s A5:s E5:s G5:s | F5:s G5:s F5:s E5:s D5:s C5:s B4:s A4:s | B4:s C5:s B4:s A4:s G4:s G5:s D5:s F5:s |
       E5:s F5:s E5:s D5:s C5:s B4:s A4:s G4:s | A4:s Bb4:s A4:s G4:s F4:s F5:s C5:s E5:s | D5:s E5:s D5:s C5:s B4:s A4:s G#4:s F#4:s | G#4:s A4:s G#4:s F#4:s E4:s E5:s B4:s D5:s | C5:s D5:s C5:s B4:s A4:s A5:s E5:s G5:s | F5:s G5:s F5:s E5:s D5:s F5:s B4:s D5:s | E5:s D5:s C5:s E5:s D5:s C5:s B4:s D5:s |
       C5:e A4:e r:s E4:s A4:s C5:s | F5:t G5:t A5:e F5:s D#5:t E5:t F#5:e D#5:s | E5:s B4:s G4:s E4:s D#4:s E4:s G4:s B4:s | E5:t F5:t G5:e E5:s C#5:t D5:t E5:e C#5:s | D5:s A4:s F4:s D4:s C#4:s D4:s F4:s A4:s | D5:t E5:t F5:e D5:s B4:t C5:t D5:e B4:s | E5:s B4:s C5:s D5:s E5:s B4:s F5:s B4:s |
-      E5:s B4:s C5:s D5:s E5:s C5:s F#5:s C5:s | G5:s G4:s B4:s D5:s G5:q~ | G5:s C5:s E5:s G5:s C6:q~ | C6:s C5:s F5:s A5:s C6:q~ | C6:e C5:e D5:e B5:e | C6:s G5:s E5:s C5:s C4:s E5:s D5:s E5:s | D5:s C5:s B4:s C5:s E5:s C5:s B4:s C5:s |
+      E5:s B4:s C5:s D5:s E5:s C5:s F#5:s C5:s | G5:s G4:s B4:s D5:s G5:q~ | G5:s C5:s E5:s G5:s C6:q~ | C6:s C5:s F5:s A5:s C6:q~ | C6:e C5:e D5:e B5:e | C6:s G5:s E5:s C5:s C4:s C5:s B4:s C5:s | D5:s C5:s B4:s C5:s E5:s C5:s B4:s C5:s |
       F5:s C5:s B4:s C5:s G5:s C5:s B4:s C5:s | A5:s Bb5:s A5:s G5:s F5:s E5:s D5:s C5:s | B4:e G4:e B5:q~ | B5:e A5:s G#5:s A5:e C6:e~ | C6:e F#5:s G5:s A5:s F#5:s G5:s E5:s | F#5:s D5:s C#5:s D5:s F#5:s D5:s A5:s F#5:s | D6:e D5:e A5:q~ |
       A5:e G5:s F#5:s G5:e B5:e~ | B5:e E5:s F#5:s G5:s E5:s F#5:s D#5:s | E5:s C5:s B4:s C5:s E5:s C5:s G5:s E5:s | C6:e C5:e G5:q~ | G5:e F#5:s G5:s A5:e C5:e | B4:e A5:e G5:e B4:e | A4:s B4:s C5:s B4:s A4:s G4:s F#4:s E4:s |
       D#4:e C5:e B4:e E5:e | G5:q F#5:q~ | F#5:s G5:s A5:s G5:s F#5:s A5:s E5:s A5:s | D#5:s E5:s F#5:s E5:s D#5:s F#5:s C5:s F#5:s | A4:s B4:s C5:s B4:s A4:s C5:s G4:s C5:s | F#4:s G4:s A4:s G4:s F#4:s A4:s E4:s A4:s | D#4:s A4:s B3:s C#4:s D#4:s E4:s F#4:s G4:s | A4:s B4:s C#5:s D#5:s E5:s F#5:s G5:s A5:s |
@@ -3078,7 +3078,7 @@ export const tunes: Tune[] = [
     C#4:e Bb6:s Bb5:s A6:s A5:s C#4:e | D4:e E5:s E4:s F5:s F4:s C4:e | B3:e Ab6:s Ab5:s G6:s G5:s B3:e | C4:e D#5:s D#4:s E5:s E4:s C4:e |
     D4:e B5:s B4:s Bb5:s Bb4:s D4:e | E4:e G#5:s G#4:s A5:s A4:s F4:e | D4:e F6:s F5:s E6:s E5:s E4:e | A3:e C6:s C5:s A5:s A4:s r:e |
     |: E6:q. D6:s C6:s | B5:s A5:s G#5:s F5:s E5:s D5:s C5:s B4:s | C5:q. D5:s E5:s | D5:s C5:s B4:s A4:s G#4:q :|
-    C#6:q. D6:s E6:s | F5:s G5:s A5:s B5:s C#6:s D6:s E6:s F6:s | B4:q. C5:s D5:s | E5:s F5:s G5:s A5:s B5:s C6:s D6:s E6:s |
+    C#6:q. D6:s E6:s | F6:s G6:s A6:s B6:s C#7:s D7:s E7:s F7:s | B4:q. C5:s D5:s | E5:s F5:s G5:s A5:s B5:s C6:s D6:s E6:s |
     F6:q. E6:s D6:s | E6:q. D6:s C6:s | F5:e E5:s D5:s C5:s C5:s B4:s B4:s | A4:q A3:e r:e |
     |: E6:s3 F6:s3 E6:s3 C6:q A5:s3 B5:s3 A5:s3 | B5:s3 C6:s3 B5:s3 G#5:s3 A5:s3 G#5:s3 E5:s3 F5:s3 E5:s3 E4:e | E6:s3 F6:s3 E6:s3 C6:q A3:s3 B3:s3 A3:s3 | B3:s3 C4:s3 B3:s3 E4:s3 F4:s3 E4:s3 G#4:s3 A4:s3 G#4:s3 E4:e :|
     E6:s3 F6:s3 E6:s3 C#6:q A5:s3 B5:s3 A5:s3 | D6:s3 E6:s3 D6:s3 A4:s3 Bb4:s3 A4:s3 F4:s3 G4:s3 F4:s3 D4:s3 E4:s3 D4:s3 | D6:s3 E6:s3 D6:s3 B5:q G5:s3 A5:s3 G5:s3 | C6:s3 D6:s3 C6:s3 G4:s3 A4:s3 G4:s3 E4:s3 F4:s3 E4:s3 C4:s3 D4:s3 C4:s3 |
@@ -3086,8 +3086,8 @@ export const tunes: Tune[] = [
     |: C5:e E5:e D5:e C5:e | E5:e B5:q E5:e | C5:e E5:e D5:e C5:e | E5:e A5:e G#5:e E5:e :|
     C#5:e D5:e E5:e C#5:e | D6:e E6:e F6:e D6:e | B4:e C5:e D5:e B4:e | E5:e F5:e G5:e E5:e |
     F5:e D5:e E5:e F5:e | E5:e D5:e C5:e C#5:e | D5:e A5:e A5:e G#5:e | A5:q A3:e r:e |
-    |: C6:s A5:s E5:s C5:s A4:s E5:s C5:s A4:s | B5:s G#5:s E5:s D6:s B5:s D5:s G#5:s E5:s | C6:s A5:s E5:s C5:s A4:s E5:s C5:s A4:s | B5:s G#5:s E5:s E5:s B4:s G#4:s E4:e :|
-    E6:s C#6:s A5:s E5:s C#5:s A4:s G4:s E4:s | F4:s D4:s F6:s A5:s F5:s D5:s F4:s D4:s | D6:s B5:s G5:s F5:s D5:s B4:s F4:s D4:s | E4:s C4:s C6:s G5:s E5:s C5:s E4:s C4:s |
+    |: C6:s A5:s E5:s C5:s A4:s E5:s C5:s A4:s | B5:s G#5:s E5:s D6:s B5:s E5:s G#5:s E5:s | C6:s A5:s E5:s C5:s A4:s E5:s C5:s A4:s | B5:s G#5:s E5:s E5:s B4:s G#4:s E4:e :|
+    E6:s C#6:s A5:s E5:s C#5:s A4:s G4:s E4:s | F4:s D4:s D6:s A5:s F5:s D5:s F4:s D4:s | D6:s B5:s G5:s F5:s D5:s B4:s F4:s D4:s | E4:s C4:s C6:s G5:s E5:s C5:s E4:s C4:s |
     B5:s A5:s G#5:s F5:s E5:s D5:s C5:s B4:s | A4:s G4:s F4:s E4:s D4:s C4:s B3:s A3:s | F4:s D4:s A5:s F5:s G#4:s E4:s B5:s G#5:s | A5:s E5:s C5:s A4:s A3:e r:e |
     |: A6:q. E6:s C7:s | B6:s A6:s G#6:s F#6:s E6:s F#6:s G#6:s E6:s | A6:q A6:s B6:s C7:s D7:s | D#7:e. E7:s E6:q :|
     A6:q A6:s E7:s C#7:s A6:s | G6:s E6:s C#6:s A5:s G5:s F5:s E5:s D5:s | G6:q G6:s D7:s B6:s G6:s | F6:s D6:s B5:s G5:s F5:s E5:s D5:s C5:s |
