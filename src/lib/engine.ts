@@ -1,19 +1,42 @@
+import { loadInstrument, playSample, type InstrumentName, type Sample } from "./samples";
 import type { ScoreData } from "./score";
-import { loadViolin, playViolin, type Sample } from "./violin";
 
 const EPS = 1e-6;
 /** How far ahead of the audio clock notes are scheduled, in seconds. */
 const LOOKAHEAD = 0.2;
 const TICK_MS = 40;
-/** Wait at most this long for the violin recordings before using the synth. */
+/** Wait at most this long for the recordings before using the synth. */
 const SAMPLE_WAIT_MS = 5000;
 
 export type EngineOptions = {
   metronome: boolean;
   countIn: boolean;
   loop: boolean;
+  /** Play your part (part 0); off mutes it whatever its volume. */
   melody: boolean;
+  /**
+   * Volume of each part, from 0 to 1, yours first; an accompanying part
+   * set to 0 is silent. Parts not listed play at their default volume.
+   */
+  volumes: number[];
+  /** Volume of the metronome and count-in clicks, from 0 to 1. */
+  clickVolume: number;
 };
+
+/** A note to play: of your part (the melody) or of an accompanying one. */
+type Event = {
+  pos: number;
+  dur: number;
+  midi: number;
+  instrument: InstrumentName;
+  /** Which part: 0 for yours, then each accompanying part. */
+  part: number;
+};
+
+/** Default volume of each part: the accompaniment sits a little below yours. */
+export function defaultVolume(part: number) {
+  return part === 0 ? 1 : 0.7;
+}
 
 /**
  * Plays a score with the Web Audio API and reports which cursor step is
@@ -28,18 +51,24 @@ export class PlaybackEngine {
 
   private ctx: AudioContext | null = null;
   private bus: GainNode | null = null;
-  private melodyGain: GainNode | null = null;
+  /** One per part, yours first. */
+  private partGains: GainNode[] = [];
+  private clickGain: GainNode | null = null;
   private score: ScoreData | null = null;
+  /** Every note to play, melody and accompaniment, in order. */
+  private events: Event[] = [];
   private options: EngineOptions = {
     metronome: false,
     countIn: true,
     loop: false,
     melody: true,
+    volumes: [],
+    clickVolume: 1,
   };
   private bpm = 90;
   private playing = false;
-  /** Recordings of a real violin; empty until loaded (or if they can't be). */
-  private violin: Sample[] = [];
+  /** Recordings of each instrument; missing until loaded (or if they can't be). */
+  private voices = new Map<InstrumentName, Sample[]>();
 
   /** Step the cursor rests on while paused, and where play() starts from. */
   private step = 0;
@@ -57,19 +86,35 @@ export class PlaybackEngine {
   setScore(score: ScoreData) {
     this.stop();
     this.score = score;
-    // Start fetching the violin recordings now, so Play is instant.
-    void loadViolin().then((samples) => (this.violin = samples));
+    this.events = [
+      ...score.notes.map((n) => ({ ...n, instrument: "violin" as const, part: 0 })),
+      ...score.accompaniment,
+    ].sort((a, b) => a.pos - b.pos);
+    // Start fetching the recordings now, so Play is instant.
+    for (const instrument of this.instruments()) {
+      void loadInstrument(instrument).then((samples) => this.voices.set(instrument, samples));
+    }
+  }
+
+  /** The instruments the score needs. */
+  private instruments() {
+    return new Set(this.events.map((e) => e.instrument));
   }
 
   setOptions(options: Partial<EngineOptions>) {
     this.options = { ...this.options, ...options };
-    if (this.melodyGain && this.ctx) {
-      this.melodyGain.gain.setTargetAtTime(
-        this.options.melody ? 1 : 0,
-        this.ctx.currentTime,
-        0.02,
-      );
-    }
+    const { ctx } = this;
+    if (!ctx) return;
+    this.partGains.forEach((node, part) =>
+      node.gain.setTargetAtTime(this.volumeOf(part), ctx.currentTime, 0.02),
+    );
+    this.clickGain?.gain.setTargetAtTime(this.options.clickVolume, ctx.currentTime, 0.02);
+  }
+
+  /** How loud a part plays now, from the options. */
+  private volumeOf(part: number) {
+    if (part === 0 && !this.options.melody) return 0;
+    return this.options.volumes[part] ?? defaultVolume(part);
   }
 
   setBpm(bpm: number) {
@@ -119,25 +164,34 @@ export class PlaybackEngine {
     this.ctx ??= new AudioContext();
     const ctx = this.ctx;
     if (ctx.state !== "running") await ctx.resume();
-    if (this.violin.length === 0) {
-      this.violin = await Promise.race([
-        loadViolin(),
-        new Promise<Sample[]>((resolve) => setTimeout(() => resolve([]), SAMPLE_WAIT_MS)),
-      ]);
+    const missing = [...this.instruments()].filter((i) => !this.voices.get(i)?.length);
+    if (missing.length > 0) {
+      const timeout = new Promise<void>((resolve) => setTimeout(resolve, SAMPLE_WAIT_MS));
+      const loaded = Promise.all(
+        missing.map(async (i) => this.voices.set(i, await loadInstrument(i))),
+      );
+      await Promise.race([loaded, timeout]);
     }
     if (this.playing || this.score !== score) return;
 
     this.bus = ctx.createGain();
     this.bus.connect(ctx.destination);
-    this.melodyGain = ctx.createGain();
-    this.melodyGain.gain.value = this.options.melody ? 1 : 0;
-    this.melodyGain.connect(this.bus);
+    const partCount = Math.max(1, score.parts.length);
+    this.partGains = Array.from({ length: partCount }, (_, part) => {
+      const node = ctx.createGain();
+      node.gain.value = this.volumeOf(part);
+      node.connect(this.bus!);
+      return node;
+    });
+    this.clickGain = ctx.createGain();
+    this.clickGain.gain.value = this.options.clickVolume;
+    this.clickGain.connect(this.bus);
 
     const from = score.steps[this.step] ?? 0;
     this.startPos = from;
     this.loopBase = 0;
-    this.nextNote = score.notes.findIndex((n) => n.pos >= from - EPS);
-    if (this.nextNote < 0) this.nextNote = score.notes.length;
+    this.nextNote = this.events.findIndex((n) => n.pos >= from - EPS);
+    if (this.nextNote < 0) this.nextNote = this.events.length;
 
     // A count-in is one full measure of clicks. If the piece starts with a
     // pickup, the pickup takes the place of the end of that measure.
@@ -209,7 +263,8 @@ export class PlaybackEngine {
       setTimeout(() => bus.disconnect(), 150);
     }
     this.bus = null;
-    this.melodyGain = null;
+    this.partGains = [];
+    this.clickGain = null;
   }
 
   private posAt(time: number) {
@@ -227,17 +282,18 @@ export class PlaybackEngine {
     const horizon = this.posAt(now + LOOKAHEAD);
     const { loop } = this.options;
 
+    const { events } = this;
     for (;;) {
-      if (this.nextNote >= score.notes.length) {
-        if (!loop || score.notes.length === 0) break;
+      if (this.nextNote >= events.length) {
+        if (!loop || events.length === 0) break;
         this.loopBase += score.total;
         this.nextNote = 0;
       }
-      const note = score.notes[this.nextNote];
+      const note = events[this.nextNote];
       const pos = note.pos + this.loopBase;
       if (pos >= horizon) break;
       const seconds = (note.dur * 240) / this.bpm;
-      this.playNote(note.midi, Math.max(this.timeAt(pos), now), seconds);
+      this.playNote(note, Math.max(this.timeAt(pos), now), seconds);
       this.nextNote++;
     }
 
@@ -282,25 +338,27 @@ export class PlaybackEngine {
     }
   }
 
-  private playNote(midi: number, time: number, seconds: number) {
-    const { ctx, melodyGain } = this;
-    if (!ctx || !melodyGain) return;
-    if (this.violin.length > 0) {
+  private playNote(note: Event, time: number, seconds: number) {
+    const { ctx } = this;
+    const destination = this.partGains[note.part];
+    if (!ctx || !destination) return;
+    const samples = this.voices.get(note.instrument);
+    if (samples?.length) {
       // Held almost to the next note; its release overlaps the next attack,
       // so notes join up as they do under one bow.
-      playViolin(this.violin, ctx, melodyGain, midi, time, Math.max(0.08, seconds - 0.02));
+      playSample(samples, ctx, destination, note.midi, time, Math.max(0.08, seconds - 0.02));
       return;
     }
-    this.playSynth(midi, time, seconds);
+    this.playSynth(destination, note.midi, time, seconds);
   }
 
   /**
    * The fallback voice, used if the recordings can't be loaded: a filtered
    * sawtooth with vibrato.
    */
-  private playSynth(midi: number, time: number, seconds: number) {
-    const { ctx, melodyGain } = this;
-    if (!ctx || !melodyGain) return;
+  private playSynth(destination: AudioNode, midi: number, time: number, seconds: number) {
+    const { ctx } = this;
+    if (!ctx) return;
     const frequency = 440 * 2 ** ((midi - 69) / 12);
     const end = time + Math.max(0.08, seconds * 0.94);
 
@@ -327,7 +385,7 @@ export class PlaybackEngine {
     amp.gain.setValueAtTime(0.22, end);
     amp.gain.linearRampToValueAtTime(0, end + 0.07);
 
-    osc.connect(filter).connect(amp).connect(melodyGain);
+    osc.connect(filter).connect(amp).connect(destination);
     osc.start(time);
     vibrato.start(time);
     osc.stop(end + 0.1);
@@ -335,15 +393,15 @@ export class PlaybackEngine {
   }
 
   private playClick(time: number, accent: boolean) {
-    const { ctx, bus } = this;
-    if (!ctx || !bus) return;
+    const { ctx, clickGain } = this;
+    if (!ctx || !clickGain) return;
     const osc = ctx.createOscillator();
     osc.type = "square";
     osc.frequency.value = accent ? 1760 : 1175;
     const amp = ctx.createGain();
     amp.gain.setValueAtTime(accent ? 0.2 : 0.12, time);
     amp.gain.exponentialRampToValueAtTime(0.0001, time + 0.05);
-    osc.connect(amp).connect(bus);
+    osc.connect(amp).connect(clickGain);
     osc.start(time);
     osc.stop(time + 0.06);
   }

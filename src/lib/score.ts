@@ -1,4 +1,5 @@
 import type { Note, OpenSheetMusicDisplay } from "opensheetmusicdisplay";
+import type { InstrumentName } from "./samples";
 
 /**
  * Everything the playback engine needs to know about a score.
@@ -12,10 +13,25 @@ export type NoteEvent = {
   source?: Note;
 };
 
+/** A note of another instrument's part, played along with yours. */
+export type AccompanimentEvent = NoteEvent & {
+  instrument: InstrumentName;
+  /** Which part it belongs to: its index in `parts`. */
+  part: number;
+};
+
+/** One instrument's part of the score. */
+export type PartInfo = { name: string; instrument: InstrumentName };
+
 export type ScoreData = {
   /** Position of every cursor step, in playing order (repeats unrolled). */
   steps: number[];
+  /** The notes of your part: the first instrument in the score. */
   notes: NoteEvent[];
+  /** The notes of every other instrument's part. */
+  accompaniment: AccompanimentEvent[];
+  /** Every part, yours first. */
+  parts: PartInfo[];
   /** Total length of the piece. */
   total: number;
   measureLen: number;
@@ -32,7 +48,14 @@ export type ScoreData = {
 export function extractScore(osmd: OpenSheetMusicDisplay): ScoreData {
   const steps: number[] = [];
   const notes: NoteEvent[] = [];
+  const accompaniment: AccompanimentEvent[] = [];
   let total = 0;
+  const instruments = osmd.Sheet.Instruments;
+  const solo = instruments[0];
+  const parts: PartInfo[] = instruments.map((instrument) => ({
+    name: instrument.Name,
+    instrument: voiceFor(instrument.Name),
+  }));
 
   osmd.cursor.reset();
   const iterator = osmd.cursor.Iterator;
@@ -52,13 +75,20 @@ export function extractScore(osmd: OpenSheetMusicDisplay): ScoreData {
           dur = tie.Duration.RealValue;
         }
         // OSMD's halfTone is 12 below the MIDI note number.
-        notes.push({ pos, dur, midi: note.halfTone + 12, source: note });
+        const event = { pos, dur, midi: note.halfTone + 12, source: note };
+        const instrument = note.ParentStaff?.ParentInstrument;
+        if (!instrument || instrument === solo) notes.push(event);
+        else {
+          const part = instruments.indexOf(instrument);
+          accompaniment.push({ ...event, part, instrument: parts[part]?.instrument ?? "violin" });
+        }
       }
     }
     iterator.moveToNext();
   }
   osmd.cursor.reset();
   notes.sort((a, b) => a.pos - b.pos);
+  accompaniment.sort((a, b) => a.pos - b.pos);
 
   const sheet = osmd.Sheet;
   const first = sheet.SourceMeasures[0];
@@ -74,6 +104,8 @@ export function extractScore(osmd: OpenSheetMusicDisplay): ScoreData {
   return {
     steps,
     notes,
+    accompaniment,
+    parts,
     total,
     measureLen,
     beatLen,
@@ -81,4 +113,9 @@ export function extractScore(osmd: OpenSheetMusicDisplay): ScoreData {
     pickupLen: firstLen < measureLen - 1e-6 ? firstLen : 0,
     bpm: sheet.HasBPMInfo ? Math.round(sheet.DefaultStartTempoInBpm) : null,
   };
+}
+
+/** Which recordings to play a part with, going by its name. */
+function voiceFor(name: string): InstrumentName {
+  return /cello|bass|basso|fagott|bassoon|continuo/i.test(name) ? "cello" : "violin";
 }

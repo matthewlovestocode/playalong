@@ -7,6 +7,10 @@ instrument). Pick a tune, set the tempo, and follow the cursor as you play.
   [OpenSheetMusicDisplay](https://opensheetmusicdisplay.org/)
 - Playback with recordings of a real violin, and the notes lit up as they
   play while the page scrolls for you
+- Accompaniment on some pieces, played by recorded strings on a staff of its
+  own (Pachelbel's Canon has its cello ground bass; the Bach Double Concerto
+  has the second violin), with a switch to turn it off
+- A mixer with a volume slider for each part and for the metronome
 - Tempo control from 30 to 200 bpm, changeable while playing
 - Metronome, one-bar count-in, loop, and a switch to mute the melody so you
   can play it yourself
@@ -105,7 +109,7 @@ so are modern fakebook and website transcriptions of traditional tunes.
 | `src/lib/pitch.ts` | Pitch detection (McLeod Pitch Method) |
 | `src/lib/microphone.ts` | Opens the microphone and reads pitch from it |
 | `src/lib/practice.ts` | Judges each note you play for "Check me" |
-| `src/lib/violin.ts` | The violin voice, from recordings in `public/samples/violin` |
+| `src/lib/samples.ts` | The violin and cello voices, from recordings in `public/samples` |
 | `src/lib/engine.ts` | Web Audio playback: scheduling, tempo, metronome, loop |
 | `src/components/Player.tsx` | The score view and transport controls |
 | `src/components/Snippet.tsx` | A short playable example, used in the lessons |
@@ -132,5 +136,5 @@ with `pnpm build` and publish `out`.
 lists where each transcription came from. One (the Pachelbel Canon) is taken
 from Creative Commons Attribution editions and is credited on its page. The
 photograph in the "Holding the bow" lesson is by Martin Morgenstern and is
-licensed CC BY-SA 3.0, not MIT; see SOURCES.md. The violin recordings are
-from Versilian Studios' VSCO 2 Community Edition (CC0).
+licensed CC BY-SA 3.0, not MIT; see SOURCES.md. The violin and cello
+recordings are from Versilian Studios' VSCO 2 Community Edition (CC0).

@@ -1,3 +1,4 @@
+import type { InstrumentName } from "./samples";
 import type { Tune } from "./tunes";
 
 /** Divisions per quarter note used in the generated MusicXML. */
@@ -124,8 +125,61 @@ function noteXml(note: ParsedNote): string {
   }${tied ? `<notations>${tied}</notations>` : ""}</note>`;
 }
 
-/** Turns a built-in tune into a single-staff MusicXML document. */
+const CLEFS: Record<InstrumentName, string> = {
+  violin: "<clef><sign>G</sign><line>2</line></clef>",
+  cello: "<clef><sign>F</sign><line>4</line></clef>",
+};
+
+/**
+ * Turns a built-in tune into MusicXML: one staff for the part you play,
+ * and one below it for each accompanying part.
+ */
 export function tuneToMusicXml(tune: Tune): string {
+  const parts = [
+    { name: tune.part ?? "Violin", instrument: "violin" as const, notes: tune.notes },
+    ...(tune.accompaniment ?? []),
+  ];
+  const measures = parts.map((part, index) =>
+    splitMeasures(tune, part.notes, index === 0 ? "" : ` (${part.name})`),
+  );
+  for (const [index, list] of measures.entries()) {
+    if (list.length !== measures[0].length) {
+      throw new Error(
+        `"${tune.title}": the ${parts[index].name} part has ${list.length} measures, but the tune has ${measures[0].length}`,
+      );
+    }
+  }
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 3.1 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
+<score-partwise version="3.1">
+  <work><work-title>${escapeXml(tune.title)}</work-title></work>
+  ${
+    tune.composer
+      ? `<identification><creator type="composer">${escapeXml(tune.composer)}</creator></identification>`
+      : ""
+  }
+  <part-list>
+    ${parts
+      .map(
+        (part, index) =>
+          `<score-part id="P${index + 1}"><part-name>${escapeXml(part.name)}</part-name></score-part>`,
+      )
+      .join("\n    ")}
+  </part-list>
+  ${parts
+    .map(
+      (part, index) => `<part id="P${index + 1}">
+    ${partBody(tune, measures[index], CLEFS[part.instrument], index === 0)}
+  </part>`,
+    )
+    .join("\n  ")}
+</score-partwise>
+`;
+}
+
+/** Splits one part's notes into measures, checking the bar lines. */
+function splitMeasures(tune: Tune, notes: string, label: string): Measure[] {
   const [beats, beatType] = tune.time;
   const measureLength = beats * ((DIVISIONS * 4) / beatType);
   const pickupLength = (tune.pickup ?? 0) * DIVISIONS;
@@ -147,10 +201,10 @@ export function tuneToMusicXml(tune: Tune): string {
   let pendingEnding: 0 | 1 | 2 = 0;
   let openEnding: 0 | 1 | 2 = 0;
   const fail = (message: string): never => {
-    throw new Error(`"${tune.title}", measure ${measures.length}: ${message}`);
+    throw new Error(`"${tune.title}"${label}, measure ${measures.length}: ${message}`);
   };
 
-  for (const item of parseNotes(tune.notes)) {
+  for (const item of parseNotes(notes)) {
     const current = measures[measures.length - 1];
     const empty = current.notes.length === 0;
     const partial = !empty && room > 1e-9;
@@ -210,9 +264,19 @@ export function tuneToMusicXml(tune: Tune): string {
     room -= item.divisions;
   }
 
+  return measures;
+}
+
+/** One part's measures as MusicXML; the first part carries the tempo. */
+function partBody(tune: Tune, measures: Measure[], clef: string, first: boolean) {
+  const [beats, beatType] = tune.time;
+  const pickupLength = (tune.pickup ?? 0) * DIVISIONS;
+  const tempo = first
+    ? `<direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${tune.bpm}</per-minute></metronome></direction-type><sound tempo="${tune.bpm}"/></direction>`
+    : "";
   let number = pickupLength > 0 ? -1 : 0;
   let continuations = 0;
-  const body = measures
+  return measures
     .map((measure, index) => {
       const implicit =
         measure.continuation || (index === 0 && pickupLength > 0);
@@ -221,7 +285,7 @@ export function tuneToMusicXml(tune: Tune): string {
         : String(++number);
       const attributes =
         index === 0
-          ? `<attributes><divisions>${DIVISIONS}</divisions><key><fifths>${tune.fifths}</fifths></key><time><beats>${beats}</beats><beat-type>${beatType}</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes><direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${tune.bpm}</per-minute></metronome></direction-type><sound tempo="${tune.bpm}"/></direction>`
+          ? `<attributes><divisions>${DIVISIONS}</divisions><key><fifths>${tune.fifths}</fifths></key><time><beats>${beats}</beats><beat-type>${beatType}</beat-type></time>${clef}</attributes>${tempo}`
           : "";
       const left =
         measure.repeatStart || measure.endingStart
@@ -253,22 +317,4 @@ export function tuneToMusicXml(tune: Tune): string {
         .join("")}${right}</measure>`;
     })
     .join("\n    ");
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 3.1 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
-<score-partwise version="3.1">
-  <work><work-title>${escapeXml(tune.title)}</work-title></work>
-  ${
-    tune.composer
-      ? `<identification><creator type="composer">${escapeXml(tune.composer)}</creator></identification>`
-      : ""
-  }
-  <part-list>
-    <score-part id="P1"><part-name>Violin</part-name></score-part>
-  </part-list>
-  <part id="P1">
-    ${body}
-  </part>
-</score-partwise>
-`;
 }

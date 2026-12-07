@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Note, OpenSheetMusicDisplay } from "opensheetmusicdisplay";
-import { PlaybackEngine } from "@/lib/engine";
+import { defaultVolume, PlaybackEngine } from "@/lib/engine";
 import {
   colorNote,
   hiddenCursor,
@@ -21,7 +21,7 @@ import {
   type Verdict,
   verdictOf,
 } from "@/lib/practice";
-import { extractScore } from "@/lib/score";
+import { extractScore, type PartInfo } from "@/lib/score";
 
 const MIN_BPM = 30;
 const MAX_BPM = 200;
@@ -82,6 +82,13 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
   const [metronome, setMetronome] = useState(false);
   const [countIn, setCountIn] = useState(true);
   const [melody, setMelody] = useState(true);
+  const [accompaniment, setAccompaniment] = useState(true);
+  /** Every part of the score, yours first. */
+  const [parts, setParts] = useState<PartInfo[]>([]);
+  /** Volume of each part, 0 to 1, yours first. */
+  const [volumes, setVolumes] = useState<number[]>([]);
+  const [clickVolume, setClickVolume] = useState(1);
+  const [mixing, setMixing] = useState(false);
   const [loop, setLoop] = useState(false);
   const [checking, setChecking] = useState(false);
   const [micError, setMicError] = useState("");
@@ -134,6 +141,9 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
         osmdRef.current = osmd;
         await osmd.load(source);
         if (cancelled) return;
+        // With more than one part, label each staff with its instrument.
+        const instruments = osmd.Sheet.Instruments;
+        osmd.setOptions({ drawPartNames: instruments.length > 1 });
         osmd.render();
         const score = extractScore(osmd);
         osmd.cursor.show();
@@ -154,6 +164,9 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
         setOriginalBpm(tempo);
         setBpm(tempo);
         setStepCount(Math.max(1, score.steps.length));
+        const scoreParts = score.accompaniment.length > 0 ? score.parts : score.parts.slice(0, 1);
+        setParts(scoreParts);
+        setVolumes(scoreParts.map((_, part) => defaultVolume(part)));
         setStatus("ready");
       } catch (cause) {
         if (cancelled) return;
@@ -177,8 +190,16 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
   }, [source, initialBpm]);
 
   useEffect(() => {
-    engineRef.current?.setOptions({ metronome, countIn, melody, loop });
-  }, [metronome, countIn, melody, loop, status]);
+    engineRef.current?.setOptions({
+      metronome,
+      countIn,
+      melody,
+      loop,
+      // Turning the accompaniment off silences every part but yours.
+      volumes: volumes.map((volume, part) => (part > 0 && !accompaniment ? 0 : volume)),
+      clickVolume,
+    });
+  }, [metronome, countIn, melody, accompaniment, volumes, clickVolume, loop, status]);
 
   const changeBpm = useCallback((value: number) => {
     const next = Math.max(MIN_BPM, Math.min(MAX_BPM, Math.round(value)));
@@ -401,6 +422,7 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
           heard={heard}
           playing={playing}
           melody={melody}
+          accompaniment={accompaniment && parts.length > 1}
           rhythm={rhythm}
           onRhythmChange={changeRhythm}
           onClear={clearMarks}
@@ -434,6 +456,22 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
 
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3">
+          {mixing && (
+            <MixPanel
+              parts={parts}
+              volumes={volumes}
+              muted={parts.map((_, part) => (part === 0 ? !melody : !accompaniment))}
+              onVolumeChange={(part, volume) =>
+                setVolumes((current) => current.map((v, i) => (i === part ? volume : v)))
+              }
+              clickVolume={clickVolume}
+              onClickVolumeChange={setClickVolume}
+              onReset={() => {
+                setVolumes(parts.map((_, part) => defaultVolume(part)));
+                setClickVolume(1);
+              }}
+            />
+          )}
           <input
             type="range"
             aria-label="Position in the piece"
@@ -489,6 +527,13 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
 
             <div className="flex flex-wrap gap-2">
               <Toggle label="Melody" on={melody} onChange={setMelody} />
+              {parts.length > 1 && (
+                <Toggle
+                  label={parts.length === 2 ? parts[1].name : "Accompaniment"}
+                  on={accompaniment}
+                  onChange={setAccompaniment}
+                />
+              )}
               <Toggle label="Metronome" on={metronome} onChange={setMetronome} />
               <Toggle label="Count-in" on={countIn} onChange={setCountIn} />
               <Toggle label="Loop" on={loop} onChange={setLoop} />
@@ -497,9 +542,76 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
                 on={checking}
                 onChange={(on) => void toggleChecking(on)}
               />
+              <Toggle label="Mix" on={mixing} onChange={setMixing} />
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** A volume slider for each part, and one for the clicks. */
+function MixPanel({
+  parts,
+  volumes,
+  muted,
+  onVolumeChange,
+  clickVolume,
+  onClickVolumeChange,
+  onReset,
+}: {
+  parts: PartInfo[];
+  volumes: number[];
+  muted: boolean[];
+  onVolumeChange: (part: number, volume: number) => void;
+  clickVolume: number;
+  onClickVolumeChange: (volume: number) => void;
+  onReset: () => void;
+}) {
+  const rows = [
+    ...parts.map((part, index) => ({
+      label: index === 0 ? `${part.name} (your part)` : part.name,
+      volume: volumes[index] ?? defaultVolume(index),
+      muted: muted[index],
+      onChange: (volume: number) => onVolumeChange(index, volume),
+    })),
+    {
+      label: "Metronome and count-in",
+      volume: clickVolume,
+      muted: false,
+      onChange: onClickVolumeChange,
+    },
+  ];
+  return (
+    <div className="flex flex-col gap-2 border-b border-line pb-3 text-sm">
+      <div className="flex items-center justify-between">
+        <p className="font-medium">Mix</p>
+        <button
+          type="button"
+          onClick={onReset}
+          className="text-accent underline underline-offset-2"
+        >
+          Reset
+        </button>
+      </div>
+      <div className="grid grid-cols-[minmax(0,12rem)_1fr_3.5rem] items-center gap-x-3 gap-y-2">
+        {rows.map((row) => (
+          <label key={row.label} className="contents">
+            <span className="truncate">{row.label}</span>
+            <input
+              type="range"
+              className="w-full accent-accent"
+              min={0}
+              max={100}
+              value={Math.round(row.volume * 100)}
+              onChange={(event) => row.onChange(Number(event.target.value) / 100)}
+            />
+            <span className="text-right tabular-nums text-muted">
+              {row.muted ? "off" : `${Math.round(row.volume * 100)}%`}
+            </span>
+          </label>
+        ))}
       </div>
     </div>
   );
@@ -511,6 +623,7 @@ function CheckPanel({
   heard,
   playing,
   melody,
+  accompaniment,
   rhythm,
   onRhythmChange,
   onClear,
@@ -519,6 +632,7 @@ function CheckPanel({
   heard: string | null;
   playing: boolean;
   melody: boolean;
+  accompaniment: boolean;
   rhythm: boolean;
   onRhythmChange: (on: boolean) => void;
   onClear: () => void;
@@ -582,7 +696,9 @@ function CheckPanel({
           : "Only the pitch of each note is checked, not when it starts. "}
         {melody
           ? "The tune is playing aloud, so the microphone may hear it as you: wear headphones."
-          : "The tune’s own sound is off so the microphone hears only you; turn Melody on if you wear headphones."}
+          : accompaniment
+            ? "Your part is silent and the accompaniment plays; wear headphones so the microphone hears only you."
+            : "The tune’s own sound is off so the microphone hears only you; turn Melody on if you wear headphones."}
       </p>
     </div>
   );
