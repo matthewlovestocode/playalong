@@ -212,6 +212,17 @@ This photograph is not covered by the project's MIT licence. It stays under
 CC BY-SA 3.0: keep the credit if you reuse it, and share any changed version
 under the same licence.
 
+## Sounds
+
+| Sound | Author | Source | Licence |
+| --- | --- | --- | --- |
+| `public/samples/violin/*.mp3` (the violin that plays the tunes) | Versilian Studios | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), Solo Violin, *Arco Vib*, forte (`LLVln_ArcoVib_*_f.wav`) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+The 15 recordings (G3 to C7) were cut to their first six seconds, mixed to
+mono, matched in loudness, faded out and encoded as 96 kbps MP3. The player's
+average tuning in each recording, measured from the files, is corrected in
+[`src/lib/violin.ts`](src/lib/violin.ts).
+
 ## Adding a tune
 
 Record its source in the `source` field and add a row here. Use a source that

@@ -1,9 +1,12 @@
 import type { ScoreData } from "./score";
+import { loadViolin, playViolin, type Sample } from "./violin";
 
 const EPS = 1e-6;
 /** How far ahead of the audio clock notes are scheduled, in seconds. */
 const LOOKAHEAD = 0.2;
 const TICK_MS = 40;
+/** Wait at most this long for the violin recordings before using the synth. */
+const SAMPLE_WAIT_MS = 5000;
 
 export type EngineOptions = {
   metronome: boolean;
@@ -35,6 +38,8 @@ export class PlaybackEngine {
   };
   private bpm = 90;
   private playing = false;
+  /** Recordings of a real violin; empty until loaded (or if they can't be). */
+  private violin: Sample[] = [];
 
   /** Step the cursor rests on while paused, and where play() starts from. */
   private step = 0;
@@ -52,6 +57,8 @@ export class PlaybackEngine {
   setScore(score: ScoreData) {
     this.stop();
     this.score = score;
+    // Start fetching the violin recordings now, so Play is instant.
+    void loadViolin().then((samples) => (this.violin = samples));
   }
 
   setOptions(options: Partial<EngineOptions>) {
@@ -112,6 +119,12 @@ export class PlaybackEngine {
     this.ctx ??= new AudioContext();
     const ctx = this.ctx;
     if (ctx.state !== "running") await ctx.resume();
+    if (this.violin.length === 0) {
+      this.violin = await Promise.race([
+        loadViolin(),
+        new Promise<Sample[]>((resolve) => setTimeout(() => resolve([]), SAMPLE_WAIT_MS)),
+      ]);
+    }
     if (this.playing || this.score !== score) return;
 
     this.bus = ctx.createGain();
@@ -269,8 +282,23 @@ export class PlaybackEngine {
     }
   }
 
-  /** A simple bowed-string-like voice: filtered sawtooth with vibrato. */
   private playNote(midi: number, time: number, seconds: number) {
+    const { ctx, melodyGain } = this;
+    if (!ctx || !melodyGain) return;
+    if (this.violin.length > 0) {
+      // Held almost to the next note; its release overlaps the next attack,
+      // so notes join up as they do under one bow.
+      playViolin(this.violin, ctx, melodyGain, midi, time, Math.max(0.08, seconds - 0.02));
+      return;
+    }
+    this.playSynth(midi, time, seconds);
+  }
+
+  /**
+   * The fallback voice, used if the recordings can't be loaded: a filtered
+   * sawtooth with vibrato.
+   */
+  private playSynth(midi: number, time: number, seconds: number) {
     const { ctx, melodyGain } = this;
     if (!ctx || !melodyGain) return;
     const frequency = 440 * 2 ** ((midi - 69) / 12);
