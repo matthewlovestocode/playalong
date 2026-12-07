@@ -10,7 +10,8 @@ instrument). Pick a tune, set the tempo, and follow the cursor as you play.
 - Metronome, one-bar count-in, loop, and a switch to mute the melody so you
   can play it yourself
 - "Check me": the page listens through your microphone while you play along
-  and marks each note on the score as right, sharp, flat, wrong or not heard
+  and marks each note on the score as right, early, late, sharp, flat, wrong
+  or not heard (rhythm checking can be switched off)
 - A library split by genre — classical, old-time and bluegrass fiddle, Celtic
   fiddle, folk songs, hymns and carols, and études — with complete pieces,
   repeats and first/second endings

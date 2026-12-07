@@ -13,6 +13,12 @@ export const SILENCE = 0.002;
 export const MIN_CLARITY = 0.8;
 
 export type Microphone = {
+  /**
+   * How long after a sound reaches the microphone a reading reflects it, in
+   * seconds: the input delay plus half the analysis window, since a new
+   * note shows once it fills about half the window.
+   */
+  latency: number;
   /** Reads the latest window of sound: its level, and its pitch if clear. */
   read(): { rms: number; pitch: PitchReading | null };
   close(): void;
@@ -51,8 +57,15 @@ export async function openMicrophone(ctx: AudioContext): Promise<Microphone> {
   mute.gain.value = 0;
   analyser.connect(mute).connect(ctx.destination);
   const samples = new Float32Array(WINDOW);
+  // Browsers that report the input delay put it in the track settings;
+  // 10 ms is typical of a built-in microphone.
+  const settings = stream.getAudioTracks()[0]?.getSettings() as
+    | (MediaTrackSettings & { latency?: number })
+    | undefined;
+  const inputLatency = settings?.latency ?? 0.01;
 
   return {
+    latency: inputLatency + WINDOW / 2 / ctx.sampleRate,
     read() {
       if (ctx.state === "suspended") void ctx.resume();
       analyser.getFloatTimeDomainData(samples);

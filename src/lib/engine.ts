@@ -75,6 +75,11 @@ export class PlaybackEngine {
     this.bpm = bpm;
   }
 
+  /** Current tempo, in quarter notes per minute. */
+  get tempo() {
+    return this.bpm;
+  }
+
   get isPlaying() {
     return this.playing;
   }

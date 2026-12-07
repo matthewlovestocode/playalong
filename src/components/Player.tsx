@@ -17,21 +17,18 @@ import {
   type NoteResult,
   type Target,
   type Verdict,
+  verdictOf,
 } from "@/lib/practice";
 import { extractScore } from "@/lib/score";
 
 const MIN_BPM = 30;
 const MAX_BPM = 200;
 const DEFAULT_BPM = 90;
-/**
- * How far the microphone lags the audio clock, in seconds: half the pitch
- * detector's window plus typical input latency. Readings are placed this
- * much earlier in the score.
- */
-const MIC_DELAY = 0.05;
 
 const verdicts: { id: Verdict; label: string; color: string }[] = [
   { id: "right", label: "Right", color: "#15803d" },
+  { id: "early", label: "Early", color: "#7c3aed" },
+  { id: "late", label: "Late", color: "#7c3aed" },
   { id: "sharp", label: "Sharp", color: "#d97706" },
   { id: "flat", label: "Flat", color: "#d97706" },
   { id: "wrong", label: "Wrong note", color: "#dc2626" },
@@ -39,7 +36,15 @@ const verdicts: { id: Verdict; label: string; color: string }[] = [
 ];
 
 type Tally = Record<Verdict, number>;
-const emptyTally = (): Tally => ({ right: 0, sharp: 0, flat: 0, wrong: 0, missed: 0 });
+const emptyTally = (): Tally => ({
+  right: 0,
+  early: 0,
+  late: 0,
+  sharp: 0,
+  flat: 0,
+  wrong: 0,
+  missed: 0,
+});
 
 type Props = {
   /** MusicXML text, or a file (.musicxml, .xml or compressed .mxl). */
@@ -78,6 +83,8 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
   const [micError, setMicError] = useState("");
   const [heard, setHeard] = useState<string | null>(null);
   const [tally, setTally] = useState<Tally>(emptyTally);
+  const [rhythm, setRhythm] = useState(true);
+  const rhythmRef = useRef(rhythm);
 
   // Load and render the score, then hand its notes to the playback engine.
   useEffect(() => {
@@ -174,8 +181,9 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
     const osmd = osmdRef.current;
     const target = targetsRef.current[index];
     if (!osmd || !target) return;
-    const color = result
-      ? verdicts.find((v) => v.id === result.verdict)!.color
+    const verdict = result && verdictOf(result, rhythmRef.current);
+    const color = verdict
+      ? verdicts.find((v) => v.id === verdict)!.color
       : NOTE_COLOR;
     for (const note of target.notes) {
       if (!note.source) continue;
@@ -204,6 +212,26 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
       window.removeEventListener("resize", onResize);
     };
   }, []);
+
+  /** Counts the marks on the score. */
+  const updateTally = useCallback(() => {
+    const next = emptyTally();
+    for (const r of resultsRef.current.values()) {
+      next[verdictOf(r, rhythmRef.current)]++;
+    }
+    setTally(next);
+  }, []);
+
+  /** Turns rhythm checking on or off, and re-marks the notes already played. */
+  const changeRhythm = useCallback(
+    (on: boolean) => {
+      rhythmRef.current = on;
+      setRhythm(on);
+      for (const [index, result] of resultsRef.current) markNote(index, result);
+      updateTally();
+    },
+    [markNote, updateTally],
+  );
 
   const clearMarks = useCallback(() => {
     for (const index of resultsRef.current.keys()) markNote(index, null);
@@ -267,14 +295,17 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
     scorer.onResult = (index, result) => {
       resultsRef.current.set(index, result);
       markNote(index, result);
-      const next = emptyTally();
-      for (const r of resultsRef.current.values()) next[r.verdict]++;
-      setTally(next);
+      updateTally();
     };
+    // Readings are placed when the sound was made, not when it was read.
+    // The player follows what they hear, which reaches them after the
+    // speaker delay, and the microphone adds its own delay on the way back.
+    const ctx = engine.context;
+    const delay = mic.latency + (ctx.baseLatency || 0) + (ctx.outputLatency || 0);
 
     let frame = 0;
     const tick = () => {
-      const { pitch } = mic.read();
+      const { pitch, rms } = mic.read();
       const midi = pitch ? 69 + 12 * Math.log2(pitch.frequency / 440) : null;
       if (pitch) {
         const note = nearestNote(pitch.frequency);
@@ -282,8 +313,11 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
       } else {
         setHeard(null);
       }
-      const pos = engine.positionAt(engine.context.currentTime - MIC_DELAY);
-      if (pos !== null) scorer.add(pos, midi);
+      const time = ctx.currentTime - delay;
+      const pos = engine.positionAt(time);
+      if (pos !== null) {
+        scorer.add({ pos, time, midi, rms, secondsPerWhole: 240 / engine.tempo });
+      }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -292,7 +326,7 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
       scorer.finish();
       setHeard(null);
     };
-  }, [checking, playing, markNote]);
+  }, [checking, playing, markNote, updateTally]);
 
   // Release the microphone when leaving the page.
   useEffect(() => () => micRef.current?.close(), []);
@@ -325,6 +359,8 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
           heard={heard}
           playing={playing}
           melody={melody}
+          rhythm={rhythm}
+          onRhythmChange={changeRhythm}
           onClear={clearMarks}
         />
       )}
@@ -419,12 +455,16 @@ function CheckPanel({
   heard,
   playing,
   melody,
+  rhythm,
+  onRhythmChange,
   onClear,
 }: {
   tally: Tally;
   heard: string | null;
   playing: boolean;
   melody: boolean;
+  rhythm: boolean;
+  onRhythmChange: (on: boolean) => void;
   onClear: () => void;
 }) {
   const judged = Object.values(tally).reduce((a, b) => a + b, 0);
@@ -445,12 +485,19 @@ function CheckPanel({
             "Press Play and play along. Each note is marked as you go."
           )}
         </p>
-        <p className="tabular-nums text-muted">
-          {playing ? <>Hearing: <strong className="text-ink">{heard ?? "–"}</strong></> : null}
-        </p>
+        <div className="flex items-center gap-4">
+          {playing && (
+            <p className="tabular-nums text-muted">
+              Hearing: <strong className="text-ink">{heard ?? "–"}</strong>
+            </p>
+          )}
+          <Toggle label="Rhythm" on={rhythm} onChange={onRhythmChange} />
+        </div>
       </div>
       <ul className="flex flex-wrap gap-x-4 gap-y-1">
-        {verdicts.map((v) => (
+        {verdicts
+          .filter((v) => rhythm || (v.id !== "early" && v.id !== "late"))
+          .map((v) => (
           <li key={v.id} className="flex items-center gap-1.5">
             <span
               aria-hidden="true"
@@ -460,7 +507,7 @@ function CheckPanel({
             {v.label}
             <span className="tabular-nums text-muted">{tally[v.id]}</span>
           </li>
-        ))}
+          ))}
         {judged > 0 && (
           <li className="ml-auto">
             <button
@@ -474,7 +521,9 @@ function CheckPanel({
         )}
       </ul>
       <p className="text-xs text-muted">
-        Only the pitch of each note is checked, not its rhythm.{" "}
+        {rhythm
+          ? "Each note is checked for pitch, and for starting on time. Turn Rhythm off to check pitch only. "
+          : "Only the pitch of each note is checked, not when it starts. "}
         {melody
           ? "The tune is playing aloud, so the microphone may hear it as you: wear headphones."
           : "The tune’s own sound is off so the microphone hears only you; turn Melody on if you wear headphones."}
