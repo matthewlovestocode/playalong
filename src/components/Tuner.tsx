@@ -19,10 +19,19 @@ type InstrumentId = (typeof instruments)[number]["id"];
 
 /** Samples analysed per reading: about 43 ms at 48 kHz. */
 const WINDOW = 2048;
-/** Quieter than this (RMS) counts as silence. */
-const SILENCE = 0.01;
+/**
+ * Quieter than this (RMS, about −54 dBFS) counts as silence. Without the
+ * browser's automatic gain, a laptop microphone hears an instrument across
+ * the room at little more than 0.01, so this has to be low; the clarity
+ * check below keeps room noise out.
+ */
+const SILENCE = 0.002;
 /** Readings less periodic than this are bow noise or room sound. */
-const MIN_CLARITY = 0.85;
+const MIN_CLARITY = 0.8;
+/** Below this the microphone is sending nothing at all, not just quiet. */
+const NO_SIGNAL = 0.0002;
+/** Warn about a dead microphone after this long without any signal, in ms. */
+const NO_SIGNAL_MS = 3000;
 /** Within this many cents counts as in tune. */
 const IN_TUNE = 5;
 /** Keep showing the last note this long after the sound stops, in ms. */
@@ -36,6 +45,8 @@ export default function Tuner() {
   const [status, setStatus] = useState<Status>("off");
   const [reading, setReading] = useState<Reading | null>(null);
   const [fresh, setFresh] = useState(false);
+  const [level, setLevel] = useState(0);
+  const [noSignal, setNoSignal] = useState(false);
   const [a4, setA4] = useState(440);
   const [instrumentId, setInstrumentId] = useState<InstrumentId>("violin");
   const [playingString, setPlayingString] = useState<number | null>(null);
@@ -44,6 +55,8 @@ export default function Tuner() {
   const audioRef = useRef<{
     ctx: AudioContext;
     stream: MediaStream;
+    /** Held so the browser can't garbage-collect it, which silences it. */
+    source: MediaStreamAudioSourceNode;
     frame: number;
   } | null>(null);
   const toneRef = useRef<{ stop: () => void } | null>(null);
@@ -74,6 +87,10 @@ export default function Tuner() {
       return;
     }
     setStatus("starting");
+    // Create the audio context during the click. Made later, after the
+    // permission prompt, Safari and Chrome may start it suspended, and a
+    // suspended context hands the analyser nothing but silence.
+    const ctx = new AudioContext();
     let stream: MediaStream;
     try {
       // Voice-call processing (echo and noise cancellation, automatic
@@ -86,28 +103,42 @@ export default function Tuner() {
         },
       });
     } catch {
+      void ctx.close();
       setStatus("denied");
       return;
     }
+    await ctx.resume();
 
-    const ctx = new AudioContext();
     const analyser = ctx.createAnalyser();
     analyser.fftSize = WINDOW;
-    ctx.createMediaStreamSource(stream).connect(analyser);
+    const source = ctx.createMediaStreamSource(stream);
+    source.connect(analyser);
+    // Some browsers only process nodes that lead to the speakers, so route
+    // the analyser there through a muted gain.
+    const mute = ctx.createGain();
+    mute.gain.value = 0;
+    analyser.connect(mute).connect(ctx.destination);
     const samples = new Float32Array(WINDOW);
 
     // A short median of recent frequencies steadies the needle without
     // making it slow to follow a change of note.
     const recent: number[] = [];
     let lastHeard = 0;
+    let lastSignal = performance.now();
+    let smoothLevel = 0;
 
     const tick = () => {
+      if (ctx.state === "suspended") void ctx.resume();
       analyser.getFloatTimeDomainData(samples);
       const now = performance.now();
-      const pitch =
-        loudness(samples) > SILENCE
-          ? detectPitch(samples, ctx.sampleRate)
-          : null;
+      const rms = loudness(samples);
+
+      smoothLevel = Math.max(rms, smoothLevel * 0.9);
+      setLevel(smoothLevel);
+      if (rms > NO_SIGNAL) lastSignal = now;
+      setNoSignal(now - lastSignal > NO_SIGNAL_MS);
+
+      const pitch = rms > SILENCE ? detectPitch(samples, ctx.sampleRate) : null;
 
       if (pitch && pitch.clarity >= MIN_CLARITY) {
         recent.push(pitch.frequency);
@@ -124,7 +155,12 @@ export default function Tuner() {
       if (audioRef.current) audioRef.current.frame = requestAnimationFrame(tick);
     };
 
-    audioRef.current = { ctx, stream, frame: requestAnimationFrame(tick) };
+    audioRef.current = {
+      ctx,
+      stream,
+      source,
+      frame: requestAnimationFrame(tick),
+    };
     setStatus("listening");
   }
 
@@ -137,6 +173,8 @@ export default function Tuner() {
     void audio.ctx.close();
     setStatus("off");
     setFresh(false);
+    setLevel(0);
+    setNoSignal(false);
   }
 
   function stopTone() {
@@ -247,6 +285,35 @@ export default function Tuner() {
           >
             {listening ? "Stop listening" : "Start tuner"}
           </button>
+
+          {listening && (
+            <div className="flex w-full max-w-xs flex-col items-center gap-1.5">
+              <div
+                className="h-1.5 w-full overflow-hidden rounded-full bg-line"
+                role="meter"
+                aria-label="Microphone level"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(meter(level) * 100)}
+              >
+                <div
+                  className={`h-full rounded-full ${
+                    level > SILENCE ? "bg-accent" : "bg-muted"
+                  }`}
+                  style={{ width: `${meter(level) * 100}%` }}
+                />
+              </div>
+              <p className="text-xs text-muted">Microphone level</p>
+            </div>
+          )}
+          {listening && noSignal && (
+            <p className="max-w-md rounded-lg bg-paper p-3 text-sm" role="alert">
+              No sound is reaching the tuner. Check that the right microphone
+              is chosen in your browser’s site settings, and on a Mac that the
+              browser is allowed to use it under System Settings → Privacy &
+              Security → Microphone. Then stop and start the tuner again.
+            </p>
+          )}
         </div>
       </div>
 
@@ -422,6 +489,12 @@ function Gauge({
       <circle cx="120" cy="120" r="6" fill="var(--ink)" />
     </svg>
   );
+}
+
+/** Maps an RMS level to 0–1 on a decibel scale from −60 dBFS to 0. */
+function meter(rms: number) {
+  if (rms <= 0) return 0;
+  return Math.max(0, Math.min(1, 1 + (20 * Math.log10(rms)) / 60));
 }
 
 /** A point `r` from the centre, `degrees` clockwise from straight up. */
