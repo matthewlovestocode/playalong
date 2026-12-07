@@ -8,7 +8,7 @@ instrument). Pick a tune, set the tempo, and follow the cursor as you play.
 - Playback with recordings of a real violin, and the notes lit up as they
   play while the page scrolls for you
 - Accompaniment on some pieces, played by recorded strings on a staff of its
-  own (Pachelbel's Canon has its cello ground bass; the Bach Double Concerto
+  own (Pachelbel's Canon has the other two violins and the cello ground bass; the Bach Double Concerto
   has the second violin), with a switch to turn it off
 - A mixer with a volume slider for each part and for the metronome
 - Tempo control from 30 to 200 bpm, changeable while playing
