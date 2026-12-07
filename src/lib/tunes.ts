@@ -4274,6 +4274,468 @@ export const tunes: Tune[] = [
       A4:w
     `,
   },
+  {
+    slug: "sailors-hornpipe",
+    title: "Sailor's Hornpipe (College Hornpipe)",
+    composer: "Traditional (hornpipe)",
+    key: "Bb major",
+    fifths: -2,
+    time: [4, 4],
+    bpm: 96,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/musiciansomnibus00howe",
+    notes: `
+      D5:e C5:e |: Bb4 Bb3 Bb3 F4:e Eb4:e | D4:e F4:e Bb4 Bb4 D5:e Bb4:e | C5 C4 C4 C5:e Bb4:e | A4:e F4:e A4:e C5:e F5 G5:e A5:e |
+      Bb5:e A5:e G5:e F5:e G5:e F5:e Eb5:e D5:e | Eb5:e D5:e C5:e Bb4:e Bb4:e A4:e G4:e F4:e | G4:e Bb4:e A4:e C5:e Bb4:e D5:e C5:e Eb5:e | [1 D5 Bb4 Bb4 D5:e C5:e :| [2 D5 Bb4 Bb4 F4:e Eb4:e |:
+      D4:e F4:e Bb4:e F4:e D4:e F4:e Bb4:e F4:e | G4 Eb4 Eb4 G4:e F4:e | E4:e G4:e C5:e G4:e E4:e G4:e C5:e G4:e | A4 F4 F4 Eb5:e D5:e |
+      Eb5 G5 G5:e F5:e Eb5:e D5:e | Eb5:e D5:e C5:e Bb4:e Bb4:e A4:e G4:e F4:e | G4:e Bb4:e A4:e C5:e Bb4:e D5:e C5:e Eb5:e | [1 D5 Bb4 Bb4 F4:e Eb4:e :| [2 D5 Bb4 Bb4
+    `,
+  },
+  {
+    slug: "devils-dream",
+    title: "Devil's Dream",
+    composer: "Traditional (American reel)",
+    key: "A major",
+    fifths: 3,
+    time: [4, 4],
+    bpm: 100,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/musiciansomnibus00howe",
+    notes: `
+      E5 |: A5:e G#5:e A5:e E5:e A5:e G#5:e A5:e E5:e | A5:e G#5:e A5:e E5:e F#5:e E5:e D5:e C#5:e | D5:e F#5:e B4:e F#5:e D5:e F#5:e B4:e F#5:e | D5:e F#5:e B4:e F#5:e A5:e G#5:e F#5:e E5:e |
+      A5:e G#5:e A5:e E5:e A5:e G#5:e A5:e E5:e | A5:e G#5:e A5:e E5:e F#5:e E5:e D5:e C#5:e | D5:e F#5:e E5:e D5:e C#5:e A4:e B4:e A4:e | E4 A4 A4 E5 :|:
+      C#5:e E5:e A4:e E5:e C#5:e E5:e A4:e E5:e | C#5:e E5:e A4:e E5:e F#5:e E5:e D5:e C#5:e | D5:e F#5:e B4:e F#5:e D5:e F#5:e B4:e F#5:e | D5:e F#5:e B4:e F#5:e A5:e G#5:e F#5:e E5:e |
+      C#5:e E5:e A4:e E5:e C#5:e E5:e A4:e E5:e | C#5:e E5:e A4:e E5:e F#5:e E5:e D5:e C#5:e | D5:e F#5:e E5:e D5:e C#5:e A4:e B4:e A4:e | [1 E4 A4 A4 E5 :| [2 E4 A4 A4
+    `,
+  },
+  {
+    slug: "turkey-in-the-straw",
+    title: "Turkey in the Straw (Old Zip Coon)",
+    composer: "Traditional (American reel)",
+    key: "C major",
+    fifths: 0,
+    time: [2, 4],
+    bpm: 80,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/musiciansomnibus00howe",
+    notes: `
+      E5:s D5:s |: C5:s B4:s C5:s D5:s C5:e E4:s F4:s | G4:s A4:s G4:s E4:s G4:e C5:s D5:s | E5:e E5:e E5:s D5:s C5:s D5:s | E5:e D5:e D5:e E5:s D5:s |
+      C5:s B4:s C5:s D5:s C5:e E4:s F4:s | G4:s A4:s G4:s E4:s G4:e C5:s D5:s | E5:s D5:s E5:s F5:s G5:s E5:s C5:s E5:s | [1 E5:e C5:e C5:e E5:s D5:s :| [2 E5:e C5:e C5:e C5:s D5:s |:
+      E5:s F5:s G5:s A5:s G5:e G5:s F5:s | E5:s F5:s G5:s A5:s G5:e G5:s E5:s | F5:s G5:s A5:s B5:s A5:e A5:s G5:s | F5:s G5:s A5:s B5:s A5:e A5:s B5:s |
+      C6:s B5:s C6:s A5:s A5:s G5:s E5:s G5:s | E5:s F5:s E5:s C5:s D5:e C5:s D5:s | E5:e E5:s C5:s D5:s C5:s A4:s C5:s | [1 G4:e C5:e C5:e C5:s D5:s :| [2 G4:e C5:e C5:e
+    `,
+  },
+  {
+    slug: "arkansas-traveler",
+    title: "Arkansas Traveler",
+    composer: "Traditional (American reel)",
+    key: "D major",
+    fifths: 2,
+    time: [2, 4],
+    bpm: 84,
+    level: "Intermediate",
+    source: "https://archive.org/details/musiciansomnibus00howe",
+    notes: `
+      D5:e D5:e B4:e B4:e | A4:e A4:e B4:e D5:e | F#5:e F#5:e E5:e E5:e | D5:s F#5:s E5:s D5:s B4:e A4:e |
+      D5:s E5:s F#5:s D5:s B4:s C#5:s D5:s B4:s | A4:e A4:e B4:e D5:e | D5:s C#5:s D5:s G4:s B4:s D5:s A4:s G4:s | F#4:s D4:s E4:s D4:s D4 |
+      D5:e D5:e B4:e B4:e | A4:e A4:e B4:e D5:e | E5:e E5:e F#5:e F#5:e | D5:e E5:s D5:s B4:e A4:e |
+      D5:e D5:e B4:e B4:e | A4:e A4:e B4:e D5:e | E5:e E5:e F#5:e F#5:e | D5:e E5:s D5:s B4:e A4:e |
+      D5:e D5:e B4:e B4:e | A4:e A4:e B4:e D5:e | F#5:e F#5:e E5:e E5:e | D5:s F#5:s E5:s D5:s B4:e A4:e |
+      D5:s E5:s F#5:s D5:s B4:s C#5:s D5:s B4:s | A4:e A4:e B4:e D5:e | D5:s C#5:s D5:s A4:s B4:s D5:s A4:s D5:s | F#5:s D5:s E5:s C#5:s D5 |
+    `,
+  },
+  {
+    slug: "fishers-hornpipe",
+    title: "Fisher's Hornpipe",
+    composer: "Traditional (hornpipe)",
+    key: "F major",
+    fifths: -1,
+    time: [4, 4],
+    bpm: 96,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/musiciansomnibus00howe",
+    notes: `
+      C5 |: F5:e C5:e A4:e C5:e Bb4:e D5:e C5:e Bb4:e | A4:e C5:e A4:e C5:e Bb4:e D5:e C5:e Bb4:e | A4:e F4:e A4:e F4:e Bb4:e G4:e Bb4:e G4:e | A4:e F4:e A4:e F4:e G4 C5 |
+      F5:e C5:e A4:e C5:e Bb4:e D5:e C5:e Bb4:e | A4:e C5:e A4:e C5:e Bb4:e D5:e C5:e Bb4:e | A4:e Bb4:e C5:e D5:e E5:e F5:e G5:e E5:e | [1 F5 F5 F5 C5 :| [2 F5 F5 F5 E5:e F5:e |:
+      G5:e E5:e C5:e E5:e G5:e E5:e Bb5:e G5:e | A5:e F5:e C5:e F5:e A5:e F5:e Bb5:e A5:e | G5:e E5:e C5:e E5:e G5:e E5:e Bb5:e A5:e | G5:e F5:e E5:e D5:e C5 Bb4:e C5:e |
+      D5:e Bb4:e F4:e Bb4:e D5:e Bb4:e F5:e D5:e | C5:e A4:e F4:e A4:e C5:e A4:e F5:e C5:e | D5:e F5:e E5:e D5:e C5:e Bb4:e A4:e G4:e | [1 F4 F4 F4 E5:e F5:e :| [2 F4 F4 F4
+    `,
+  },
+  {
+    slug: "liverpool-hornpipe",
+    title: "Liverpool Hornpipe",
+    composer: "Traditional (hornpipe)",
+    key: "D major",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 96,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/musiciansomnibus00howe",
+    notes: `
+      A4 |: F#4:e D4:e F#4:e A4:e D5:e F#5:e A5:e F#5:e | G5:e E5:e F#5:e D5:e D5:e C#5:e B4:e A4:e | G4:e B4:e G4:e B4:e F#4:e A4:e F#4:e A4:e | E4:e F#4:e G4:e A4:e G4:e F#4:e E4:e D4:e |
+      F#4:e D4:e F#4:e A4:e D5:e F#5:e A5:e F#5:e | G5:e E5:e F#5:e D5:e D5:e C#5:e B4:e A4:e | A5:e F#5:e D5:e F#5:e G5:e E5:e C#5:e A4:e | [1 D5 D5 D5 A4 :| [2 D5 D5 D5 r |:
+      D5:e F#5:e D5:e F#5:e C#5:e E5:e C#5:e E5:e | B4:e D5:e B4:e D5:e B4:e A4:e G4:e F#4:e | G4:e B4:e G4:e B4:e F#4:e A4:e F#4:e A4:e | E4:e F#4:e G4:e A4:e G4:e F#4:e E4:e D4:e |
+      F#4:e D4:e F#4:e A4:e D5:e F#5:e A5:e F#5:e | G5:e E5:e F#5:e D5:e D5:e C#5:e B4:e A4:e | A5:e F#5:e D5:e F#5:e G5:e E5:e C#5:e A4:e | [1 D5 D5 D5 r :| [2 D5 D5 D5
+    `,
+  },
+  {
+    slug: "ricketts-hornpipe",
+    title: "Rickett's Hornpipe",
+    composer: "Traditional (hornpipe)",
+    key: "D major",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 96,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/musiciansomnibus00howe",
+    notes: `
+      A4:e3 B4:e3 C#5:e3 |: D5:e C#5:e D5:e A4:e F#4:e A4:e D5:e F#5:e | E5:e D5:e C#5:e B4:e A4 G5 | F#5:e G5:e A5:e F#5:e G5:e F#5:e E5:e D5:e | E5:e D5:e C#5:e B4:e A4 G5:e3 F#5:e3 E5:e3 |
+      D5:e C#5:e D5:e A4:e F#4:e A4:e D5:e F#5:e | E5:e D5:e C#5:e B4:e A4 G5 | F#5:e A5:e F#5:e D5:e E5:e G5:e E5:e C#5:e | [1 D5 D5 D5 A4:e3 B4:e3 C#5:e3 :| [2 D5 D5 D5 F#5:e G5:e |:
+      A5:e F#5:e A5:e F#5:e D5 G5:e A5:e | B5:e G5:e B5:e G5:e E5 F#5:e G5:e | A5:e F#5:e B5:e A5:e G5:e F#5:e E5:e D5:e | E5:e D5:e C#5:e B4:e A4 G5:e3 F#5:e3 E5:e3 |
+      D5:e C#5:e D5:e A4:e F#4:e A4:e D5:e F#5:e | E5:e D5:e C#5:e B4:e A4 G5 | F#5:e A5:e F#5:e D5:e E5:e G5:e E5:e C#5:e | [1 D5 D5 D5 F#5:e G5:e :| [2 D5 D5 D5
+    `,
+  },
+  {
+    slug: "miss-mcleods-reel",
+    title: "Miss McLeod's Reel",
+    composer: "Traditional (reel)",
+    key: "G major",
+    fifths: 1,
+    time: [4, 4],
+    bpm: 104,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/musiciansomnibus00howe",
+    notes: `
+      B4:e |: G4 G5 E5:e D5:e E5:e G5:e | B4:e B4:e B4:e A4:e B4 B4:e A4:e | G4 G5 E5:e D5:e E5:e G5:e | A4:e A4:e A4:e G4:e A4 A4:e B4:e |
+      G4 G5 E5:e D5:e E5:e G5:e | B4:e B4:e B4:e A4:e B4 B4:e A4:e | E5:e E5:e E5:e D5:e E5 D5:e F#5:e | G5:e E5:e D5:e B4:e A4 A4:e B4:e :|:
+      G4:e A4:e B4:e C5:e D5:e G4:e B4:e G4:e | B4:e B4:e B4:e A4:e B4 B4:e A4:e | G4:e A4:e B4:e C5:e D5:e G4:e B4:e G4:e | A4:e A4:e A4:e G4:e A4 A4:e B4:e |
+      G4:e A4:e B4:e C5:e D5:e G4:e B4:e G4:e | B4:e B4:e B4:e A4:e B4 B4:e D5:e | E5:e E5:e E5:e D5:e E5 D5:e F#5:e | [1 G5:e E5:e D5:e B4:e A4 A4:e B4:e :| [2 G5:e E5:e D5:e B4:e A4 A4:e
+    `,
+  },
+  {
+    slug: "flowers-of-edinburgh",
+    title: "Flowers of Edinburgh",
+    composer: "Traditional (Scottish reel)",
+    key: "G major",
+    fifths: 1,
+    time: [4, 4],
+    bpm: 100,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/musiciansomnibus00howe",
+    notes: `
+      A4 |: D4:e E4:e F#4:e D4:e G4:e F#4:e G4:e A4:e | B4:e G4:e B4:e D5:e C5:e B4:e A4:e G4:e | F#4 E4 D4:e E4:e F#4:e G4:e | A4:e F#4:e D4:e F#4:e E4:h |
+      D4:e E4:e F#4:e D4:e G4:e F#4:e G4:e A4:e | B4:e G4:e B4:e D5:e E5:e F#5:e G5:e E5:e | D5:e C5:e B4:e A4:e G4:e F#4:e G4:e A4:e | [1 B4 G4 G4 A4 :| [2 B4 G4 G4 D5 |:
+      G5:e F#5:e G5:e A5:e B5 G5 | F#5:e E5:e F#5:e G5:e A5 F#5 | E5:e D5:e E5:e F#5:e G5:e F#5:e E5:e D5:e | B4 E5 E5 G5 |
+      D5:e B4:e G4:e B4:e D5 D5 | E5:e D5:e E5:e F#5:e G5:e F#5:e E5:e D5:e | C5:e B4:e A4:e G4:e E4:e F#4:e G4:e A4:e | [1 B4 G4 G4 D5 :| [2 B4 G4 G4
+    `,
+  },
+  {
+    slug: "st-patricks-day",
+    title: "St. Patrick's Day in the Morning",
+    composer: "Traditional (Irish jig)",
+    key: "G major",
+    fifths: 1,
+    time: [6, 8],
+    bpm: 150,
+    pickup: 0.5,
+    level: "Easy",
+    source: "https://archive.org/details/musiciansomnibus00howe",
+    notes: `
+      D4:e |: G4:e A4:e G4:e G4:e A4:e B4:e | D5:e E5:e D5:e D5:e B4:e G4:e | B4:e A4:e B4:e A4:e F#4:e D4:e | E4:e F#4:e E4:e E4 D4:e |
+      G4:e A4:e G4:e G4:e A4:e B4:e | D5:e E5:e D5:e D5:e B4:e G4:e | B4:e A4:e B4:e A4:e F#4:e D4:e | [1 E4 F#4:e G4 D4:e :| [2 E4 F#4:e G4 E5:e |
+      D5:e E5:e F#5:e G5 E5:e | F#5:e E5:e D5:e E5:e D5:e B4:e | D5:e E5:e F#5:e G5 E5:e | A5:e F#5:e D5:e E5 F#5:e | D5:e E5:e F#5:e G5 E5:e |
+      F#5 D5:e E5:e F#5:e G5:e | G4:e F#4:e G4:e G4:e A4:e B4:e | D5:e E5:e D5:e D5:e B4:e G4:e | B4:e A4:e B4:e A4:e F#4:e D4:e | E4 F#4:e G4
+    `,
+  },
+  {
+    slug: "wohlfahrt-op45-no1",
+    title: "Study No. 1 from 60 Studies, Op. 45",
+    composer: "Franz Wohlfahrt",
+    key: "C major",
+    fifths: 0,
+    time: [4, 4],
+    bpm: 80,
+    level: "Easy",
+    source: "https://archive.org/details/imslp-studies-for-the-violin-op45-wohlfahrt-franz",
+    notes: `
+      C5:e B4:e C5:e B4:e C5:e D5:e E5:e D5:e | C5:e B4:e C5:e B4:e C5:e G4:e E4:e G4:e | C5:e B4:e C5:e B4:e C5:e D5:e E5:e D5:e | C5:e B4:e C5:e B4:e C5:e G4:e E4:e G4:e |
+      C5:e B4:e C5:e B4:e C5:e D5:e E5:e F5:e | G5:e A5:e B5:e A5:e G5:e F5:e E5:e D5:e | C5:e B4:e C5:e B4:e C5:e B4:e A4:e G4:e | F4:e E4:e D4:e C4:e B3:e G3:e A3:e B3:e |
+      C4:e B3:e C4:e B3:e C4:e B3:e C4:e B3:e | C4:e E4:e G4:e C5:e E5:e C5:e G4:e E4:e | C4:e B3:e C4:e B3:e C4:e B3:e C4:e B3:e | C4:e E4:e G4:e C5:e E5:e C5:e G4:e E4:e |
+      F4:e G4:e A4:e G4:e F4:e G4:e A4:e G4:e | F4:e G4:e A4:e G4:e F4:e E4:e D4:e C4:e | B3:e A3:e G3:e A3:e B3:e C4:e D4:e E4:e | F4:e E4:e D4:e E4:e F4:e G4:e A4:e B4:e |
+      C5:e B4:e C5:e D5:e E5:e F5:e G5:e A5:e | B5:e A5:e G5:e A5:e B5:e A5:e G5:e A5:e | B5:e A5:e G5:e A5:e G5:e F5:e D5:e B4:e | G4:e B4:e D5:e F5:e G5:e F5:e D5:e B4:e |
+      C5:e B4:e C5:e B4:e C5:e D5:e E5:e D5:e | C5:e B4:e C5:e B4:e C5:e G4:e E4:e G4:e | C5:e B4:e C5:e B4:e C5:e D5:e E5:e D5:e | C5:e B4:e C5:e B4:e C5:e G4:e E4:e G4:e |
+      C5:e D5:e E5:e D5:e C5:e D5:e E5:e D5:e | C5:e E5:e C5:e G4:e E4:e C5:e G4:e E4:e | C4:e B3:e C4:e B3:e C4:e G3:e A3:e B3:e | C4:h. r:q |
+    `,
+  },
+  {
+    slug: "wohlfahrt-op45-no2",
+    title: "Study No. 2 from 60 Studies, Op. 45",
+    composer: "Franz Wohlfahrt",
+    key: "C major",
+    fifths: 0,
+    time: [4, 4],
+    bpm: 80,
+    level: "Easy",
+    source: "https://archive.org/details/imslp-studies-for-the-violin-op45-wohlfahrt-franz",
+    notes: `
+      C4:e E4:e A4:e G4:e F4:e E4:e D4:e C4:e | B3:e C4:e D4:e C4:e B3:e G3:e A3:e B3:e | C4:e E4:e A4:e G4:e F4:e E4:e D4:e C4:e | B3:e C4:e D4:e C4:e B3:e G3:e A3:e B3:e |
+      C4:e E4:e A4:e G4:e F4:e E4:e D4:e E4:e | F4:e A4:e D5:e C5:e B4:e A4:e G4:e F4:e | E4:e G4:e F4:e E4:e D4:e F4:e E4:e D4:e | C4:e G3:e A3:e B3:e C4:e D4:e E4:e F#4:e |
+      G4:e B4:e E5:e D5:e C5:e B4:e A4:e G4:e | F#4:e G4:e A4:e G4:e F#4:e D4:e E4:e F#4:e | G4:e B4:e E5:e D5:e C5:e B4:e A4:e G4:e | F#4:e G4:e A4:e G4:e F#4:e D4:e E4:e F#4:e |
+      G4:e B4:e E5:e D5:e C5:e B4:e A4:e B4:e | C5:e E5:e A5:e G5:e F#5:e E5:e D5:e C5:e | B4:e D5:e C5:e B4:e A4:e C5:e B4:e A4:e | G4:e B4:e E5:e D5:e C5:e B4:e A4:e G4:e |
+      F4:e B4:e D5:e C5:e B4:e A4:e G4:e F4:e | E4:e G4:e C5:e B4:e A4:e G4:e F4:e E4:e | D4:e F4:e B4:e A4:e G4:e F4:e E4:e D4:e | C4:e E4:e A4:e G4:e F4:e E4:e D4:e C4:e |
+      B3:e C4:e D4:e C4:e B3:e G3:e A3:e B3:e | C4:e E4:e A4:e G4:e F4:e E4:e D4:e C4:e | B3:e C4:e D4:e C4:e B3:e G3:e A3:e B3:e | C4:e E4:e A4:e G4:e F4:e E4:e D4:e E4:e |
+      F4:e A4:e D5:e C5:e B4:e A4:e G4:e F4:e | E4:e G4:e F4:e E4:e D4:e F4:e E4:e D4:e | C4:e E4:e G4:e E4:e C4:e r:e r:q |
+    `,
+  },
+  {
+    slug: "wohlfahrt-op45-no3",
+    title: "Study No. 3 from 60 Studies, Op. 45",
+    composer: "Franz Wohlfahrt",
+    key: "G major",
+    fifths: 1,
+    time: [2, 4],
+    bpm: 60,
+    level: "Easy",
+    source: "https://archive.org/details/imslp-studies-for-the-violin-op45-wohlfahrt-franz",
+    notes: `
+      E5:s D5:s C5:s B4:s A4:s B4:s C5:s A4:s | D5:s C5:s B4:s A4:s G4:s A4:s B4:s G4:s | C5:s B4:s A4:s G4:s F#4:s D4:s E4:s F#4:s | G4:s B4:s D5:s G5:s B5:s A5:s G5:s F#5:s |
+      E5:s D5:s C5:s B4:s A4:s B4:s C5:s A4:s | D5:s C5:s B4:s A4:s G4:s A4:s B4:s G4:s | F#4:s E4:s D4:s C4:s B3:s D4:s G4:s B4:s | C5:s D5:s E5:s F#5:s G5:s B4:s C5:s D5:s |
+      E5:s G5:s F#5:s G5:s A5:s G5:s F#5:s E5:s | D5:s B4:s G4:s B4:s D5:s G5:s F#5:s G5:s | E5:s G5:s F#5:s G5:s A5:s G5:s F#5:s E5:s | D5:s B4:s G4:s B4:s D5:s B4:s E5:s D5:s |
+      C5:s A4:s D5:s C5:s B4:s G4:s C5:s B4:s | A4:s G4:s F#4:s E4:s D4:s D5:s E5:s D5:s | C5:s A4:s D5:s C5:s B4:s G4:s C5:s B4:s | A4:s G4:s F#4:s E4:s D4:s C4:s B3:s A3:s |
+      G3:s A3:s B3:s C4:s D4:s E4:s F#4:s G4:s | A4:s B4:s C5:s D5:s E5:s A4:s B4:s C5:s | E5:s D5:s C5:s B4:s C5:s D5:s E5:s F#5:s | A5:s G5:s D5:s B4:s G4:s B4:s C5:s D5:s |
+      E5:s D5:s C5:s B4:s A4:s B4:s C5:s A4:s | D5:s C5:s B4:s A4:s G4:s A4:s B4:s G4:s | C5:s B4:s A4:s G4:s F#4:s D4:s E4:s F#4:s | G4:s B4:s D5:s G5:s B5:s B4:s C5:s D5:s |
+      E5:s D5:s C5:s B4:s A4:s B4:s C5:s A4:s | D5:s C5:s B4:s A4:s G4:s A4:s B4:s G4:s | F#4:s E4:s D4:s C4:s B3:s D4:s G4:s B4:s | C5:s D5:s E5:s F#5:s G5:s B5:s A5:s G5:s |
+      F#5:s E5:s D5:s C5:s B4:s G4:s F#4:s E4:s | D4:s C4:s B3:s A3:s G3:q |
+    `,
+  },
+  {
+    slug: "kayser-op20-no1",
+    title: "Study No. 1 from 36 Studies, Op. 20",
+    composer: "Heinrich Ernst Kayser",
+    key: "C major",
+    fifths: 0,
+    time: [4, 4],
+    bpm: 72,
+    level: "Easy",
+    source: "https://archive.org/details/thirtysixelemen00svegoog",
+    notes: `
+      E5:e G5:e E5:e C5:e B4:e D5:e B4:e G4:e | C5:e B4:e A4:e G4:e F4:e E4:e D4:e C4:e | B3:e D4:e G4:e B4:e D5:e C5:e A4:e F#4:e | G4:e A4:e B4:e C5:e D5:e E5:e F5:e G5:e |
+      E5:e G5:e E5:e C5:e B4:e D5:e B4:e G4:e | C5:e B4:e A4:e G4:e F4:e E4:e D4:e C4:e | E4:e A4:e C5:e F5:e E5:e D5:e B4:e G#4:e | A4:e A4:e B4:e C5:e D5:e E5:e F#5:e G#5:e |
+      A5:e C6:e A5:e G5:e F#5:e A5:e G5:e F#5:e | G5:e B5:e G5:e F#5:e E5:e G5:e E5:e D5:e | C5:e E5:e C5:e B4:e A4:e C5:e A4:e G4:e | F#4:e A4:e F#4:e E4:e D4:e F#4:e G4:e A4:e |
+      B4:e D5:e G5:e B5:e A5:e F#5:e D5:e A4:e | G4:e B4:e E5:e G5:e F#5:e D5:e B4:e F#4:e | E4:e G4:e C5:e E5:e D5:e B4:e G4:e D4:e | C5:e A4:e B4:e G4:e F#4:e G4:e A4:e A#4:e |
+      B4:e D5:e G5:e B5:e A5:e F#5:e D#5:e A4:e | G4:e B4:e E5:e G5:e F5:e D5:e B4:e F4:e | E4:e G4:e C5:e E5:e D4:e A4:e C5:e F#5:e | A5:e G5:e D5:e B4:e G4:e B4:e C5:e D5:e |
+      E5:e G5:e E5:e C5:e B4:e D5:e B4:e G4:e | C5:e B4:e A4:e G4:e F4:e E4:e D4:e C4:e | B3:e D4:e G4:e B4:e D5:e C5:e A4:e F#4:e | G4:e A4:e B4:e C5:e D5:e E5:e F5:e G5:e |
+      E5:e G5:e E5:e C5:e B4:e D5:e B4:e G4:e | C5:e B4:e A4:e G4:e F4:e E4:e D4:e C4:e | A3:e B3:e C4:e D4:e E4:e F#4:e G#4:e A4:e | D4:e E4:e F4:e G4:e A4:e B4:e C#5:e D5:e |
+      G4:e A4:e B4:e C5:e D5:e E5:e F#5:e G5:e | C5:e D5:e E5:e F5:e G5:e A5:e B5:e C6:e | A5:e B5:e A5:e G5:e F5:e E5:e D5:e C5:e | B4:e A4:e G4:e A4:e B4:e C5:e D5:e E5:e |
+      F5:e G5:e F5:e E5:e D5:e C5:e B4:e A4:e | G4:e F4:e E4:e F4:e G4:e A4:e B4:e C5:e | A4:e B4:e C5:e D5:e E5:e F5:e G5:e A5:e | G5:e F5:e E5:e D5:e C5:e B4:e A4:e G4:e |
+      E5:e C5:e B4:e A4:e G4:e F4:e E4:e D4:e | C4:h. r:q |
+    `,
+  },
+  {
+    slug: "kreutzer-etude-2",
+    title: "Étude No. 2 in C major from 42 Études ou Caprices",
+    composer: "Rodolphe Kreutzer",
+    key: "C major",
+    fifths: 0,
+    time: [4, 4],
+    bpm: 60,
+    level: "Intermediate",
+    source: "https://archive.org/details/fortytwoetudesor00kreuuoft",
+    notes: `
+      C5:s E5:s G5:s F5:s E5:s F5:s D5:s E5:s C5:s E5:s G5:s F5:s E5:s F5:s D5:s E5:s | C5:s E5:s G5:s F5:s E5:s F5:s D5:s E5:s C5:s D5:s E5:s D5:s C5:s D5:s B4:s C5:s |
+      A4:s C5:s E5:s D5:s C5:s D5:s B4:s C5:s A4:s C5:s E5:s D5:s C5:s D5:s B4:s C5:s | A4:s C5:s E5:s D5:s C5:s D5:s B4:s C5:s A4:s B4:s C5:s B4:s A4:s B4:s G4:s A4:s |
+      F4:s A4:s C5:s Bb4:s A4:s Bb4:s G4:s A4:s F4:s A4:s D5:s C5:s B4:s C5:s A4:s B4:s | G4:s B4:s D5:s C5:s B4:s C5:s A4:s B4:s G4:s B4:s E5:s D5:s C5:s D5:s B4:s C5:s |
+      A4:s C5:s E5:s D5:s C5:s D5:s B4:s C5:s A4:s C5:s F5:s E5:s D5:s E5:s C5:s D5:s | B4:s D5:s F5:s E5:s D5:s E5:s C5:s D5:s B4:s D5:s G5:s F5:s E5:s F5:s D5:s E5:s |
+      C5:s E5:s G5:s F5:s E5:s F5:s G5:s E5:s A5:s A4:s B4:s C5:s D5:s E5:s F5:s D5:s | G5:s G4:s A4:s B4:s C5:s D5:s E5:s C5:s F5:s F4:s G4:s A4:s B4:s C5:s D5:s B4:s |
+      E5:s E4:s F4:s G4:s A4:s B4:s C5:s A4:s D5:s D4:s E4:s F4:s G4:s A4:s B4:s G4:s | C5:s C4:s D4:s E4:s F4:s A4:s B4:s C5:s D5:s D4:s E4:s F4:s G4:s B4:s C5:s D5:s |
+      E5:s E4:s F4:s G4:s A4:s C5:s D5:s E5:s F5:s F4:s G4:s A4:s B4:s D5:s E5:s F5:s | G5:s G4:s A4:s B4:s C5:s E5:s F5:s G5:s A5:s A4:s B4:s C5:s D5:s F5:s G5:s A5:s |
+      B5:s B4:s C5:s D5:s E5:s G5:s A5:s B5:s C6:s C5:s D5:s E5:s F5:s A5:s B5:s C6:s | D6:s D5:s E5:s F5:s G5:s G4:s G5:s F5:s E5:s C5:s D5:s E5:s F5:s F4:s F5:s E5:s |
+      D5:s B4:s C5:s D5:s E5:s E4:s E5:s D5:s C5:s A4:s B4:s C5:s D5:s D4:s D5:s C5:s | B4:s G4:s A4:s B4:s C5:s D5:s E5:s C5:s F5:s D5:s E5:s F5:s G5:s G4:s A4:s B4:s |
+      C5:s G5:s F#5:s G5:s E5:s G5:s D5:s G5:s C5:s E5:s D5:s E5:s C5:s E5:s B4:s E5:s | A4:s A5:s G#5:s A5:s F5:s A5:s E5:s A5:s D5:s F5:s E5:s F5:s D5:s F5:s C5:s F5:s |
+      B4:s B5:s A#5:s B5:s G5:s B5:s F5:s B5:s E5:s G5:s F#5:s G5:s E5:s G5:s D5:s G5:s | C5:s E4:s F4:s G4:s A4:s D4:s E4:s F4:s G4:s G5:s E5:s C5:s B4:s G4:s F4:s D4:s |
+      C4:s F4:s E4:s A4:s G4:s B4:s C5:s F5:s E5:s G5:s E5:s C5:s B4:s G4:s F4:s D4:s | C4:s F4:s E4:s A4:s G4:s B4:s C5:s F5:s E5:s G5:s E5:s C5:s B4:s G4:s F4:s D4:s |
+      C4:s E4:s G4:s B4:s C5:s E5:s G5:s C6:s C5:h |
+    `,
+  },
+  {
+    slug: "mazas-op36-no1",
+    title: "Étude spéciale No. 1 (Largo) from Op. 36",
+    composer: "Jacques Féréol Mazas",
+    key: "G major",
+    fifths: 1,
+    time: [4, 4],
+    bpm: 50,
+    level: "Intermediate",
+    source: "https://archive.org/details/violinstudiesop301maza",
+    notes: `
+      G3:w | B3:w | D4:h G4:h | B4:h E5:h |
+      D5:h~ D5:e C#5:s D5:s E5:e B4:e | D5:h C5 r | D4:w | F#4:w |
+      A4:h C5:h | F#5:h A5:h | C6:h~ C6:e B5:s A5:s D6:e C6:e | A#5:h B5 r |
+      G4:w | B5:w | F#4:w | A5:w |
+      G5 E5 B4 C#5 | E5:h D5 r | G3:w | Bb3:w |
+      D4:h G4:h | Bb4:h Eb5:h | D5:h~ D5:e C#5:s D5:s Eb5:e Bb4:e | D5:h C5 r |
+      F4:w | A4:w | C5:h Eb5:h | A5:h C6:h |
+      Eb6:h~ Eb6:e D6:s C6:s F6:e Eb6:e | C#6:h D6 r | D6:w | G4:w |
+      Bb5:w | E4:w | G5:h Bb3:h | E5:h G3:h |
+      Bb3:h Db4:h | C4:h~ C4:e G3:e C4:e Bb3:e | A3:h. Bb3:e C4:e | Bb3:w |
+      B3:h. C4:e D4:e | C4:w | C#4:h. D4:e E4:e | D4 F4 A4 D5 |
+      F5:w | G#3:w | A3:h~ A3:e C#4:e E4:e A4:e | G#4:h~ G#4:e B4:e D5:e G#5:e |
+      A5:h~ A5:e E5:e C#5:e A4:e | G#4:h~ G#4:e D4:e B3:e G#3:e | A3:h G4:h | F#4:h C5:h |
+      B4:h F5:h | E5:h E6:h | D6:w | F#4:h~ F#4:s G4:s A4:s B4:s C5:s D5:s E5:s F#5:s |
+      G5:w | G#5:w | A5:w | A#5:w |
+      B5:h C6:h | C#6:h D6:h | D#6 E6 F#6 G6 | G6:w |
+      D6:w | B5:w | G5 D5 B4 G4 | D4:w |
+      F#4:w | G4:h F4:h | E4:h Eb4:h | D4:h F4:h |
+      E4:h Eb4:h | D4:w~ | D4:h r:h |
+    `,
+  },
+  {
+    slug: "bach-badinerie",
+    title: "Badinerie from Orchestral Suite No. 2",
+    composer: "Johann Sebastian Bach, BWV 1067",
+    key: "B minor",
+    fifths: 2,
+    time: [2, 4],
+    bpm: 88,
+    pickup: 1,
+    level: "Advanced",
+    source: "https://archive.org/details/bach-gesellschaft-ausgabe",
+    notes: `
+      |: B5:e D6:s B5:s |
+      F#5:e B5:s F#5:s D5:e F#5:s D5:s | B4:q F#4:s B4:s D5:s B4:s | C#5:s B4:s C#5:s B4:s A#4:s C#5:s E5:s C#5:s | D5:e B4:e B5:e D6:s B5:s |
+      F#5:e B5:s F#5:s D5:e F#5:s D5:s | B4:q D5:e D5:e | D5:e D5:e B5:e D5:e | D5:e C#5:e F#5:e F#5:e |
+      F#5:e F#5:e D6:e F#5:e | F#5:e E#5:e C#5:s F#5:s A5:s F#5:s | G#5:s F#5:s G#5:s F#5:s E#5:s G#5:s B5:s G#5:s | A5:s G#5:s A5:s G#5:s F#5:s A5:s F#5:s E#5:s |
+      F#5:s B5:s F#5:s E#5:s F#5:s C#6:s F#5:s E#5:s | F#5:s D6:s F#5:s E#5:s F#5:s D6:s C#6:s B5:s | C#6:s A5:s G#5:s F#5:s A5:e G#5:e | F#5:q :|: F#5:e A5:s F#5:s |
+      C#5:e F#5:s C#5:s A4:e C#5:s A4:s | F#4:q C5:e B4:e | E5:e D#5:s F#5:s A5:e G5:s F#5:s | G5:e E5:e G5:e B5:s G5:s |
+      E5:e G5:s E5:s C#5:e E5:s C#5:s | A4:q~ A4:s D5:s F#5:s D5:s | E5:s D5:s E5:s D5:s C#5:s E5:s G5:s E5:s | F#5:s E5:s F#5:s E5:s D5:s F#5:s D5:s C#5:s |
+      D5:s G5:s D5:s C#5:s D5:s A5:s D5:s C#5:s | D5:s B5:s D5:s C#5:s D5:s B5:s A5:s G5:s | A5:s F#5:s E5:s D5:s F#5:e E5:e | D5:q F#5:e F#5:e |
+      F#5:e F#5:e D6:e F#5:e | F#5:e E5:e E5:e E5:e | E5:e E5:e C#6:e E5:e | E5:e D5:e B5:e D6:s B5:s |
+      G5:q~ G5:e B5:t A5:t G5:t F#5:t | E5:q~ E5:e G5:t F#5:t E5:t D5:t | C5:s E5:s G5:s E5:s C5:s B4:s C5:s B4:s | A#4:e F#4:e G4:e F#4:e |
+      B4:e A#4:s C#5:s E5:e D5:s C#5:s | D5:e B4:t C#5:t D5:t E5:t F#5:e D5:s F#5:s | B5:e F#5:e E5:s D5:s C#5:s D5:s | B4:q :|
+    `,
+  },
+  {
+    slug: "bach-suite-2-menuet",
+    title: "Menuet from Orchestral Suite No. 2",
+    composer: "Johann Sebastian Bach, BWV 1067",
+    key: "B minor",
+    fifths: 2,
+    time: [3, 4],
+    bpm: 108,
+    level: "Intermediate",
+    source: "https://archive.org/details/bach-gesellschaft-ausgabe",
+    notes: `
+      |: B4:e C#5:e D5:e F#5:e B5:q | G5:h.~ | G5:q F#5:q E5:q | D5:q C#5:e D5:e B4:q |
+      G5:e F#5:e E5:e A#5:e B5:e G5:e | F#5:e E5:e D5:e G#5:e A5:e F#5:e | E5:e D5:e C#5:e F#5:e D5:e B4:e | C#5:h. :|:
+      F#4:e G#4:e A#4:e C#5:e F#5:q | D5:h. | A4:e B4:e C#5:e E5:e A5:q | F#5:h. |
+      B4:e A4:e G4:e C#5:e D5:e B4:e | A4:e G4:e F#4:e C#5:e D5:e A4:e | G4:q F#4:q E4:q | D4:h. |
+      F#5:e E5:e D#5:e B4:e A5:q | G5:h. | C#5:e D5:e E5:e A5:e G5:q | F#5:h. |
+      A#4:e B4:e C#5:e E5:e D5:e B4:e | G4:e F#4:e E4:e D5:e C#5:e A#5:e | B5:q F#5:e E5:e D5:e C#5:e | B4:h. :|
+    `,
+  },
+  {
+    slug: "bach-suite-3-gavotte",
+    title: "Gavotte I & II from Orchestral Suite No. 3",
+    composer: "Johann Sebastian Bach, BWV 1068",
+    key: "D major",
+    fifths: 2,
+    time: [2, 2],
+    bpm: 120,
+    pickup: 2,
+    level: "Intermediate",
+    source: "https://archive.org/details/bach-gesellschaft-ausgabe",
+    notes: `
+      |: A4:q A5:e F#5:e |
+      G5:h A4:q G5:e E5:e | F#5:h A4:q E5:e C#5:e | D5:q C#5:e B4:e A4:e B4:e G4:q | F#4:q E4:e D4:e A4:q A5:e F#5:e |
+      G5:h A4:q G5:e E5:e | F#5:h G#5:q B5:e G#5:e | A5:q G#5:e F#5:e E5:e F#5:e D5:q | C#5:q F#5:e D5:e E5:q D5:e C#5:e |
+      B4:e C#5:e A4:q E4:q G#4:q | A4:h :|: E5:q E4:e G4:e |
+      F#4:h D5:q F#4:e A4:e | G4:h C#5:q A#4:e C#5:e | B4:q C#5:e D5:e C#5:e B4:e G5:q | G5:q F#5:q F#4:q F#5:e D5:e |
+      E5:h F#4:q E5:e C#5:e | D5:q B4:e D5:e C#5:e A#4:e B4:q | F#5:q G5:e F#5:e E5:e D5:e C#5:e D5:e | B4:h B4:q B5:e G5:e |
+      A5:h B4:q A5:e F#5:e | G5:h C#5:q G5:e E5:e | F#5:q E5:e D5:e E5:e C#5:e D5:q | C#5:q B4:e A4:e A5:q A4:e C5:e |
+      B4:h G5:q B4:e D5:e | C#5:q E5:e C#5:e A4:q G5:e E5:e | F#5:e E5:e D5:e E5:e A4:q C#5:q | D5:h :|: D5:e C#5:e D5:q |
+      F#4:e E4:e F#4:q A4:e G4:e A4:q | D4:h D5:e E5:e F#5:e D5:e | E5:q E5:q E5:e F#5:e G5:e E5:e | F#5:q D5:q D5:e C#5:e D5:q |
+      F#4:e E4:e F#4:q A4:e G4:e A4:q | D4:h F#5:e E5:e D5:e C#5:e | B4:q B4:q B4:e C#5:e D5:e B4:e | E5:q E4:q E5:e D5:e C#5:e B4:e |
+      A4:q A4:q A4:e B4:e C#5:e A4:e | D5:q D4:q D5:e C#5:e D5:q | G#4:e F#4:e G#4:q B4:e A4:e B4:q | G#5:h B4:e A4:e B4:e D5:e |
+      C#5:e B4:e C#5:e E5:e D#5:e C#5:e D#5:e F#5:e | B5:e A5:e G#5:e F#5:e E5:q A5:q | E5:q A5:q C#5:q B4:e C#5:e | A4:h :|: A4:e G#4:e A4:q |
+      C#4:e B3:e C#4:q E4:e D4:e E4:q | A3:h G5:q F#5:q~ | F#5:q E5:h D5:q~ | D5:q C#5:q D5:e C#5:e D5:e F#5:e |
+      F#5:e E5:e F#5:e B5:e B5:e G5:e A5:q | A5:h G5:e F#5:e E5:e G5:e | F#5:q B4:q C#5:q A#4:q | B4:h F#4:e E4:e F#4:e G4:e |
+      A4:e G4:e A4:e B4:e C5:e B4:e C5:e D5:e | C5:e B4:e C5:e F#5:e C5:e B4:e C5:e A5:e | B4:e A4:e B4:e A5:e G5:e F#5:e E5:e D5:e | C#5:q A4:q F#5:e E5:e D5:e C#5:e |
+      B4:q B4:q B4:e C#5:e D5:e B4:e | E5:e D5:e C#5:e B4:e A4:q D5:q | A4:q D5:q F#4:q E4:e F#4:e | D4:h :| A4:q A5:e F#5:e |
+      G5:h A4:q G5:e E5:e | F#5:h A4:q E5:e C#5:e | D5:q C#5:e B4:e A4:e B4:e G4:q | F#4:q E4:e D4:e A4:q A5:e F#5:e |
+      G5:h A4:q G5:e E5:e | F#5:h G#5:q B5:e G#5:e | A5:q G#5:e F#5:e E5:e F#5:e D5:q | C#5:q F#5:e D5:e E5:q D5:e C#5:e |
+      B4:e C#5:e A4:q E4:q G#4:q | A4:h E5:q E4:e G4:e |
+      F#4:h D5:q F#4:e A4:e | G4:h C#5:q A#4:e C#5:e | B4:q C#5:e D5:e C#5:e B4:e G5:q | G5:q F#5:q F#4:q F#5:e D5:e |
+      E5:h F#4:q E5:e C#5:e | D5:q B4:e D5:e C#5:e A#4:e B4:q | F#5:q G5:e F#5:e E5:e D5:e C#5:e D5:e | B4:h B4:q B5:e G5:e |
+      A5:h B4:q A5:e F#5:e | G5:h C#5:q G5:e E5:e | F#5:q E5:e D5:e E5:e C#5:e D5:q | C#5:q B4:e A4:e A5:q A4:e C5:e |
+      B4:h G5:q B4:e D5:e | C#5:q E5:e C#5:e A4:q G5:e E5:e | F#5:e E5:e D5:e E5:e A4:q C#5:q | D5:h
+    `,
+  },
+  {
+    slug: "bach-suite-3-bourree",
+    title: "Bourrée from Orchestral Suite No. 3",
+    composer: "Johann Sebastian Bach, BWV 1068",
+    key: "D major",
+    fifths: 2,
+    time: [2, 2],
+    bpm: 132,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/bach-gesellschaft-ausgabe",
+    notes: `
+      |: F#4:e G4:e |
+      A4:q D5:q A4:q G4:q | F#4:q D5:q F#4:q E4:q | D4:q F#4:e E4:e F#4:q G#4:q | A4:e G#4:e A4:e B4:e A4:e G4:e F#4:e E4:e |
+      F#4:q F#5:q B4:q A4:q | G#4:q B5:q E5:q D5:q | C#5:e B4:e C#5:e D5:e C#5:e B4:e A4:e G#4:e | A4:h. :|: C#5:e D5:e |
+      E5:q A5:q E5:q D5:q | C#5:q A5:q C#5:q B4:q | A4:q D5:q G5:q F#5:e E5:e | F#5:e G5:e F#5:e E5:e D5:e E5:e F#5:e D5:e |
+      B4:e F#5:e G5:h F#5:q | G4:e D#5:e E5:h F#5:q | B4:e F#5:e G5:h F#5:q | E4:e D#5:e E5:h A#4:e B4:e |
+      C#5:q E5:q G5:q F#5:q | F#4:q C#5:q E5:q D5:q | B5:q F#5:e E5:e D5:q C#5:q | B4:h. F#4:e G4:e |
+      A4:q D5:q F#4:q E4:q | D4:q A5:q C5:q B4:q | C5:q F#5:e G5:e A5:q C5:q | B4:e A4:e G4:e A4:e B4:e D5:e C#5:e E5:e |
+      D5:e C#5:e B4:e C#5:e D5:e F#5:e E5:e G5:e | F#5:e E5:e D5:e E5:e F#5:e A5:e G5:e B5:e | A5:q G#5:e A5:e B5:q D5:q | C#5:e D5:e C#5:e B4:e A4:e B4:e C#5:e A4:e |
+      F#4:e C#5:e D5:h F#5:q | B5:e C#5:e D5:h C#5:e B4:e | C#5:e A4:e A5:q D5:q E5:e C#5:e | D5:h. :|
+    `,
+  },
+  {
+    slug: "bach-sonata-1-presto",
+    title: "Presto from Sonata No. 1",
+    composer: "Johann Sebastian Bach, Sonata No. 1 for solo violin, BWV 1001",
+    key: "G minor",
+    fifths: -1,
+    time: [3, 8],
+    bpm: 72,
+    level: "Advanced",
+    source: "https://archive.org/details/bach-gesellschaft-ausgabe",
+    notes: `
+      |: G5:s Bb5:s G5:s D5:s G5:s D5:s | Bb4:s D5:s Bb4:s G4:s Bb4:s G4:s | D4:s G4:s D4:s Bb3:s D4:s Bb3:s | G3:s Bb3:s D4:s G4:s Bb4:s D5:s | G5:s D5:s C5:s Bb4:s A4:s G4:s |
+      F#4:s D4:s F#4:s A4:s D5:s F#5:s | A5:s Eb5:s D5:s C5:s Bb4:s A4:s | G4:s D4:s G4:s Bb4:s D5:s G5:s | Bb5:s G5:s Eb5:s C5:s Eb5:s G5:s | A5:s F5:s D5:s Bb4:s D5:s F5:s | G5:s Eb5:s C5:s A4:s C5:s Eb5:s |
+      D4:s G5:s F#5:s G5:s A5:s C5:s | G4:s C5:s Bb4:s C5:s D5:s F4:s | C4:s F5:s E5:s F5:s G5:s Bb4:s | F4:s Bb4:s A4:s Bb4:s C5:s Eb4:s | Bb3:s Eb5:s D5:s Eb5:s F5:s Ab4:s | Eb4:s Bb3:s Eb4:s G4:s Eb4:s G4:s |
+      C5:s G4:s C5:s Eb5:s C5:s Eb5:s | F4:s C4:s F4:s A4:s F4:s A4:s | D5:s A4:s D5:s F5:s D5:s F5:s | G4:s D4:s G4:s Bb4:s G4:s Bb4:s | Eb5:s Bb4:s Eb5:s G5:s Eb5:s G5:s | A4:s F4:s A4:s C5:s A4:s C5:s |
+      F5:s C5:s F5:s A5:s F5:s A5:s | Bb4:s C5:s D5:s Bb5:s A5:s Bb5:s | C5:s D5:s Eb5:s Bb5:s A5:s Bb5:s | D5:s Eb5:s F5:s Bb5:s A5:s Bb5:s | Eb5:s F5:s G5:s Bb5:s A5:s Bb5:s | A4:s C5:s Eb5:s G5:s F5:s Eb5:s |
+      D5:s Bb4:s Eb5:s Bb4:s F5:s Ab4:s | G4:s A4:s Bb4:s D4:s C4:s A4:s | Bb3:s D4:s C4:s Bb3:s A3:s G3:s | A3:s G4:s F#4:s E4:s D4:s C5:s | Bb4:s A4:s G4:s F5:s E5:s D5:s | C#5:s Bb5:s A5:s G5:s F5:s E5:s |
+      F5:s D5:s G5:s D5:s A5:s C5:s | Bb4:s A5:s G5:s F5:s E5:s D5:s | E5:s C5:s F5:s C5:s G5:s Bb4:s | A4:s G5:s F5:s E5:s D5:s C#5:s | D5:s Bb4:s E5:s Bb4:s F5:s A4:s | G4:s F5:s E5:s D5:s C#5:s B4:s |
+      C#5:s A4:s D5:s A4:s E5:s G4:s | F4:s D5:s Bb4:s G4:s E4:s C5:s | D4:s Bb4:s G4:s E4:s C4:s A4:s | Bb3:s G4:s E4:s C#4:s A3:s F4:s | G3:s F4:s E4:s D4:s C#4:s B3:s | A3:s D4:s C#4:s E4:s D4:s F4:s |
+      A3:s E4:s D4:s F4:s E4:s G4:s | A3:s F4:s E4:s G4:s F4:s A4:s | Bb3:s G4:s F#4:s A4:s G4:s Bb4:s | C#4:s Bb4:s A4:s G4:s F4:s E4:s | F4:s D4:s F4:s A4:s D5:s F5:s | A5:s D5:s A4:e C#5:e | D5:q. :|:
+      D4:s A3:s D4:s F#4:s D4:s F#4:s | A4:s F#4:s A4:s D5:s A4:s D5:s | F#5:s D5:s F#5:s A5:s F#5:s A5:s | D6:s A5:s F#5:s D5:s A4:s F#4:s | D4:s E4:s F#4:s G4:s A4:s Bb4:s | C5:s Eb5:s C5:s A4:s C5:s A4:s |
+      F#4:s D4:s F#4:s A4:s D5:s C5:s | Bb4:s D5:s Bb4:s G4:s D4:s Bb3:s | G3:s A3:s Bb3:s C4:s D4:s Eb4:s | F4:s Ab4:s F4:s D4:s F4:s D4:s | B3:s G3:s B3:s D4:s G4:s F4:s | Eb4:s C4:s Eb4:s G4:s C5:s D5:s |
+      Eb5:s C5:s Ab4:s F4:s Ab4:s C5:s | D5:s Bb4:s G4:s Eb4:s G4:s Bb4:s | C5:s Ab4:s F4:s D4:s F4:s Ab4:s | G3:s C5:s B4:s C5:s D5:s F4:s | C4:s F5:s Eb5:s F5:s G5:s Bb4:s | F4:s Bb4:s Ab4:s Bb4:s C5:s Eb4:s |
+      Bb3:s Eb5:s D5:s Eb5:s F5:s Ab4:s | Eb4:s Ab4:s G4:s Ab4:s Bb4:s Db4:s | Ab3:s C4:s F4:s Ab4:s G4:s F4:s | B3:s D4:s F4:s Ab4:s G4:s F4:s | C4:s E4:s F4:s Ab4:s G4:s F4:s | D4:s F4:s B4:s C5:s D5:s F4:s |
+      Eb4:s G4:s C5:s D5:s Eb5:s C5:s | Ab5:s G5:s F5:s Eb5:s D5:s C5:s | G5:s D5:s Eb5:s C5:s G4:s B4:s | C4:s F4:s Eb4:s D4:s C4:s Bb3:s | A3:s C4:s F4:s C4:s F4:s A4:s | F4:s A4:s C5:s A4:s C5:s Eb5:s |
+      C5:s Eb5:s A5:s G5:s F5:s Eb5:s | D5:s C5:s Bb4:s C5:s D5:s E5:s | F#5:s A5:s C6:s A5:s F#5:s A5:s | F#5:s C5:s F#5:s C5:s A4:s C5:s | A4:s F#4:s A4:s F#4:s D4:s C5:s | Bb4:s G4:s Bb4:s G4:s E4:s D5:s | C5:s A4:s C5:s A4:s F#4:s Eb5:s |
+      D5:s Bb4:s D5:s Bb4:s G4:s F5:s | Eb5:s C5:s Eb5:s C5:s A4:s G5:s | F#5:s D5:s E5:s F#5:s G5:s A5:s | Bb5:s D5:s G5:s Bb5:s C5:s Eb5:s | A5:s F5:s D5:s Bb4:s D5:s F5:s | G5:s Bb4:s Eb5:s G5:s A4:s C5:s | F5:s D5:s Bb4:s G4:s Bb4:s D5:s |
+      Eb5:s G4:s C5:s Eb5:s F4:s A4:s | D5:s Bb4:s G4:s E4:s G4:s Bb4:s | C5:s A4:s Bb4:s G4:s F#4:s A4:s | D4:s E4:s F#4:s G4:s A4:s Bb4:s | C5:s Eb5:s D5:s G5:s F#5:s Bb5:s | A5:s G5:s F#5:s E5:s D5:s C5:s | Bb4:s Eb5:s D5:s Bb4:s C5:s A4:s |
+      F4:s D5:s C5:s A4:s Bb4:s G4:s | Eb4:s C5:s Bb4:s G4:s A4:s F#4:s | D4:s Bb4:s A4:s F#4:s G4:s Eb4:s | C4:s A4:s G4:s E4:s F#4:s D4:s | Bb3:s D5:s C5:s Bb4:s A4:s G4:s | Eb5:s D5:s C5:s Bb5:s A5:s G5:s |
+      F#5:s G5:s A5:s D5:s Eb5:s C5:s | F4:s B4:s D5:s Ab4:s G4:s F4:s | E4:s G4:s C5:s E5:s G5:s Bb4:s | Eb4:s A4:s C5:s G4:s F4:s Eb4:s | D4:s F4:s Bb4:s D5:s F5:s Ab4:s | G4:s Eb5:s Bb4:s G4:s Eb4:s D4:s |
+      C4:s Eb5:s C5:s Bb4:s A4:s G4:s | F#4:s D5:s A4:s F#4:s D4:s C4:s | Bb3:s D5:s Bb4:s A4:s G4:s F4:s | E4:s C4:s G4:s Bb3:s A3:s G4:s | F#4:s D4:s A4:s C4:s Bb3:s A4:s | G4:s Eb4:s Bb4:s D4:s C4:s Bb4:s |
+      A4:s F4:s C5:s Eb4:s D4:s C5:s | Bb4:s G4:s D5:s F4:s E4:s D5:s | C5:s A4:s Eb5:s G4:s F#4:s Eb5:s | D5:s Bb4:s G5:s Bb4:s A4:s C5:s | Bb4:s G4:s F#4:s A4:s D4:s C4:s | Bb3:s G4:s F#4:s A4:s G4:s Bb4:s |
+      C4:s A4:s G4:s Bb4:s A4:s C5:s | D4:s Bb4:s A4:s C5:s Bb4:s D5:s | Eb4:s C5:s B4:s D5:s C5:s Eb5:s | F#4:s Eb5:s D5:s C5:s Bb4:s A4:s | Bb4:s D5:s G5:s Bb5:s G5:s D5:s | Bb4:s G4:s D4:e F#5:e | G5:q. :|
+    `,
+  },
 ];
 
 /** Every page the player can show: the tunes plus the generated scales. */
