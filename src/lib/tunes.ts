@@ -5217,6 +5217,249 @@ export const tunes: (Tune & { genre: Genre })[] = [
     `,
   },
   {
+    slug: "hardiman-the-fiddler",
+    title: "Hardiman the Fiddler",
+    composer: "Traditional (Irish slip jig), set by Francis O'Neill",
+    genre: "celtic",
+    key: "A Mixolydian",
+    fifths: 2,
+    time: [9, 8],
+    bpm: 160,
+    level: "Intermediate",
+    source: "https://archive.org/details/oneills-1850/page/n221/mode/1up",
+    notes: `
+      A4 G4:e F#4:e D4:e E4:e F#4 G4:e | A4:q. A4:e G4:e A4:e C#5:e A4:e G4:e | A4 G4:e F#4:e D4:e F#4:e F#4 G4:e | A4:e D5:e D5:e D5:e E5:e D5:e C#5:e A4:e G4:e :| A4:e D5:e D5:e D5 E5:e F#5 F#5:e |
+      A4:e D5:e D5:e D5:e E5:e D5:e C#5:e A4:e G4:e | A4:e D5:e D5:e D5 E5:e F#5 G5:e | A5:e G5:e F#5:e G5:e E5:e D5:e C#5:e A4:e G4:e | A4:e D5:e D5:e D5 E5:e F#5 F#5:e |
+      A4:e D5:e D5:e D5:e E5:e D5:e C#5:e A4:e G4:e | D5:e C#5:e A4:e C#5:e D5:e E5:e F#5 G5:e | A5:e G5:e F#5:e G5:e E5:e D5:e C#5:e A4:e G4:e
+    `,
+  },
+  {
+    slug: "swaggering-jig",
+    title: "The Swaggering Jig",
+    composer: "Traditional (Irish slip jig)",
+    genre: "celtic",
+    key: "G major",
+    fifths: 1,
+    time: [9, 8],
+    bpm: 160,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/oneills-1850/page/n221/mode/1up",
+    notes: `
+      D5:e | B4:e G4:e G4:e A4:e G4:e E4:e D4:e G4:e G4:e | B4:e A4:e G4:e G4:e F#4:e G4:e A4:e r:e D5:e | B4:e G4:e G4:e A4:e G4:e E4:e D4:e G4:e G4:e |
+      C5:e B4:e A4:e B4:e G4:e E4:e D4 :| C5:e | B4:e D5:e C5:e D5:e G5:e F#5:e D5:e B4:e G4:e | B4:e D5:e D5:e D5:e B4:e G4:e A4:e r:e C5:e |
+      B4:e D5:e D5:e D5:e G5:e E5:e D5:e B4:e G4:e | C5:e B4:e A4:e B4:e G4:e E4:e D4:e r:e C5:e | B4:e D5:e C5:e D5:e G5:e F#5:e D5:e B4:e G4:e | B4:e D5:e D5:e D5:e B4:e G4:e A4:e r:e F#5:e |
+      G5:e F#5:e E5:e D5:e B4:e D5:e C5:e B4:e A4:e | C5:e B4:e A4:e B4:e G4:e E4:e D4
+    `,
+  },
+  {
+    slug: "light-and-airy",
+    title: "Light and Airy",
+    composer: "Traditional (Irish slip jig)",
+    genre: "celtic",
+    key: "A major",
+    fifths: 3,
+    time: [9, 8],
+    bpm: 160,
+    level: "Intermediate",
+    source: "https://archive.org/details/oneills-1850/page/n221/mode/1up",
+    notes: `
+      C#5 A4:e A4 A4:e C#5:e r:e A4:e | B4:e C#5:e D5:e E5:e C#5:e A4:e B4:e C#5:e D5:e | C#5 A4:e A4 A4:e C#5:e r:e A4:e | B4 G4:e G4:e r:e A4:e B4:e C#5:e D5:e :| E5:q. D#5 E5:e C#5:e r:e A4:e |
+      B4:e C#5:e D5:e E5:e C#5:e A4:e B4:e C#5:e D5:e | E5:q. D#5 E5:e C#5:e r:e A4:e | B4:e r:e G4:e G4 A4:e B4:e C#5:e D5:e | E5:q. D#5 E5:e C#5:e r:e A4:e |
+      B4:e C#5:e D5:e E5:e C#5:e A4:e B4:e C#5:e D5:e | E5:q. F#5:q. G5:q. | B4:e r:e G4:e G4 A4:e B4:e C#5:e D5:e
+    `,
+  },
+  {
+    slug: "humours-of-ballymanus",
+    title: "The Humours of Ballymanus",
+    composer: "Traditional (Irish slip jig)",
+    genre: "celtic",
+    key: "D major",
+    fifths: 2,
+    time: [9, 8],
+    bpm: 160,
+    level: "Easy",
+    source: "https://archive.org/details/oneills-1850/page/n222/mode/1up",
+    notes: `
+      |: A4 A4:e A4:e G4:e F#4:e A4:e G4:e F#4:e | A4 A4:e A4:e G4:e F#4:e B4:e C#5:e D5:e | A4 A4:e A4:e G4:e F#4:e A4:e G4:e F#4:e |
+      B4 B4:e B4 A4:e B4:e C#5:e D5:e :|: D5:e F#5:e G5:e A5:e F#5:e D5:e C#5:e B4:e A4:e | D5:e F#5:e G5:e A5:e F#5:e D5:e F#5:e G5:e A5:e | D5:e F#5:e G5:e A5:e F#5:e D5:e C#5:e B4:e A4:e |
+      B4 B4:e B4 A4:e B4:e C#5:e D5:e :|: F#4:e A4:e F#4:e D5:e A4:e F#4:e D5:e A4:e G4:e | F#4:e A4:e F#4:e D5:e A4:e F#4:e B4:e C#5:e D5:e | F#4:e A4:e F#4:e D5:e A4:e F#4:e D5:e A4:e F#4:e |
+      B4 B4:e B4 A4:e B4:e C#5:e D5:e :|
+    `,
+  },
+  {
+    slug: "kid-on-the-mountain",
+    title: "The Kid on the Mountain",
+    composer: "Traditional (Irish slip jig)",
+    genre: "celtic",
+    key: "E minor",
+    fifths: 1,
+    time: [9, 8],
+    bpm: 160,
+    level: "Advanced",
+    source: "https://archive.org/details/oneills-1850/page/n228/mode/1up",
+    notes: `
+      |: E4:e F#4:e E4:e F#4:e E4:e D4:e G4:q F#4:e | E4:e F#4:e E4:e C5:e B4:e A4:e B4:e G4:e E4:e | E4:e F#4:e E4:e F#4:e E4:e D4:e G4:q G4:s A4:s |
+      B4:e A4:e G4:e F#4:e A4:e G4:e F#4:e E4:e D4:e :| |: B4:e G4:e B4:e A4:e F#4:e A4:e G4:q D4:e | G4:e A4:e B4:e D5:e F#5:e E5:e D5:e C5:e A4:e |
+      B4:e G4:e B4:e A4:e F#4:e A4:e G4:q A4:e | B4:e A4:e G4:e F#4:e A4:e G4:e F#4:e E4:e D4:e :| |: G5:e F#5:e E5:e E5:e F#5:e E5:e E5:q E5:s F#5:s |
+      G5:e F#5:e G5:e E5:e F#5:e G5:e A5:e F#5:e D5:e | G5:e F#5:e E5:e E5:e F#5:e E5:e E5:q G5:s A5:s | B5:e A5:e G5:e F#5:e A5:e G5:e F#5:e E5:e D5:e :| |: E5:e B4:e B4:e E5:q F#5:e G5:q F#5:e |
+      E5:e B4:e B4:e E5:e F#5:e G5:e A5:e F#5:e D5:e | E5:e B4:e B4:e E5:q F#5:e G5:q G5:s A5:s | B5:e A5:e G5:e F#5:e A5:e G5:e F#5:e E5:e D5:e :| |: E5:e B4:e E5:e D5:e B4:e A4:e G4:q A4:e |
+      B4:e E5:e E5:e D5:e B4:e A4:e B4:e G4:e E4:e | E5:e B4:e E5:e D5:e B4:e A4:e G4:q A4:e | B4:e A4:e G4:e F#4:e A4:e G4:e F#4:e E4:e D4:e :| |: B3:e E4:e E4:e E5:e B4:e G4:e E4:q E4:e |
+      B3:e E4:e E4:e E4:e F#4:e G4:e A4:e F#4:e D4:e | B3:e E4:e E4:e E5:e B4:e G4:e E4:q G4:s A4:s | B4:e A4:e G4:e F#4:e A4:e G4:e F#4:e E4:e D4:e :|
+    `,
+  },
+  {
+    slug: "give-us-a-drink-of-water",
+    title: "Give Us a Drink of Water",
+    composer: "Traditional (Irish slip jig)",
+    genre: "celtic",
+    key: "G major",
+    fifths: 1,
+    time: [9, 8],
+    bpm: 160,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/oneills-1850/page/n224/mode/1up",
+    notes: `
+      D4:e | G4:e B4:e D5:e G5:e D5:e C5:e B4:e A4:e G4:e | B4:s D5:e. B4:e C5:e A4:e A4:e A4:q A4:e | G4:e B4:e D5:e G5:e D5:e C5:e B4:e A4:e G4:e |
+      B4:s C5:e. A4:e B4:e G4:e G4:e G4:q :| D5:e | G5:e F#5:e G5:e E5:e F#5:e G5:e A5:e F#5:e D5:e | G5:e F#5:e G5:e E5:e F#5:e G5:e A5:q D5:e |
+      G5:e F#5:e G5:e B5:e A5:e G5:e F#5:e E5:e D5:e | E5:e F#5:e G5:e A5:e F#5:e D5:e G5:q D5:e | G5:e F#5:e G5:e E5:e F#5:e G5:e A5:e F#5:e D5:e | G5:e F#5:e G5:e E5:e F#5:e G5:e A5:q A5:e |
+      B5:e A5:e G5:e A5:e G5:e F#5:e G5:e F#5:e D5:e | E5:e F#5:e G5:e A5:e F#5:e D5:e G5:q
+    `,
+  },
+  {
+    slug: "boys-of-ballysadare",
+    title: "The Boys of Ballysadare",
+    composer: "Traditional (Irish slip jig)",
+    genre: "celtic",
+    key: "G major",
+    fifths: 1,
+    time: [9, 8],
+    bpm: 160,
+    level: "Easy",
+    source: "https://archive.org/details/oneills-1850/page/n224/mode/1up",
+    notes: `
+      D4:q G4:e G4:q A4:e B4:q D5:e | E5:e G5:e E5:e D5:q E5:e G5:q. | D4:q G4:e G4:q A4:e D5:q B4:e | A4:e B4:e A4:e B4:q G4:e E4:q G4:e |
+      D4:q G4:e G4:q A4:e B4:q D5:e | E5:e G5:e E5:e D5:q E5:e G5:q A5:e | B5:q A5:e G5:q E5:e D5:q B4:e | A4:e B4:e A4:e B4:q G4:e E4:q G4:e |
+      D5:q D5:e D5:q C5:e D5:q B4:e | D5:q D5:e E5:q F#5:e G5:q. | B4:q D5:e D5:q B4:e D5:q B4:e | A4:q G4:e B4:q G4:e E4:q D4:e |
+      D5:q D5:e D5:q B4:e D5:q B4:e | D5:q D5:e E5:q F#5:e G5:q A5:e | B5:q A5:e G5:q E5:e D5:q B4:e | A4:e B4:e A4:e B4:q G4:e E4:q G4:e |
+    `,
+  },
+  {
+    slug: "a-blast-of-wind",
+    title: "A Blast of Wind",
+    composer: "Traditional (Irish slip jig)",
+    genre: "celtic",
+    key: "E Dorian",
+    fifths: 2,
+    time: [9, 8],
+    bpm: 160,
+    level: "Intermediate",
+    source: "https://archive.org/details/oneills-1850/page/n222/mode/1up",
+    notes: `
+      D5:q. D5:e A4:e G4:e F#4:e E4:e D4:e | D5:q D5:e D5:e A4:e F#4:e G4:q E4:e | A4:e B4:e C#5:e D5:e A4:e G4:e F#4:e G4:e A4:e | C5:e B4:e C5:e E4:q F#4:e G4:q E4:e :| D5:q G5:e F#5:e D5:e F#5:e E5:e C#5:e E5:e |
+      D5:q G5:e F#5:e D5:e F#5:e G5:q E5:e | D5:q G5:e F#5:e D5:e F#5:e E5:e C#5:e E5:e | C5:e B4:e C5:e E4:q F#4:e G4:q E4:e | D5:q G5:e F#5:e D5:e F#5:e E5:e C#5:e E5:e |
+      D5:q G5:e F#5:e D5:e F#5:e G5:q E5:e | A5:e F#5:e D5:e G5:e E5:e C#5:e D5:q B4:e | C5:e B4:e C5:e E4:q F#4:e G4:q E4:e |
+    `,
+  },
+  {
+    slug: "behind-the-bush-in-the-garden",
+    title: "Behind the Bush in the Garden",
+    composer: "Traditional (Irish single jig)",
+    genre: "celtic",
+    key: "A minor",
+    fifths: 0,
+    time: [6, 8],
+    bpm: 150,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/popularselection00onei/page/n14/mode/1up",
+    notes: `
+      A4:s B4:s | C5 A4:e A4:e G4:e E4:e | C5 A4:e A4:e G4:e E4:e | G4 G4:e G4:e A4:e E4:e |
+      G4:q. E4 B4:e | C5 D5:e E5 A5:e | G5 E5:e D5 E5:e | C5 A4:e B4:e A4:e G4:e |
+      A4:q. A4 :|: A4:s B4:s | C5 B4:e C5 D5:e | E5:e F5:e E5:e E5 D5:e |
+      C5 B4:e C5 D5:e | E5:q. G4 G4:e [1 C5 B4:e C5 D5:e | E5:e F5:e E5:e E5 D5:e | C5:e B4:e A4:e B4:e A4:e G4:e |
+      A4:q. A4 :| [2 C5 D5:e E5 A5:e | G5 E5:e D5 E5:e | C5 A4:e B4:e A4:e G4:e |
+      A4:q. A4
+    `,
+  },
+  {
+    slug: "beauties-of-ireland",
+    title: "The Beauties of Ireland",
+    composer: "Traditional (Irish single jig in 12/8, the rhythm of a slide)",
+    genre: "celtic",
+    key: "D major",
+    fifths: 2,
+    time: [12, 8],
+    bpm: 170,
+    level: "Intermediate",
+    source: "https://archive.org/details/popularselection00onei/page/n14/mode/1up",
+    notes: `
+      F#4 D4:e D4:e F#4:e D4:e D4:e F#4:e D4:e D4:e F#4:e D4:e | E4 A3:e A3:e C#4:e A3:e A3:e C#4:e A3:e A3:e C#4:e A3:e | F#4 D4:e D4:e F#4:e D4:e D4:e F#4:e D4:e D4:e F#4:e D4:e | [1 B4:e C#5:e D5:e E5:e D5:e C#5:e D5 B4:e A4 G4:e :| [2 B4:e C#5:e D5:e E5:e D5:e C#5:e D5 r:e D5 |: A5:e |
+      F#5 D5:e D5:e E5:e F#5:e G5:e A5:e G5:e F#5:e G5:e F#5:e | E5:e C#5:e A4:e A4:e C#5:e A4:e E5:e C#5:e A4:e A4:e C#5:e A4:e | F#5 D5:e D5:e E5:e F#5:e G5:e B5:e G5:e F#5:e A5:e F#5:e | [1 E5:e C#5:e A4:e A4:e B4:e C#5:e D5 r:e D5 :| [2 E5:e C#5:e A4:e A4:e B4:e C#5:e D5 B4:e A4 G4:e
+    `,
+  },
+  {
+    slug: "get-up-old-woman-and-shake-yourself",
+    title: "Get Up Old Woman and Shake Yourself",
+    composer: "Traditional (Irish single jig)",
+    genre: "celtic",
+    key: "E minor",
+    fifths: 1,
+    time: [6, 8],
+    bpm: 150,
+    pickup: 0.5,
+    level: "Easy",
+    source: "https://archive.org/details/popularselection00onei/page/n14/mode/1up",
+    notes: `
+      E4:s F#4:s | G4 B4:e B4:e A4:e B4:e | G4 E4:e E4 G4:e | F#4 A4:e A4:e F#4:e A4:e |
+      F#4 D4:e D4:e E4:e F#4:e | G4 B4:e B4:e A4:e B4:e | D5:e E5:e F#5:e G5:e F#5:e E5:e | D5:e C5:e B4:e B4:e A4:e B4:e |
+      G4 E4:e E4 :|: B4:s C#5:s | D5 B4:e B4:e A4:e B4:e | D5 B4:e A4:e B4:e C#5:e |
+      D5 B4:e B4:e A4:e B4:e | G4 E4:e E4 B4:s C#5:s | D5 B4:e B4:e A4:e B4:e | D5:e E5:e F#5:e G5:e F#5:e E5:e |
+      D5:e C5:e B4:e B4:e A4:e B4:e | G4 E4:e E4 :|
+    `,
+  },
+  {
+    slug: "northern-road",
+    title: "The Northern Road",
+    composer: "Traditional (Irish single jig)",
+    genre: "celtic",
+    key: "D major",
+    fifths: 2,
+    time: [6, 8],
+    bpm: 150,
+    pickup: 0.5,
+    level: "Easy",
+    source: "https://archive.org/details/popularselection00onei/page/n13/mode/1up",
+    notes: `
+      D5:e | A4:e G4:e F#4:e A4 D4:e | D4:e E4:e D4:e F#4:e E4:e D4:e | A4:e G4:e F#4:e A4 D4:e |
+      F#4:q. D5:q. | A4:e G4:e F#4:e A4 D4:e | D4:e E4:e D4:e A4:e G4:e F#4:e | E4:e F#4:e E4:e E4 F#4:e |
+      G4:q. B4:q. :|: A4:e B4:e C#5:e D5 F#4:e | A4:e G4:e F#4:e D5 F#4:e | A4:e B4:e C#5:e D5:e A4:e F#4:e |
+      B4:q. D5:q. [1 A4:e B4:e C#5:e D5:e E5:e D5:e | C#5:e B4:e A4:e D5 A4:e | B4:e C#5:e D5:e E4:e F#4:e E4:e | G4:q. B4:q. :| [2 F#5:e A5:e F#5:e G5:e E5:e C#5:e |
+      F#5:e D5:e B4:e A4:e F#4:e D4:e | E4:e F#4:e E4:e E4 F#4:e | G4:q. B4:q.
+    `,
+  },
+  {
+    slug: "trip-it-up-stairs",
+    title: "Trip It Up Stairs",
+    composer: "Traditional (Irish single jig)",
+    genre: "celtic",
+    key: "D Mixolydian",
+    fifths: 1,
+    time: [6, 8],
+    bpm: 150,
+    level: "Easy",
+    source: "https://archive.org/details/popularselection00onei/page/n13/mode/1up",
+    notes: `
+      G4 A4:e B4 G4:e | A4 G4:e F#4:e G4:e A4:e | B4 E4:e E4:e F#4:e E4:e | B4 E4:e E4:e F#4:e E4:e |
+      G4 A4:e B4 C#5:e | D5 A4:e B4:e A4:e G4:e | F#4 D4:e D4:e E4:e D4:e | F#4 D4:e D4:e E4:e D4:e :|: D5 D5:e D5:e A4:e F#4:e |
+      D4:e F#4:e A4:e D5:e A4:e F#4:e | G4 E4:e E4:e F#4:e E4:e | G4 E4:e E4:e F#4:e E4:e | D5:e C#5:e D5:e E5:e D5:e C#5:e |
+      D5:e C#5:e B4:e A4:e B4:e G4:e | F#4 D4:e D4:e E4:e D4:e | F#4 D4:e D4:e E4:e D4:e :|: G5 G5:e G5:e A5:e G5:e |
+      F#5 F#5:e F#5:e G5:e F#5:e | E5 E5:e E5 G5:e | A5:e G5:e E5:e E5 F#5:e | G5:e F#5:e G5:e A5:e G5:e F#5:e |
+      E5:e D5:e C5:e B4:e A4:e G4:e | F#4 D4:e D4:e E4:e D4:e | F#4 D4:e D4:e E4:e D4:e :|
+    `,
+  },
+  {
     slug: "wohlfahrt-op45-no1",
     title: "Study No. 1 from 60 Studies, Op. 45",
     composer: "Franz Wohlfahrt",
