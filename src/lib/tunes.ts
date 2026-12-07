@@ -5460,6 +5460,398 @@ export const tunes: (Tune & { genre: Genre })[] = [
     `,
   },
   {
+    slug: "tobins-favorite",
+    title: "Tobin's Favorite",
+    composer: "Traditional (Irish jig)",
+    genre: "celtic",
+    key: "D major",
+    fifths: 2,
+    time: [6, 8],
+    bpm: 150,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/oneills-1850/page/n154/mode/1up",
+    notes: `
+      A4:s F#4:s |: D4:e F#4:e A4:e D5:e C#5:e D5:e | E5:e C#5:e A4:e C#5:e D5:e E5:e | F#5:e D5:e F#5:e G5:e F#5:e G5:e |
+      E5:e C#5:e A4:e G4:e F#4:e E4:e | D4:e F#4:e A4:e D5:e C#5:e D5:e | E5:e C#5:e A4:e E5:e F#5:e G5:e | F#5:s G5:s A5:e F#5:e G5:e E5:e C#5:e |
+      E5:e D5:e C#5:e D5:q :|: D5:e | D5:e F#5:e A5:e A5:e G5:e F#5:e | E5:s F#5:s G5:e E5:e E5:e F#5:e G5:e |
+      F#5:e D5:e F#5:e G5:e F#5:e G5:e | E5:e C#5:e A4:e G4:e F#4:e E4:e | D4:e F#4:e A4:e D5:e C#5:e D5:e | E5:e C#5:e A4:e E5:e F#5:e G5:e |
+      F#5:s G5:s A5:e F#5:e G5:e E5:e C#5:e | E5:e D5:e C#5:e D5:q :|
+    `,
+  },
+  {
+    slug: "banish-misfortune",
+    title: "Banish Misfortune",
+    composer: "Traditional (Irish jig)",
+    genre: "celtic",
+    key: "D major",
+    fifths: 2,
+    time: [6, 8],
+    bpm: 150,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/oneills-1850/page/n155/mode/1up",
+    notes: `
+      A4:s G4:s |: F#4:q D4:e D4:e E4:e D4:e | D4:e E4:e F#4:e G4:e F#4:e G4:e | A4:q. C#5:e A4:e G4:e |
+      A4:e B4:e C#5:e D5:s C#5:s A4:e G4:e | F#4:q D4:e D4:e E4:e D4:e | D4:e E4:e F#4:e G4:e F#4:e G4:e | A4:e D5:e B4:e C#5:e D5:e E5:e |
+      D5:q. D5:q :|: D5:s E5:s | F#5:q D5:s D5:s D5:e C#5:e D5:e | D5:e F#5:e A5:e A5:e G5:e F#5:e |
+      E5:q C#5:s C#5:s C#5:e B4:e C#5:e | E5:s D5:s E5:e F#5:e G5:e F#5:e E5:e | [1 F#5:q D5:s D5:s D5:e C#5:e D5:e | D5:e F#5:e A5:e A5:e G5:e F#5:e |
+      G5:s F#5:s E5:e D5:e C#5:e D5:e E5:e | D5:q. D5:q :| [2 F#5:e G5:e A5:e G5:e A5:e B5:e | A5:e F#5:e D5:e E5:e C#5:e A4:e |
+      F#5:e E5:e D5:e C#5:e D5:e E5:e | D5:q. D5:q |: D5:s E5:s | F#5:s E5:s D5:e F#5:e E5:s D5:s C#5:e E5:e |
+      D5:s C#5:s A4:e B4:e C#5:e A4:e G4:e | F#4:q D4:e D4:e E4:e D4:e | D4:e E4:e F#4:e G4:e F#4:e G4:e | A4:s G4:s A4:e B4:e C#5:e A4:e G4:e |
+      A4:e D5:e B4:e C#5:e D5:e E5:e | F#5:e E5:e D5:e C#5:e D5:e E5:e | D5:q. D5:q :|
+    `,
+  },
+  {
+    slug: "lark-in-the-morning",
+    title: "The Lark in the Morning",
+    composer: "Traditional (Irish jig)",
+    genre: "celtic",
+    key: "E minor",
+    fifths: 1,
+    time: [6, 8],
+    bpm: 150,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/oneills-1850/page/n200/mode/1up",
+    notes: `
+      B3:e |: E4:q C5:e B4:e G4:e E4:e | D4:q D5:e A4:e F#4:e D4:e | E4:q C5:e B4:e A4:e F#4:e |
+      G4:e F#4:e E4:e E5:q E5:s F#5:s | G5:e F#5:e E5:e D5:e C5:e B4:e | A4:s B4:s A4:e G4:e F#4:e E4:e D#4:e | E4:e F#4:e G4:e A4:e B4:e C5:e |
+      B4:e G4:e F#4:e E4:q :|: B4:e | E5:e B4:e E5:e G5:s B5:e. E5:e | D5:e A4:e D5:e F#5:s A5:e. F#5:e |
+      E5:e B4:e E5:e G5:s B5:e. E5:e | F#5:s A5:e. F#5:e G5:s B5:e. E5:e | F#5:s A5:e. F#5:e G5:e F#5:e E5:e | D5:e C5:e D5:e A4:e F#4:e D#4:e |
+      E4:e F#4:e G4:e A4:e B4:e C5:e | B4:e G4:e F#4:e E4:q :|
+    `,
+  },
+  {
+    slug: "cliffs-of-moher",
+    title: "The Cliffs of Moher",
+    composer: "Traditional (Irish jig)",
+    genre: "celtic",
+    key: "G major",
+    fifths: 1,
+    time: [6, 8],
+    bpm: 150,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/oneills-1850/page/n170/mode/1up",
+    notes: `
+      D5:e |: G5:e F#5:e G5:e A5:e G5:e F#5:e | D5:e G5:e G5:e F#5:e D5:e C5:e | A4:e G4:e G4:e A4:s G4:s F#4:e E4:e |
+      D4:e G4:e G4:e A4:e G4:e G4:e | G5:e F#5:e G5:e A5:e G5:e F#5:e | D5:e G5:e G5:e F#5:e D5:e C5:e | A4:e G4:e G4:e A4:s G4:s F#4:e E4:e |
+      D4:e G4:e G4:e G4:q :| A4:e | D5:e E5:e D5:e C5:e A4:e A4:e | D5:e E5:e D5:e C5:e A4:e G4:e |
+      E4:s G4:s A4:e B4:e C5:e A4:e G4:e | E4:s G4:s A4:e B4:e C5:q A4:e | D5:e E5:e D5:e C5:e A4:e A4:e | D5:e E5:e D5:e C5:e A4:e G4:e |
+      E4:s G4:s A4:e B4:e C5:e A4:e F#4:e | F#4:e G4:e G4:e G4:q
+    `,
+  },
+  {
+    slug: "connaughtmans-rambles",
+    title: "The Connaughtman's Rambles",
+    composer: "Traditional (Irish jig)",
+    genre: "celtic",
+    key: "D major",
+    fifths: 2,
+    time: [6, 8],
+    bpm: 150,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/oneills-1850/page/n197/mode/1up",
+    notes: `
+      B4:s3 A4:s3 G4:s3 |: F#4:e A4:e A4:e D5:e A4:e A4:e | B4:e A4:e A4:e D5:e A4:e G4:e | F#4:e A4:e A4:e D5:e F#5:e E5:e |
+      D5:e B4:e B4:e B4:e A4:e G4:e | F#4:e A4:e A4:e D5:e A4:e A4:e | B4:e A4:e B4:e D5:e E5:e F#5:e | G5:e F#5:e E5:e D5:e F#5:e E5:e |
+      D5:e B4:e B4:e B4:q :|: F#5:e | F#5:e B5:e B5:e F#5:e A5:e A5:e | F#5:e E5:e F#5:e D5:e E5:e F#5:e |
+      F#5:e B5:e B5:e F#5:e A5:e A5:e | F#5:e E5:e D5:e E5:q E5:e | F#5:e B5:e B5:e A5:e F#5:e E5:e | D5:e B4:e C#5:e D5:e E5:e F#5:e |
+      G5:e F#5:e E5:e D5:e F#5:e E5:e | D5:e B4:e B4:e B4:q :|
+    `,
+  },
+  {
+    slug: "bucks-of-oranmore",
+    title: "The Bucks of Oranmore",
+    composer: "Traditional (Irish reel)",
+    genre: "celtic",
+    key: "D major",
+    fifths: 2,
+    time: [2, 2],
+    bpm: 110,
+    pickup: 1,
+    level: "Advanced",
+    source: "https://archive.org/details/oneills-1850/page/n236/mode/1up",
+    notes: `
+      D5:e B4:e | A4 F#4:e A4:e A4 D5:e B4:e | A4:e3 B4:e3 A4:e3 F#4:e A4:e B4:e E4:e E4:e r:e | A4 F#4:e A4:e A4 B4:e D5:e |
+      E5:e3 F#5:e3 G5:e3 F#5:e D5:e E5:e C#5:e D5:e B4:e | A4 F#4:e A4:e A4 D5:e B4:e | A4:e3 B4:e3 A4:e3 F#4:e A4:e B4:e E4:e E4:e F#4:e | D4:e E4:e F#4:e G4:e A4:e F#4:e A4:e B4:e |
+      D5:e E5:e F#5:e D5:e E5:e C#5:e D5:e B4:e | A4:e D4:e F#4:e3 E4:e3 D4:e3 A4 D5:e B4:e | A4:e D4:e F#4:e A4:e B4:e E4:e E4:e r:e | A4:e D4:e F#4:e3 E4:e3 D4:e3 A4 B4:e D5:e |
+      E5:e3 F#5:e3 G5:e3 F#5:e D5:e E5:e C#5:e D5:e B4:e | A4:e D4:e F#4:e3 E4:e3 D4:e3 A4 D5:e B4:e | A4:e D4:e F#4:e3 E4:e3 D4:e3 B4:e E4:e E4:e r:e | D4:e E4:e F#4:e G4:e A4:e F#4:e A4:e B4:e |
+      D5:e E5:e F#5:e D5:e E5:e F#5:e G5:e E5:e | A5:e3 B5:e3 A5:e3 F#5:e D5:e E5:e D5:e D5:e F#5:e | A5:e3 B5:e3 A5:e3 F#5:e D5:e E5:e B4:e B4:e r:e | A5:e3 B5:e3 A5:e3 F#5:e D5:e E5:e D5:e D5:e F#5:e |
+      E5:e3 F#5:e3 G5:e3 F#5:e D5:e E5:e B4:e B4:e r:e | A5:e3 B5:e3 A5:e3 F#5:e D5:e E5:e D5:e D5:e F#5:e | A5:e3 B5:e3 A5:e3 F#5:e D5:e E5:e B4:e B4:e r:e | A5:e3 B5:e3 A5:e3 F#5:e D5:e E5:e D5:e D5:e F#5:e |
+      G5:e3 F#5:e3 E5:e3 F#5:e D5:e E5:e B4:e B4:e D5:e | F#5:e3 G5:e3 F#5:e3 D5:e F#5:e E5:e3 F#5:e3 E5:e3 D5:e E5:e | F#5:e3 G5:e3 F#5:e3 D5:e F#5:e E5:e B4:e B4:e r:e | F#5:e3 G5:e3 F#5:e3 D5:e F#5:e E5:e3 F#5:e3 E5:e3 D5:e F#5:e |
+      E5:e3 F#5:e3 G5:e3 F#5:e D5:e E5:e B4:e B4:e D5:e | F#5:e3 G5:e3 F#5:e3 D5:e F#5:e E5:e3 F#5:e3 E5:e3 D5:e E5:e | F#5:e3 G5:e3 F#5:e3 D5:e F#5:e E5:e B4:e B4:e r:e | F#5:e A5:e A5:e F#5:e B5:e F#5:e A5:e F#5:e |
+      E5:e3 F#5:e3 G5:e3 F#5:e D5:e E5:e C#5:e D5:e B4:e |
+    `,
+  },
+  {
+    slug: "star-of-munster",
+    title: "The Star of Munster",
+    composer: "Traditional (Irish reel)",
+    genre: "celtic",
+    key: "A minor",
+    fifths: 0,
+    time: [2, 2],
+    bpm: 110,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/oneills-1850/page/n240/mode/1up",
+    notes: `
+      E5:e D5:e | C5 A4:e C5:e B4 G4:e B4:e | A4:e G4:e E4:e F#4:e G4:e E4:e D4:e F4:e | E4:e A4:e A4:e B4:e C5:e B4:e C5:e D5:e |
+      E5:e A5:e A5:e F#5:e G5:e F5:e E5:e D5:e | C5 A4:e C5:e B4 G4:e B4:e | A4:e G4:e E4:e F#4:e G4:e E4:e D4:e F4:e | E4:e A4:e A4:e B4:e C5:e D5:e E5:e D5:e |
+      C5:e A4:e B4:e G#4:e A4 r | E5:e A5:e A5:e B5:e A5:e G5:e E5:e G5:e | A5:e G5:e B5:e G5:e A5:e G5:e E5:e F#5:e | G5:e F#5:e G5:e A5:e G5:e F#5:e E5:e F#5:e |
+      G5:e E5:e A5:e F#5:e G5:e F5:e E5:e D5:e | E5:e A5:e A5:e B5:e A5:e G5:e E5:e G5:e | A5:e G5:e B5:e G5:e A5:e G5:e E5:e F#5:e | G5 G5:e E5:e A5 A5:e G5:e |
+      B5 B5:e A5:e G5:e F5:e E5:e D5:e |
+    `,
+  },
+  {
+    slug: "musical-priest",
+    title: "The Musical Priest",
+    composer: "Traditional (Irish reel)",
+    genre: "celtic",
+    key: "B minor",
+    fifths: 2,
+    time: [2, 2],
+    bpm: 110,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/oneills-1850/page/n251/mode/1up",
+    notes: `
+      |: B4:e A4:e | F#4:e B4:e B4:e A4:e B4:e A4:e B4:e D5:e | C#5:e B4:e A4:e F#5:e E5:e C#5:e B4:e A4:e |
+      F#4:e B4:e B4:e A4:e B4 B4:e D5:e | C#5:e B4:e A4:e C#5:e B4 :| B4:e C#5:e | D5 D5:e C#5:e D5:e F#5:e E5:e D5:e |
+      C#5:e A4:e E5:e G5:e F#5:e A5:e E5:e C#5:e | D5 D5:e C#5:e D5:e E5:e F#5:e B5:e | A5:e F#5:e E5:e C#5:e B4 B4:e C#5:e | D5:e C#5:e D5:e C#5:e D5:e F#5:e E5:e D5:e |
+      C#5:e A4:e E5:e G5:e F#5:e A5:e E5:e C#5:e | D5:e C#5:e B4:e C#5:e D5:e E5:e F#5:e B5:e | A5:e F#5:e E5:e C#5:e B4 B4:e C#5:e | D5:e. B4:s B4:e3 B4:e3 B4:e3 B5:e A5:e F#5:e B5:e |
+      A5:e F#5:e E5:e C#5:e A4:e B4:e C#5:e E5:e | D5:e. B4:s B4:e3 B4:e3 B4:e3 B5:e A5:e F#5:e B5:e | A5:e F#5:e E5:e C#5:e B4 D5:e E5:e | F#5:e B5:e B5:e C#6:e B5:e A5:e F#5:e B5:e |
+      A5:e F#5:e E5:e C#5:e A4:e B4:e C#5:e E5:e | D5:e C#5:e B4:e C#5:e D5:e E5:e F#5:e B5:e | A5:e F#5:e E5:e C#5:e D5:e B4:e C#5:e A4:e | F#4:e B4:e B4:e A4:e B4:e A4:e B4:e D5:e |
+      C#5:e B4:e A4:e F#5:e E5:e C#5:e B4:e A4:e | F#4:e B4:e B4:e A4:e B4 B4:e D5:e | C#5:e B4:e A4:e C#5:e B4
+    `,
+  },
+  {
+    slug: "wind-that-shakes-the-barley",
+    title: "The Wind That Shakes the Barley",
+    composer: "Traditional (Irish reel)",
+    genre: "celtic",
+    key: "D major",
+    fifths: 2,
+    time: [2, 2],
+    bpm: 110,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/oneills-1850/page/n290/mode/1up",
+    notes: `
+      B4:e | A4 A4:e B4:e A4:e F#4:e E4:e D4:e | B4 B4:e A4:e B4:e C#5:e D5:e B4:e | A4 A4:e B4:e A4:e F#4:e E4:e D4:e |
+      G5:e F#5:e E5:e D5:e B4:e C#5:e D5:e B4:e | A4 A4:e B4:e A4:e F#4:e E4:e D4:e | B4 B4:e A4:e B4:e C#5:e D5:e B4:e | A4 A4:e B4:e A4:e F#4:e E4:e D4:e |
+      G5:e F#5:e E5:e D5:e B4 D5:e E5:e | F#5 F#5:e D5:e G5 G5:e E5:e | F#5 F#5:e D5:e B4:e C#5:e D5:e E5:e | F#5 F#5:e D5:e G5 F#5:e G5:e |
+      A5:e F#5:e E5:e D5:e B4:e C#5:e D5:e E5:e | F#5 F#5:e D5:e G5 G5:e E5:e | F#5 F#5:e D5:e B4:e C#5:e D5:e E5:e | F#5:e A5:e F#5:e D5:e G5:e B5:e G5:e E5:e |
+      A5:e F#5:e E5:e D5:e B4:e C#5:e D5:e B4:e | A4 A4:e B4:e A4:e F#4:e E4:e D4:e | B4 B4:e A4:e B4:e C#5:e D5:e B4:e | A4 A4:e B4:e A4:e F#4:e E4:e D4:e |
+      G5:e F#5:e E5:e D5:e B4:e C#5:e D5:e B4:e | A4 A4:e B4:e A4:e F#4:e E4:e D4:e | B4 B4:e A4:e B4:e C#5:e D5:e B4:e | A4 A4:e B4:e A4:e F#4:e E4:e D4:e |
+      G5:e F#5:e E5:e D5:e B4 D5:e E5:e | F#5 F#5:e D5:e G5 G5:e E5:e | F#5 F#5:e D5:e B4:e C#5:e D5:e E5:e | F#5 F#5:e D5:e G5 F#5:e G5:e |
+      A5:e F#5:e E5:e D5:e B4:e C#5:e D5:e E5:e | F#5 F#5:e D5:e G5 G5:e E5:e | F#5 F#5:e D5:e B4:e C#5:e D5:e E5:e | F#5:e A5:e F#5:e D5:e G5:e B5:e G5:e E5:e |
+      A5:e F#5:e E5:e D5:e B4:e C#5:e D5:e
+    `,
+  },
+  {
+    slug: "harvest-home",
+    title: "The Harvest Home",
+    composer: "Traditional (Irish hornpipe)",
+    genre: "celtic",
+    key: "D major",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 90,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/oneills-1850/page/n307/mode/1up",
+    notes: `
+      A4:e F#4:e | D4:e A4:e F#4:e A4:e D4:e A4:e F#4:e A4:e | D5:e E5:e F#5:e E5:e D5:e C#5:e B4:e A4:e | E5:e A4:e F#5:e A4:e G5:e A4:e F#5:e A4:e |
+      E5:e D5:e C#5:e B4:e A4:e G4:e F#4:e E4:e | D4:e A4:e F#4:e A4:e D4:e A4:e F#4:e A4:e | D5:e E5:e F#5:e E5:e D5:e C#5:e B4:e A4:e | D5:e A4:e F#4:e A4:e F#5:e G5:e E5:e C#5:e |
+      D5 D5 D5 :|: C#5:e D5:e | E5:e. A4:s A4:e3 A4:e3 A4:e3 F#5:e. A4:s A4:e3 A4:e3 A4:e3 | E5:e. A4:s A4:e3 A4:e3 A4:e3 F#5:e. A4:s A4:e3 A4:e3 A4:e3 |
+      E5:e A4:e F#5:e A4:e G5:e A4:e F#5:e A4:e | E5:e3 F#5:e3 E5:e3 D5:e3 C#5:e3 B4:e3 A4:e3 B4:e3 A4:e3 G4:e3 F#4:e3 E4:e3 | D4:e A4:e F#4:e A4:e D4:e A4:e F#4:e A4:e | D5:e E5:e F#5:e E5:e D5:e C#5:e B4:e A4:e |
+      D5:e A4:e F#4:e A4:e F#5:e G5:e E5:e C#5:e | D5 D5 D5 :|
+    `,
+  },
+  {
+    slug: "off-to-california",
+    title: "Off to California",
+    composer: "Traditional (Irish hornpipe)",
+    genre: "celtic",
+    key: "G major",
+    fifths: 1,
+    time: [2, 4],
+    bpm: 45,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/oneills-1850/page/n312/mode/1up",
+    notes: `
+      D4:s3 E4:s3 F#4:s3 | G4:s. F#4:t G4:s. B4:t A4:s. G4:t E4:s. D4:t | G4:s. B4:t D5:s. G5:t E5:e D5:s3 E5:s3 F#5:s3 | G5:s. F#5:t G5:s. D5:t E5:s. D5:t B4:s. G4:t |
+      A4:s. B4:t A4:s. G4:t E4:e D4:s3 E4:s3 F#4:s3 | G4:s. F#4:t G4:s. B4:t A4:s. G4:t E4:s. D4:t | G4:s. B4:t D5:s. G5:t E5:e D5:s3 E5:s3 F#5:s3 | G5:s. F#5:t G5:s. D5:t E5:s. D5:t B4:s. G4:t |
+      A4:s. B4:t A4:s. F#4:t G4:e :|: D5:s3 E5:s3 F#5:s3 | G5:s. F#5:t E5:s. G5:t F#5:s. E5:t D5:s. F#5:t | E5:s. D5:t E5:s. F#5:t E5:s. D5:t B4:s. D5:t |
+      G5:s. F#5:t G5:s. D5:t E5:s. D5:t B4:s. G4:t | A4:s. B4:t A4:s. G4:t E4:e D4:e | G4:s3 A4:s3 G4:s3 B4:s. G4:t A4:s. G4:t E4:s. D4:t | G4:s. B4:t D5:s. G5:t E5:e D5:s3 E5:s3 F#5:s3 |
+      G5:s. F#5:t G5:s. D5:t E5:s. D5:t B4:s. G4:t | A4:s. B4:t A4:s. F#4:t G4:e :|
+    `,
+  },
+  {
+    slug: "boys-of-bluehill",
+    title: "The Boys of Bluehill",
+    composer: "Traditional (Irish hornpipe)",
+    genre: "celtic",
+    key: "D major",
+    fifths: 2,
+    time: [2, 4],
+    bpm: 45,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/oneills-1850/page/n326/mode/1up",
+    notes: `
+      F#4:s A4:s | B4:s A4:s F#4:s A4:s D4:e F#4:s A4:s | B4:s A4:s B4:s D5:s E5:e D5:s E5:s | F#5:s A5:s A5:s F#5:s E5:s G5:s F#5:s E5:s |
+      D5:s F#5:s E5:s D5:s B4:e D5:s B4:s | B4:s A4:s F#4:s A4:s D4:e F#4:s A4:s | B4:s A4:s B4:s D5:s E5:e D5:s E5:s | F#5:s A5:s A5:s F#5:s E5:s G5:s F#5:s E5:s |
+      D5:e D5:s D5:s D5:e :|: F#5:s G5:s | A5:s F#5:s D5:s F#5:s A5:e G5:s F#5:s | G5:s F#5:s G5:s A5:s B5:e A5:s G5:s |
+      F#5:s A5:s A5:s F#5:s E5:s G5:s F#5:s E5:s | D5:s F#5:s E5:s D5:s B4:e D5:s B4:s | B4:s A4:s F#4:s A4:s D4:e F#4:s A4:s | B4:s A4:s B4:s D5:s E5:e D5:s E5:s |
+      F#5:s A5:s A5:s F#5:s E5:s G5:s F#5:s E5:s | D5:e D5:s D5:s D5:e :|
+    `,
+  },
+  {
+    slug: "chief-oneills-favorite",
+    title: "Chief O'Neill's Favorite",
+    composer: "Traditional (Irish hornpipe)",
+    genre: "celtic",
+    key: "D major",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 90,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/oneills-1850/page/n298/mode/1up",
+    notes: `
+      D5:e E5:e | F#5:e E5:e F#5:e G5:e A5:e F#5:e G5:e E5:e | F#5:e D5:e E5:e D5:e D5:e C#5:e A4:e G4:e | F#4:e E4:e F#4:e D4:e F#4:e G4:e A4:e B4:e |
+      C#5:e A4:e D5:e C#5:e A4 D5:e E5:e | F#5:e E5:e F#5:e G5:e A5:e F#5:e G5:e E5:e | F#5:e D5:e E5:e D5:e D5:e C#5:e A4:e G4:e | F#4:e E4:e F#4:e D4:e G4:e B4:e A4:e G4:e |
+      F#4 D4 D4 :|: D4:e E4:e | F#4:e E4:e F#4:e D4:e F#4:e G4:e A4:e B4:e | C#5:e A4:e D5:e B4:e C#5:e A4:e G4:e B4:e |
+      A4:e D5:e D5:e E5:e F#5:e D5:e E5:e D5:e | C#5:e A4:e D5:e C#5:e A4 D5:e E5:e | F#5:e E5:e F#5:e G5:e A5:e F#5:e G5:e E5:e | F#5:e D5:e E5:e D5:e D5:e C#5:e A4:e G4:e |
+      F#4:e E4:e F#4:e D4:e G4:e B4:e A4:e G4:e | F#4 D4 D4 :|
+    `,
+  },
+  {
+    slug: "money-musk",
+    title: "Money Musk",
+    composer: "Traditional (Scottish reel, a New England contra-dance tune)",
+    genre: "fiddle",
+    key: "A major",
+    fifths: 3,
+    time: [4, 4],
+    bpm: 120,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/musiciansomnibus00howe/page/n44/mode/1up",
+    notes: `
+      |: F#5:e | E5:e A4:e C#5:e A4:e E5:e A4:e D5:e F#5:e | E5:e A4:e C#5:e A4:e B4:e C#5:e D5:e F#5:e |
+      E5:e A4:e C#5:e A4:e C#5:e E5:e E5:e A5:e | F#5:e D5:e B4:e E5:e C#5:e A4:e A4:e F#5:e | E5:e A4:e C#5:e A4:e E5:e A4:e D5:e F#5:e | E5:e A4:e C#5:e A4:e B4:s C#5:s B4:e E5:e F#5:e |
+      E5:e A4:e C#5:e A4:e C#5:s D5:s E5:e E5:e A5:e | F#5:e D5:e B4:e E5:e C#5:e A4:e A4:e :|: A5:e | A5:e E5:e E5:e A5:e C#5:e A5:e E5:e A5:e |
+      A5:e E5:e D5:e A5:e C#5:e A5:e B4:e A5:e | A5:e E5:e F#5:e A5:e E5:e A5:e C#5:e A5:e | F#5:e D5:e B4:e E5:e C#5:e A4:e A4:e A5:e | A5:e E5:e E5:e A5:e C#5:e A5:e E5:e A5:e |
+      A5:e E5:e D5:e A5:e C#5:e A5:e B4:e A5:e | A5:e E5:e F#5:e A5:e E5:e A5:e F#5:e A5:e | C#5:e A5:e B4:e A5:e C#5:e A4:e A4:e :|
+    `,
+  },
+  {
+    slug: "speed-the-plough",
+    title: "Speed the Plough",
+    composer: "Traditional (English reel, a New England contra-dance tune)",
+    genre: "fiddle",
+    key: "A major",
+    fifths: 3,
+    time: [4, 4],
+    bpm: 120,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/musiciansomnibus00howe/page/n44/mode/1up",
+    notes: `
+      |: A4 | A4:e B4:e C#5:e D5:e E5:e F#5:e E5:e C#5:e | E5:e A5:e E5:e C#5:e E5:e G#5:e E5:e C#5:e |
+      D5:e F#5:e D5:e B4:e C#5:e E5:e C#5:e A4:e | B4:e E4:e B4:e A4:e G#4:e A4:e B4:e C#5:e | A4:e B4:e C#5:e D5:e E5:e F#5:e E5:e C#5:e | E5:e A5:e E5:e C#5:e E5:e G#5:e E5:e C#5:e |
+      D5:e F#5:e D5:e B4:e C#5:e E5:e C#5:e A4:e | E4:e A4:e G#4:e B4:e A4 :|: E5 | A5 G#5:e A5:e A5:e E5:e C#5:e E5:e |
+      A5:e A4:e G#5:e A4:e F#5:e A4:e E5:e A4:e | D5:e F#5:e D5:e B4:e C#5:e E5:e C#5:e A4:e | B4:e E4:e B4:e A4:e G#4:e A4:e B4:e C#5:e | C#5:e C#5:e E5:e E5:e A5:e A4:e E5:e A4:e |
+      F#5:e D5:e B4:e D5:e E5:e C#5:e A4:e C#5:e | D5:e F#5:e D5:e B4:e C#5:e E5:e C#5:e A4:e | E4:e A4:e G#4:e B4:e A4 :|
+    `,
+  },
+  {
+    slug: "lady-walpoles-reel",
+    title: "Lady Walpole's Reel",
+    composer: "Traditional (contra-dance reel)",
+    genre: "fiddle",
+    key: "Bb major",
+    fifths: -2,
+    time: [4, 4],
+    bpm: 120,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/musiciansomnibus00howe/page/n48/mode/1up",
+    notes: `
+      |: F4 | Bb4 D5 D5:e Eb5:e C5:e D5:e | Bb4 F4 F4 F4:e Eb4:e |
+      D4:e F4:e Bb4:e F4:e Eb4:e D4:e Eb4:e G4:e | F4:e G4:e F4:e Eb4:e D4 Bb3 | Bb4:e F4:e D5:e Bb4:e F5:e D5:e G5:e F5:e | Bb5:e A5:e G5:e F5:e Eb5:e D5:e C5:e Bb4:e |
+      A4:e C5:e F5:e C5:e Bb4:e A4:e Bb4:e D5:e | C5:e Bb4:e A4:e G4:e F4 :|: F5 | F5:e Bb5:e F5:e D5:e Bb4:e D5:e Bb4:e F4:e |
+      Eb4:e D4:e Eb4:e F4:e G4:e F4:e Eb4:e D4:e | C4 G5:e F5:e Eb5:e D5:e C5:e Bb4:e | A4:e Bb4:e C5:e A4:e F4 F5:e3 G5:e3 A5:e3 | Bb5:e F5:e D5:e F5:e G5:e Eb5:e C5:e Eb5:e |
+      D5:e F5:e Bb4:e D5:e C5:e A4:e F4 | F5:e G5:e F5:e Eb5:e D5:e C5:e Bb4:e A4:e | Bb4 Bb4 Bb4 :|
+    `,
+  },
+  {
+    slug: "white-cockade",
+    title: "The White Cockade",
+    composer: "Traditional (Scottish, a New England contra-dance tune)",
+    genre: "fiddle",
+    key: "D major",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 120,
+    pickup: 1,
+    level: "Easy",
+    source: "https://archive.org/details/musiciansomnibus00howe/page/n47/mode/1up",
+    notes: `
+      |: G4:e A4:e | B4 B4 B4 A4:e G4:e | D5 B4 B4 G5 |
+      D5 B4 B4 A4:e G4:e | F#4 A4 A4 G4:e A4:e | B4 B4 B4 A4:e G4:e | B4 D5 G5:q. A5:e |
+      B5:e A5:e G5:e F#5:e E5:e F#5:e G5:e E5:e | D5 B4 B4 :|: B4:e C#5:e | D5 B4 G5 B4 |
+      D5 B4 B4 B4:e C#5:e | D5 B4 G5 F#5:e G5:e | A5 A4 A4 G4:e A4:e | B4 B4 B4 A4:e G4:e |
+      B4 D5 G5:q. A5:e | B5:e A5:e G5:e F#5:e E5:e F#5:e G5:e E5:e | D5 B4 B4 :|
+    `,
+  },
+  {
+    slug: "campbells-are-coming",
+    title: "The Campbells Are Coming",
+    composer: "Traditional (Scottish)",
+    genre: "celtic",
+    key: "G major",
+    fifths: 1,
+    time: [6, 8],
+    bpm: 150,
+    pickup: 0.5,
+    level: "Easy",
+    source: "https://archive.org/details/musiciansomnibus00howe/page/n44/mode/1up",
+    notes: `
+      |: D4:e | G4:e B4:e D5:e D5:e. B4:s G4:e | B4:e C5:e B4:e B4 A4:e |
+      G4:e B4:e E5:e D5:e B4:e G4:e | A4:e B4:e A4:e A4:e F#4:e D4:e | G4:e B4:e D5:e D5:e B4:e G4:e | B4 D5:e G5 A5:e |
+      B5:e A5:e G5:e E5:s G5:e. E5:e | D5:e B4:e B4:e B4 :|: D5:e | G5 G5:e G5:e A5:e B5:e |
+      D5 D5:e D5:e. C5:s B4:e | G5 G5:e G5:e A5:e B5:e | E5 E5:e E5 D5:e | D5:e E5:e F#5:e G5:e F#5:e E5:e |
+      D5:e B4:e D5:e G5 A5:e | B5:e A5:e G5:e E5:e G5:e E5:e | D5:e B4:e B4:e B4 :|
+    `,
+  },
+  {
+    slug: "yankee-doodle",
+    title: "Yankee Doodle",
+    composer: "Traditional (American)",
+    genre: "folk",
+    key: "D major",
+    fifths: 2,
+    time: [2, 4],
+    bpm: 100,
+    level: "Easy",
+    source: "https://archive.org/details/musiciansomnibus00howe/page/n19/mode/1up",
+    notes: `
+      |: D5:e D5:e E5:e F#5:e | D5:e F#5:e E5:e C#5:e | D5:e D5:e E5:e F#5:e |
+      D5 C#5:e A4:e | D5:e D5:e E5:e F#5:e | G5:e F#5:e E5:e D5:e | C#5:e A4:e B4:e C#5:e |
+      D5 D5 :|: D5:e C#5:e B4:e G4:e | B4:e D5:e C5 | A4:e B4:e A4:e G4:e |
+      F#4:e G4:e A4 | D5:e C#5:e B4:e G4:e | B4:e D5:e C5 | A4:e D5:e C#5:e E5:e |
+      D5 D5 :|
+    `,
+  },
+  {
     slug: "wohlfahrt-op45-no1",
     title: "Study No. 1 from 60 Studies, Op. 45",
     composer: "Franz Wohlfahrt",
