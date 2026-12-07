@@ -1,0 +1,105 @@
+# Playalong
+
+Free, open-source play-along sheet music for violin (and any other melody
+instrument). Pick a tune, set the tempo, and follow the cursor as you play.
+
+- Real engraved notation, rendered in the browser with
+  [OpenSheetMusicDisplay](https://opensheetmusicdisplay.org/)
+- Playback with a moving cursor that scrolls the page for you
+- Tempo control from 30 to 200 bpm, changeable while playing
+- Metronome, one-bar count-in, loop, and a switch to mute the melody so you
+  can play it yourself
+- Complete classical pieces with their repeats and first/second endings
+- Over a hundred scales and arpeggios in every key, generated in code
+- A Compose page: click notes onto a staff, play the tune back, and download
+  it as MusicXML
+- Open your own MusicXML files (`.musicxml`, `.xml`, `.mxl`) — they are read in
+  the browser and never uploaded
+- No accounts, no tracking, no backend
+
+## Getting started
+
+Requires Node.js 20 or newer.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Then open <http://localhost:3000>. `npm` and `yarn` work too.
+
+## Adding a tune
+
+Built-in tunes live in [`src/lib/tunes.ts`](src/lib/tunes.ts) in a small text
+notation, and are converted to MusicXML by
+[`src/lib/musicxml.ts`](src/lib/musicxml.ts):
+
+```ts
+{
+  slug: "frere-jacques",
+  title: "Frère Jacques",
+  composer: "Traditional (French round)",
+  key: "D major",
+  fifths: 2,          // two sharps
+  time: [4, 4],
+  bpm: 96,
+  level: "Beginner",
+  notes: `
+    D4 E4 F#4 D4 | D4 E4 F#4 D4 | F#4 G4 A4:h | F#4 G4 A4:h |
+    A4:e B4:e A4:e G4:e F#4 D4 | A4:e B4:e A4:e G4:e F#4 D4 |
+    D4 A3 D4:h | D4 A3 D4:h
+  `,
+}
+```
+
+A note is `<pitch><octave>[:<duration>]`. Durations are `w`, `h`, `q`
+(default), `e` and `s`, with a trailing `.` for dotted notes; `r` is a rest.
+`t` is a thirty-second note. Add `3` for triplets (`A4:e3`) and end a note with
+`~` to tie it to the next one (`D5:h.~ D5:q`).
+
+Repeats are written `|:` and `:|` (or `:|:` between two repeated strains) and
+may fall mid-bar, before the pickup to the next strain. `[1` and `[2` open
+first and second endings:
+
+```
+|: D5 E5 F#5 G5 | [1 A5:w :| [2 D5:w |
+```
+
+There is no da capo sign; write the return out in full. Bar lines are optional,
+but the build fails if one is in the wrong place or a note crosses it, which
+catches most typing mistakes.
+
+**Only add music that is in the public domain** (or that you wrote and are
+happy to release under this project's license). Most melodies written by
+composers who died more than 70 years ago qualify, but modern arrangements and
+editions of them may not.
+
+## How it works
+
+| File | Role |
+| --- | --- |
+| `src/lib/tunes.ts` | The tune library |
+| `src/lib/scales.ts` | Generates the scales and arpeggios for every key |
+| `src/lib/musicxml.ts` | Turns a tune into MusicXML |
+| `src/lib/score.ts` | Reads notes and cursor steps out of a rendered score |
+| `src/lib/engine.ts` | Web Audio playback: scheduling, tempo, metronome, loop |
+| `src/components/Player.tsx` | The score view and transport controls |
+
+## Deploying
+
+`pnpm build` exports the whole site as static files in `out/`; there is no
+server, so any static host works.
+
+**Render (free static site).** The repository includes a
+[`render.yaml`](render.yaml) blueprint. In the Render dashboard choose
+**New → Blueprint**, pick this repository, and apply. To set it up by hand
+instead, create a **Static Site** with build command
+`corepack enable && pnpm install --frozen-lockfile && pnpm build` and publish
+directory `out`.
+
+Netlify, Cloudflare Pages, GitHub Pages and Vercel work the same way: build
+with `pnpm build` and publish `out`.
+
+## License
+
+[MIT](LICENSE). The bundled tunes are public-domain melodies.

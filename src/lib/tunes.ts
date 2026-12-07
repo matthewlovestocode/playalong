@@ -1,0 +1,1442 @@
+import { scales } from "./scales";
+
+/**
+ * Built-in tune library.
+ *
+ * Every tune here is in the public domain (traditional melodies or composers
+ * who died well over a century ago), so the app can be freely redistributed.
+ *
+ * Tunes are written in a tiny text notation that `musicxml.ts` turns into
+ * MusicXML:
+ *
+ *   <pitch><octave>[:<duration>]   e.g.  A4   F#5:h   Bb3:e   D5:q.
+ *   r[:<duration>]                 a rest
+ *
+ * Durations: w (whole), h (half), q (quarter, the default), e (eighth),
+ * s (sixteenth), t (thirty-second). Add "." for a dotted note, "3" for a
+ * triplet (three "e3" fill one quarter), and end a note with "~" to tie it to
+ * the next one, e.g. "D5:h.~ D5:q".
+ *
+ * Bar lines ("|") are optional; measures are computed from the time signature
+ * and a bar line in the wrong place is an error. Repeats are written "|:" and
+ * ":|" (or ":|:" between two repeated strains) and may fall mid-bar, before
+ * the pickup to the next strain. "[1" and "[2" open first and second endings.
+ * There is no da capo sign: write the return out in full.
+ */
+export type Tune = {
+  slug: string;
+  title: string;
+  composer: string;
+  /** Display name of the key, e.g. "A major". */
+  key: string;
+  /** Position on the circle of fifths: sharps are positive, flats negative. */
+  fifths: number;
+  /** Time signature as [beats, beatType]. */
+  time: [number, number];
+  /** Suggested tempo in quarter notes per minute. */
+  bpm: number;
+  /** Length of the pickup (anacrusis) in quarter notes, if the tune has one. */
+  pickup?: number;
+  level: "Warm-up" | "Beginner" | "Easy" | "Intermediate" | "Advanced";
+  /** Scales only: the id of the group it is listed under on the Scales page. */
+  group?: string;
+  /** Scales only: a short label for the list, e.g. "A♭". */
+  short?: string;
+  /** Where the transcription was checked against, for attribution. */
+  source?: string;
+  notes: string;
+};
+
+export const tunes: Tune[] = [
+  {
+    slug: "twinkle-twinkle-little-star",
+    title: "Twinkle, Twinkle, Little Star",
+    composer: "Traditional (French melody, 18th c.)",
+    key: "A major",
+    fifths: 3,
+    time: [4, 4],
+    bpm: 88,
+    level: "Beginner",
+    notes: `
+      A4 A4 E5 E5 | F#5 F#5 E5:h | D5 D5 C#5 C#5 | B4 B4 A4:h |
+      E5 E5 D5 D5 | C#5 C#5 B4:h | E5 E5 D5 D5 | C#5 C#5 B4:h |
+      A4 A4 E5 E5 | F#5 F#5 E5:h | D5 D5 C#5 C#5 | B4 B4 A4:h
+    `,
+  },
+  {
+    slug: "frere-jacques",
+    title: "Frère Jacques",
+    composer: "Traditional (French round)",
+    key: "D major",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 96,
+    level: "Beginner",
+    notes: `
+      D4 E4 F#4 D4 | D4 E4 F#4 D4 | F#4 G4 A4:h | F#4 G4 A4:h |
+      A4:e B4:e A4:e G4:e F#4 D4 | A4:e B4:e A4:e G4:e F#4 D4 |
+      D4 A3 D4:h | D4 A3 D4:h
+    `,
+  },
+  {
+    slug: "au-clair-de-la-lune",
+    title: "Au clair de la lune",
+    composer: "Traditional (French folk song)",
+    key: "D major",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 92,
+    level: "Beginner",
+    notes: `
+      D4 D4 D4 E4 | F#4:h E4:h | D4 F#4 E4 E4 | D4:w |
+      D4 D4 D4 E4 | F#4:h E4:h | D4 F#4 E4 E4 | D4:w |
+      E4 E4 E4 E4 | B3:h B3:h | E4 D4 C#4 B3 | A3:w |
+      D4 D4 D4 E4 | F#4:h E4:h | D4 F#4 E4 E4 | D4:w
+    `,
+  },
+  {
+    slug: "lightly-row",
+    title: "Lightly Row",
+    composer: "Traditional (German folk song)",
+    key: "A major",
+    fifths: 3,
+    time: [4, 4],
+    bpm: 100,
+    level: "Beginner",
+    notes: `
+      E5 C#5 C#5:h | D5 B4 B4:h | A4 B4 C#5 D5 | E5 E5 E5:h |
+      E5 C#5 C#5:h | D5 B4 B4:h | A4 C#5 E5 E5 | C#5 C#5 C#5:h |
+      B4 B4 B4 B4 | B4 C#5 D5:h | C#5 C#5 C#5 C#5 | C#5 D5 E5:h |
+      E5 C#5 C#5:h | D5 B4 B4:h | A4 C#5 E5 E5 | A4:w
+    `,
+  },
+  {
+    slug: "ode-to-joy",
+    title: "Ode to Joy",
+    composer: "Ludwig van Beethoven (1770–1827)",
+    key: "D major",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 104,
+    level: "Easy",
+    notes: `
+      F#4 F#4 G4 A4 | A4 G4 F#4 E4 | D4 D4 E4 F#4 | F#4:q. E4:e E4:h |
+      F#4 F#4 G4 A4 | A4 G4 F#4 E4 | D4 D4 E4 F#4 | E4:q. D4:e D4:h |
+      E4 E4 F#4 D4 | E4 F#4:e G4:e F#4 D4 | E4 F#4:e G4:e F#4 E4 | D4 E4 A3:h |
+      F#4 F#4 G4 A4 | A4 G4 F#4 E4 | D4 D4 E4 F#4 | E4:q. D4:e D4:h
+    `,
+  },
+  {
+    slug: "amazing-grace",
+    title: "Amazing Grace",
+    composer: "Traditional (“New Britain”, 1829)",
+    key: "G major",
+    fifths: 1,
+    time: [3, 4],
+    bpm: 84,
+    pickup: 1,
+    level: "Easy",
+    notes: `
+      D4 |
+      G4:h B4:e G4:e | B4:h A4 | G4:h E4 | D4:h D4 |
+      G4:h B4:e G4:e | B4:h A4 | D5:h. | D5:h B4 |
+      D5:q. B4:e D5:e B4:e | G4:h D4 | E4:q. G4:e G4:e E4:e | D4:h D4 |
+      G4:h B4:e G4:e | B4:h A4 | G4:h. | G4:h
+    `,
+  },
+  {
+    slug: "petzold-minuet-in-g",
+    title: "Minuet in G, BWV Anh. 114",
+    composer: "Christian Petzold (1677–1733)",
+    key: "G major",
+    fifths: 1,
+    time: [3, 4],
+    bpm: 110,
+    level: "Easy",
+    source:
+      "https://www.mutopiaproject.org/ftp/BachJS/BWVAnh114/anna-magdalena-04/anna-magdalena-04.ly",
+    notes: `
+      |: D5 G4:e A4:e B4:e C5:e | D5 G4 G4 | E5 C5:e D5:e E5:e F#5:e | G5 G4 G4 |
+      C5 D5:e C5:e B4:e A4:e | B4 C5:e B4:e A4:e G4:e | F#4 G4:e A4:e B4:e G4:e | A4:h. |
+      D5 G4:e A4:e B4:e C5:e | D5 G4 G4 | E5 C5:e D5:e E5:e F#5:e | G5 G4 G4 |
+      C5 D5:e C5:e B4:e A4:e | B4 C5:e B4:e A4:e G4:e | A4 B4:e A4:e G4:e F#4:e | G4:h. :|:
+      B5 G5:e A5:e B5:e G5:e | A5 D5:e E5:e F#5:e D5:e | G5 E5:e F#5:e G5:e D5:e | C#5 B4:e C#5:e A4 |
+      A4:e B4:e C#5:e D5:e E5:e F#5:e | G5 F#5 E5 | F#5 A4 C#5 | D5:h. |
+      D5 G4:e F#4:e G4 | E5 G4:e F#4:e G4 | D5 C5 B4 | A4:e G4:e F#4:e G4:e A4 |
+      D4:e E4:e F#4:e G4:e A4:e B4:e | C5 B4 A4 | B4:e D5:e G4 F#4 | G4:h. :|
+    `,
+  },
+  {
+    slug: "handel-see-the-conquering-hero-comes",
+    title: "See, the Conqu’ring Hero Comes",
+    composer: "George Frideric Handel (1685–1759), from Judas Maccabaeus",
+    key: "G major",
+    fifths: 1,
+    time: [4, 4],
+    bpm: 100,
+    level: "Easy",
+    source: "https://de.wikipedia.org/wiki/Tochter_Zion,_freue_dich",
+    notes: `
+      D5:h B4:q. C5:e | D5:h G4:h | A4:e B4:e C5:e D5:e C5 B4 | A4:w |
+      D5:e C5:e D5:e E5:e D5 D5 | G5:h D5:h | C5 B4 A4 A4 | G4:w |
+      B4:e A4:e B4:e C5:e B4 B4 | A4:h G4:h | C5 B4 A4 G4 | F#4:w |
+      G4:e F#4:e G4:e A4:e G4 G4 | E5:h C#5:h | D5 E5:e D5:e C#5:q. D5:e | D5:w |
+      D5:h B4:q. C5:e | D5:h G4:h | A4:e B4:e C5:e D5:e C5 B4 | A4:w |
+      D5:e C5:e D5:e E5:e D5 D5 | G5:h D5:h | C5 B4 A4 A4 | G4:w
+    `,
+  },
+  {
+    slug: "bach-musette-in-d",
+    title: "Musette in D, BWV Anh. 126",
+    composer: "J. S. Bach (attrib.), Anna Magdalena Notebook",
+    key: "D major",
+    fifths: 2,
+    time: [2, 4],
+    bpm: 80,
+    level: "Intermediate",
+    source:
+      "https://www.mutopiaproject.org/ftp/BachJS/BWVAnh126/anna-magdalena-22/anna-magdalena-22.ly",
+    // The last line is the customary da capo of the first eight bars.
+    notes: `
+      |: A5 G5:s F#5:s E5:s D5:s | A5 G5:s F#5:s E5:s D5:s | F#4:s G4:s A4:e G4:e F#4:e | E4:e A4:e F#4:e D4:e |
+      A5 G5:s F#5:s E5:s D5:s | A5 G5:s F#5:s E5:s D5:s | F#4:s G4:s A4:e G4:e F#4:e | E4:e A4:e D4 :|:
+      C#5:s D5:s E5:e C#5:s D5:s E5:e | A5:e E5:e E5 | A5:e E5:e A5:e E5:e | D5:s C#5:s B4:s A4:s B4:e E4:e |
+      E5:e D#5:e E4:e D5:e~ | D5:e C#5:e A5:e G#5:e | E5:e D#5:e E4:e D5:e~ | D5:e C#5:e A5:e G#5:e |
+      E5:s D#5:s C#5:s D#5:s E5:s D#5:s C#5:s D#5:s | E5:e G#4:e A4:e D5:e | C#5:s D5:s E5:e A4:e D4:e | C#4:s D4:s E4:e A3 :|
+      A5 G5:s F#5:s E5:s D5:s | A5 G5:s F#5:s E5:s D5:s | F#4:s G4:s A4:e G4:e F#4:e | E4:e A4:e F#4:e D4:e |
+      A5 G5:s F#5:s E5:s D5:s | A5 G5:s F#5:s E5:s D5:s | F#4:s G4:s A4:e G4:e F#4:e | E4:e A4:e D4
+    `,
+  },
+  {
+    slug: "brahms-lullaby",
+    title: "Lullaby (Wiegenlied), Op. 49 No. 4",
+    composer: "Johannes Brahms (1833–1897)",
+    key: "D major",
+    fifths: 2,
+    time: [3, 4],
+    bpm: 80,
+    pickup: 1,
+    level: "Easy",
+    source: "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1037",
+    // Transposed down a semitone from the original E-flat major.
+    notes: `
+      F#4:e F#4:e |
+      A4:q. F#4:e F#4 | A4 r F#4:e A4:e | D5 C#5:q. B4:e | B4 A4 E4:e F#4:e |
+      G4 E4 E4:e F#4:e | G4 r E4:e G4:e | C#5:e B4:e A4 C#5 | D5 r D4:e D4:e |
+      D5:h B4:e G4:e | A4:h F#4:e D4:e | G4 A4 B4 | A4:h D4:e D4:e |
+      D5:h B4:e G4:e | A4:h F#4:e D4:e | G4 F#4 E4 | D4:h
+    `,
+  },
+  {
+    slug: "tchaikovsky-old-french-song",
+    title: "Old French Song, Op. 39 No. 16",
+    composer: "Pyotr Ilyich Tchaikovsky (1840–1893)",
+    key: "G minor",
+    fifths: -2,
+    time: [2, 4],
+    bpm: 72,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2080",
+    notes: `
+      D4:e |
+      G4:e A4:e Bb4:e C5:e | D5:q. D5:e | C5:e D5:e Eb5:e C5:e | D5:q. D5:e | C5:e D5:e Eb5:e C5:e | D5:e Eb5:s D5:s C5:e Bb4:e | A4:q.~ A4:s G4:s | G4:q. D4:e |
+      G4:e A4:e Bb4:e C5:e | D5:q. D5:e | C5:e D5:e Eb5:e C5:e | D5:q. D5:e | C5:e D5:e Eb5:e C5:e | D5:e Eb5:s D5:s C5:e Bb4:e | A4:q.~ A4:s G4:s | G4:h |
+      G4 G4:e A4:e | Bb4:q. Bb4:e | C5 C5 | A4:q. A4:e | D5:q. D5:e | Eb5:e F5:s Eb5:s D5:e C5:e | Bb4 A4:e G4:e | A4:q. D4:e |
+      G4:e A4:e Bb4:e C5:e | D5:q. D5:e | C5:e D5:e Eb5:e C5:e | D5:q. D5:e | C5:e D5:e Eb5:e C5:e | D5:e Eb5:s D5:s C5:e Bb4:e | A4:q.~ A4:s G4:s | G4:q.
+    `,
+  },
+  {
+    slug: "schumann-happy-farmer",
+    title: "The Happy Farmer, Op. 68 No. 10",
+    composer: "Robert Schumann (1810–1856)",
+    key: "F major",
+    fifths: -1,
+    time: [4, 4],
+    bpm: 100,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=659",
+    // The tune is in the pianist's left hand; here it is an octave higher.
+    notes: `
+      C4:e |
+      F4:q. A4:e C5:q. F4:e | Bb4:e D5:e F5:e D5:e C5:q. A4:e | Bb4:e G4:e C4:e Bb4:e A4:e F4:e C4:e A4:e | E4 D4 C4 r:e C4:e |
+      F4:q. A4:e C5:q. F4:e | Bb4:e D5:e F5:e D5:e C5:q. A4:e | Bb4:e G4:e C4:e Bb4:e A4:e F4:e C4:e A4:e | E4 D4 C4 r:e C4:e |
+      Bb4:q. A4:e G4:q. C4:e | Bb4:e A4:e G4:e F4:e G4:q. C4:e | F4:q. A4:e C5:q. F4:e | Bb4:e D5:e F5:e D5:e C5:q. A4:e | Bb4:e G4:e C4:e Bb4:e A4:e F4:e C4:e A4:e | G4 E4 F4 r:e C4:e |
+      Bb4:q. A4:e G4:q. C4:e | Bb4:e A4:e G4:e F4:e G4:q. C4:e | F4:q. A4:e C5:q. F4:e | Bb4:e D5:e F5:e D5:e C5:q. A4:e | Bb4:e G4:e C4:e Bb4:e A4:e F4:e C4:e A4:e | G4 E4 F4 r:e
+    `,
+  },
+  {
+    slug: "haydn-surprise-symphony",
+    title: "“Surprise” Symphony, Andante theme",
+    composer: "Joseph Haydn (1732–1809), Symphony No. 94",
+    key: "C major",
+    fifths: 0,
+    time: [2, 4],
+    bpm: 72,
+    level: "Easy",
+    source: "https://archive.org/details/symphonies00hayd",
+    // The complete 32-bar theme. Haydn writes both repeats out in full; the
+    // first one ends with the famous loud chord.
+    notes: `
+      C4:e C4:e E4:e E4:e | G4:e G4:e E4 | F4:e F4:e D4:e D4:e | B3:e B3:e G3 |
+      C4:e C4:e E4:e E4:e | G4:e G4:e E4 | C5:e C5:e F#4:e F#4:e | G4 G3:e r:e |
+      C4:e C4:e E4:e E4:e | G4:e G4:e E4 | F4:e F4:e D4:e D4:e | B3:e B3:e G3 |
+      C4:e C4:e E4:e E4:e | G4:e G4:e E4 | C5:e C5:e F#4:e F#4:e | G4:e r:e G5 |
+      F4:e G3:s r:s E4:e G3:s r:s | D4:e D4:e D4:s E4:s F4:s G4:s | A4:s G3:s G4:s G3:s F4:s G3:s E4:s G3:s | D4:e D4:e D4:e. D#4:s |
+      E4:e E4:e G4:e G4:e | C5:e C5:e E5 | D5:e D5:e B4:e A4:s B4:s | C5:e C5:e C5:e r:e |
+      F4:e G3:s r:s E4:e G3:s r:s | D4:e D4:e D4:s E4:s F4:s G4:s | A4:s G3:s G4:s G3:s F4:s G3:s E4:s G3:s | D4:e D4:e D4:e. D#4:s |
+      E4:e E4:e G4:e G4:e | C5:e C5:e E5 | D5:e D5:e B4:e A4:s B4:s | C5:e C5:e C5:e r:e
+    `,
+  },
+  {
+    slug: "mozart-eine-kleine-nachtmusik-menuetto",
+    title: "Eine kleine Nachtmusik, Menuetto and Trio",
+    composer: "Wolfgang Amadeus Mozart (1756–1791), K. 525",
+    key: "G major",
+    fifths: 1,
+    time: [3, 4],
+    bpm: 112,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2230",
+    // Menuetto, Trio (in D major), then the Menuetto again without repeats.
+    notes: `
+      |: D5 |
+      G5 A5 B5 | C6:h A5 | B5 G5 A5 | F#5 E5:e D5:e E5:e F#5:e |
+      G5 A5 B5 | C6 A5:e G5:s A5:s B5 | F#5:e E5:s F#5:s A5 F#5 | G5 r :|: B5 |
+      A5:e G5:e F#5:e E5:e D#5:e F#5:e | E5:e F#5:e G5:e G#5:e B5:e A5:e |
+      G5:e F#5:e E5:e D5:e C#5:e E5:e | D5:e E5:e F#5:e G5:e A5:e F#5:e |
+      G5 A5 B5 | C6 A5:e G5:s A5:s B5 | F#5:e E5:s F#5:s A5 F#5 | G5 r :|: F#5:e G5:e |
+      A5:h B5:e C#6:e | D6:q. C#6:e B5:e A5:e | G5:e F#5:e G5:e A5:e A#5:e B5:e | E5:q. D#5:e E5:e G5:e |
+      F#5:e E#5:e F#5:e G5:e G#5:e A5:e | D5:e C#5:e D5:e E5:e E#5:e F#5:e | E5:e F#5:e G5:e E5:e C#5:e E5:e |
+      D5 r :|: C#5:e D5:e |
+      E5:e F#5:e G5:e A5:e B5:e A5:e | G5:e F#5:e E5:e D5:e E5:e F#5:e | G#5:e A5:e B5:e C#6:e D6:e C#6:e |
+      A5:q. G5:e F#5:e G5:e | A5:q. A#5:e B5:e C#6:e | D6:q. C#6:e B5:e A5:e |
+      G5:e F#5:e G5:e A5:e A#5:e B5:e | E5:q. D#5:e E5:e G5:e | F#5:e E#5:e F#5:e G5:e G#5:e A5:e |
+      D5:e C#5:e D5:e E5:e E#5:e F#5:e | E5:e F#5:e G5:e E5:e C#5:e E5:e |
+      D5 r :| D5 |
+      G5 A5 B5 | C6:h A5 | B5 G5 A5 | F#5 E5:e D5:e E5:e F#5:e |
+      G5 A5 B5 | C6 A5:e G5:s A5:s B5 | F#5:e E5:s F#5:s A5 F#5 | G5 r B5 |
+      A5:e G5:e F#5:e E5:e D#5:e F#5:e | E5:e F#5:e G5:e G#5:e B5:e A5:e |
+      G5:e F#5:e E5:e D5:e C#5:e E5:e | D5:e E5:e F#5:e G5:e A5:e F#5:e |
+      G5 A5 B5 | C6 A5:e G5:s A5:s B5 | F#5:e E5:s F#5:s A5 F#5 | G5 r
+    `,
+  },
+  {
+    slug: "beethoven-minuet-in-g",
+    title: "Minuet in G, WoO 10 No. 2",
+    composer: "Ludwig van Beethoven (1770–1827)",
+    key: "G major",
+    fifths: 1,
+    time: [3, 4],
+    bpm: 96,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/CSM_00250",
+    // Minuet, Trio, then the Minuet again without repeats.
+    notes: `
+      |: B4:e. C5:s |
+      D5:e. C#5:s D5:e. C#5:s D5:e. C#5:s | D5:h E5:e. B4:s | C5:h D5:e. A4:s | B4 r G4:e. A4:s |
+      B4:e. A#4:s B4:e. A#4:s B4:e. A#4:s | B4:h A4:e G4:e | G4:e F#4:e F#4:e A4:e G4:e E4:e |
+      D4 r :|: D5:e G5:e |
+      G5 F#5 G5 | A5:h G5:s F#5:s E5:s D5:s | C5 B4 E5:e. C5:s | B4 A4:e r:e G4:e. A4:s |
+      B4:e. A#4:s B4:e. A#4:s B4:e. A#4:s | B4:h C5:e. G#4:s | A4:h B4:e. F#4:s |
+      [1 G4 r :|
+      [2 G4 r:e |: D5:e C#5:e D5:e |
+      B4:e D5:e G4:e B4:e D4:e B4:e | A4:e C5:e F#4:e A4:e D4:e F#4:e | G4:e F#4:e G4:e A4:e B4:e C#5:e |
+      D5:e C#5:e D5:e E5:e D5:e C5:e | B4:e A#4:e B4:e C5:e B4:e A4:e | G4:e B4:e A4:e G4:e F#4:e A4:e |
+      E4:e F#4:e G4:e E4:e C#4:e A3:e | D4 r:e :|: D5:e C#5:e D5:e |
+      E5:e C5:e A4:e B4:e A4:e B4:e | C5:e A4:e F#4:e D5:e C#5:e D5:e | E5:e C5:e A4:e B4:e A4:e B4:e |
+      C5:e A4:e F#4:e D5:e C#5:e D5:e | B4:e D5:e G4:e B4:e D4:e G5:e | E5:e G5:e C5:e E5:e A4:e C5:e |
+      F#4:e A4:e D4:e E4:e F4:e F#4:e |
+      [1 A4 G4:e :|
+      [2 A4 G4:e r:e B4:e. C5:s |
+      D5:e. C#5:s D5:e. C#5:s D5:e. C#5:s | D5:h E5:e. B4:s | C5:h D5:e. A4:s | B4 r G4:e. A4:s |
+      B4:e. A#4:s B4:e. A#4:s B4:e. A#4:s | B4:h A4:e G4:e | G4:e F#4:e F#4:e A4:e G4:e E4:e |
+      D4 r D5:e G5:e |
+      G5 F#5 G5 | A5:h G5:s F#5:s E5:s D5:s | C5 B4 E5:e. C5:s | B4 A4:e r:e G4:e. A4:s |
+      B4:e. A#4:s B4:e. A#4:s B4:e. A#4:s | B4:h C5:e. G#4:s | A4:h B4:e. F#4:s |
+      G4 r
+    `,
+  },
+  {
+    slug: "pachelbel-canon-in-d",
+    title: "Canon in D",
+    composer: "Johann Pachelbel (1653–1706)",
+    key: "D major",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 92,
+    level: "Intermediate",
+    source: "https://www.mutopiaproject.org/cgibin/make-table.cgi?searchingfor=pachelbel+canon",
+    // The complete first-violin part from its entry, with note values doubled
+    // (the original's quarters are halves here) for easier reading.
+    notes: `
+      F#5:h E5:h | D5:h C#5:h | B4:h A4:h | B4:h C#5:h |
+      D5:h C#5:h | B4:h A4:h | G4:h F#4:h | G4:h E4:h |
+      D4 F#4 A4 G4 | F#4 D4 F#4 E4 | D4 B3 D4 A4 | G4 B4 A4 G4 |
+      F#4 D4 E4 C#5 | D5 F#5 A5 A4 | B4 G4 A4 F#4 | D4 D5 D5:q. C#5:e |
+      D5:e C#5:e D5:e D4:e C#4:e A4:e E4:e F#4:e | D4:e D5:e C#5:e B4:e C#5:e F#5:e A5:e B5:e |
+      G5:e F#5:e E5:e G5:e F#5:e E5:e D5:e C#5:e | B4:e A4:e G4:e F#4:e E4:e G4:e F#4:e E4:e |
+      D4:e E4:e F#4:e G4:e A4:e E4:e A4:e G4:e | F#4:e B4:e A4:e G4:e A4:e G4:e F#4:e E4:e |
+      D4:e B3:e B4:e C#5:e D5:e C#5:e B4:e A4:e | G4:e F#4:e E4:e B4:e A4:e B4:e A4:e G4:e |
+      F#4 F#5 E5:h | r D5 F#5:h | B5:h A5:h | B5:h C#6:h |
+      D6 D5 C#5:h | r B4 D5:h | D5:h. D5 | D5 G5 E5 A5 |
+      A5:e F#5:s G5:s A5:e F#5:s G5:s A5:s A4:s B4:s C#5:s D5:s E5:s F#5:s G5:s | F#5:e D5:s E5:s F#5:e F#4:s G4:s A4:s B4:s A4:s G4:s A4:s F#4:s G4:s A4:s |
+      G4:e B4:s A4:s G4:e F#4:s E4:s F#4:s E4:s D4:s E4:s F#4:s G4:s A4:s B4:s | G4:e B4:s A4:s B4:e C#5:s D5:s A4:s B4:s C#5:s D5:s E5:s F#5:s G5:s A5:s |
+      F#5:e D5:s E5:s F#5:e E5:s D5:s E5:s C#5:s D5:s E5:s F#5:s E5:s D5:s C#5:s | D5:e B4:s C#5:s D5:e D4:s E4:s F#4:s G4:s F#4:s E4:s F#4:s D5:s C#5:s D5:s |
+      B4:e D5:s C#5:s B4:e A4:s G4:s A4:s G4:s F#4:s G4:s A4:s B4:s C#5:s D5:s | B4:e D5:s C#5:s D5:e C#5:s B4:s C#5:s D5:s E5:s D5:s C#5:s D5:s B4:s C#5:s |
+      D5 r C#5 r | B4 r D5 r | D4 r D4 r | D4 r E4 r |
+      r A4 r A4 | r F#4 r A4 | r G4 r F#4 | r G4 r E5 |
+      F#5:e F#4:e G4:e F#4:e E4:e E5:e F#5:e E5:e | D5:e F#4:e D4:e B4:e A4:e A3:e G3:e A3:e |
+      B3:e B4:e C#5:e B4:e A4:e A3:e G3:e A3:e | B3:e B4:e A4:e B4:e C#5:e C#4:e B3:e C#4:e |
+      D4:e D5:e E5:e D5:e C#5:e C#4:e D4:e C#4:e | B3:e B4:e A4:e B4:e C#5:e C#4:e F#4:e E4:e |
+      D4:e D5:e E5:e G5:e F#5:e F#4:e A4:e F#5:e | D5:e G5:e F#5:e G5:e E5:e A4:e G4:e A4:e |
+      F#4:e A4:e A4:e A4:e A4:e A4:e A4:e A4:e | F#4:e F#4:e F#4:e F#4:e F#4:e F#4:e A4:e A4:e |
+      G4:e G4:e G4:e D5:e D5:e D5:e D5:e D5:e | D5:e D5:e B4:e B4:e A4:e A4:e E5:e C#5:e |
+      A4:e F#5:e F#5:e F#5:e E5:e E5:e E5:e E5:e | D5:e D5:e D5:e D5:e A5:e A5:e A5:e A5:e |
+      B5:e B5:e B5:e B5:e A5:e A5:e A5:e A5:e | B5:e B5:e B5:e B5:e C#6:e C#5:e C#5:e C#5:e |
+      D5:e D4:s E4:s F#4:e D4:e C#4:e C#5:s D5:s E5:e C#5:e | B4:e B3:s C#4:s D4:e B3:e C#4:e A4:s G4:s F#4:e E4:e |
+      D4:e G4:s F#4:s E4:e G4:e F#4:e D4:s E4:s F#4:e A4:e | G4:e B4:s A4:s G4:e F#4:e E4:e A4:s G4:s F#4:e E4:e |
+      F#4:e D5:s C#5:s D5:e F#4:e A4:e A4:s B4:s C#5:e A4:e | F#4:e D5:s E5:s F#5:e D5:e F#5:e F#5:s E5:s D5:e C#5:e |
+      B4:e B4:s A4:s B4:e C#5:e D5:e F#5:s E5:s D5:e F#5:e | G5:e D5:s C#5:s B4:e B4:e A4:e E4:e A4:e A4:e |
+      A4:h. A4 | D4:h. A4 | G4:h A4:h | G4 D4 D4:q. C#4:e |
+      D4 D5 C#5:h | B4:h A4:h | D4:q. E4:e F#4:h | B4:h E4:q. E4:e |
+      F#4:q. F#5:e F#5:e G5:e F#5:e E5:e | D5:q. D5:e D5:e E5:e D5:e C#5:e | B4:h D5:h | D5:e C5:e B4:e C5:e A4:q. A4:e |
+      A4:q. A5:e A5:e B5:e A5:e G5:e | F#5:q. F#5:e F#5:e G5:e F#5:e E5:e | D5:e C5:e B4:e C5:e A4:q. A4:e | G4 D5 C#5:q. C#5:e |
+      D5 D5:h C#5:q~ | C#5 B4:h A4:q~ | A4 G4:h F#4:q~ | F#4:q. E4:e E4:h |
+      F#4 F#5:h E5 | D5 D6:h C6 | B5:h D6 A5 | B5:h A5:h |
+      A5:h A4:q. G4:e | F#4:h F#5:q. E5:e | D5:h. D5 | D5:h C#5:h |
+      D5 D4 C#4 C#5 | B4 B3 A3 A4 | G4 G5 F#5 F#4 | E4 B4 E4 E5 |
+      F#5 F#4 E4 E5 | D5 D4 C#4 C#5 | B4 B5 A5 A4 | G4:q. E5:e A4 A4 |
+      A4:h r:h
+    `,
+  },
+  {
+    slug: "gossec-gavotte",
+    title: "Gavotte in D",
+    composer: "François-Joseph Gossec (1734–1829)",
+    key: "D major",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 100,
+    level: "Intermediate",
+    source: "https://imslp.org/wiki/Gavotte_in_D_major_(Gossec,_François_Joseph)",
+    // Complete, with the return of the opening written out at the end.
+    notes: `
+      |: A5:e B5:e A5:e F#5:e G5:e A5:e G5:e E5:e | D5 D6 D5 r |
+      G5:e A5:e G5:e E5:e F#5:e G5:e F#5:e D5:e | E5 A5 A4 r |
+      A5:e B5:e A5:e F#5:e G5:e A5:e G5:e E5:e | D5 D6 D5 r |
+      F#5 D5:e B4:e D5 B4:e G#4:e | A4 A5 A4 r :|
+      E5:e G5:e F#5:e A5:e G5:e F#5:e E5:e D5:e | C#5 E5 G5 r |
+      F#5:e A5:e G5:e B5:e A5:e G5:e F#5:e E5:e | D5 F#5 A5 r |
+      B5:e A5:e A5:e G5:e G5:e F#5:e F#5:e E5:e | E5 G5 B5 r |
+      A5:e F#5:e C#5:e D5:e G5:e E5:e B4:e C#5:e | D5 D6 D5 r |:
+      F#5 F#5 G5 G5 | A5:e D6:e C#6:e D6:e A5 r |
+      D5 D5 E5 E5 | F#5:s G5:s G#5:s A5:s B5:s A5:s G5:s F#5:s E5:e A4:e C#5:e A4:e |
+      B4 D5:e B4:e B5 B4 | A4 D5:e A4:e A5 A4 |
+      G5 A4 F#5 A4 | E5 E5:s F#5:s G5:s F#5:s E5 r :|:
+      G5 G5:s F#5:s E5:s D5:s C#5:e r:e C#6:e r:e | D6:e r:e A4:e r:e D5 r |
+      G5 G5:s F#5:s E5:s D5:s C#5:e r:e C#6:e r:e | D6:e r:e D5:e r:e F#5 r |
+      B4 D5:s C#5:s B4:s A4:s G4:e r:e B5:e r:e | A4 A4:s B4:s A4:s G4:s F#4:e r:e A5:e r:e |
+      G5 B5:s A5:s G5:s F#5:s E5:e r:e C#6:e r:e | D6 D5 D4 r :|
+      A5:e B5:e A5:e F#5:e G5:e A5:e G5:e E5:e | D5 D6 D5 r |
+      G5:e A5:e G5:e E5:e F#5:e G5:e F#5:e D5:e | E5 A5 A4 r |
+      A5:e B5:e A5:e F#5:e G5:e A5:e G5:e E5:e | D5 D6 D5 r |
+      F#5 D5:e B4:e D5 B4:e G#4:e | A4 A5 A4 r |
+      E5:e G5:e F#5:e A5:e G5:e F#5:e E5:e D5:e | C#5 E5 G5 r |
+      F#5:e A5:e G5:e B5:e A5:e G5:e F#5:e E5:e | D5 F#5 A5 r |
+      B5:e A5:e A5:e G5:e G5:e F#5:e F#5:e E5:e | E5 G5 B5 r |
+      A5:e F#5:e C#5:e D5:e G5:e E5:e B4:e C#5:e | D5 D6 D5:h
+    `,
+  },
+  {
+    slug: "vivaldi-spring",
+    title: "Spring, from The Four Seasons (opening theme)",
+    composer: "Antonio Vivaldi (1678–1741), Op. 8 No. 1",
+    key: "E major",
+    fifths: 4,
+    time: [4, 4],
+    bpm: 92,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://www.mutopiaproject.org/cgibin/make-table.cgi?searchingfor=vivaldi+spring",
+    notes: `
+      E5:e |
+      G#5:e G#5:e G#5:e F#5:s E5:s B5:q. B5:s A5:s | G#5:e G#5:e G#5:e F#5:s E5:s B5:q. B5:s A5:s |
+      G#5:e A5:s B5:s A5:e G#5:e F#5:e D#5:e B4:e E5:e |
+      G#5:e G#5:e G#5:e F#5:s E5:s B5:q. B5:s A5:s | G#5:e G#5:e G#5:e F#5:s E5:s B5:q. B5:s A5:s |
+      G#5:e A5:s B5:s A5:e G#5:e F#5:q r:e E5:e |
+      B5:e A5:s G#5:s A5:e B5:e C#6:e B5:q E5:e | B5:e A5:s G#5:s A5:e B5:e C#6:e B5:q E5:e |
+      C#6:e B5:q A5:e G#5:e F#5:s E5:s F#5:q | E5:q r:e E5:e B5:e A5:s G#5:s A5:e B5:e |
+      C#6:e B5:q E5:e B5:e A5:s G#5:s A5:e B5:e | C#6:e B5:q E5:e C#6:e B5:q A5:e |
+      G#5:e F#5:s E5:s F#5:q E5:q r:e
+    `,
+  },
+  {
+    slug: "beethoven-fur-elise",
+    title: "Für Elise, WoO 59",
+    composer: "Ludwig van Beethoven (1770–1827)",
+    key: "A minor",
+    fifths: 0,
+    time: [3, 8],
+    bpm: 60,
+    pickup: 0.5,
+    level: "Intermediate",
+    source:
+      "https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/BeethovenLv/WoO59/fur_Elise_WoO59",
+    // Complete piece. The left hand's echo notes are folded into the line, and
+    // the top of the triplet run is an octave lower than on the piano.
+    notes: `
+      |: E5:s D#5:s |
+      E5:s D#5:s E5:s B4:s D5:s C5:s |
+      A4:e r:s C4:s E4:s A4:s |
+      B4:e r:s E4:s G#4:s B4:s |
+      C5:e r:s E4:s E5:s D#5:s |
+      E5:s D#5:s E5:s B4:s D5:s C5:s |
+      A4:e r:s C4:s E4:s A4:s |
+      B4:e r:s E4:s C5:s B4:s |
+      [1 A4:q :|
+      [2 A4:e r:s B4:s C5:s D5:s |:
+      E5:e. G4:s F5:s E5:s |
+      D5:e. F4:s E5:s D5:s |
+      C5:e. E4:s D5:s C5:s |
+      B4:e r:s E4:s E5:s E4:s |
+      E5:s E5:s E6:s D#5:s E5:s D#5:s |
+      E5:s D#5:s E5:s D#5:s E5:s D#5:s |
+      E5:s D#5:s E5:s B4:s D5:s C5:s |
+      A4:e r:s C4:s E4:s A4:s |
+      B4:e r:s E4:s G#4:s B4:s |
+      C5:e r:s E4:s E5:s D#5:s |
+      E5:s D#5:s E5:s B4:s D5:s C5:s |
+      A4:e r:s C4:s E4:s A4:s |
+      B4:e r:s E4:s C5:s B4:s |
+      [1 A4:e r:s B4:s C5:s D5:s :|
+      [2 A4:e r:s C5:s C5:s C5:s |
+      C5:q F5:s. E5:t |
+      E5:e D5:e Bb5:s. A5:t |
+      A5:s G5:s F5:s E5:s D5:s C5:s |
+      Bb4:e A4:e A4:t G4:t A4:t Bb4:t |
+      C5:q D5:s D#5:s |
+      E5:e. E5:s F5:s A4:s |
+      C5:q D5:s. B4:t |
+      C5:t G5:t G4:t G5:t A4:t G5:t B4:t G5:t C5:t G5:t D5:t G5:t |
+      E5:t G5:t C6:t B5:t A5:t G5:t F5:t E5:t D5:t G5:t F5:t D5:t |
+      C5:t G5:t G4:t G5:t A4:t G5:t B4:t G5:t C5:t G5:t D5:t G5:t |
+      E5:t G5:t C6:t B5:t A5:t G5:t F5:t E5:t D5:t G5:t F5:t D5:t |
+      E5:t F5:t E5:t D#5:t E5:t B4:t E5:t D#5:t E5:t B4:t E5:t D#5:t |
+      E5:e. B4:s E5:s D#5:s |
+      E5:e. B4:s E5:s D#5:s |
+      E5:s D#5:s E5:s D#5:s E5:s D#5:s |
+      E5:s D#5:s E5:s B4:s D5:s C5:s |
+      A4:e r:s C4:s E4:s A4:s |
+      B4:e r:s E4:s G#4:s B4:s |
+      C5:e r:s E4:s E5:s D#5:s |
+      E5:s D#5:s E5:s B4:s D5:s C5:s |
+      A4:e r:s C4:s E4:s A4:s |
+      B4:e r:s E4:s C5:s B4:s |
+      A4:e r:s B4:s C5:s D5:s |
+      E5:e. G4:s F5:s E5:s |
+      D5:e. F4:s E5:s D5:s |
+      C5:e. E4:s D5:s C5:s |
+      B4:e r:s E4:s E5:s E4:s |
+      E5:s E5:s E6:s D#5:s E5:s D#5:s |
+      E5:s D#5:s E5:s D#5:s E5:s D#5:s |
+      E5:s D#5:s E5:s B4:s D5:s C5:s |
+      A4:e r:s C4:s E4:s A4:s |
+      B4:e r:s E4:s G#4:s B4:s |
+      C5:e r:s E4:s E5:s D#5:s |
+      E5:s D#5:s E5:s B4:s D5:s C5:s |
+      A4:e r:s C4:s E4:s A4:s |
+      B4:e r:s E4:s C5:s B4:s |
+      A4:e r:q |
+      C#5:q. | D5:q E5:s F5:s | F5:q F5:e | E5:q. |
+      D5:q C5:s B4:s | A4:q A4:e | A4:e C5:e B4:e | A4:q. |
+      C#5:q. | D5:q E5:s F5:s | F5:q F5:e | F5:q. |
+      Eb5:q D5:s C5:s | Bb4:q A4:e | G#4:q G#4:e | A4:q r:e |
+      B4:e r:q |
+      A3:s3 C4:s3 E4:s3 A4:s3 C5:s3 E5:s3 D5:s3 C5:s3 B4:s3 |
+      A4:s3 C5:s3 E5:s3 A5:s3 C6:s3 E6:s3 D6:s3 C6:s3 B5:s3 |
+      A4:s3 C5:s3 E5:s3 A5:s3 C6:s3 E6:s3 D6:s3 C6:s3 B5:s3 |
+      Bb5:s3 A5:s3 G#5:s3 G5:s3 F#5:s3 F5:s3 E5:s3 D#5:s3 D5:s3 |
+      C#5:s3 C5:s3 B4:s3 Bb4:s3 A4:s3 G#4:s3 G4:s3 F#4:s3 F4:s3 |
+      E5:s D#5:s E5:s B4:s D5:s C5:s |
+      A4:e r:s C4:s E4:s A4:s |
+      B4:e r:s E4:s G#4:s B4:s |
+      C5:e r:s E4:s E5:s D#5:s |
+      E5:s D#5:s E5:s B4:s D5:s C5:s |
+      A4:e r:s C4:s E4:s A4:s |
+      B4:e r:s E4:s C5:s B4:s |
+      A4:e r:s B4:s C5:s D5:s |
+      E5:e. G4:s F5:s E5:s |
+      D5:e. F4:s E5:s D5:s |
+      C5:e. E4:s D5:s C5:s |
+      B4:e r:s E4:s E5:s E4:s |
+      E5:s E5:s E6:s D#5:s E5:s D#5:s |
+      E5:s D#5:s E5:s D#5:s E5:s D#5:s |
+      E5:s D#5:s E5:s B4:s D5:s C5:s |
+      A4:e r:s C4:s E4:s A4:s |
+      B4:e r:s E4:s G#4:s B4:s |
+      C5:e r:s E4:s E5:s D#5:s |
+      E5:s D#5:s E5:s B4:s D5:s C5:s |
+      A4:e r:s C4:s E4:s A4:s |
+      B4:e r:s E4:s C5:s B4:s |
+      A4:q
+    `,
+  },
+  {
+    slug: "beethoven-turkish-march",
+    title: "Turkish March (theme)",
+    composer: "Ludwig van Beethoven (1770–1827), from The Ruins of Athens",
+    key: "D major",
+    fifths: 2,
+    time: [2, 4],
+    bpm: 92,
+    level: "Easy",
+    source:
+      "https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/BeethovenLv/O76/Six_Variations_Opus76",
+    // The theme as Beethoven first wrote it, in the Variations Op. 76.
+    notes: `
+      |: A4:e F#4:e F#4:e F#4:e | A4:e F#4:e F#4:e F#5:e | E5:s D5:s C#5:s B4:s A4:e G4:e | F#4:e G4:e A4:q |
+      A4:e F#4:e F#4:e F#4:e | A4:e F#4:e F#4:e F#5:e | E5:s D5:s C#5:s B4:s A4:e A#4:e |
+      [1 B4:q A4:q :|
+      [2 B4:q r:q |:
+      D5:e B4:e B4:e B4:e | E5:e C#5:e C#5:e C#5:e | E5:e C#5:e E5:e C#5:e | F#5:e D5:e F#5:e D5:e |
+      A4:e F#4:e F#4:e F#4:e | A4:e F#4:e F#4:e F#5:e | E5:s D5:s C#5:s B4:s A4:e C#5:e | D5:q r:q :|
+    `,
+  },
+  {
+    slug: "beethoven-sonatina-in-g",
+    title: "Sonatina in G, 1st movement",
+    composer: "Ludwig van Beethoven (attrib.), Anh. 5 No. 1",
+    key: "G major",
+    fifths: 1,
+    time: [4, 4],
+    bpm: 100,
+    level: "Easy",
+    source:
+      "https://github.com/rdj/music/blob/HEAD/beethoven-anh5-no1-sonatina-in-g-major.ly",
+    notes: `
+      G4:h A4:e G4:e A4:e B4:e | G4:q G5:e D5:e D5:e B4:e B4:e G4:e |
+      C5:h B4:e A4:e B4:e C5:e | A4:q D5:e E5:e D5:e B4:e C5:e A4:e |
+      G4:h A4:e G4:e A4:e B4:e | C5:h E5:e D5:e E5:e F#5:e |
+      G5:e D5:e E5:e C5:e B4:e D5:e C5:e A4:e | A4:h G4:q r:q |:
+      A4:h C5:e B4:e A4:e B4:e | D5:e C5:e A5:e G5:e F#5:e E5:e D5:e C5:e |
+      B4:h D5:e C5:e B4:e C5:e | E5:e D5:e B5:e A5:e G5:e F#5:e E5:e D5:e |
+      C5:q A5:e G5:e F#5:e E5:e D5:e C5:e | B4:q G5:e F#5:e E5:e D5:e C5:e B4:e |
+      A4:q D4:e E4:e F#4:e G4:e A4:e B4:e | C5:q B4:e C5:e D5:e C5:e A4:e B4:e |
+      G4:h A4:e G4:e A4:e B4:e | G4:q G5:e D5:e D5:e B4:e B4:e G4:e |
+      C5:h B4:e A4:e B4:e C5:e | A4:q D5:e E5:e D5:e B4:e C5:e A4:e |
+      G4:h A4:e G4:e A4:e B4:e | C5:h E5:e D5:e E5:e F#5:e |
+      G5:e D5:e E5:e C5:e B4:e D5:e C5:e A4:e | A4:h G4:q r:q :|
+      D5:h D5:q D5:q | D5:h G5:q B5:q | D6:h D6:q D6:q | B5:h r:h |
+      D5:h D5:q D5:q | D5:h G5:q B5:q | D6:q r:q F#5:q r:q | G5:q r:q G4:q G4:q |
+      G4:h G4:h | G4:w
+    `,
+  },
+  {
+    slug: "beethoven-symphony-7-allegretto",
+    title: "Symphony No. 7, Allegretto (theme)",
+    composer: "Ludwig van Beethoven (1770–1827), Op. 92",
+    key: "A minor",
+    fifths: 0,
+    time: [2, 4],
+    bpm: 72,
+    level: "Easy",
+    source:
+      "https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/BeethovenLv/O92/Symphony7_2",
+    notes: `
+      E4:q E4:e E4:e | E4:q E4:q | E4:q E4:e E4:e | E4:q E4:q |
+      E4:q E4:e F#4:e | G4:q G4:q | G4:q G4:e G4:e | G4:q r:q |:
+      G4:q G4:e A4:e | B4:q B4:q | F#4:q F#4:e G#4:e | A4:q A4:q |
+      E4:q E4:e E4:e | E4:q E4:q | E4:q F#4:e G#4:e | A4:q r:q :|
+    `,
+  },
+  {
+    slug: "mozart-rondo-alla-turca",
+    title: "Rondo alla Turca",
+    composer: "Wolfgang Amadeus Mozart (1756–1791), K. 331",
+    key: "A minor",
+    fifths: 0,
+    time: [2, 4],
+    bpm: 88,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=108",
+    // Complete movement; every strain begins with a pickup, so the repeat
+    // signs fall mid-bar.
+    notes: `
+      B4:s A4:s G#4:s A4:s | C5:e r:e D5:s C5:s B4:s C5:s | E5:e r:e F5:s E5:s D#5:s E5:s | B5:s A5:s G#5:s A5:s B5:s A5:s G#5:s A5:s |
+      C6 A5:e C6:e | B5:e A5:e G5:e A5:e | B5:e A5:e G5:e A5:e | B5:e A5:e G5:e F#5:e |
+      E5 :|: E5:e F5:e | G5:e G5:e A5:s G5:s F5:s E5:s | D5 E5:e F5:e |
+      G5:e G5:e A5:s G5:s F5:s E5:s | D5 C5:e D5:e | E5:e E5:e F5:s E5:s D5:s C5:s | B4 C5:e D5:e |
+      E5:e E5:e F5:s E5:s D5:s C5:s | B4 B4:s A4:s G#4:s A4:s | C5:e r:e D5:s C5:s B4:s C5:s | E5:e r:e F5:s E5:s D#5:s E5:s |
+      B5:s A5:s G#5:s A5:s B5:s A5:s G#5:s A5:s | C6 A5:e B5:e | C6:e B5:e A5:e G#5:e | A5:e E5:e F5:e D5:e |
+      C5 B4:e. A4:t B4:t | A4 :|: A5:e B5:e | C#6 A5:e B5:e |
+      C#6:e B5:e A5:e G#5:e | F#5:e G#5:e A5:e B5:e | G#5:e E5:e A5:e B5:e | C#6 A5:e B5:e |
+      C#6:e B5:e A5:e G#5:e | F#5:e B5:e G#5:e E5:e | A5 :|: C#6:s D6:s C#6:s B5:s |
+      A5:s B5:s A5:s G#5:s F#5:s A5:s G#5:s F#5:s | E#5:s F#5:s G#5:s E#5:s C#5:s D#5:s E#5:s C#5:s | F#5:s E#5:s F#5:s G#5:s A5:s G#5:s A5:s B5:s | C#6:s B#5:s C#6:s B#5:s C#6:s D6:s C#6:s B5:s |
+      A5:s B5:s A5:s G#5:s F#5:s A5:s G#5:s F#5:s | E5:s F#5:s G#5:s E5:s C#5:s D#5:s E5:s C#5:s | D#5:s E5:s F#5:s D#5:s B#4:s C#5:s D#5:s B#4:s | C#5 :|:
+      E5:s D5:s C#5:s B4:s | A4:s B4:s C#5:s D5:s E5:s F#5:s G#5:s A5:s | A5:s G#5:s F#5:s E5:s E5:s D5:s C#5:s B4:s | A4:s B4:s C#5:s D5:s E5:s F#5:s G#5:s A5:s |
+      A#5:e B5:e E5:s D5:s C#5:s B4:s | A4:s B4:s C#5:s D5:s E5:s F#5:s G#5:s A5:s | A5:s G#5:s F#5:s E5:s E5:s D5:s C#5:s B4:s | C#5:s E5:s A4:s C#5:s B4:s D5:s G#4:s B4:s |
+      A4 C#6:s D6:s C#6:s B5:s | A5:s B5:s A5:s G#5:s F#5:s A5:s G#5:s F#5:s | E#5:s F#5:s G#5:s E#5:s C#5:s D#5:s E#5:s C#5:s | F#5:s E#5:s F#5:s G#5:s A5:s G#5:s A5:s B5:s |
+      C#6:s B#5:s C#6:s B#5:s C#6:s B#5:s C#6:s A#5:s | D6:s C#6:s D6:s C#6:s D6:s C#6:s D6:s C#6:s | D6:s C#6:s B5:s A5:s G#5:s A5:s B5:s G#5:s | A5:s B5:s C#6:s F#5:s E#5:s F#5:s G#5:s E#5:s |
+      F#5 :|: A5:e B5:e | C#6 A5:e B5:e | C#6:e B5:e A5:e G#5:e |
+      F#5:e G#5:e A5:e B5:e | G#5:e E5:e A5:e B5:e | C#6 A5:e B5:e | C#6:e B5:e A5:e G#5:e |
+      F#5:e B5:e G#5:e E5:e | A5 :|: B4:s A4:s G#4:s A4:s | C5:e r:e D5:s C5:s B4:s C5:s |
+      E5:e r:e F5:s E5:s D#5:s E5:s | B5:s A5:s G#5:s A5:s B5:s A5:s G#5:s A5:s | C6 A5:e C6:e | B5:e A5:e G5:e A5:e |
+      B5:e A5:e G5:e A5:e | B5:e A5:e G5:e F#5:e | E5 :|: E5:e F5:e |
+      G5:e G5:e A5:s G5:s F5:s E5:s | D5 E5:e F5:e | G5:e G5:e A5:s G5:s F5:s E5:s | D5 C5:e D5:e |
+      E5:e E5:e F5:s E5:s D5:s C5:s | B4 C5:e D5:e | E5:e E5:e F5:s E5:s D5:s C5:s | B4 B4:s A4:s G#4:s A4:s |
+      C5:e r:e D5:s C5:s B4:s C5:s | E5:e r:e F5:s E5:s D#5:s E5:s | B5:s A5:s G#5:s A5:s B5:s A5:s G#5:s A5:s | C6 A5:e B5:e |
+      C6:e B5:e A5:e G#5:e | A5:e E5:e F5:e D5:e | C5 B4:e. A4:t B4:t | A4 :|:
+      A4:s A5:s B4:s B5:s | C#5:s C#6:s r:e A4:s A5:s B4:s B5:s | C#5:s C#6:s B4:s B5:s A4:s A5:s G#4:s G#5:s | F#4:s F#5:s G#4:s G#5:s A4:s A5:s B4:s B5:s |
+      G#4:s G#5:s E4:s E5:s A4:s A5:s B4:s B5:s | C#5:s C#6:s r:e A4:s A5:s B4:s B5:s | C#5:s C#6:s B4:s B5:s A4:s A5:s G#4:s G#5:s | F#4:s F#5:s B4:s B5:s G#4:s G#5:s E4:s E5:s |
+      [1 A5 :| [2 A5 C#6:e. C#6:s | C#6:h | C#6:h |
+      D6:s C#6:s B5:s C#6:s D6:s C#6:s B5:s C#6:s | D6:h | C#6:e C#6:e C#6:e C#6:e | B5:q. E6:e |
+      C#6:h | C#6:h | D6:s C#6:s B5:s C#6:s D6:s C#6:s B5:s C#6:s | D6:h |
+      C#6:h | B5:e B5:e B5:e B5:e | A5 C#6:e. C#6:s | C#6:h |
+      C#6:h | D6:s C#6:s B5:s C#6:s D6:s C#6:s B5:s C#6:s | D6:h | C#6:e C#6:e C#6:e C#6:e |
+      B5:q. E6:e | C#6:h | C#6:h | D6:s C#6:s B5:s C#6:s D6:s C#6:s B5:s C#6:s |
+      D6:h | C#6:h | B5:e B5:e B5:e B5:e | A5:q. C#6:e |
+      A5:q. E6:e | A5:q. C#6:e | A5:e C#6:e A5:e E6:e | A5 A5 |
+      A5 r
+    `,
+  },
+  {
+    slug: "mozart-minuet-in-f-k2",
+    title: "Minuet in F, K. 2",
+    composer: "Wolfgang Amadeus Mozart (1756–1791)",
+    key: "F major",
+    fifths: -1,
+    time: [3, 4],
+    bpm: 96,
+    level: "Easy",
+    source: "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1770",
+    notes: `
+      F5:e A5:e C5 C5 | D5:e F5:e Bb4 Bb4 | A4:e C5:e F4 E4 | E4:h F4 | C4:e E4:e G4 G4 | C4:e F4:e A4 A4 | C4:e3 E4:e3 G4:e3 Bb4 A4 | A4:h G4 :|
+      C5:e Eb5:e A4 A4 | Bb4:e D5:e G4 G4 | A4:e C5:e F#4 F#4 | F#4:h G4 | Bb4:e D5:e G4 G4 | A4:e C5:e F4 F4 | G4:e Bb4:e E4 E4 | E4:h F4 |
+      F5:e A5:e C5 C5 | D5:e F5:e Bb4 Bb4 | A4:e C5:e F4 E4 | E4:h F4 | F5:e A5:e C5 C5 | D5:e F5:e Bb4 Bb4 | A4:e C5:e F4 E4 | E4:h F4
+    `,
+  },
+  {
+    slug: "mozart-symphony-40",
+    title: "Symphony No. 40 (opening theme)",
+    composer: "Wolfgang Amadeus Mozart (1756–1791), K. 550",
+    key: "G minor",
+    fifths: -2,
+    time: [4, 4],
+    bpm: 120,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://it.wikipedia.org/wiki/Sinfonia_n._40_(Mozart)",
+    notes: `
+      Eb5:e D5:e | D5 Eb5:e D5:e D5 Eb5:e D5:e | D5 Bb5 r Bb5:e A5:e | G5 G5:e F5:e Eb5 Eb5:e D5:e | C5 C5 r D5:e C5:e |
+      C5 D5:e C5:e C5 D5:e C5:e | C5 A5 r A5:e G5:e | F#5 F#5:e Eb5:e D5 D5:e C5:e | Bb4 Bb4 r Bb5:e A5:e | A5 C6 F#5 A5 |
+      G5 D5 r Bb5:e A5:e | A5 C6 F#5 A5 | G5 Bb5 A5:e G5:e F5:e Eb5:e | D5:w | C#5:w | D5:h r D4:e D4:e | D4:h r D4:e D4:e | D4:h r D4:e D4:e |
+      D4 D4:e D4:e D4 D4:e D4:e | D4:h r
+    `,
+  },
+  {
+    slug: "mozart-eine-kleine-nachtmusik-allegro",
+    title: "Eine kleine Nachtmusik, Allegro",
+    composer: "Wolfgang Amadeus Mozart (1756–1791), K. 525",
+    key: "G major",
+    fifths: 1,
+    time: [4, 4],
+    bpm: 100,
+    level: "Intermediate",
+    source: "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2230",
+    // Complete first movement, first violin.
+    notes: `
+      G5 r:e D5:e G5 r:e D5:e | G5:e D5:e G5:e B5:e D6 r | C6 r:e A5:e C6 r:e A5:e | C6:e A5:e F#5:e A5:e D5 r |
+      G5:e r:e G5:q. B5:e A5:e G5:e | G5:e F#5:e F#5:q. A5:e C6:e F#5:e | A5:e G5:e G5:q. B5:e A5:e G5:e | G5:e F#5:e F#5:q. A5:e C6:e F#5:e |
+      G5:e G5:e F#5:e E5:s F#5:s G5:e G5:e A5:e G5:s A5:s | B5:e B5:e C6:e B5:s C6:s D6 r | D5:h E5:h | C5 C5 B4 B4 |
+      A4 A4 G4:e F#4:e E4:e F#4:e | G4:e r:e A4:e r:e B4:e r:e r | D5:h E5:h | D5:e C5:e C5:e C5:e C5:e B4:e B4:e B4:e |
+      B4:e A4:e A4:e A4:e G4:e F#4:e E4:e F#4:e | G4:h~ G4:e G4:s F#4:t G4:t A4:e F#4:e | B4:h~ B4:e B4:s A4:t B4:t C5:e A4:e | D5:h E5 F#5 |
+      G5 A5 B5 C#6 | D6:q. A5:e C#6:e. A5:s C#6:e. A5:s | D6:q. A5:e C#6:e. A5:s C#6:e. A5:s | D6:e D6 D6 D6 D6:e~ |
+      D6:e D6 D6 D6 D6:e | C#6:e A5:e D6:e A5:e C#6:e A5:e D6:e A5:e | C#6:e A4:e A4:e A4:e A4 r | A5:q. G5:s3 F#5:s3 E5:s3 D5:e r:e B5:e r:e |
+      G5:e r:e E5:e r:e A5:e r:e r | F#5:q. E5:s3 D5:s3 C#5:s3 B4:e r:e G5:e r:e | F#5:h E5 r | r:e A5:e A5:e A5:e A5:e A5:e A5:e A5:e |
+      A5:e A5:e A5:e A5:e A5:e A5:e B5:e C#6:e | C#6:e D6:e r:e B5:e B5:e A5:e r:e C#5:e | D5 r:e A5:e D6:e C#6:e B5:e A5:e | B5:e A5:e r:e A5:e A5:e A5:e A5:e A5:e |
+      B5:e A5:e r:e A5:e D6:e C#6:e B5:e A5:e | B5:e A5:e r:e A5:e A5:e A5:e A5:e A5:e | B5:e A5:e r B5:q. A5:s3 G5:s3 F#5:s3 | G5 r A5:q. G5:s3 F#5:s3 E5:s3 |
+      F#5 r B5:e C#6:s D6:s C#6:e B5:e | B5:e A5:e F#5:e A5:e A5:e G5:e F#5:e E5:e | D5 r:e A5:e D6:e C#6:e B5:e A5:e | B5:e A5:e r:e A5:e A5:e A5:e A5:e A5:e |
+      B5:e A5:e r:e A5:e D6:e C#6:e B5:e A5:e | B5:e A5:e r:e A5:e A5:e A5:e A5:e A5:e | B5:e A5:e r B5:q. A5:s3 G5:s3 F#5:s3 | G5 r A5:q. G5:s3 F#5:s3 E5:s3 |
+      F#5 r B5:e C#6:s D6:s C#6:e B5:e | B5:e A5:e F#5:e A5:e A5:e G5:e F#5:e E5:e | D5:e A4:e B4:e C#5:e D5:e D5:e E5:e D5:s E5:s | F#5:e C#5:e D5:e E5:e F#5:e F#5:e G5:e F#5:s G5:s |
+      A5:e A5:e A#5:e G#5:s A#5:s B5 r | B4:q. E5:e D5:e C#5:e B4:e A4:e | D5:e r:e F#5:e r:e D5:e r:e r :|: D5 r:e A4:e D5 r:e A4:e |
+      D5:e A4:e D5:e F#5:e A5 r | A5 r:e F#5:e A5 r:e F#5:e | A5:e F#5:e D#5:e F#5:e B4 r | r r:e G5:e C6:e B5:e A5:e G5:e |
+      A5:e G5:e r:e G5:e G5:e G5:e G5:e G5:e | A5:e G5:e r:e G5:e C6:e B5:e A5:e G5:e | A5:e G5:e r:e G5:e G5:e G5:e G5:e G5:e | A5:e G5:e r:e G5:e C6:e B5:e A5:e G5:e |
+      A5:e G#5:e r:e G#5:e G#5:e G#5:e G#5:e G#5:e | B5:e A5:e r:e A5:e C6:e Bb5:e A5:e G5:e | G5:e F#5:e r:e F#5:e F#5:e F#5:e F#5:e F#5:e | A5:e G5:e r:e Eb5:e G5:e F5:e Eb5:e D5:e |
+      D5:e C#5:e r:e C#5:e C#5:e C#5:e C#5:e C#5:e | E5:e D5:e r:e D4:e E4:e F#4:e G4:e A4:e | C5:e Bb4:e r:e F#4:e G4:e A4:e Bb4:e C#5:e | E5:e D5:e r:e D5:e E5:e F#5:e G5:e A5:e |
+      Bb5 B5 C6 C#6 | D6:w~ | D6:h F#5:q. E5:s F#5:s | G5 r:e D5:e G5 r:e D5:e |
+      G5:e D5:e G5:e B5:e D6 r | C6 r:e A5:e C6 r:e A5:e | C6:e A5:e F#5:e A5:e D5 r | G5:e r:e G5:q. B5:e A5:e G5:e |
+      G5:e F#5:e F#5:q. A5:e C6:e F#5:e | A5:e G5:e G5:q. B5:e A5:e G5:e | G5:e F#5:e F#5:q. A5:e C6:e F#5:e | G5:e G5:e F#5:e E5:s F#5:s G5:e G5:e A5:e G5:s A5:s |
+      B5:e B5:e C6:e B5:s C6:s D6 r | D5:h E5:h | C5 C5 B4 B4 | A4 A4 G4:e F#4:e E4:e F#4:e |
+      G4:e r:e A4:e r:e B4:e r:e r | D5:h E5:h | D5:e C5:e C5:e C5:e C5:e B4:e B4:e B4:e | B4:e A4:e A4:e A4:e G4:e F#4:e E4:e F#4:e |
+      G4:h~ G4:e G4:s F#4:t G4:t A4:e F#4:e | B4:h~ B4:e B4:s A4:t B4:t C5:e A4:e | D5:h E5 F#5 | G5 A5 B5 C#6 |
+      D6:q. A5:e C#6:e. A5:s C#6:e. A5:s | D6:q. A5:e C#6:e. A5:s C#6:e. A5:s | D6:e A5:e C#6:e A5:e D6:e A5:e C#6:e A5:e | D6:e D4:e D4:e D4:e D4 r |
+      D5:q. C5:s3 B4:s3 A4:s3 G4:e r:e E5:e r:e | C5:e r:e A4:e r:e D5:e r:e r | B5:q. A5:s3 G5:s3 F#5:s3 E5:e r:e C6:e r:e | B5:h A5 r |
+      r:e D6:e D6:e D6:e D6:e D6:e D6:e D6:e | D6:e D6:e D6:e D6:e D6:e C6:e A5:e F#5:e | F#5:e G5:e r:e E5:e E5:e D5:e r:e F#4:e | G4 r:e D5:e G5:e F#5:e E5:e D5:e |
+      E5:e D5:e r:e D5:e D5:e D5:e D5:e D5:e | E5:e D5:e r:e D5:e G5:e F#5:e E5:e D5:e | E5:e D5:e r:e D5:e D5:e D5:e D5:e D5:e | E5:e D5:e r E5:q. D5:s3 C5:s3 B4:s3 |
+      C5 r D5:q. C5:s3 B4:s3 A4:s3 | B4 r E5:e F#5:s G5:s F#5:e E5:e | E5:e D5:e B4:e D5:e D5:e C5:e B4:e A4:e | G4 r:e D5:e G5:e F#5:e E5:e D5:e |
+      E5:e D5:e r:e D5:e D5:e D5:e D5:e D5:e | E5:e D5:e r:e D5:e G5:e F#5:e E5:e D5:e | E5:e D5:e r:e D5:e D5:e D5:e D5:e D5:e | E5:e D5:e r E6:q. D6:s3 C6:s3 B5:s3 |
+      C6 r D6:q. C6:s3 B5:s3 A5:s3 | B5 r E5:e F#5:s G5:s F#5:e E5:e | D5:e G5:e B5:e D6:e D6:e C6:e B5:e A5:e | G5:e D4:e E4:e F#4:e G4:e G4:e A4:e G4:s A4:s |
+      B4:e F#4:e G4:e A4:e B4:e B4:e C5:e B4:s C5:s | D5:e D5:e D#5:e C#5:s D#5:s E5 r | E4:q. A4:e G4:e F#4:e E4:e D4:e | D5:e C#5:e C5:e B4:e D5:e C#5:e C5:e B4:e |
+      E4:q. A4:e G4:e F#4:e E4:e D4:e | D5:e E5:e F#5:e G5:e D5:e E5:e F#5:e G5:e | A5 r D6 r | G5 r:e D5:e B4:e G4:e B4:e D5:e |
+      G5:e D5:e G5:e B5:e D6 F#5 | G5 r:e D5:e B4:e G4:e B4:e D5:e | G5:e D5:e G5:e B5:e D6 F#5 | G5 r G5 r |
+      G5 G4:e. G4:s G4 r :|
+    `,
+  },
+  {
+    slug: "bach-bourree",
+    title: "Bourrée I & II, from Cello Suite No. 3",
+    composer: "Johann Sebastian Bach (1685–1750), BWV 1009",
+    key: "G major",
+    fifths: 1,
+    time: [2, 2],
+    bpm: 132,
+    pickup: 1,
+    level: "Intermediate",
+    source:
+      "https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/BachJS/BWV1009/cellosuite3",
+    // Up a twelfth from the cello original, as violinists usually play it.
+    // Bourrée I, Bourrée II (minor), then Bourrée I again without repeats.
+    notes: `
+      |: B4:e C5:e | D5:q G4:e F#4:e G4:q G5:q | F#5:q E5:e F#5:e D5:q A4:e B4:e | C5:q F#4:e E4:e F#4:q D5:q |
+      C5:e B4:e A4:e B4:e G4:q G5:e F#5:e | E5:e F#5:e G5:e D5:e C#5:e F#5:e G5:e B4:e |
+      A4:e F#5:e G5:e G4:e F#4:e A4:e C#5:e E5:e | A5:q F#5:e D5:e A4:q C#5:q | D5:q A4:q D4:q :|: F#5:e G5:e |
+      A5:q F#5:e D5:e C5:q F#5:q | B4:e D5:e G5:e A5:e B5:q G5:e D#5:e | E5:q C5:e E5:e A4:e G5:e F#5:e E5:e |
+      B4:e E5:e D#5:e C#5:e B4:q F#5:e B4:e | G5:e E5:e D#5:e E5:e F#5:e B4:e G5:e B4:e |
+      A5:e F#5:e E5:e F#5:e G5:e B4:e A5:e A4:e | G4:e B5:e F#5:e G5:e B4:q E5:e D#5:e | E5:q B4:q E4:q E5:e F#5:e |
+      G5:q C#5:e B4:e C#5:q A4:q | D4:e A4:e G5:e E5:e F#5:q D5:e C5:e | B4:e D5:e G5:e B4:e A4:e C6:e B5:e G5:e |
+      A5:e G5:e F#5:e E5:e D5:q F#5:e G5:e | A5:e F#5:e D5:e E5:e F#5:e D5:e A4:e B4:e |
+      C5:e A4:e F#4:e G4:e A4:e F#4:e D4:e C5:e | B4:e G4:e D4:e D5:e B4:e G4:e D4:e G5:e |
+      D5:e B4:e C5:e A4:e B4:e G4:e D4:e B4:e | A4:e B4:e C5:e G4:e F#4:e B4:e C5:e E4:e |
+      D4:e B4:e C5:e C4:e B3:e D4:e F#4:e A4:e | D5:q B4:e G4:e D4:q F#4:q | G4:h. :|: G5:e A5:e |
+      Bb5:q A5:e G5:e F#5:q G5:q | A5:e G5:e F#5:e E5:e D5:e C5:e Bb4:e A4:e |
+      Bb4:e D5:e C5:e Bb4:e A4:e C5:e Bb4:e A4:e | G4:e F#4:e G4:e A4:e Bb4:e C5:e D5:e E5:e |
+      F5:q Eb5:e D5:e C5:q Bb4:q | A4:e Bb4:e C5:e D5:e Eb5:e F5:e G5:e A5:e | Bb5:q A5:e G5:e F5:e Eb5:e D5:e C5:e |
+      Bb4:h. :|: Bb4:e C5:e | D5:q D5:e C5:e D5:q E5:q | F5:e E5:e F5:e G5:e F5:e G5:e A5:e F5:e |
+      D5:e F5:e E5:e F5:e G5:e F5:e E5:e D5:e | C#5:q B4:e C#5:e A4:q A5:e G5:e | A5:q Bb4:e A4:e Bb4:q D5:q |
+      G5:e F#5:e G5:e A5:e Bb5:q A5:q | G5:e F5:e E5:e D5:e F5:e E5:e D5:e C#5:e | D5:q A4:q D4:q D5:e Eb5:e |
+      F5:q Eb5:e D5:e C5:e B4:e C5:e D5:e | F5:e Eb5:e D5:e C5:e A5:h~ | A5:e F#5:e G5:e A5:e Bb5:e A5:e G5:e Bb5:e |
+      A5:e G5:e F#5:e E5:e D5:e C5:e Bb4:e A4:e | Bb4:e A4:e C5:e Bb4:e D5:e C5:e Eb5:e D5:e |
+      D4:e E4:e F#4:e G4:e A4:e Bb4:e C5:e A4:e | C5:e Bb4:e A4:e G4:e Bb4:e A4:e G4:e F#4:e | G4:h. :|
+      B4:e C5:e | D5:q G4:e F#4:e G4:q G5:q | F#5:q E5:e F#5:e D5:q A4:e B4:e | C5:q F#4:e E4:e F#4:q D5:q |
+      C5:e B4:e A4:e B4:e G4:q G5:e F#5:e | E5:e F#5:e G5:e D5:e C#5:e F#5:e G5:e B4:e |
+      A4:e F#5:e G5:e G4:e F#4:e A4:e C#5:e E5:e | A5:q F#5:e D5:e A4:q C#5:q | D5:q A4:q D4:q F#5:e G5:e |
+      A5:q F#5:e D5:e C5:q F#5:q | B4:e D5:e G5:e A5:e B5:q G5:e D#5:e | E5:q C5:e E5:e A4:e G5:e F#5:e E5:e |
+      B4:e E5:e D#5:e C#5:e B4:q F#5:e B4:e | G5:e E5:e D#5:e E5:e F#5:e B4:e G5:e B4:e |
+      A5:e F#5:e E5:e F#5:e G5:e B4:e A5:e A4:e | G4:e B5:e F#5:e G5:e B4:q E5:e D#5:e | E5:q B4:q E4:q E5:e F#5:e |
+      G5:q C#5:e B4:e C#5:q A4:q | D4:e A4:e G5:e E5:e F#5:q D5:e C5:e | B4:e D5:e G5:e B4:e A4:e C6:e B5:e G5:e |
+      A5:e G5:e F#5:e E5:e D5:q F#5:e G5:e | A5:e F#5:e D5:e E5:e F#5:e D5:e A4:e B4:e |
+      C5:e A4:e F#4:e G4:e A4:e F#4:e D4:e C5:e | B4:e G4:e D4:e D5:e B4:e G4:e D4:e G5:e |
+      D5:e B4:e C5:e A4:e B4:e G4:e D4:e B4:e | A4:e B4:e C5:e G4:e F#4:e B4:e C5:e E4:e |
+      D4:e B4:e C5:e C4:e B3:e D4:e F#4:e A4:e | D5:q B4:e G4:e D4:q F#4:q | G4:h.
+    `,
+  },
+  {
+    slug: "bach-air",
+    title: "Air (“on the G string”)",
+    composer: "Johann Sebastian Bach (1685–1750), Orchestral Suite No. 3",
+    key: "D major",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 44,
+    level: "Intermediate",
+    source: "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1534",
+    notes: `
+      |: F#5:w~ | F#5:e B5:s G5:s E5:s D5:s C#5:s D5:s C#5:q A4:q | A5:h~ A5:s F#5:s C5:s B4:s E5:s D#5:s A5:s G5:s |
+      G5:h~ G5:s E5:s B4:s A4:s D5:s C#5:s G5:s F#5:s |
+      F#5:q. G#5:s A5:s D5:e D5:t E5:t F#5:s~ F#5:s E5:s E5:s D5:s |
+      C#5:s B4:s B4:t C#5:t D5:s~ D5:e C#5:s B4:s A4:h :|: C#5:q~ C#5:s D5:t C#5:t B4:t C#5:t A4:s A5:q. C5:e |
+      B4:e B5:e~ B5:s A5:s G5:s F#5:s G5:q~ G5:t F#5:t E5:t D5:t C#5:s B4:s |
+      A#4:s B4:s C#5:e~ C#5:s D5:s E5:e~ E5:s F#5:s G5:e~ G5:e F#5:e |
+      E5:s D5:s C#5:s B4:s C#5:s D5:t E5:t D5:e B4:h | D5:q~ D5:s F#5:s E5:s D5:s B5:q~ B5:e A5:s G#5:s |
+      F#5:t E5:t A5:s A4:e B4:e. C#5:t D5:t C#5:e. B4:s A4:q | D5:q. F#5:s E5:s E5:q. G5:s F#5:s | F#5:q. A5:s G5:s G5:h |
+      A4:q~ A4:s C#5:s E5:s G5:s G5:s E5:s F#5:e~ F#5:e~ F#5:s G5:t A5:t | D5:q~ D5:s F#5:s A5:s C6:s B5:q. D5:e |
+      C#5:s E5:s G5:q B4:e A4:e E5:s F#5:t G5:t~ G5:s F#5:e E5:s | D5:t C#5:t B4:e C#5:s D5:e C#5:s D5:s D5:h :|
+    `,
+  },
+  {
+    slug: "bach-jesu-joy-of-mans-desiring",
+    title: "Jesu, Joy of Man’s Desiring",
+    composer: "Johann Sebastian Bach (1685–1750), Cantata BWV 147",
+    key: "G major",
+    fifths: 1,
+    time: [9, 8],
+    bpm: 90,
+    level: "Intermediate",
+    source: "https://github.com/coron/partitions/tree/master/bach/jesus",
+    // The instrumental line of the whole movement; the two bars of rest are
+    // where the choir first enters.
+    notes: `
+      r:e G4:e A4:e B4:e D5:e C5:e C5:e E5:e D5:e | D5:e G5:e F#5:e G5:e D5:e B4:e G4:e A4:e B4:e |
+      C5:e D5:e E5:e D5:e C5:e B4:e A4:e B4:e G4:e | F#4:e G4:e A4:e D4:e F#4:e A4:e C5:e B4:e A4:e |
+      B4:e G4:e A4:e B4:e D5:e C5:e C5:e E5:e D5:e | D5:e G5:e F#5:e G5:e D5:e B4:e G4:e A4:e B4:e |
+      E4:e D5:e C5:e B4:e A4:e G4:e D4:e G4:e F#4:e | G4:e B4:e D5:e G5:e D5:e B4:e G4:e B4:e D5:e |
+      G5:h.~ G5:q r:e |: r:h. r:q. | r:h. r:q. | r:e D4:e E4:e F#4:e A4:e G4:e A4:e C5:e B4:e |
+      C5:e A4:e F#4:e D4:e F#4:e A4:e C5:e B4:e A4:e | B4:e G4:e A4:e B4:e D5:e C5:e C5:e E5:e D5:e |
+      D5:e G5:e F#5:e G5:e D5:e B4:e G4:e A4:e B4:e | E4:e D5:e C5:e B4:e A4:e G4:e D4:e G4:e F#4:e |
+      G4:e B4:e A4:e B4:e D5:e C5:e C5:e E5:e D5:e | D5:e G5:e F#5:e G5:e D5:e B4:e G4:e A4:e B4:e |
+      C5:e D5:e E5:e D5:e C5:e B4:e A4:e B4:e G4:e | F#4:e G4:e A4:e D4:e F#4:e A4:e C5:e B4:e A4:e |
+      B4:e G4:e A4:e B4:e D5:e C5:e C5:e E5:e D5:e | D5:e G5:e F#5:e G5:e D5:e B4:e G4:e A4:e B4:e |
+      E4:e D5:e C5:e B4:e A4:e G4:e D4:e G4:e F#4:e | [1 G4:h.~ G4:q r:e :|
+      [2 G4:e B4:e D5:e G5:e D5:e B4:e G4:e B4:e C#5:e | D5:e D4:e E4:e F#4:e A4:e G#4:e G#4:e B4:e A4:e |
+      A4:e C5:e B4:e C5:e A4:e E4:e C4:e D4:e E4:e | F4:e D5:e C5:e D5:e B4:e G#4:e E4:e F#4:e G#4:e |
+      A4:e C5:e B4:e C5:e E5:e D5:e D5:e F5:e E5:e | E5:e A5:e G#5:e A5:e E5:e C5:e A4:e B4:e C5:e |
+      F5:e E5:e D5:e C5:e B4:e A4:e E4:e A4:e G#4:e | A4:e C5:e E5:e A5:h. |
+      r:e C5:e D5:e E5:e G5:e F5:e G5:e Bb5:e A5:e | A5:e C6:e B5:e C6:e A5:e F5:e D5:e E5:e F5:e |
+      E5:e G5:e F5:e G5:e E5:e C5:e G4:e A4:e Bb4:e | A4:e C5:e B4:e C5:e A4:e F4:e D4:e E4:e F4:e |
+      E4:e C4:e D4:e E4:e G4:e F#4:e G4:e B4:e A4:e | B4:e G4:e A4:e B4:e D5:e C5:e C5:e E5:e D5:e |
+      D5:e G5:e F#5:e G5:e D5:e B4:e G4:e A4:e B4:e | C5:e D5:e E5:e D5:e C5:e B4:e A4:e B4:e G4:e |
+      F#4:e D4:e E4:e F#4:e A4:e G4:e A4:e C5:e B4:e | C5:e A4:e F#4:e D4:e F#4:e A4:e C5:e B4:e A4:e |
+      B4:e G4:e A4:e B4:e D5:e C5:e C5:e E5:e D5:e | D5:e G5:e F#5:e G5:e D5:e B4:e G4:e A4:e B4:e |
+      E4:e D5:e C5:e B4:e A4:e G4:e D4:e G4:e F#4:e | G4:e B4:e D5:e G5:e D5:e B4:e G4:e B4:e D5:e |
+      F5:e D5:e B4:e G4:e B4:e D5:e E5:e C5:e A4:e | F#4:e A4:e C5:e D5:e B4:e G4:e E4:e G4:e B4:e |
+      C5:e A4:e F#4:e D4:e F#4:e A4:e C5:e B4:e A4:e | B4:e G4:e A4:e B4:e D5:e C5:e C5:e E5:e D5:e |
+      D5:e G5:e F#5:e G5:e D5:e B4:e G4:e A4:e B4:e | C5:e D5:e E5:e D5:e C5:e B4:e A4:e B4:e G4:e |
+      F#4:e G4:e A4:e D4:e F#4:e A4:e C5:e B4:e A4:e | B4:e G4:e A4:e B4:e D5:e C5:e C5:e E5:e D5:e |
+      D5:e G5:e F#5:e G5:e D5:e B4:e G4:e A4:e B4:e | E4:e D5:e C5:e B4:e A4:e G4:e D4:e G4:e F#4:e | G4:h.~ G4:q r:e
+    `,
+  },
+  {
+    slug: "bach-brandenburg-2-allegro",
+    title: "Brandenburg Concerto No. 2, 1st movement",
+    composer: "Johann Sebastian Bach (1685–1750), BWV 1047",
+    key: "F major",
+    fifths: -1,
+    time: [2, 2],
+    bpm: 80,
+    pickup: 0.5,
+    level: "Advanced",
+    source: "https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/BachJS/BWV1047/brandenburg_2/brandenburg_2-lys/notes.ly",
+    // Solo violin (Violino concertato), complete (118 bars + pickup); upper voice of double stops; eighth rest added to fill the final bar; bars 33 and 73 follow the CCARH reading.
+    notes: `
+      F5:e | C5:e A4:s Bb4:s C5:e A4:s Bb4:s C5:e F5:e C5:e F5:e | C5:e A4:s Bb4:s C5:e A4:s Bb4:s C5:e F5:e C5:e F5:e
+      | G5:s F5:s G5:s A5:s Bb5:s A5:s Bb5:s A5:s G5:s F5:s E5:s D5:s C5:s F5:s E5:s F5:s | G5:s F5:s G5:s A5:s Bb5:s A5:s Bb5:s A5:s G5:s F5:s E5:s D5:s C5:s Bb4:s A4:s G4:s | F4:e A4:s G4:s F4:e C5:s Bb4:s A4:e F5:e C5:s Bb4:s A4:s G4:s
+      | F4:e A4:s G4:s F4:e C5:s Bb4:s A4:e F5:e C5:s D5:s E5:s F5:s | G5:s A5:s Bb5:s G5:s A5:s F5:s C5:s F5:s G5:s A5:s Bb5:s G5:s A5:s F5:s C6:e | Bb5:s A5:s G5:s F5:s C5:e E5:e F5 r:e C5:e
+      | D5:s E5:s D5:s E5:s E5:e. D5:t E5:t F5:e F4:s G4:s A4:s Bb4:s C5:s A4:s | D5:s Bb4:s G4:s Bb4:s E4:s G4:s C5:s Bb4:s A4:s Bb4:s C5:s A4:s F4:e F5:e | C5:e A4:s Bb4:s C5:e A4:s Bb4:s C5:e F5:e C5:e F5:e
+      | C5:e A4:s Bb4:s C5:e A4:s Bb4:s C5:e F5:e C5:s F5:s A4:s F5:s | Bb4:s F5:s Bb4:s F5:s Bb4:s G5:s Bb4:s G5:s C5:s A5:s C5:s A5:s C5:s F5:s C5:s F5:s | Bb4:s F5:s Bb4:s F5:s Bb4:s E5:s Bb4:s E5:s F5:s G5:s A5:s F5:s C5:s F5:s A5:s F5:s
+      | G5:e E5:s F5:s G5:e E5:s F5:s G5:e C6:e G5:e C6:e | G5:e E5:s F5:s G5:e E5:s F5:s G5:e C6:e G5:e r:e | r:w
+      | r:h r r:e C6:e | G5:e E5:s F5:s G5:e E5:s F5:s G5:e C6:e G5:e C6:e | G5:e E5:s F5:s G5:e E5:s F5:s G5:e C6:e G5:e r:e
+      | r:w | r:h r r:e C5:e | D5:s C5:s D5:s E5:s F5:s E5:s F5:s E5:s D5:s C5:s B4:s A4:s G4:s C5:s B4:s C5:s
+      | D5:s C5:s D5:s E5:s F5:s E5:s F5:s E5:s D5:s C5:s B4:s A4:s G4:s F4:s E4:s D4:s | C4:e E4:s D4:s C4:e G4:s F4:s E4:e C5:e G4:s F4:s E4:s D4:s | C4:e E4:s D4:s C4:e G4:s F4:s E4:e C5:e G4:s A4:s B4:s C5:s
+      | D5:s E5:s F5:s D5:s E5:s C5:s G4:s C5:s D5:s E5:s F5:s D5:s E5:s C5:s G5:e | F5:s E5:s D5:s C5:s G4:e B4:e C5:s D5:s C5:s Bb4:s A4:s G4:s F4:s Eb4:s | D4:s C4:s Bb3:s A3:s G3:s C4:s Bb3:s C4:s A3:s C4:s D4:s E4:s F4:s Eb4:s D4:s C4:s
+      | Bb3:s F4:s E4:s F4:s C4:s E4:s D4:s E4:s F4:s C4:s A3:s C4:s F4:s C4:s A4:e | A4:e F4:s G4:s A4:e F4:s G4:s A4:e D5:e A4:e D5:e | A4:e F4:s G4:s A4:e F4:s G4:s A4:e D5:e A4:s F5:s A4:s F5:s
+      | Bb4:s F5:s Bb4:s F5:s Bb4:s F5:s Bb4:s F5:s Bb4:s E5:s Bb4:s E5:s Bb4:s E5:s Bb4:s E5:s | A4:s E5:s A4:s E5:s A4:s E5:s A4:s E5:s A4:s D5:s A4:s D5:s A4:s D5:s A4:s D5:s | E4:s D5:s E4:s D5:s E4:s D5:s E4:s D5:s E4:s C#5:s E4:s C#5:s E4:s C#5:s E4:s C#5:s
+      | D4:e F5:s E5:s D5:e A5:s G5:s F5:e D6:e A5:s G5:s F5:s E5:s | D5:e F5:s E5:s D5:e A5:s G5:s F5:e D6:e A4:s B4:s C#5:s D5:s | E5:s F5:s G5:s E5:s F5:s D5:s A4:s D5:s E5:s F5:s G5:s E5:s F5:s D5:s A5:e
+      | G5:s F5:s E5:s D5:s A4:e C#5:e D5:e C5:s Bb4:s A4:s G4:s F4:s E4:s | D4:s E4:s F4:s E4:s D4:s E4:s F4:s E4:s D4:s C#4:s D4:s E4:s F4:s G4:s F4:s E4:s | D4:s E4:s F4:s E4:s D4:s E4:s F4:s E4:s D4:s C#4:s D4:s E4:s F4:s G4:s A4:s F#4:s
+      | G4:s A4:s B4:s A4:s G4:s A4:s B4:s A4:s G4:s F#4:s G4:s A4:s B4:s C5:s B4:s A4:s | G4:s A4:s B4:s A4:s G4:s A4:s B4:s A4:s G4:s F#4:s G4:s A4:s B4:s C5:s D5:s B4:s | C5:s D5:s E5:s D5:s C5:s D5:s E5:s D5:s C5:s B4:s C5:s D5:s E5:s F5:s E5:s D5:s
+      | C5:s D5:s E5:s D5:s C5:s D5:s E5:s D5:s C5:s B4:s C5:s D5:s E5:s F5:s G5:s E5:s | A5:s G5:s F5:s G5:s A5:s G5:s F5:s G5:s A5:s Bb5:s A5:s G5:s F5:s E5:s F5:s G5:s | A5:s G5:s F5:s G5:s A5:s G5:s F5:s G5:s A5:s Bb5:s A5:s G5:s F5:s G5:s A5:s F5:s
+      | G5:s F5:s G5:s A5:s Bb5:s A5:s Bb5:s A5:s G5:s F5:s E5:s D5:s C5:s F5:s E5:s F5:s | G5:s F5:s G5:s A5:s Bb5:s A5:s Bb5:s A5:s G5:s F5:s E5:s D5:s C5:s Bb4:s A4:s G4:s | F4:e A4:s G4:s F4:e C5:s Bb4:s A4:e F5:e C5:s Bb4:s A4:s G4:s
+      | A4:e A4:e A4:e A4:e A4:e A4:e A4:e A4:e | G4:s B4:s D5:s C5:s B4:s C5:s B4:s A4:s G4:s D4:s E4:s F4:s G4:s F4:s G4:s A4:s | B4:e D5:s C5:s B4:e F5:s E5:s D5:e B5:e E5:s D5:s C5:s B4:s
+      | C#5:e A4:e C#5:e E5:e A5:e E5:e C#5:e A4:e | C5:e C5:e C5:e C5:e C5:e C5:e C5:e A5:e | Bb5:e F5:e F5:e D5:e D5:e Bb4:e Bb4:e Bb5:e
+      | Bb5:e F5:e F5:e D5:e D5:e Bb4:e Bb4:e F5:e | C5:s D5:s Eb5:s C5:s D5:s Bb4:s F4:s Bb4:s C5:s D5:s Eb5:s C5:s D5:s Bb4:s F5:e | Eb5:s D5:s C5:s Bb4:s F4:e A4:e Bb4:e A4:s G4:s F4:s Eb4:s D4:s C4:s
+      | Bb3:s Eb4:s Bb3:s Eb4:s C4:s Eb4:s C4:s Eb4:s D4:s F4:s D4:s F4:s D4:s Bb4:s D4:s Bb4:s | C4:s Bb4:s C4:s Bb4:s C4:s A4:s C4:s A4:s Bb4:e Bb3:e r:e D5:e | E5:s F#5:s E5:s F#5:s F#5:e. E5:t F#5:t G5:e G4:s A4:s Bb4:s C5:s D5:s Bb4:s
+      | Eb5:s C5:s A4:s C5:s F#4:s A4:s D5:s C5:s Bb4:s C5:s D5:s Bb4:s G4:s A4:s Bb4:s G4:s | Eb4:s Ab4:s Eb4:s Ab4:s F4:s Ab4:s F4:s Ab4:s G4:s Bb4:s G4:s Bb4:s G4:s Eb5:s G4:s Eb5:s | F4:s Eb5:s F4:s Eb5:s F4:s D5:s F4:s D5:s Eb4 r:e G5:e
+      | G5:e F5:e r:e F5:e F5:e Eb5:e r:e C5:e | C5:e B4:e r:e D5:e D5:e C5:e r:e G4:e | C5:s G4:s G4:s B4:s C5:s G4:s G4:s B4:s C5:s G4:s G4:s B4:s C5:s G4:s G4:s B4:s
+      | C5:s G4:s G4:s B4:s C5:s G4:s G4:s B4:s C5:s G4:s A4:s B4:s C5:s D5:s Eb5:s F5:s | G5:s F5:s G5:s A5:s B5:s A5:s B5:s C6:s D6:e G5:e r:e D6:e | G5:s F5:s G5:s A5:s B5:s A5:s B5:s C6:s D6:e G5:e r:e G5:s Ab5:s
+      | Bb5:s Ab5:s G5:s F5:s G5:s F5:s E5:s D5:s C5:s G4:s A4:s B4:s C5:s D5:s E5:s C5:s | F5:e C5:e C5:e C5:e C5:e C5:e C5:e C5:e | A4:e C5:s Bb4:s A4:e Eb5:s D5:s C5:e A5:e D5:s C5:s Bb4:s A4:s
+      | Bb4:s C5:s D5:s C5:s Bb4:s C5:s D5:s C5:s Bb4:s C5:s Bb4:s A4:s G4:s F#4:s G4:s A4:s | Bb4:s C5:s D5:s C5:s Bb4:s C5:s D5:s C5:s Bb4:s C5:s Bb4:s A4:s G4:s A4:s G4:s F4:s | Eb4:s D4:s Eb4:s F4:s G4:s F4:s G4:s Eb4:s A4:s G4:s A4:s Bb4:s C5:s Bb4:s C5:s A4:s
+      | D5:s C5:s D5:s Eb5:s F5:s Eb5:s F5:s D5:s G5:s F#5:s G5:s A5:s Bb5:s A5:s Bb5:s G5:s | C6:e. Bb5:s A5:s G5:s F#5:s E5:s D5:e. C5:s Bb4:s A4:s G4:s F#4:s | G4:e Bb4:s A4:s G4:e D5:s C5:s Bb4:e G5:e D5:s C5:s Bb4:s A4:s
+      | G4:e Bb4:s A4:s G4:e D5:s C5:s Bb4:e G5:e D5:s E5:s F#5:s G5:s | A5:s Bb5:s C6:s A5:s Bb5:s G5:s D5:s G5:s A5:s Bb5:s C6:s A5:s Bb5:s G5:s D6:e | C6:s Bb5:s A5:s G5:s D5:e F#5:e G5:e F5:s Eb5:s D5:s C5:s Bb4:s A4:s
+      | G4:e D4:e Bb3:e D4:e G3:e D4:e Bb3:e D4:e | G4:e D4:e Bb3:e D4:e G3 r:e E5:e | E5:s D5:s C#5:s D5:s E5:s D5:s C#5:s D5:s E5:e A5:e E5:e A5:e
+      | E5:s D5:s C#5:s D5:s E5:s D5:s C#5:s D5:s E5:e A5:e E5:e A5:e | F5:s E5:s D5:s E5:s F5:s E5:s D5:s E5:s F5:s G5:s A5:s G5:s F5:s G5:s A5:s G5:s | F5:s E5:s D5:s E5:s F5:s E5:s D5:s E5:s F5:s G5:s A5:s G5:s F5:s E5:s D5:s C5:s
+      | Bb4:s A4:s G4:s A4:s Bb4:s A4:s G4:s A4:s Bb4:s G5:s Bb4:s G5:s Bb4:s G5:s Bb4:s G5:s | A4:s G4:s F4:s G4:s A4:s G4:s F4:s G4:s A4:s F5:s A4:s F5:s A4:s F5:s A4:s F5:s | G#4:s A4:s B4:s A4:s G#4:s A4:s B4:s A4:s A4:s A4:s C5:s A4:s A4:s A4:s C5:s A4:s
+      | B4:s A4:s D5:s A4:s B4:s A4:s D5:s A4:s C5:s A4:s B4:s A4:s A4:e E4:e | E4:e C4:s D4:s E4:e C4:s D4:s E4:e A4:e E4:e A4:e | E4:e C4:s D4:s E4:e C4:s D4:s E4:e A4:e E4:e r:e
+      | r:e A4:e D5:e A4:e B4:h~ | B4:e G4:e C5:e G4:e A4:h~ | A4:e F#4:e B4:e F#4:e G#4:q. A4:s B4:s
+      | C5:e A5:s G#5:s A5:e E5:e E5:e C6:s B5:s C6:e E5:e | E5:e A5:s G#5:s A5:e E5:e E5:e C6:s B5:s C6:e E5:e | B4:s C5:s D5:s B4:s C5:s A4:s E4:s A4:s B4:s C5:s D5:s B4:s C5:s A4:s E5:e
+      | D5:s C5:s B4:s A4:s E4:e G#4:e A4 r:e F4:e | C4:e A3:s Bb3:s C4:e A3:s Bb3:s C4:e F4:e C4:e F4:e | C4:e A3:s Bb3:s C4:e A3:s Bb3:s C4:e F4:e C4:e F5:e
+      | G5:s F5:s G5:s A5:s Bb5:s A5:s Bb5:s A5:s G5:s F5:s E5:s D5:s C5:s F5:s E5:s F5:s | G5:s F5:s G5:s A5:s Bb5:s A5:s Bb5:s A5:s G5:s F5:s E5:s D5:s C5:e F5:e | Bb4:e D5:s C5:s Bb4:e F5:s Eb5:s D5:e Bb5:e F5:s Eb5:s D5:s C5:s
+      | B4:e B4:e B4:e B4:e B4:e B4:e B4:e B4:e | C5:s E5:s G5:s F5:s E5:s F5:s E5:s D5:s C5:s G4:s A4:s Bb4:s C5:s Bb4:s C5:s D5:s | E5:e G5:s F5:s E5:e Bb5:s A5:s G5:e E6:e A5:s G5:s F5:s E5:s
+      | F#5:e D5:e F#5:e A5:e D6:e A5:e F#5:e D5:e | F5:s G5:s Ab5:s G5:s F5:s G5:s F5:s Eb5:s D5:s Eb5:s F5:s Eb5:s D5:s C5:s B4:s A4:s | G4 r:e Bb5:e Bb5:e G5:e G5:e C5:e
+      | E5:e G5:e G5:e Bb5:e Bb5:e G5:e G5:e C5:e | F4:e A4:s G4:s F4:e C5:s Bb4:s A4:e F5:e C5:s Bb4:s A4:s G4:s | F4:e A4:s G4:s F4:e C5:s Bb4:s A4:e F5:e C5:s D5:s E5:s F5:s
+      | G5:s A5:s Bb5:s G5:s A5:s F5:s C5:s F5:s G5:s A5:s Bb5:s G5:s A5:s F5:s C6:e | Bb5:s A5:s G5:s F5:s C5:e E5:e F5:q. r:e
+    `,
+  },
+  {
+    slug: "bach-brandenburg-5-allegro",
+    title: "Brandenburg Concerto No. 5, 1st movement",
+    composer: "Johann Sebastian Bach (1685–1750), BWV 1050",
+    key: "D major",
+    fifths: 2,
+    time: [2, 2],
+    bpm: 84,
+    level: "Advanced",
+    source: "https://www.gutenberg.org/ebooks/5190",
+    // Solo violin, complete; the harpsichord cadenza (violin silent, bars 155-218) is cut to two bars of rest.
+    notes: `
+      D4:s D4:s F#4:s F#4:s A4:s A4:s D5:s D5:s C#5:s D5:s C#5:s B4:s A4:s G4:s F#4:s E4:s | D4:s D4:s F#4:s F#4:s A4:s A4:s D5:s D5:s E5:e A4:e r:e E5:e | F#5:s F#5:s E5:s E5:s G5:s G5:s F#5:s F#5:s B5:s B5:s A5:s A5:s C#5:s C#5:s D5:s D5:s | G4:s G4:s F#4:s F#4:s B4:s B4:s A4:s A4:s C#4:s C#4:s D4:s D4:s A3:s A3:s G4:s G4:s |
+      F#4:s E4:s F#4:s D4:s E4:s E4:s A3:s A3:s D4:s E4:s F#4:s G4:s A4:s B4:s C#5:s A4:s | D5:s D5:s C#5:s C#5:s E5:s E5:s D5:s D5:s G5:s G5:s F#5:s F#5:s B5:s B5:s A5:s A5:s | G5:s F#5:s E5:s D5:s E5:e A4:s B4:s C5:s A4:s B4:s D5:s C#5:s E5:s A4:s G4:s | F#4:s D4:s E4:s G4:s F#4:s A4:s D4:s C#4:s B3:s G4:s F#4:s E4:s E4:e. D4:s |
+      D4 r r:e F#5:e E5:e D5:e | C#5 r:e C#5:e D5:e A4:e D5:s E5:s F#5:s G5:s | A5:e C#5:e D5:e E5:e F#5:e D5:e C#5:e B4:e | A4:h~ A4:e B5:e A5:e G5:e |
+      F#5:s G5:s A5 G5:s F#5:s E5:e C#5:s3 B4:s3 C#5:s3 D5:s3 C#5:s3 D5:s3 E5:s3 D5:s3 E5:s3 | F#5:h~ F#5:e B4:s3 A4:s3 B4:s3 C#5:s3 B4:s3 C#5:s3 D5:s3 C#5:s3 D5:s3 | E5:h~ E5:e A4:s3 G#4:s3 A4:s3 B4:s3 A4:s3 B4:s3 C#5:s3 B4:s3 C#5:s3 | D5:h~ D5:e G#4:s3 F#4:s3 G#4:s3 A4:s3 G#4:s3 A4:s3 B4:s3 A4:s3 B4:s3 |
+      E4 r:e A4:e F#5:e E5:e D5:s C#5:s D5:e~ | D5:s C#5:s D5:s B4:s C#5:e D5:e E5:e. F#5:s B4:e. A4:s | A4 r r:h | r:h r:e B4:e E5~ |
+      E5 r r:e A4:e D5~ | D5 r D5:s F#5:s E5:s D5:s C#5:s B4:s A4:s G#4:s | A4:e G#4:e B4:e A#4:e D5 r:e D#5:e | E#5:e D#5:e F#5:e E#5:e G#5:e E#4:e A4~ |
+      A4 r r:e D4:e G4~ | G4 r r:s B4:s A4:s G4:s F#4:s E4:s D4:s C#4:s | D4:h. r | D4:e C#4:e B3:e A3:e G#3 r:e B4:e |
+      C#5:s C#5:s B4:s B4:s D5:s D5:s C#5:s C#5:s F#5:s F#5:s E5:s E5:s G#4:s G#4:s A4:s A4:s | D4:s D4:s C#4:s C#4:s F#4:s F#4:s E4:s E4:s G#3:s G#3:s A3:s A3:s D4:s D4:s B4:s B4:s | C#4:s C#4:s A4:s A4:s B3:s B3:s G#4:s G#4:s A4 E5~ | E5 D5 r D5~ |
+      D5 C#5 r C#5~ | C#5 B4 r G5~ | G5 F#5:e E5:e D5:h~ | D5 C#5:e B4:e A#4:h |
+      B4:e F#5:e B5:e A5:e G5:h | r:e G5:e F#5:e E5:e D5:e E5:e F#5:e G5:e | D5:e. E5:s C#5:e. B4:s B4:e D4:s E4:s F#4:s G#4:s A#4:s F#4:s | B4:s B4:s A#4:s A#4:s D5:s D5:s C#5:s C#5:s E5:s E5:s D#5:s D#5:s G5:s G5:s F#5:s F#5:s |
+      A#5:s A#5:s B5:s B5:s E#5:s E#5:s F#5:s F#5:s E5:s D5:s C#5:s B4:s D5:s C#5:s B4:s A#4:s | B4 r r:e B4:e A#4:e G#4:e | F#4:h r:e G5:e F#5:e E5:e | D5:s E5:s F#5:e~ F#5:s D5:s E5:s F#5:s G5 r:s F#5:s E5:s F#5:s |
+      G5:h r:e F#5:e E5:e D5:e | C#5 r:e C#5:e D5:s E5:s F#5:e~ F#5:s D5:s E5:s F#5:s | G5 r:e G5:e G5:s E5:s F#5:e r:e F#5:e | F#5:s D5:s E5:e r:e E5:e E5:s C#5:s D5:s E5:s D5:s F#5:s E5:s D5:s |
+      C#5:e A4:e r:e E4:e F#4:s E4:s F#4:s G4:s F#4:s A4:s G4:s F#4:s | E4 r:e E4:e F#4:e E4:e G4:e F#4:e | B4 r:e B4:e C#5:e B4:e D5:e C#5:e | E5:e A4:e F#5:h.~ |
+      F#5:e B4:e E5:h.~ | E5:s G5:s F#5:s E5:s D5:s C5:s B4:s A4:s B4:e A4:e C5:e B4:e | E5 r:e E5:e F#5:e E5:e G5:e F#5:e | A5 r:e A4:e B4:e A4:e C5:e B4:e |
+      E5:e D5:e F#4:e G4:e C#4:e D4:e E4:e F#4:e | G4:s F#4:s E4:s F#4:s G4:s B4:s A4:s G4:s F#4:s F#4:s A4:s A4:s D5:s D5:s F#5:s F#5:s | B5:s B5:s A5:s A5:s C#5:s C#5:s D5:s D5:s G4:s G4:s F#4:s F#4:s B4:s B4:s A4:s A4:s | C#4:s C#4:s D4:s D4:s A3:s A3:s G4:s G4:s F#4:s E4:s F#4:s D4:s E4:s E4:s A3:s A3:s |
+      D4:e r:e r r:e E4:e F#4:e E4:e | G4:e F#4:e B4:e A4:e D5:h~ | D5:e C#5:e E5:e D5:e G5:e F#5:e E5:e D5:s C#5:s | D5:s E5:s C#5:s D5:s B4:e E4:s F#4:s G4:s E4:s F#4:s A4:s G#4:s E4:s F#4:s G#4:s |
+      A4:s F#4:s G#4:s B4:s A4:s F#4:s G#4:s A4:s B4:s G#4:s A4:s C#5:s B4:s G#4:s A4:s B4:s | C#5:e B4:e D5:e C#5:e F#5:e E5:e E5~ | E5:h~ E5:s D#5:s E5:s F#5:s D#5:s F#5:s E5:s F#5:s | G#5:h~ G#5:s F#5:s G#5:s A5:s F#5:s A5:s G#5:s A5:s |
+      B5:h~ B5:s D6:s C#6:s B5:s A5:s G#5:s F#5:s A5:s | D5:h~ D5:s C#5:s B4:s D5:s C#5:s B4:s A4:s G#4:s | A4:e r:e F#5:e r:e F#5:e r:e F#5:e r:e | A4:e. B4:s A4:s D5:s C#5:s D5:s A4:e. B4:s A4:s D5:s C#5:s D5:s |
+      E#4:e r:e E#4:e r:e E#4:e r:e E#4:e r:e | A4:e. B4:s A4:s F#5:s E#5:s F#5:s A4:e. B4:s A4:s F#5:s E#5:s F#5:s | D5:e r:e D5:e r:e D5:e r:e D5:e r:e | D5:e. E5:s D5:s B5:s A5:s B5:s D5:e. E5:s D5:s B5:s A5:s B5:s |
+      C#5:e r:e A5:e r:e A5:e r:e A5:e r:e | D5:e. E5:s D5:s F#5:s E5:s F#5:s D5:e. E5:s D5:s F#5:s E5:s F#5:s | B4:e r:e B4:e r:e B4:e r:e B4:e r:e | E5:e. F#5:s E5:s A5:s G#5:s A5:s E5:e. F#5:s E5:s A5:s G#5:s A5:s |
+      C#5:e A4:e r:e A5:e F#5:e D#5:e r:e F#5:e | D#5:e B4:e r:e D#5:e B4:e G#4:e r:e B4:e | G#4:e E4:e r:e G#5:e E5:e C#5:e r:e E5:e | C#5:e A4:e r:e C#5:e A4:e F#4:e r:e A4:e |
+      F#4:e D4:e r:e F#5:e D5:e B4:e r:e D5:e | B4:e G#4:e r:e B4:e G#4:e E4:e r:e G#4:e | E4:e C#4:e r:e E5:e C#5:e A4:e r:e C#5:e | A4:e F#4:e r:e A4:e F#4:e D4:e r:e F#4:e |
+      D4:e B3:e r:e D5:e B4:e G#4:e r:e B4:e | G#4:e E4:e r:e G#4:e E4:e C#4:e r:e E4:e | C#4:e A3:e r:e C#5:e A4:e F#4:e r:e A4:e | F#4:e D4:e r:e F#4:e D4:e B3:e r:e D4:e |
+      D4 r r:h | C#4 r r:h | D5:w | D#5:w |
+      D5:w | C5:w | B4:w~ | B4:w |
+      A4:s A4:s C#5:s C#5:s E5:s E5:s A5:s A5:s G#5:s A5:s G#5:s F#5:s E5:s D5:s C#5:s B4:s | A4:s A4:s C#5:s C#5:s E5:s E5:s A5:s A5:s B5:e E5:e r:s E5:s F#5:s G#5:s | A5:s A4:s B4:s C#5:s D5:s E5:s F#5:s D5:s G#5:s G#4:s A4:s B4:s C#5~ | C#5 B4:h r:s A4:s B4:s C#5:s |
+      D5:s B4:s C#5:s E5:s D5:s F#5:s E5:s D5:s C#5:s E5:s F#5:s G5:s A5~ | A5 G5:h F#5~ | F#5 E5:h D5~ | D5 C#5:e. B4:t C#5:t D5:s B4:s C#5:s E5:s D5:s F#5:s E5:s D5:s |
+      E5:s C#5:s D5:s F#5:s E5:s G5:s F#5:s E5:s D5:s B4:s C#5:s E5:s D5:s F#5:s E5:s D5:s | C#5:e A4:e r r:e D5:e C#5:e B4:e | A4:h r:e B5:e A5:e G5:e | F#5:s G5:s A5 G5:s F#5:s E5:e A4:e r |
+      r:h r:e F#5:e E5:e D5:e | C#5 r:e C#5:e D5:e A4:e D5:s E5:s F#5:s G5:s | A5:e C#5:s3 B4:s3 C#5:s3 D5:s3 C#5:s3 D5:s3 E5:s3 D5:s3 E5:s3 F#5:h~ | F#5:e B4:s3 A4:s3 B4:s3 C#5:s3 B4:s3 C#5:s3 D5:s3 C#5:s3 D5:s3 E5:h~ |
+      E5:e A4:s3 G4:s3 A4:s3 B4:s3 A4:s3 B4:s3 C#5:s3 B4:s3 C#5:s3 D5:h~ | D5:e G4:s3 F#4:s3 G4:s3 A4:s3 G4:s3 A4:s3 B4:s3 A4:s3 B4:s3 C#4:e B4:e A4:e G4:e | F#4:e E4:s D4:s A4 r:s G4:s F#4:s G4:s E5:e D5:e | C#5:e B4:s A4:s D5~ D5:e. E5:s C#5:e. D5:s |
+      D5:s D4:s F#4:s F#4:s A4:s A4:s D5:s D5:s C#5:s D5:s C#5:s B4:s A4:s G4:s F#4:s E4:s | D4:s D4:s F#4:s F#4:s A4:s A4:s D5:s D5:s E5:e A4:e r:e E5:e | F#5:s F#5:s E5:s E5:s G5:s G5:s F#5:s F#5:s B5:s B5:s A5:s A5:s C#5:s C#5:s D5:s D5:s | G4:s G4:s F#4:s F#4:s B4:s B4:s A4:s A4:s C#4:s C#4:s D4:s D4:s A3:s A3:s G4:s G4:s |
+      F#4:s E4:s F#4:s D4:s E4:e E4:e F#4:s D4:s E4:s G4:s F#4:s D4:s E4:s F#4:s | G4:s E4:s F#4:s A4:s G4:s E4:s F#4:s G4:s A4:s F#4:s G4:s B4:s A4:s F#4:s G4:s A4:s | B4:e A4:e C5:e B4:e E5:e D5:e D5~ | D5:h~ D5:s C#5:s D5:s E5:s C#5:e. D5:s |
+      D5 r r:e E4:e F#4:e E4:e | G4:e F#4:e B4:e A4:e D5:h~ | D5:e C#5:e E5:e D5:e G5:e F#5:e E5:e D5:s C#5:s | D5:s E5:s C#5:s D5:s B4:s E5:s F#5:s G5:s A5:s A4:s B4:s C#5:s D5:s F#5:s G5:s A5:s |
+      B5:s B4:s C#5:s D5:s E5:s F#5:s G5:s E5:s A5:s A4:s B4:s C#5:s D5~ | D5 C#5 D5:e A4:e D5:s F#5:s E5:s D5:s | E5:s A4:s B4:s D5:s C#5:s E5:s D5:s C#5:s D5:s B4:s C#5:s E5:s D5:s C#5:s B4:s A4:s | B4:s G#4:s A4:s C#5:s B4:s D5:s C#5:s B4:s C#5:s B4:s C#5:s D5:s E5:s F#5:s G5:s E5:s |
+      F#5:s F#5:s E5:s E5:s G5:s G5:s F#5:s F#5:s B5:s B5:s A5:s A5:s C#5:s C#5:s D5:s D5:s | G4:s G4:s F#4:s F#4:s B4:s B4:s A4:s A4:s C#4:s C#4:s D4:s D4:s A3:s A3:s G4:s G4:s | F#4:s E4:s F#4:s D4:s E4:s E4:s A3:s A3:s D4:e D5:s E5:s D5 | r:e D5:s E5:s D5:e B4:e E5 r:e E5:s F#5:s |
+      E5 r r:e F#5:s G5:s F#5 | r:e F#5:s G5:s F#5:e D5:e A5 r:e A5:s B5:s | A5 r:e A5:e A5:s F#5:s G5:e r:e G5:e | G5:s E5:s F#5:e r:e F#5:e F#5:s D5:s E5:e r:e E5:e |
+      E5:s C#5:s D5:s E5:s D5:s F#5:s E5:s D5:s C#5:e E5:e r:e E4:e | F#4:s E4:s F#4:s G4:s F#4:s A4:s G4:s F#4:s E4:e E5:e C#5:e A4:e | F#5:e D5:e r F#5:e A5:e r | E5:e C#5:e r E5:e A5:e r |
+      D5:e B4:e r D5:e B5:e r | D5:e B4:e r D5:e B5:e r | E4:e G4:e A4:e D5:e E4:e G4:e A4:e D5:e | r:h E4:h |
+      F#4:h G#4:h | A4 r r:h | r:w | r:w |
+      D4:s D4:s F#4:s F#4:s A4:s A4:s D5:s D5:s C#5:s D5:s C#5:s B4:s A4:s G4:s F#4:s E4:s | D4:s D4:s F#4:s F#4:s A4:s A4:s D5:s D5:s E5:e A4:e r:e E5:e | F#5:s F#5:s E5:s E5:s G5:s G5:s F#5:s F#5:s B5:s B5:s A5:s A5:s C#5:s C#5:s D5:s D5:s | G4:s G4:s F#4:s F#4:s B4:s B4:s A4:s A4:s C#4:s C#4:s D4:s D4:s A3:s A3:s G4:s G4:s |
+      F#4:s E4:s F#4:s D4:s E4:s E4:s A3:s A3:s D4:s E4:s F#4:s G4:s A4:s B4:s C#5:s A4:s | D5:s D5:s C#5:s C#5:s E5:s E5:s D5:s D5:s G5:s G5:s F#5:s F#5:s B5:s B5:s A5:s A5:s | G5:s F#5:s E5:s D5:s E5:e A4:s B4:s C5:s A4:s B4:s D5:s C#5:s E5:s A4:s G4:s | F#4:s D4:s E4:s G4:s F#4:s A4:s D4:s C#4:s B3:s G4:s F#4:s E4:s E4:e. D4:s |
+      D4 r r:h |
+    `,
+  },
+  {
+    slug: "bach-brandenburg-5-affettuoso",
+    title: "Brandenburg Concerto No. 5, 2nd movement",
+    composer: "Johann Sebastian Bach (1685–1750), BWV 1050",
+    key: "B minor",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 40,
+    level: "Intermediate",
+    source: "https://www.gutenberg.org/ebooks/5190",
+    // Violino principale, complete (Affettuoso); ornaments omitted, no other changes.
+    notes: `
+      r:e F#4:e B4:e C#5:s. D5:t A#4:e B4:s. C#5:t D5:e E5:s. F#5:t | C#5:e F#4:e F#5~ F#5:e E5:s. D5:t C#5:s B4:s C#5:e | D5:q. C#5:s. B4:t A#4 r:e A#4:e | B4:e F#4:e E4:e D4:s. C#4:t E5:e D5:s. C#5:t B4:e A#4:e |
+      B4 r r:h | r:e F#4:e B4:e C#5:s. D5:t A#4 r | r:w | r:e E4:e A4:e B4:s. C#5:t F#4 r |
+      r:w | r:h r:e A4:e D5:e E5:s. F#5:t | C#5:e D5:s. E5:t F#5:e G5:s. A5:t E5:e A4:e D5~ | D5:s C#5:s B4:s. A4:t G4:s F#4:s G4:e~ G4:e E4:e A4:e F#4:e |
+      D4:e G4:e E4:e D4:s. C#4:t D4:e. E4:s C#4:e. D4:s | D4:e B4 A#4:e B4 r | r:e C#5:e A4:e G#4:s. F#4:t D5 r | r:w |
+      r:w | r:h r:e C#5:e F#5:e G#5:s. A5:t | E#5 r r:h | r:h r:e C#4:e F#4:e G#4:s. A4:t |
+      E#4:e F#4:s. G#4:t A4:e B4:s. C#5:t D5:e E5:s. F#5:t E5:e D5:t C#5:t D5:s | C#5:e F#4:e B4~ B4:e C#5:s. D5:t C#5:e B4:t A4:t B4:s | A4:s G#4:s B4:s A4:s A4:s G#4:s F#4:s E#4:s D5:e C#5:s. B4:t A4:e G#4:s. F#4:t | F#4 r r:h |
+      r:h r:e E5:s C#5:s G4:s F#4:s G4:s E4:s | F#4 r r:h | r:w | r:e F#5:s D#5:s A4:s G4:s A4:s F#4:s G4:e G5:s E5:s B4:s A4:s B4:s G4:s |
+      A4:e C5:s A4:s F#4:s E4:s F#4:s D#4:s E4:e r:e r | r r:e B4:s G4:s E4:s D#4:s E4:s A4:s C5:e C5:s A4:s | F#4:s E4:s F#4:s B4:s D5:e D5:s B4:s G4:s F#4:s G4:s A4:s B4:e. C5:s | A4:e r:e r r:e G4:e C5:e D5:s. E5:t |
+      A4:e. B4:s C5~ C5:e B4:s. C5:t A4:e. G4:s | G4 r r:h | r:w | r:e E5:e C#5:e B4:s. A4:t F#5 r |
+      r:w | r:e F#4:e B4:e C#5:s. D5:t A#4:e B4:s. C#5:t D5:e E5:s. F#5:t | C#5 r r:h | r:e D5:s B4:s G#4:s F#4:s G#4:s E#4:s F#4 r |
+      r:e F#5:s D5:s B4:s A#4:s B4:s G#4:s A#4 r | r:w | r:e E5:s C#5:s G4:s F#4:s G4:s E4:s F#4:e F#5:s D5:s A4:s G4:s A4:s F#4:s | G4:e C#5:s A#4:s E4:s D4:s E4:s C#4:s D4:e r:e r |
+      r:e F#4:e B4:e C#5:s. D5:t A#4:e B4:s. C#5:t D5:e E5:s. F#5:t | C#5:e F#4:e F#5~ F#5:e E5:s. D5:t C#5:s B4:s C#5:e | D5:q. C#5:s. B4:t A#4 r:e A#4:e | B4:e F#4:e E4:e D4:s. C#4:t E5:e D5:s. C#5:t B4:e A#4:e |
+      B4 r r:h |
+    `,
+  },
+  {
+    slug: "bach-brandenburg-5-finale",
+    title: "Brandenburg Concerto No. 5, 3rd movement",
+    composer: "Johann Sebastian Bach (1685–1750), BWV 1050",
+    key: "D major",
+    fifths: 2,
+    time: [2, 4],
+    bpm: 72,
+    level: "Advanced",
+    source: "https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/BachJS/BWV1050/brand5-3/brand5-3-lys/violinP.ly",
+    // Violino principale, complete with the da capo written out; bars 164-176 (violin tacet) filled with the harpsichord right hand; 32nd-note triplet slides in bars 137-141 reduced to one sixteenth.
+    notes: `
+      r:e r:s A4:s D5:e. A4:s | B4:e3 A4:e3 G4:e3 F#4:e3 G4:e3 A4:e3 | D4:e r:e C#4:e r:e | D4:e r:e E4:e r:e |
+      F#4:e3 A4:e3 D5:e3 D5:e3 C#5:e3 D5:e3 | B4:e3 E5:e3 D5:e3 C#5:e3 F#5:e3 E5:e3 | D5:e r:e A4:e r:e | B4:e r:e C#5:e r:e |
+      D5:e3 F#5:e3 E5:e3 D5:e3 F#5:e3 E5:e3 | D5~ D5:e. C#5:s | D5:e3 E5:e3 F#5:e3 E5:e3 F#5:e3 G5:e3 | F#5:e3 G5:e3 F#5:e3 E5:e3 F#5:e3 D5:e3 |
+      C#5:e3 E5:e3 D5:e3 C#5:e3 D5:e3 E5:e3 | B4:e r:e C#5:e r:e | D5:h~ | D5:h~ |
+      D5:e3 E5:e3 D5:e3 C#5:e3 D5:e3 E5:e3 | A4:e. F#5:s E5:e. D5:s | C#5:e3 E5:e3 D5:e3 C#5:e3 E5:e3 D5:e3 | C#5:h~ |
+      C#5:e3 E4:e3 D4:e3 C#4:e3 E4:e3 D4:e3 | C#4:h | B3:h | F#5:h~ |
+      F#5 E5:e3 F#5:e3 G#5:e3 | A5~ A5:e3 B5:e3 A5:e3 | G#5:e3 F#5:e3 E5:e3 A5~ | A5 G#5 |
+      A5~ A5:e3 G5:e3 F#5:e3 | E5~ E5:e3 D5:e3 C#5:e3 | D5:e3 C#5:e3 B4:e3 A4:e3 E5:e3 G5:e3 | F#5:e r:e G#5:e r:e |
+      A5:e. A5:s D6:e. A5:s | B5:e3 A5:e3 G5:e3 F#5:e3 G5:e3 A5:e3 | D5:e r:e C#5:e r:e | B4:e r:e E5:e r:e |
+      D5:e3 F#5:e3 A5:e3 A5:e3 G5:e3 A5:e3 | F#5:e3 B5:e3 A5:e3 G#5:e3 C#6:e3 B5:e3 | A5~ A5:e3 B5:e3 C#6:e3 | D6:e3 C#6:e3 B5:e3 A5:e3 B5:e3 G5:e3 |
+      F#5:e r:e G5:e r:e | A5:e r:e C5:e r:e | B4:e r:e C#5:e r:e | D5:e r:e E4:e3 A4:e3 C#5:e3 |
+      F#4:e3 A4:e3 D5:e3 E4:e3 A4:e3 C#5:e3 | D5:e r:e G5:e r:e | F#5:e r:e D5:e r:e | A4:e r:e A4:e. G4:s |
+      F#4:e. G4:s A4~ | A4:e3 A4:e3 G4:e3 F#4:e3 G4:e3 A4:e3 | D4:e. B4:s A4:e. G4:s | F#4:e3 A4:e3 G4:e3 F#4:e3 A4:e3 G4:e3 |
+      F#4:h~ | F#4:e3 F#5:e3 E5:e3 D5:e3 F#5:e3 E5:e3 | D5:h~ | D5:h~ |
+      D5:h | C#5:e3 B4:e3 A4:e3 A5~ | A5:e3 B5:e3 A5:e3 G5~ | G5:e3 A5:e3 G5:e3 F#5~ |
+      F#5:e3 B4:e3 D5:e3 E5:e3 F#5:e3 G5:e3 | C#5:e3 E5:e3 C#5:e3 A4:e3 B4:e3 C#5:e3 | F#4:e. G4:s E4:e. D4:s | D4:h~ |
+      D4:h~ | D4:h~ | D4~ D4:e3 E4:e3 F#4:e3 | E4:h~ |
+      E4:h~ | E4:h~ | E4 E5~ | E5 F#5~ |
+      F#5 G5~ | G5 A5~ | A5:e. A5:s D6:e. A5:s | B5:e3 A5:e3 G5:e3 F#5:e3 G5:e3 A5:e3 |
+      D5:e. E5:s C#5:e. D5:s | D5:h | B4:e3 D5:e3 F#5:e3 F#5:e3 E5:e3 F#5:e3 | B4:e3 D5:e3 F#5:e3 F#5:e3 E5:e3 F#5:e3 |
+      B4:e3 D#5:e3 E5:e3 E5:e3 D#5:e3 E5:e3 | A#4:e3 C#5:e3 E5:e3 E5:e3 D5:e3 E5:e3 | B4:e3 D5:e3 F#5:e3 F#5:e3 E5:e3 F#5:e3 | C#5:e3 E5:e3 G5:e3 G5:e3 F#5:e3 G5:e3 |
+      A#4:e3 F#4:e3 E5:e3 D5:e3 E5:e3 C#5:e3 | B4:e r:e F#4:e r:e | B4:e r:e C#5:e3 D5:e3 E5:e3 | F#5:e3 E5:e3 D5:e3 C#5:e3 B4:e3 A#4:e3 |
+      B4:e. F#5:s B5:e. F#5:s | G5:h~ | G5:e. G5:s A5:e3 F#5:e3 G5:e3 | F#5:h~ |
+      F#5:e. F#5:s B5:e. G5:s | E5:h~ | E5:e3 F#5:e3 G5:e3 F#5:e3 G5:e3 E5:e3 | D5:e3 B4:e3 C#5:e3 D5:e3 F#5:e3 E#5:e3 |
+      F#5:e3 G#5:e3 A5:e3 G#5:e3 A5:e3 F#5:e3 | E#5:e3 G#5:e3 C#6:e3 B5:e3 A5:e3 G#5:e3 | F#5:e. C#5:s C#5:e3 B4:e3 C#5:e3 | F#4:e3 A4:e3 C#5:e3 C#5:e3 B4:e3 C#5:e3 |
+      F#4:e3 A#4:e3 B4:e3 B4:e3 A#4:e3 B4:e3 | E#4:e3 G#4:e3 B4:e3 B4:e3 A4:e3 B4:e3 | F#4:e3 A4:e3 C#5:e3 C#5:e3 B4:e3 C#5:e3 | G#4:e3 B4:e3 D5:e3 D5:e3 C#5:e3 D5:e3 |
+      E#4:e3 C#4:e3 B4:e3 A4:e3 B4:e3 G#4:e3 | F#4:e r:e r | r:e3 F#4:e3 G#4:e3 A4:e3 C#5:e3 B4:e3 | C#5 r |
+      r:e3 E4:e3 F#4:e3 G#4:e3 B4:e3 A4:e3 | B4:h | A4:h | G#4:h~ |
+      G#4:e3 E#4:e3 F#4:e3 G#4:e3 E#4:e3 F#4:e3 | G#4 G#5~ | G#5 F#5~ | F#5 B5~ |
+      B5 A5~ | A5 D6~ | D6 C#6:e. B5:s | A5:h~ |
+      A5 G#5:e. F#5:s | E#5 E5~ | E5:e. C#5:s F#5:e. C#5:s | D5:e3 C#5:e3 B4:e3 A4:e3 B4:e3 C#5:e3 |
+      F#4 B4~ | B4:e3 A4:e3 G#4:e3 A4:e3 B4:e3 C#5:e3 | D5:e3 B4:e3 A4:e3 G#4:e. F#4:s | F#4:h~ |
+      F#4:h | r:e r:s F#5:s B5:e. F#5:s | G5:e3 F#5:e3 E5:e3 D#5:e3 E5:e3 F#5:e3 | B4:e3 E5:e3 G5:e3 B5:e3 A5:e3 B5:e3 |
+      E5:e3 D5:e3 C#5:e3 D5~ | D5:e3 C#5:e3 E5:e3 A5:e. E5:s | F#5:e3 E5:e3 D5:e3 C#5:e3 D5:e3 E5:e3 | A4:e. G#4:s F#4:e3 A4:e3 D5:e3 |
+      D5:e. C#5:s G#4:e3 B4:e3 E5:e3 | E5:e. D5:s A4:e3 C#5:e3 F#5:e3 | F#5:e. E5:s B4:e3 D5:e3 G#5:e3 | G#5:e. F#5:s C#5:e3 E5:e3 A5:e3 |
+      A5:e. G5:s D5:e3 F#5:e3 B5:e3 | E5:e3 F#5:e3 G#5:e3 A5~ | A5:h~ | A5:h~ |
+      A5:e3 G#5:e3 F#5:e3 B5:e3 C#6:e3 A5:e3 | G#5:e3 F#5:e3 E5:e3 A5:e. D5:s | C#5:e r:e B4:e r:e | A4:e. C#5:s C#5:e3 B4:e3 C#5:e3 |
+      E4:e3 A4:e3 C#5:e3 C#5:e3 B4:e3 C#5:e3 | F#4:e3 G4:e3 A4:e3 B4:e3 C#5:e3 A4:e3 | D4:e3 G#4:e3 B4:e3 B4:e3 A4:e3 B4:e3 | E4:e3 A4:e3 C#5:e3 C#5:e3 B4:e3 C#5:e3 |
+      D4:e3 F#4:e3 B4:e3 B4:e3 G#4:e3 A4:e3 | B4:e3 G#4:e3 A4:e3 E4:e3 A4:e3 G#4:e3 | A4:e r:e r | r:h |
+      r:e r:s B4:s E5:e. B4:s | C5:e3 B4:e3 A4:e3 G4:e3 A4:e3 B4:e3 | E4 r | r:h |
+      r:e r:s F#4:s B4:e. F#4:s | G4:e3 F#4:e3 E4:e3 D4:e3 E4:e3 F#4:e3 | B3 r | G5:e3 F#5:e3 E5:e3 D5:e3 E5:e3 F#5:e3 |
+      B4:e. F#4:s B4:e3 D5:e3 C#5:e3 | D5:e3 B4:e3 C#5:e3 D5:e3 F#5:e3 E5:e3 | F#5:e. B4:s F#5:e. C#5:s | D5:e3 C#5:e3 B4:e3 A#4:e3 B4:e3 C#5:e3 |
+      F#4 E5~ | E5:e3 D5:e3 C#5:e3 B4:e3 C#5:e3 A#4:e3 | G5:e3 F#5:e3 E5:e3 D5:e3 E5:e3 C#5:e3 | B4:e. F#4:s B4:e. F#4:s |
+      G4:e3 F#4:e3 E4:e3 D4:e3 E4:e3 F#4:e3 | B4:e. F#4:s B4:e3 D5:e3 C#5:e3 | D5:e3 B4:e3 C#5:e3 D5:e3 F#5:e3 E5:e3 | F#5:e3 D5:e3 E5:e3 F#5:e3 A5:e3 G#5:e3 |
+      r:e r:s A4:s C#5:e. A4:s | F#4 r | r:e r:s G4:s B4:e. G4:s | E4 r |
+      r:e r:s A4:s D5:e. A4:s | B4:e3 A4:e3 G4:e3 F#4:e3 G4:e3 A4:e3 | D4 r | r:h |
+      r:e r:s E4:s A4:e. E4:s | F#4:e3 E4:e3 D4:e3 C#4:e3 D4:e3 E4:e3 | A3 r | r:h |
+      C#5:e3 A4:e3 B4:e3 C#5:e3 A4:e3 B4:e3 | C#5:h~ | C#5:e3 E5:e3 D5:e3 C#5:e3 E5:e3 D5:e3 | C#5 r |
+      r r:e r:s B4:s | E5~ E5:e. A4:s | D5~ D5:e. E5:s | C#5~ C#5:e. C#5:s |
+      D5:e3 C#5:e3 B4:e3 A4:e3 G#4:e3 F#4:e3 | E4:e. C#5:s G#5~ | G#5:e3 F#5:e3 E#5:e3 F#5:e3 G#5:e3 A5:e3 | B5:h~ |
+      B5:e3 A5:e3 G#5:e3 A5:e3 B5:e3 C#6:e3 | D6:h~ | D6:e3 C#6:e3 B5:e3 C#6:e3 D6:e3 E6:e3 | A#5 B5~ |
+      B5:e3 A5:e3 G#5:e3 A5:e3 B5:e3 C6:e3 | D#5 E5~ | E5:e3 F#5:e3 E5:e3 D#5:e3 C#5:e3 B4:e3 | G5:h~ |
+      G5:e3 F#4:e3 G4:e3 A4:e3 B4:e3 C5:e3 | D5:h~ | D5:e3 C5:e3 B4:e3 C5~ | C5:e3 B4:e3 A4:e3 B4:e3 C5:e3 A4:e3 |
+      A4 A5~ | A5:e3 G5:e3 F#5:e3 G5:e3 A5:e3 G5:e3 | F#5:h~ | F#5:e3 E5:e3 D5:e3 E5~ |
+      E5:e3 F#5:e3 E5:e3 D5:e3 C#5:e3 B4:e3 | A#4:e3 G#4:e3 A#4:e3 B4:e3 C#5:e3 D5:e3 | E5:e3 F#5:e3 E5:e3 D5:e3 C#5:e3 B4:e3 | A#4~ A#4:e3 B4:e3 C#5:e3 |
+      B4:e3 C#5:e3 D5:e3 C#5:e3 D5:e3 E5:e3 | A#4:e. B4:s C#5:e3 D5:e3 E5:e3 | F#5:e3 A#4:e3 B4:e3 F#5:e. C#5:s | D5:e3 C#5:e3 B4:e3 A#4:e3 B4:e3 C#5:e3 |
+      F#4:h | G#4:h | A#4:h | B4:h |
+      C#5:h | D5:e. E5:s F#5:e. G5:s | D5:e r:e D5:e r:e | B4 r |
+      r:e r:s A4:s D5:e. A4:s | B4:e3 A4:e3 G4:e3 F#4:e3 G4:e3 A4:e3 | D4:e r:e C#4:e r:e | D4:e r:e E4:e r:e |
+      F#4:e3 A4:e3 D5:e3 D5:e3 C#5:e3 D5:e3 | B4:e3 E5:e3 D5:e3 C#5:e3 F#5:e3 E5:e3 | D5:e r:e A4:e r:e | B4:e r:e C#5:e r:e |
+      D5:e3 F#5:e3 E5:e3 D5:e3 F#5:e3 E5:e3 | D5~ D5:e. C#5:s | D5:e3 E5:e3 F#5:e3 E5:e3 F#5:e3 G5:e3 | F#5:e3 G5:e3 F#5:e3 E5:e3 F#5:e3 D5:e3 |
+      C#5:e3 E5:e3 D5:e3 C#5:e3 D5:e3 E5:e3 | B4:e r:e C#5:e r:e | D5:h~ | D5:h~ |
+      D5:e3 E5:e3 D5:e3 C#5:e3 D5:e3 E5:e3 | A4:e. F#5:s E5:e. D5:s | C#5:e3 E5:e3 D5:e3 C#5:e3 E5:e3 D5:e3 | C#5:h~ |
+      C#5:e3 E4:e3 D4:e3 C#4:e3 E4:e3 D4:e3 | C#4:h | B3:h | F#5:h~ |
+      F#5 E5:e3 F#5:e3 G#5:e3 | A5~ A5:e3 B5:e3 A5:e3 | G#5:e3 F#5:e3 E5:e3 A5~ | A5 G#5 |
+      A5~ A5:e3 G5:e3 F#5:e3 | E5~ E5:e3 D5:e3 C#5:e3 | D5:e3 C#5:e3 B4:e3 A4:e3 E5:e3 G5:e3 | F#5:e r:e G#5:e r:e |
+      A5:e. A5:s D6:e. A5:s | B5:e3 A5:e3 G5:e3 F#5:e3 G5:e3 A5:e3 | D5:e r:e C#5:e r:e | B4:e r:e E5:e r:e |
+      D5:e3 F#5:e3 A5:e3 A5:e3 G5:e3 A5:e3 | F#5:e3 B5:e3 A5:e3 G#5:e3 C#6:e3 B5:e3 | A5~ A5:e3 B5:e3 C#6:e3 | D6:e3 C#6:e3 B5:e3 A5:e3 B5:e3 G5:e3 |
+      F#5:e r:e G5:e r:e | A5:e r:e C5:e r:e | B4:e r:e C#5:e r:e | D5:e r:e E4:e3 A4:e3 C#5:e3 |
+      F#4:e3 A4:e3 D5:e3 E4:e3 A4:e3 C#5:e3 | D5:e r:e G5:e r:e | F#5:e r:e D5:e r:e | A4:e r:e A4:e. G4:s |
+      F#4:e. G4:s A4~ | A4:e3 A4:e3 G4:e3 F#4:e3 G4:e3 A4:e3 | D4:e. B4:s A4:e. G4:s | F#4:e3 A4:e3 G4:e3 F#4:e3 A4:e3 G4:e3 |
+      F#4:h~ | F#4:e3 F#5:e3 E5:e3 D5:e3 F#5:e3 E5:e3 | D5:h~ | D5:h~ |
+      D5:h | C#5:e3 B4:e3 A4:e3 A5~ | A5:e3 B5:e3 A5:e3 G5~ | G5:e3 A5:e3 G5:e3 F#5~ |
+      F#5:e3 B4:e3 D5:e3 E5:e3 F#5:e3 G5:e3 | C#5:e3 E5:e3 C#5:e3 A4:e3 B4:e3 C#5:e3 | F#4:e. G4:s E4:e. D4:s | D4:h~ |
+      D4:h~ | D4:h~ | D4~ D4:e3 E4:e3 F#4:e3 | E4:h~ |
+      E4:h~ | E4:h~ | E4 E5~ | E5 F#5~ |
+      F#5 G5~ | G5 A5~ | A5:e. A5:s D6:e. A5:s | B5:e3 A5:e3 G5:e3 F#5:e3 G5:e3 A5:e3 |
+      D5:e. E5:s C#5:e. D5:s | D5:h |
+    `,
+  },
+  {
+    slug: "bach-brandenburg-4-allegro",
+    title: "Brandenburg Concerto No. 4, 1st movement",
+    composer: "Johann Sebastian Bach (1685–1750), BWV 1049",
+    key: "G major",
+    fifths: 1,
+    time: [3, 8],
+    bpm: 80,
+    level: "Advanced",
+    source: "https://archive.org/details/bach-gesellschaft-ausgabe",
+    // Solo violin, complete; long rests filled from the recorder line.
+    notes: `
+      G5:e r:e r:e | A5:e r:e r:e | B5:e r:e r:e | r:e B5:s C6:s D6:e | C6:e B5:e A5:e | r:e A5:s B5:s C6:e |
+      G5:e r:e r:e | A5:e r:e r:e | B5:e r:e r:e | r:e G5:s A5:s B5:e | A5:e G5:e F#5:e | r:e F#5:s G5:s A5:e |
+      r:s B4:s C5:s D5:s E5:s F#5:s | G5:s B5:s B5:s G5:s G5:s E5:s | E5:s C#5:s D5:s E5:s F#5:s G5:s | A5:s C#6:s C#6:s A5:s A5:s F#5:s | F#5:s D5:s E5:s F#5:s G5:s A5:s | B5:s D6:s D6:s B5:s B5:s G5:s |
+      G5:s B5:s B5:s G5:s G5:s E5:s | E5:s G5:s G5:s E5:s E5:s C#5:s | C#5:s E5:s E5:s C#5:s C#5:s A4:s | A4:s C#5:s C#5:s A4:s A4:s F#4:s | F#4:s A4:s D5:s A4:s F#4:s D4:s | C#4:s E4:s A4:s E4:s C#4:s A3:s |
+      A5:q.~ | A5:q.~ | A5:q.~ | A5:q.~ | A5:s A5:s D6:s A5:s F#5:s D5:s | C#5:s E5:s A5:s E5:s C#5:s A4:s |
+      A3:q.~ | A3:q.~ | A3:q.~ | A3:q.~ | A3:e r:e r:e | r:q. |
+      r:s C5:s C5:s A4:s A4:s F#4:s | F#4:s D4:s D4:s D5:s D5:s D5:s | B4:s G4:s G4:s D4:s D4:s B3:s | B3:s D4:s D4:s B3:s B3:s G3:s | G3:q r:e | r:s G4:s A4:s B4:s C5:s D5:s |
+      E5:s F5:s E5:s D5:s C5:s B4:s | A4:s D5:s D5:s B4:s B4:s G4:s | G4:s C5:s C5:s A4:s A4:s F#4:s | F#4:s B4:s B4:s G4:s G4:s E4:s | E4:s G4:s F#4:s G4:s A4:s B4:s | C5:s E5:s E5:s C5:s C5:s A4:s |
+      A4:s F#4:s G4:s A4:s B4:s C5:s | D5:s F#5:s F#5:s D5:s D5:s B4:s | B4:s G4:s A4:s B4:s C5:s D5:s | E5:s G5:s G5:s E5:s E5:s C5:s | C5:s E5:s E5:s C5:s C5:s A4:s | A4:s C6:s C6:s A5:s A5:s F#5:s |
+      F#5:s A5:s A5:s F#5:s F#5:s D5:s | D5:s F#5:s F#5:s D5:s D5:s C5:s | B4:s D5:s G5:s D5:s B4:s G4:s | F#4:s A4:s D5:s A4:s F#4:s D4:s | D6:q.~ | D6:q.~ |
+      D6:q.~ | D6:q.~ | D6:s D6:s G6:s D6:s B5:s G5:s | F#5:s A5:s D6:s A5:s F#5:s D5:s | D4:q.~ | D4:q.~ |
+      D4:q.~ | D4:q.~ | D4:s D5:s D5:s B4:s B4:s G4:s | G4:s E5:s E5:s C#5:s C#5:s A4:s | A4:s F#5:s F#5:s D#5:s D#5:s B4:s | B4:s G5:s G5:s E5:s E5:s G5:s |
+      G5:s C5:s C5:s F#5:s F#5:s A4:s | B4:s E5:s D5:s C5:s B4:s A4:s | G4:e B4:e G4:e | E4:q.~ | E4:s E5:s E5:s C5:s C5:s A4:s | A4:s D5:s D5:s A4:s A4:s F#4:s |
+      D4:s D5:s G5:e r:s E5:s | F#5:e r:s B4:s E5:e | r:s E5:s D5:s C5:s B4:s A4:s | B4:s C5:s A4:e. G4:s | G4:s G5:s D5:s B4:s G4:s D4:s | F4:s B4:s D5:s A4:s G4:s F4:s |
+      E4:s G5:s E5:s C5:s G4:s E4:s | G4:s C5:s E5:s B4:s A4:s G4:s | F#4:s A5:s F#5:s D5:s A4:s F#4:s | A4:s C5:s F#5:s A5:s D5:s C5:s | B4:s D5:s G5:s D5:s B4:s G4:s | F#4:s A4:s D5:s A4:s F#4:s D4:s |
+      B3:s G3:s B3:s D4:s G4:s B4:s | D5:s B4:s G4:s F4:s E4:s D4:s | E4:s C4:s E4:s G4:s C5:s E5:s | G5:s E5:s C5:s B4:s A4:s G4:s | F#4:s A4:s D5:s F#5:s A5:s B5:s | C6:s A5:s F#5:s E5:s D5:s C5:s |
+      B4:s G4:s B4:s D5:s G5:s B5:s | E4:s C5:s G5:s B5:s A5:s G5:s | A5:s F#4:s A4:s D5:s F#5:s A5:s | D4:s F#4:s B4:s A5:s G5:s F#5:s | G5:s E4:s G4:s B4:s E5:s G5:s | C#4:s E4:s A4:s G5:s F#5:s E5:s |
+      F#5:s A5:s D6:s A5:s F#5:s D5:s | C#5:s E5:s A5:s E5:s C#5:s A4:s | F#4:s D5:s A4:s F#4:s D4:s A3:s | C4:s F#4:s A4:s E4:s D4:s C4:s | B3:s D5:s B4:s G4:s D4:s B3:s | D4:s G4:s B4:s F#4:s E4:s D4:s |
+      C#4:s E5:s C#5:s A4:s E4:s C#4:s | E4:s G4:s C#5:s E5:s A4:s G4:s | F#4:s A4:s D5:s A4:s F#4:s D4:s | C#4:s E4:s A4:s E4:s C#4:s A3:s | F#4:s D4:s F#4:s A4:s D5:s F#5:s | A5:s G5:s F#5:s E5:s D5:s C5:s |
+      B4:s D4:s G4:s B4:s D5:s G5:s | B5:s A5:s G5:s F#5:s E5:s D5:s | C#5:s A4:s C#5:s E5:s G5:s F#5:s | E5:s D5:s C#5:s B4:s A4:s G4:s | F#4:s D4:s F#4:s A4:s D5:s F#5:s | B3:s G4:s D5:s F#5:s E5:s D5:s |
+      E5:s C#4:s E4:s A4:s C#5:s E5:s | A3:s F#4:s C#5:s E5:s D5:s C#5:s | D5:s B3:s D4:s F#4:s B4:s D5:s | G#3:s E4:s B4:s D5:s C#5:s B4:s | C#5:s A5:s A5:s E5:s E5:s C#5:s | C#5:s E5:s E5:s C#5:s C#5:s A4:s |
+      A4:s G5:s G5:s E5:s E5:s C#5:s | C#5:s A4:s C#5:s E5:s A5:s E5:s | C#5:s F#5:s F#5:s C#5:s C#5:s A#4:s | A#4:s C#5:s C#5:s A#4:s A#4:s F#4:s | F#4:s E5:s E5:s C#5:s C#5:s A#4:s | A#4:s F#4:s A#4:s C#5:s F#5:s C#5:s |
+      D#5:s B5:s B5:s F#5:s F#5:s D#5:s | D#5:s F#5:s F#5:s D#5:s D#5:s B4:s | B4:s A5:s A5:s F#5:s F#5:s D#5:s | D#5:s B4:s D#5:s F#5:s B5:s D#5:s | E5:e r:e r:e | F#5:e r:e r:e |
+      B5:q.~ | B5:q.~ | B5:q.~ | B5:q.~ | B5:s B4:s B4:s G#4:s G#4:s E4:s | E4:s C#5:s C#5:s A#4:s A#4:s F#4:s |
+      F#4:s D#5:s D#5:s B4:s B4:s G4:s | G4:s E5:s E5:s C5:s C5:s E5:s | E5:s A4:s A4:s D#5:s D#5:s F#4:s | G4:s C5:s B4:s A4:s G4:s F#4:s | E4:e G4:e E4:e | C4:q.~ |
+      C4:s C5:s C5:s A4:s A4:s F#4:s | F#4:s B5:s B5:s F#5:s F#5:s D#5:s | E5:e r:s E5:s A5:e | r:s F#5:s G5:e r:s C5:s | F5:e r:s D#5:s E5:e | r:s F#5:s D#5:e. E5:s |
+      E5:q r:e | r:e E5:e F#5:e | G5:e r:e r:e | r:e F#5:e A5:e | D#5:e r:e r:e | r:e E5:e G#5:e |
+      A5:e r:e r:e | r:e A5:e F#5:e | G5:e r:e r:e | A#5:s C#6:s B5:s C#6:s D6:s B5:s | G#5:s B5:s A#5:s B5:s C#6:s A#5:s | F#5:q.~ |
+      F#5:e E5:q~ | E5:s C#5:s D5:s E5:s F#5:s D5:s | G5:q.~ | G5:s E5:s F#5:s G5:s A5:s F#5:s | B5:q.~ | B5:s G5:s A5:s B5:s C6:s A5:s |
+      D6:q.~ | D6:s B5:s C6:s D6:s E6:s C6:s | F6:s E6:s D6:s C6:s B5:s D6:s | E6:s D6:s C6:s B5:s A5:s C6:s | D6:q.~ | D6:e C6:s B5:s C6:e~ |
+      C6:s C6:s B5:s A5:s G#5:s B5:s | E5:e E6:q~ | E6:s E6:s D6:s C6:s B5:s D6:s | G#5:e A5:e B5:e | E5:q.~ | E5:q.~ |
+      E5:t A5:t G#5:t F#5:t E5:t A5:t G#5:t F#5:t E5:t D5:t C5:t B4:t | A4:t B4:t C5:t D5:t E5:t F#5:t G#5:t E5:t A5:t G5:t F5:t E5:t | F5:t E5:t D5:t C5:t E5:t D5:t C5:t B4:t D5:t C5:t B4:t A4:t | G#4:t A4:t B4:t C5:t D5:t C5:t B4:t A4:t G#4:t F#4:t E4:t D4:t | C4:t A3:t B3:t C4:t D4:t E4:t F#4:t G#4:t A4:t B4:t C5:t A4:t | G#4:t E4:t F#4:t G#4:t A4:t B4:t C5:t D5:t E5:t D5:t C5:t B4:t |
+      C5:t A4:t B4:t C5:t D5:t E5:t F#5:t G#5:t A5:t E5:t F#5:t G#5:t | A5:t B5:t C6:t D6:t E6:t D6:t C6:t B5:t A5:t G5:t F5:t E5:t | F5:t E5:t D5:t E5:t F5:t G5:t A5:t G5:t F5:t E5:t D5:t C5:t | B4:t C5:t D5:t C5:t B4:t A4:t G#4:t F#4:t E4:t D4:t C4:t B3:t | A3:t C4:t B3:t A3:t E4:t D4:t C4:t B3:t A3:t B3:t C4:t D4:t | E4:t F#4:t G#4:t E4:t A4:t B4:t C5:t B4:t A4:t G4:t F4:t E4:t |
+      D4:t F4:t E4:t D4:t A4:t G4:t F4:t E4:t D4:t E4:t F4:t G4:t | A4:t B4:t C#5:t A4:t D5:t E5:t F5:t E5:t D5:t C5:t B4:t A4:t | G3:t B3:t A3:t G3:t D4:t C4:t B3:t A3:t G3:t A3:t B3:t C4:t | D4:t E4:t F4:t D4:t G4:t A4:t B4:t A4:t G4:t F4:t E4:t D4:t | C4:t E4:t D4:t C4:t G4:t F4:t E4:t D4:t C4:t D4:t E4:t F4:t | G4:t A4:t B4:t G4:t C5:t D5:t E5:t D5:t C5:t B4:t A4:t G4:t |
+      F4:t A4:t B4:t C5:t D5:t E5:t F5:t E5:t D5:t C5:t B4:t A4:t | G4:t B4:t C5:t D5:t E5:t F5:t G5:t F5:t E5:t D5:t C5:t B4:t | A4:t C5:t D5:t E5:t F5:t G5:t A5:t G5:t F5:t E5:t D5:t C5:t | B4:t D5:t E5:t F5:t G5:t A5:t B5:t A5:t G5:t F5:t E5:t D5:t | C5:e r:e r:e | D5:e r:e r:e |
+      E5:e r:e r:e | r:e E5:s F5:s G5:e | F5:e E5:e D5:e | r:e D5:s E5:s F5:e | C5:e r:e r:e | D5:e r:e r:e |
+      E5:e D5:e C5:e~ | C5:e C5:s D5:s E5:e | D5:e C5:e B4:e~ | B4:e B4:s C5:s D5:e | C5:e E4:e G4:e~ | G4:e F4:e A4:e~ |
+      A4:e G4:e B4:e~ | B4:e A4:e C5:e~ | C5:e B4:e D5:e~ | D5:e C5:e E5:e~ | E5:e E5:e C5:e | A4:q.~ |
+      A4:s A4:s A4:s F4:s F4:s D4:s | D4:s G4:s G4:s D4:s D4:s B3:s | G3:s G4:s C5:e r:s A4:s | B4:e r:s E4:s A4:e | r:s A4:s G4:s F4:s E4:s D4:s | E4:s F4:s D4:e. C4:s |
+      C4:s D4:s E4:s F4:s G4:s C4:s | Bb3:s A3:s Bb3:s D4:s C4:s Bb3:s | A3:s G4:s F4:s E4:s D4:s C5:s | B4:s A4:s G4:s F4:s G4:s A4:s | B3:s A3:s G3:s A3:s B3:s C4:s | D4:s E4:s F4:s A4:s G4:s F4:s |
+      E4:s G4:s C5:s G4:s E4:s C4:s | B3:s D4:s G4:s D4:s B3:s G3:s | E4:s G4:s C5:s D5:s E5:s G4:s | A3:s F#4:s C5:s E5:s D5:s C5:s | D5:s F#4:s B4:s C5:s D5:s F#4:s | G3:s E4:s B4:s D5:s C5:s B4:s |
+      C5:s E5:s A5:s B5:s C6:s G5:s | F#5:s G5:s A5:s E5:s D5:s C5:s | B4:s D5:s G5:s D5:s B4:s G4:s | F#4:s A4:s D5:s A4:s F#4:s A4:s | G4:s A4:s B4:s C5:s D5:s G4:s | F4:s E4:s F4:s A4:s G4:s F4:s |
+      E4:s D5:s C5:s B4:s A4:s G5:s | F#5:s E5:s D5:s C5:s D5:s E5:s | F#4:s E4:s D4:s E4:s F#4:s G4:s | A4:s B4:s C5:s E5:s D5:s C5:s | B4:s D5:s G5:s A5:s B5:s D5:s | E4:s C#5:s G5:s B5:s A5:s G5:s |
+      A5:s C#5:s F#5:s G5:s A5:s C#5:s | D4:s B4:s F#5:s A5:s G5:s F#5:s | G5:s B4:s E5:s F#5:s G5:s D5:s | C#5:s D5:s E5:s B4:s A4:s G4:s | F#4:s D5:s D5:s A4:s A4:s F#4:s | F#4:s A4:s A4:s F#4:s F#4:s D4:s |
+      D4:s C5:s C5:s A4:s A4:s F#4:s | F#4:s D4:s F#4:s A4:s D5:s C5:s | B4:s G4:s G4:s D4:s D4:s B3:s | B3:s D4:s D4:s B3:s B3:s G3:s | G3:s F4:s F4:s D4:s D4:s B3:s | B3:s G3:s B3:s D4:s G4:s F4:s |
+      E4:s E5:s E5:s C5:s C5:s A4:s | A4:s D5:s D5:s B4:s B4:s G4:s | G4:s C5:s C5:s A4:s A4:s F#4:s | F#4:s B4:s B4:s G4:s G4:s E4:s | E4:s G4:s F#4:s G4:s A4:s B4:s | C5:s E5:s E5:s C5:s C5:s A4:s |
+      A4:s F#4:s G4:s A4:s B4:s C5:s | D5:s F#5:s F#5:s D5:s D5:s B4:s | B4:s G4:s A4:s B4:s C5:s D5:s | E5:s G5:s G5:s E5:s E5:s C5:s | C5:s E5:s E5:s C5:s C5:s A4:s | A4:s C6:s C6:s A5:s A5:s F#5:s |
+      F#5:s A5:s A5:s F#5:s F#5:s D5:s | D5:s F#5:s F#5:s D5:s D5:s F#5:s | G5:e r:e r:e | r:e G5:e A5:e | B5:e r:e r:e | r:e E5:e F#5:e |
+      G5:e r:e r:e | r:e A5:e B5:e | C6:e r:e C#6:e | D6:e r:e F#5:e | G5:e r:e E5:e | C#5:e r:e D5:e |
+      B4:e r:e C#5:e~ | C#5:e B4:s A#4:s B4:e~ | B4:s A4:s G4:s F#4:s G4:s E4:s | C#4:e B3:e D5:e~ | D5:e C#5:s B4:s A4:e~ | A4:e G4:e G5:e~ |
+      G5:e F#5:s E5:s D5:e~ | D5:e G5:e F#5:e | E5:e D5:e C#5:e | B4:e F#4:e B4:e~ | B4:e E4:e A4:e~ | A4:e D4:e B4:e~ |
+      B4:e F#5:e G5:e | C#5:e F#5:s E5:s D5:s C#5:s | B4:e G5:s F#5:s E5:s D5:s | C#5:s A#4:s B4:q~ | B4:s E5:s E5:s B4:s B4:s G#4:s | G#4:s B4:s B4:s G#4:s G#4:s E4:s |
+      E4:s D5:s D5:s B4:s B4:s G#4:s | G#4:s E4:s G#4:s B4:s E5:s B4:s | G#4:s C#5:s C#5:s G#4:s G#4:s E#4:s | E#4:s G#4:s G#4:s E#4:s E#4:s C#4:s | C#4:s B4:s B4:s G#4:s G#4:s E#4:s | E#4:s C#4:s E#4:s G#4:s B4:s G#4:s |
+      C#5:s F#5:s F#5:s C#5:s C#5:s A#4:s | A#4:s C#5:s C#5:s A#4:s A#4:s F#4:s | F#4:s E5:s E5:s C#5:s C#5:s A#4:s | A#4:s F#4:s A#4:s C#5:s F#5:s E5:s | D5:s F#5:s B5:s F#5:s D5:s B4:s | A#4:s C#5:s F#5:s C#5:s A#4:s F#4:s |
+      B3:e r:e r:e | B4:e r:e r:e | A#4:e r:e r:e | C#5:e r:e r:e | D5:s F#5:s F#5:s D#5:s D#5:s B4:s | B4:s G#5:s G#5:s E#5:s E#5:s C#5:s |
+      C#5:s A#5:s A#5:s F#5:s F#5:s D5:s | D5:s B5:s B5:s G5:s G5:s B5:s | B5:s E5:s E5:s A#5:s A#5:s B5:s | B5:s G5:s F#5:s E5:s D5:s C#5:s | B4:e D5:e B4:e | G4:q.~ |
+      G4:s G5:s G5:s E5:s E5:s C#5:s | C#5:s F#5:s F#5:s C#5:s C#5:s A#4:s | B4:e r:s B4:s E5:e | r:s C#5:s D5:e r:s G4:s | C5:e r:s A#4:s B4:e | r:s C#5:s A#4:e. B4:s |
+      B4:s F#4:s F#4:s D4:s D4:s B3:s | B3:q r:e | G5:e r:e r:e | A5:e r:e r:e | B5:e r:e r:e | r:e B5:s C6:s D6:e |
+      C6:e B5:e A5:e | r:e A5:s B5:s C6:e | G5:e r:e r:e | A5:e r:e r:e | B5:e r:e r:e | r:e G5:s A5:s B5:e |
+      A5:e G5:e F#5:e | r:e F#5:s G5:s A5:e | r:s B4:s C5:s D5:s E5:s F#5:s | G5:s B5:s B5:s G5:s G5:s E5:s | E5:s C#5:s D5:s E5:s F#5:s G5:s | A5:s C#6:s C#6:s A5:s A5:s F#5:s |
+      F#5:s D5:s E5:s F#5:s G5:s A5:s | B5:s D6:s D6:s B5:s B5:s G5:s | G5:s B5:s B5:s G5:s G5:s E5:s | E5:s G5:s G5:s E5:s E5:s C#5:s | C#5:s E5:s E5:s C#5:s C#5:s A4:s | A4:s C#5:s C#5:s A4:s A4:s F#4:s |
+      F#4:s A4:s D5:s A4:s F#4:s D4:s | C#4:s E4:s A4:s E4:s C#4:s A3:s | A5:q.~ | A5:q.~ | A5:q.~ | A5:q.~ |
+      A5:s A5:s D6:s A5:s F#5:s D5:s | C#5:s E5:s A5:s E5:s C#5:s A4:s | A3:q.~ | A3:q.~ | A3:q.~ | A3:q.~ |
+      A3:e r:e r:e | r:q. | r:s C5:s C5:s A4:s A4:s F#4:s | F#4:s D4:s D4:s D5:s D5:s D5:s | B4:s G4:s G4:s D4:s D4:s B3:s | B3:s D4:s D4:s B3:s B3:s G3:s |
+      G3:q r:e | r:s G4:s A4:s B4:s C5:s D5:s | E5:s F5:s E5:s D5:s C5:s B4:s | A4:s D5:s D5:s B4:s B4:s G4:s | G4:s C5:s C5:s A4:s A4:s F#4:s | F#4:s B4:s B4:s G4:s G4:s E4:s |
+      E4:s G4:s F#4:s G4:s A4:s B4:s | C5:s E5:s E5:s C5:s C5:s A4:s | A4:s F#4:s G4:s A4:s B4:s C5:s | D5:s F#5:s F#5:s D5:s D5:s B4:s | B4:s G4:s A4:s B4:s C5:s D5:s | E5:s G5:s G5:s E5:s E5:s C5:s |
+      C5:s E5:s E5:s C5:s C5:s A4:s | A4:s C6:s C6:s A5:s A5:s F#5:s | F#5:s A5:s A5:s F#5:s F#5:s D5:s | D5:s F#5:s F#5:s D5:s D5:s C5:s | B4:s D5:s G5:s D5:s B4:s G4:s | F#4:s A4:s D5:s A4:s F#4:s D4:s |
+      D6:q.~ | D6:q.~ | D6:q.~ | D6:q.~ | D6:s D6:s G6:s D6:s B5:s G5:s | F#5:s A5:s D6:s A5:s F#5:s D5:s |
+      D4:q.~ | D4:q.~ | D4:q.~ | D4:q.~ | D4:s D5:s D5:s B4:s B4:s G4:s | G4:s E5:s E5:s C#5:s C#5:s A4:s |
+      A4:s F#5:s F#5:s D#5:s D#5:s B4:s | B4:s G5:s G5:s E5:s E5:s G5:s | G5:s C5:s C5:s F#5:s F#5:s A4:s | B4:s E5:s D5:s C5:s B4:s A4:s | G4:e B4:e G4:e | E4:q.~ |
+      E4:s E5:s E5:s C5:s C5:s A4:s | A4:s D5:s D5:s A4:s A4:s F#4:s | D4:s D5:s G5:e r:s E5:s | F#5:e r:s B4:s E5:e | r:s E5:s D5:s C5:s B4:s A4:s | B4:s C5:s A4:e. G4:s |
+      G4:q r:e
+    `,
+  },
+  {
+    slug: "bach-brandenburg-1-menuet",
+    title: "Brandenburg Concerto No. 1, Menuet",
+    composer: "Johann Sebastian Bach (1685–1750), BWV 1046",
+    key: "F major",
+    fifths: -1,
+    time: [3, 4],
+    bpm: 100,
+    level: "Intermediate",
+    source: "https://archive.org/details/bach-gesellschaft-ausgabe",
+    // Violin I, with both repeats (Bach-Gesellschaft vol. 19, 1871, pp. 27-28).
+    notes: `
+      |: C5 Eb5 D5 | C5 Bb4:e A4:e Bb4 | C5 Eb5 D5 | C5:h F5 |
+      Bb4 G4 A4 | Bb4 D5:h | Bb4 A4:e G4:e C5 | A4:h G4 |
+      B4:e C5:e C5:q. B4:s C5:s | D5 C5:e B4:e C5 | F5:e G5:e D5:q. C5:e | C5:h. :|:
+      G5 Bb5 A5 | G5 F5:e E5:e F5 | G5 Bb5 A5 | G5:h C6 |
+      F5 D5 E5 | F5 A5:h | F5 E5:e D5:e G5 | E5:q. F5:e F5:e. E5:t F5:t |
+      G5:e A5:e A5:q. G5:s A5:s | Bb5 A5:e G5:e C6 | F5:e G5:e E5:q. F5:e | F5:h. :|
+    `,
+  },
+  {
+    slug: "bach-brandenburg-4-presto",
+    title: "Brandenburg Concerto No. 4, 3rd movement",
+    composer: "Johann Sebastian Bach (1685–1750), BWV 1049",
+    key: "G major",
+    fifths: 1,
+    time: [2, 2],
+    bpm: 160,
+    level: "Advanced",
+    source: "https://archive.org/details/bach-gesellschaft-ausgabe",
+    // Solo violin; rests in bars 1-10 and 160-174 filled from viola, violin II, recorder I.
+    notes: `
+      D4:h G4:h~ | G4 F#4:e G4:e A4 G4:e F#4:e | G4 D4 E4 B3 | C4 A3 D4 A3 |
+      A4:h D5:h~ | D5 C#5:e D5:e E5 D5:e C#5:e | D5 A4 B4 F#4 | G4 E4 A4 E4 |
+      F#4 D4:e E4:e F#4 E4:e D4:e | E4 F#4:e G4:e A4 B4:e C5:e | D5:h G5:h~ | G5 F#5:e G5:e A5 G5:e F#5:e |
+      G5 D5 E5 B4 | C5 A4 D5 A4 | B4 G4:e A4:e B4 C#5:e D5:e | E5 F#5 G5 A5 |
+      F#5 A5 D5:h~ | D5:h C#5:h | D5 A4 D5:h~ | D5 C5:e B4:e C5 D5 |
+      E5 B4 E5:h~ | E5 D5:e C5:e D5 E5:e F#5:e | G5:h F#5:h | E5:w |
+      D5:h r:e D5:e C#5:e D5:e | E5:e D5:e E5:e F#5:e E5:e F#5:e G5:e A5:e |
+      F#5 A5 D6:h~ | D6:h C6:h~ | C6:h B5:h | A5:w |
+      G5:e A5:e F5:e G5:e E5:e F#5:e G5:e A5:e | D5:e C5:e D5:e E5:e D5:e E5:e F#5:e G5:e |
+      C5:e B4:e C5:e D5:e C5:e E5:e D5:e C5:e | B4:e A4:e B4:e C5:e B4:e C5:e D5:e E5:e |
+      A4:w~ | A4 G4:e F#4:e G4 A4:e B4:e | C5 A4:e B4:e C5 B4:e A4:e | B4:h r D5 |
+      E5 F#5:e G5:e A5:h~ | A5 G5:h F#5 |
+      G5:e D5:e B4:e G5:e D5:e B4:e G4:e D5:e | B4:e G4:e D4:e B4:e G4:e D4:e B3:e D4:e |
+      G3:e B3:e C4:e D4:e E4:e F#4:e G4:e B3:e | A3:e C4:e D4:e E4:e F#4:e G4:e A4:e C4:e |
+      B3:e D4:e E4:e F#4:e G4:e A4:e B4:e F4:e | E4:e G4:e A4:e B4:e C5:e E5:e D5:e C5:e |
+      B4:e D5:e E5:e F#5:e G5:e A5:e B5:e D5:e | C#5:e B5:e G5:e E5:e C#5:e G5:e E5:e C#5:e |
+      F#4:e C#5:e D5:e E5:e F#5:e G5:e A5:e C#5:e | B4:e A5:e F#5:e D5:e B4:e F#5:e D5:e B4:e |
+      E4:e B4:e C#5:e D5:e E5:e F#5:e G5:e B4:e | A4:e G5:e E5:e C#5:e A4:e E5:e C#5:e A4:e |
+      D4:e F#4:e G4:e A4:e B4:e C#5:e D5:e F#4:e | E4:e G4:e A4:e B4:e C#5:e D5:e E5:e G4:e |
+      F#4:e A4:e B4:e C#5:e D5:e E5:e F#5:e C5:e | B4:e D5:e E5:e F#5:e G5:e B5:e A5:e G5:e |
+      F#5:e A4:e B4:e C#5:e D5:e E5:e F#5:e A4:e | G#4:e F#5:e D5:e B4:e G#4:e D5:e B4:e G#4:e |
+      C#4:e G#4:e A4:e B4:e C#5:e D5:e E5:e G#4:e | F#4:e E5:e C#5:e A4:e F#4:e C#5:e A4:e F#4:e |
+      B3:e F#4:e G#4:e A4:e B4:e C#5:e D5:e F#4:e | E4:e D5:e B4:e G#4:e E4:e B4:e G#4:e E4:e |
+      A3 E5 F#5 C#5 | D5 B4 E5 B4 | C#5 A4 D5:h~ | D5:h C#5:h |
+      F#5:w | E5:w~ | E5:h D5:h~ | D5:h C5:h~ |
+      C5:h B4:h | A4:w | G4:w | F#4:w |
+      E4:h A4:h~ | A4:h G4:h~ | G4:h F#4:h | E4:w |
+      D5:h G5:h~ | G5 F#5:e G5:e A5 G5:e F#5:e | G5 D5 E5 B4 | C5 A4 D5 A4 |
+      B4 B5 C6 G5 | A5 F#5 B5 F#5 | G5 E5 A5:h~ | A5 G5:e A5:e F#5:q. E5:e |
+      E5:e B4:e E5:e G5:e B5:e G5:e F#5:e E5:e | D#5:e F#5:e D#5:e B4:e F#4:e A4:e G4:e F#4:e |
+      G4:e B4:e E5:e G5:e B5:e G5:e F#5:e E5:e | D#5:e F#5:e D#5:e B4:e F#4:e A4:e G4:e F#4:e |
+      G4:e E4:e G4:e B4:e E5:e G5:e B5:e D5:e | C#5:e E5:e C#5:e A4:e E4:e G4:e F#4:e E4:e |
+      F#4:e D4:e F#4:e A4:e D5:e F#5:e A5:e D5:e | C#5:e E5:e C#5:e A4:e E4:e G4:e F#4:e E4:e |
+      F#4:e A4:e F#4:e D4:e A4:s G4:s F#4:s E4:s D4:e A4:e |
+      C4:e A4:e F#4:e C4:e A4:s G4:s F#4:s E4:s D4:s C4:s B3:s A3:s |
+      B3:e D5:e B4:e G4:e D5:s C5:s B4:s A4:s G4:e D5:e | F4:e D5:e B4:e F4:e D5:s C5:s B4:s A4:s G4:s F4:s E4:s D4:s |
+      E4:e B4:e G#4:e E4:e B4:s A4:s G#4:s F#4:s E4:e B4:e |
+      D4:e B4:e G#4:e D4:e B4:s A4:s G#4:s F#4:s E4:s D4:s C4:s B3:s |
+      C4:s E4:s F#4:s G#4:s A4:s B4:s C5:s D5:s E5:s F5:s E5:s D5:s C5:s B4:s A4:s G4:s |
+      F#4:s E4:s D#4:s E4:s F#4:s G4:s A4:s B4:s C#5:s D#5:s E5:s F#5:s E5:s D#5:s C#5:s B4:s |
+      G5:s E4:s F#4:s G4:s A4:s B4:s C5:s D5:s E5:s F#5:s G5:s F#5:s E5:s D5:s C5:s B4:s |
+      A4:s F#4:s G4:s A4:s B4:s C5:s D5:s E5:s F#5:s G5:s A5:s G5:s F#5:s E5:s D5:s C5:s |
+      B4:s D5:s E5:s F#5:s G5:s A5:s B5:s C6:s D6:s C6:s B5:s A5:s G5:s F#5:s E5:s D5:s |
+      E5:s E5:s E5:s E5:s E5:s E5:s E5:s E5:s E5:s D6:s E5:s D6:s E5:s D6:s E5:s D6:s |
+      E5:s E5:s E5:s E5:s E5:s E5:s E5:s E5:s E5:s C6:s E5:s C6:s E5:s C6:s E5:s C6:s |
+      D5:s E5:s D5:s E5:s D5:s E5:s D5:s E5:s D5:s C6:s D5:s C6:s D5:s C6:s D5:s C6:s |
+      D5:s E5:s D5:s E5:s D5:s E5:s D5:s E5:s D5:s B5:s D5:s B5:s D5:s B5:s D5:s B5:s |
+      C5:s E5:s C5:s E5:s C5:s E5:s C5:s E5:s C5:s B5:s C5:s B5:s C5:s B5:s C5:s B5:s |
+      C5:s E5:s C5:s E5:s C5:s E5:s C5:s E5:s C5:s A5:s C5:s A5:s C5:s A5:s C5:s A5:s |
+      B4:s E5:s B4:s E5:s B4:s E5:s B4:s E5:s B4:s A5:s B4:s A5:s B4:s A5:s B4:s A5:s |
+      B4:s E5:s B4:s E5:s B4:s E5:s B4:s E5:s B4:s G5:s B4:s G5:s B4:s G5:s B4:s G5:s |
+      A4:s A4:s A4:s A4:s A4:s A4:s A4:s A4:s A4:s G5:s A4:s G5:s A4:s G5:s A4:s G5:s |
+      A4:s A4:s A4:s A4:s A4:s A4:s A4:s A4:s A4:s F#5:s A4:s F#5:s A4:s F#5:s A4:s F#5:s |
+      G4:s A4:s G4:s A4:s G4:s A4:s G4:s A4:s G4:s F#5:s G4:s F#5:s G4:s F#5:s G4:s F#5:s |
+      G4:s A4:s G4:s A4:s G4:s A4:s G4:s A4:s G4:s E5:s G4:s E5:s G4:s E5:s G4:s E5:s |
+      F#4:s A4:s F#4:s A4:s F#4:s A4:s F#4:s A4:s F#4:s E5:s F#4:s E5:s F#4:s E5:s F#4:s E5:s |
+      F#4:s A4:s F#4:s A4:s F#4:s A4:s F#4:s A4:s F#4:s D#5:s F#4:s D#5:s F#4:s D#5:s F#4:s D#5:s |
+      E4:e B5:e G#5:e E5:e F5:e D5:e B4:e D5:e | C5:e A5:e E5:e C5:e E5:e C5:e G4:e Bb4:e |
+      A4:e F5:e C5:e A4:e C5:e A4:e E4:e G4:e | F4:e A3:e C4:e F4:e A4:e C5:e A4:e F4:e |
+      D#4:e F#4:e A4:e C5:e F#5:e B4:e C5:e A4:e | G4:e E4:e G4:e B4:e D#5:e E5:e G5:e A#5:e |
+      B5 E5 B4 D#5 | E5 B4 E5:h~ | E5 D#5:e E5:e F#5 E5:e D#5:e | E5 B4 C5 G4 |
+      A4 F#4 B4 F#4 | G4:e A4:e B4:e C#5:e D5:e C#5:e D5:e B4:e |
+      C#5:e B4:e C#5:e D5:e E5:e D5:e E5:e C#5:e | D5:e E5:e D5:e C#5:e B4 B5~ |
+      B5 C#6:e B5:e A#5:e B5:e G#5:e A#5:e | B5:e C6:e B5:e A5:e G5:e F#5:e E5:e D5:e |
+      C5:e B4:e A4:e G4:e F#4:e G4:e A4:e B4:e | G4:e A4:e B4:e G4:e E4:h |
+      F#5:w | G#5:h A5:h~ | A5:h G5:h~ | G5:h F#5:h |
+      E5:w | E#5:h F#5:h~ | F#5:h E5:h~ | E5:h D5:h |
+      C#5:w~ | C#5:h B4 D5 | G#4 D5 C#5 B4 | A#4 B4 C#5:h~ |
+      C#5:h B4:h~ | B4:h A#4:h |
+      B4:e B5:e F#5:e D5:e B4:e F#5:e D5:e B4:e | E4 B5 E5 G#5 |
+      A4:e A5:e E5:e C5:e A4:e E5:e C5:e A4:e | D4 A5 D5 F#5 |
+      G4:e G5:e D5:e B4:e G4:e D5:e B4:e G4:e | E4:e E5:e B4:e G4:e E4:e B4:e G4:e E4:e |
+      C#4:e A4:e E4:e C#4:e A3 A5 | F#5 D5 r:h | G5:e E5:e F#5:e G5:e A5 G5:e F#5:e | G5 D5 E5 B4 |
+      C5:e A4:e B4:e C5:e D5:e C5:e B4:e A4:e | B4:e G5:e A5:e B5:e C6:h~ |
+      C6:e A5:e B5:e C6:e D6 C6:e B5:e | C6 G5 A5 E5 |
+      F5:e D5:e E5:e F5:e G5:e A5:e G5:e F5:e | E5:e G5:e F5:e E5:e D5:e F5:e E5:e D5:e |
+      C5:e B4:e A4:e B4:e C5:e B4:e C5:e A4:e | B4:h~ B4:e C5:e D5:e E5:e |
+      A4:h~ A4:e B4:e C5:e D5:e | G4:h G5:h~ |
+      G5:e F5:e E5:e G5:e F5:e E5:e D5:e C5:e | B4 G5 C5:e D5:e E5:e C5:e |
+      A4:e B4:e C5:e D5:e B4:q. C5:e | C5:h C6:h~ | C6 B5:e C6:e D6 C6:e B5:e | C6 G5 A5 E5 |
+      F5 D5 G5 D5 | E5:e E4:e F4:e G4:e A4:e B4:e C5:e E4:e |
+      D4:e F4:e G4:e A4:e B4:e C5:e D5:e F4:e | E4:e G4:e A4:e B4:e C5:e D5:e E5:e Bb4:e |
+      A4:e C5:e D5:e E5:e F5:e A5:e G5:e F5:e | E5:e G4:e A4:e B4:e C5:e D5:e E5:e G4:e |
+      F#4:e E5:e C5:e A4:e F#4:e C5:e A4:e F#4:e | B3:e F#4:e G4:e A4:e B4:e C5:e D5:e F#4:e |
+      E4:e D5:e B4:e G4:e E4:e B4:e G4:e E4:e | A3:e E4:e F#4:e G4:e A4:e B4:e C5:e E4:e |
+      D4:e C5:e A4:e F#4:e D4:e A4:e F#4:e D4:e | D5:h G5:h~ |
+      G5 F#5:e G5:e A5 G5:e F#5:e | G5 D5 E5 B4 | C5 A4 D5 A4 |
+      B4:e B3:e C4:e D4:e E4:e F#4:e G4:e B3:e | A3:e C4:e D4:e E4:e F#4:e G4:e A4:e C4:e |
+      B3:e D4:e E4:e F#4:e G4:e A4:e B4:e F4:e | E4:e G4:e A4:e B4:e C5:e E5:e D5:e C5:e |
+      B4:e D5:e E5:e F#5:e G5:e A5:e B5:e D5:e | C#5:e B5:e G5:e E5:e C#5:e G5:e E5:e C#5:e |
+      F#4:e C#5:e D5:e E5:e F#5:e G5:e A5:e C#5:e | B4:e A5:e F#5:e D5:e B4:e F#5:e D5:e B4:e |
+      E4:e B4:e C#5:e D5:e E5:e F#5:e G5:e B4:e | A4:e G5:e E5:e C#5:e A4:e E5:e C#5:e A4:e |
+      D4 A5 B5 F#5 | G5 E5 A5 E5 | F#5 D5 G5:h~ | G5:h F#5:h |
+      B5:w | A5:w~ | A5:h G5:h~ | G5:h F#5:h~ |
+      F#5:h E5:h | D5:w | C5:w | B4:w |
+      A4:h D5:h~ | D5:h C5:h~ | C5:h B4:h | A4:w |
+      G4:e G5:e D5:e B4:e G4:e D5:e B4:e G4:e | D4:e G4:e D4:e B3:e G3:h |
+      r:e C6:e G5:e E5:e C5:e G5:e E5:e C5:e | G4:e C5:e G4:e E4:e C4:h |
+      r:e C6:e A5:e F#5:e D5:e A5:e F#5:e D5:e | A4:e D5:e A4:e F#4:e D4:h |
+      D5:h G5:h~ | G5 F#5:e G5:e A5 G5:e F#5:e | G5 D5 E5 B4 | C5 A4 D5 A4 |
+      B4:h C#5:h | r C#5:e D5:e E5 D5:e C#5:e | D5:h B4:h | r B4:e C5:e D5 C5:e B4:e |
+      C5:h G#5:h | r G#5:e A5:e B5 A5:e G#5:e | A5 F#5:e G5:e A5 G5:e F#5:e |
+      G5:e F5:e E5:e D5:e C5:e D5:e E5:e C5:e | A4 D5~ D5:e C5:e D5:e B4:e |
+      C5:e B4:e A4:e B4:e C5:e B4:e C5:e A4:e | B4:h r G5 |
+      A5:e B5:e A5:e B5:e C6:e D6:e B5:e C6:e | D6 F#5 G5:h~ |
+      G5:e A5:e F#5:e G5:e A5:e G5:e A5:e F#5:e | G5:q. A5:e F#5:q. G5:e |
+      G5:w |
+    `,
+  },
+  {
+    slug: "bach-brandenburg-3-allegro",
+    title: "Brandenburg Concerto No. 3, 1st movement",
+    composer: "Johann Sebastian Bach (1685–1750), BWV 1048",
+    key: "G major",
+    fifths: 1,
+    time: [2, 2],
+    bpm: 104,
+    pickup: 0.5,
+    level: "Advanced",
+    source: "https://www.digitale-sammlungen.de/en/view/bsb11131972",
+    // Violin I, complete; eighth rest added to fill the final bar.
+    notes: `
+      G4:s F#4:s | G4:e D4:s C4:s D4:e G4:s F#4:s G4:e B3:s A3:s B3:e G4:s F#4:s | G4:e G3:s A3:s B3:e C#4:e D4:s C#4:s D4:s E4:s D4:s F#4:s D4:s G4:s | D4:s C#4:s D4:s E4:s D4:s A4:s D4:s B4:s D4:s C#4:s D4:s E4:s D4:s C5:s D4:s D5:s | B4:e A4:s G4:s A4:e G4:s F#4:s G4:e F#4:s E4:s D4:s G4:s D4:s G4:s |
+      E4:e D4:s C4:s B3:s G4:s B3:s G4:s C4:e B3:s A3:s G3:s G4:s A3:s G4:s | B3:s G4:s C#4:s G4:s D4:s F#4:s D4:s G4:s D4:s A4:s D4:s B4:s D4:s C5:s D4:s D5:s | B4:e A4:s G4:s D4:e F#4:e G4:e F#4:s E4:s D4:s C4:s B3:s A3:s | B3:e A3:s G3:s D4:e D4:e G3:q r:e G5:s F#5:s |
+      G5:e D5:s C5:s D5:e r:e r:h | r:e D5:e G5:s B5:s A5:s G5:s F#5:s A5:s D5:s E5:s F#5:s G5:s A5:s G5:s | F#5:e D6:e r:e C#6:e D6:e A5:e D5:e E5:e | F#5:e E5:s D5:s E5:e D5:s C#5:s D5:e C#5:s B4:s A4:s D5:s A4:s D5:s |
+      B4:e A4:s G4:s F#4:s D5:s F#4:s D5:s G4:e F#4:s E4:s D4:s D5:s E4:s D5:s | F#4:s D5:s G#4:s D5:s A4:s C#5:s A4:s D5:s A4:s E5:s A4:s F#5:s A4:s G5:s A4:s A5:s | F#5:e E5:s D5:s A4:e C#5:e D5:q r:e G5:s F#5:s | G5:e D5:s C5:s D5:e r:e r:h |
+      r:e B4:s C5:s D5:e E5:e A4:e D6:s C#6:s D6:e r:e | r:e D6:s C#6:s D6:e r:e r:e D6:s C#6:s D6:e r:e | r:e D5:e F#5:e A5:e F#5:e D5:e F#5:e A5:e | F#5:e A4:e D5:s F#5:s E5:s D5:s C#5:q r:e C#5:e |
+      B4:q r:e E5:e D5:s F#5:s B4:s C#5:s D5:s E5:s F#5:s G5:s | A5:e A5:e A5:e G5:s F#5:s G5:e G5:e G5:e F#5:s E5:s | F#5:e E5:s D5:s A4:e C#5:e D5:s C#5:s D5:s E5:s D5:s F#5:s D5:s G5:s | D5:s C#5:s D5:s E5:s D5:s A5:s D5:s B5:s F#5:s E5:s F#5:s G5:s F#5:s A4:s G5:s B4:s |
+      F#5:s E5:s F#5:s G5:s F#5:s C5:s G5:s B4:s A4:s G4:s A4:s B4:s A4:s G5:s A4:s F#5:s | G5:q r:e G4:s F#4:s G4:e r:e r:e G4:s F#4:s | G4:e G4:e G4:e G4:e G4:e G4:e G4:e G4:e | G4:e G4:e G4:e D4:e C4:s G4:s A4:s B4:s C5:e r:e |
+      r:e C6:s B5:s C6:e C6:e C6:e B5:s A5:s B5:e B5:e | Bb5:e A5:s G5:s A5:s G5:s F5:s E5:s D5:s B4:s G4:s A4:s B4:s C5:s D5:s E5:s | F5:s G5:t F5:t E5:t F5:t G5:s D5:e. C5:s C5:s B4:s C5:s D5:s C5:s E5:s D5:s F5:s | E5:s D5:s E5:s F5:s E5:s G5:s F5:s A5:s G5:s F5:s G5:s A5:s G5:s A5:s G5:s F5:s |
+      E5:s F5:s E5:s D5:s C5:s E5:s D5:s C5:s B4:e G4:e r:e G3:e | B3:e D4:e B3:e G3:e B3:e D4:e B3:e G3:e | D4:e D4:s D4:s D4:e r:e r:e D5:s C#5:s D5:e r:e | r:e D5:s C#5:s D5:e r:e r:e C5:s B4:s C5:e B4:s A4:s |
+      D5:e C5:s B4:s C5:e B4:s A4:s B4:e G4:e r:e D4:e | B3:e G3:e r:q r:e D5:s C5:s B4:e G5:s F#5:s | G5:e D5:s C5:s D5:e r:e r:q r:e G5:s F#5:s | G5:e G4:s A4:s B4:e C#5:e D5:s C#5:s D5:s E5:s D5:s F#5:s D5:s G5:s |
+      D5:s C#5:s D5:s E5:s D5:s A5:s D5:s B5:s D5:s C#5:s D5:s E5:s D5:s C6:s D5:s D6:s | B5:e A5:s G5:s A5:e G5:s F#5:s G5:e F#5:s E5:s D5:s G5:s D5:s G5:s | E5:e D5:s C5:s B4:s G5:s B4:s G5:s C5:e B4:s A4:s G4:s G5:s A4:s G5:s | B4:s G5:s C#5:s G5:s D5:s F#5:s D5:s G5:s D5:s A5:s D5:s B5:s D5:s C6:s D5:s D6:s |
+      B5:e A5:s G5:s D5:e F#5:e G5:e F#5:s E5:s D5:s C5:s B4:s A4:s | B4:e A4:s G4:s D5:e D4:e G4:q r:s G4:s D4:s E4:s | F4:s E4:s F4:s D5:s B4:s F4:s D4:s G3:s F4:s E4:s F4:s D5:s B4:s F4:s D4:s G3:s | E4:s D4:s E4:s C5:s G4:s E4:s C4:s G3:s E4:s D4:s E4:s C5:s G4:s E4:s C4:s G3:s |
+      F#4:s E4:s F#4:s C5:s A4:s F#4:s C4:s A3:s F#4:s E4:s F#4:s C5:s A4:s F#4:s C4:s A3:s | B3:s D4:s E4:s F#4:s G4:s A4:s B4:s C#5:s D5:e D4:e r:q | F#5:s E5:s F#5:e r:q A5:s G5:s A5:e r:q | D#5:s C#5:s D#5:e r:q D#5:s C#5:s D#5:e r:q |
+      F#5:s E5:s F#5:e r:q F#5:s E5:s F#5:e r:e E5:s D#5:s | E5:e B4:s A4:s B4:e r:e r:h | r:e E4:s F#4:s G4:e A4:e B4:e D#5:s C#5:s D#5:e F#5:s E5:s | F#5:e r:e r:q r:e D#4:s C#4:s D#4:e B5:e |
+      G5:e F#5:s E5:s F#5:e E5:s D#5:s C6:e. B5:s A5:s G5:s F#5:s E5:s | B5:e A5:s G5:s F#5:e E5:s D#5:s E5:e E5:s D#5:s E5:e r:e | r:e E5:s D#5:s E5:e r:e r:e E5:s D#5:s E5:e r:e | r:e E5:s F#5:s G5:s F#5:s E5:s D5:s C#5:s E5:s A4:s B4:s C#5:s D5:s E5:s D5:s |
+      C#5:e A5:e r:e G#5:e A5:e E5:e A4:e B4:e | C#5:s D5:s E5:s D5:s C#5:s E5:s A5:s G5:s F#5:e D6:s C#6:s D6:e r:e | r:e D6:s C#6:s D6:e r:e r:e D6:s C#6:s D6:e r:e | r:q r:e D5:e B4:s D5:s G4:s A4:s B4:s C5:s D5:s C5:s |
+      B4:e G5:s F#5:s G5:e r:e r:q r:e G5:s F#5:s | G5:e D5:s C5:s D5:e r:e r:h | C#6:s B5:s C#6:e r:q C#6:s B5:s C#6:e r:q | A#5:s G#5:s A#5:e r:q A#5:s G#5:s A#5:e r:q |
+      C#6:s B5:s C#6:e r:q A#5:s G#5:s A#5:e r:e B5:s A#5:s | B5:e F#5:s E5:s F#5:e B5:s A#5:s B5:e D5:s C#5:s D5:e B5:s A#5:s | B5:e B4:s C#5:s D5:e E5:e F#5:s E5:s F#5:s G5:s F#5:s E5:s D5:s C#5:s | D5:s E5:s D5:s E5:s E5:e. D5:t E5:t F#5:e B5:s A#5:s B5:e F#5:s E5:s |
+      D5:e C#5:s B4:s C#5:e B4:s A#4:s G5:e. F#5:s E5:s D5:s C#5:s B4:s | F#5:e. G5:s C#5:e. B4:s B4:q r:q | r:h r:e D5:s C#5:s D5:e F#5:s E5:s | F#5:e F#5:e F#5:e E5:s D5:s E5:e E5:e E5:e D5:s C#5:s |
+      D5:e. C#5:s C#5:e. B4:s B4:q r:q | G4:q B4:q D5:q r:e D5:e | B4:e D5:e G5:s B5:s A5:s G5:s F#5:s G5:s A5:s G5:s F#5:s E5:s D5:s C#5:s | D5:e A4:s G4:s A4:e D5:s C#5:s D5:e F#4:s E4:s F#4:e D5:s C#5:s |
+      D5:e D4:s E4:s F#4:e G#4:e A4:q r:e C#5:e | D5:s C#5:s D5:s E5:s D5:s F#5:s C#5:s E5:s D5:s E5:s F#5:s E5:s D5:s C5:s B4:s A4:s | B4:s A4:s B4:s C5:s B4:s D5:s A4:s C5:s B4:s C5:s D5:s C5:s B4:s A4:s G4:s F#4:s | G4:s F#4:s G4:s A4:s G4:s B4:s F#4:s A4:s G4:s A4:s B4:s A4:s G4:s F#4:s E4:s D4:s |
+      E4:s G4:s F#4:s A4:s G4:s B4:s A4:s G4:s F#4:s G4:s A4:s B4:s C5:s D5:s C5:s D5:s | B4:s G5:s F#5:s E5:s D5:s C5:s B4:s A4:s G4:s E4:s D4:s C4:s B3:s A3:s G3:s A3:s | B3:s C4:s B3:s A3:s G3:e G5:e F#5:s D5:s F#5:s D5:s F#5:s D5:s F#5:s D5:s | F5:s D5:s F5:s D5:s F5:s D5:s F5:s D5:s E5:s C5:s E5:s C5:s E5:s C5:s E5:s C5:s |
+      E5:s C#5:s E5:s C#5:s E5:s C#5:s E5:s C#5:s D#5:s B4:s D#5:s B4:s D#5:s B4:s D#5:s B4:s | D5:s B4:s D5:s B4:s D5:s B4:s D5:s B4:s C5:s A4:s C5:s A4:s C5:s A4:s C5:s A4:s | Bb4:s A4:s Bb4:s F5:s D5:s Bb4:s F4:s D4:s Bb4:s A4:s Bb4:s F5:s D5:s Bb4:s F4:s D4:s | C5:s B4:s C5:s F#5:s C5:s A4:s F#4:s D#4:s C5:s B4:s C5:s F#5:s C5:s A4:s F#4:s D#4:s |
+      D5:s C5:s D5:s G#5:s D5:s B4:s G#4:s E4:s D5:s C5:s D5:s G#5:s D5:s B4:s G#4:s E4:s | C5:s B4:s C5:s A5:s F#5:s C5:s A4:s D#4:s C5:s B4:s C5:s A5:s F#5:s C5:s A4:s D#4:s | B4:s A4:s B4:s A5:s F5:s D5:s B4:s E4:s B4:s A4:s B4:s A5:s F5:s D5:s B4:s E4:s | B4:s A4:s B4:s G#5:s D5:s B4:s G#4:s E4:s B4:s A4:s B4:s G#5:s D5:s B4:s E4:s G#5:s |
+      A5:e F5:s E5:s F5:e r:e r:q r:e C6:e | B5:e E5:s D5:s E5:e r:e r:q r:e B5:e | A5:e D5:s C#5:s D5:e r:e r:q r:e A5:e | G#5:e D5:s C5:s D5:e B4:s A4:s B4:e G#4:s F#4:s G#4:e E5:e |
+      A4:e. B4:s B4:e. A4:s A4:q r:e A3:e | C4:e E4:e C4:e A3:e C4:e E4:e C4:e A3:e | E4:e E4:s E4:s E4:e r:e E5:s D#5:s E5:s F#5:s E5:s G5:s F#5:s A5:s | G5:s F#5:s G5:s A5:s G5:s B5:s A5:s C6:s B5:s A5:s B5:s C6:s B5:s C6:s B5:s A5:s |
+      G5:s A5:s G5:s F#5:s E5:s G5:s F#5:s E5:s D#5:e B4:e r:e G5:s F#5:s | G5:e D5:s C5:s D5:e G5:s F#5:s G5:e B4:s A4:s B4:e G5:s F#5:s | G5:e G4:s A4:s B4:e C#5:e D5:e D4:e r:q | F#5:s E5:s F#5:e r:q F#5:s E5:s F#5:e r:q |
+      F5:s E5:s F5:s D6:s B5:s F5:s D5:s G4:s F5:s E5:s F5:s D6:s B5:s F5:s D5:s G4:s | E5:s F5:s E5:e r:q E5:s F5:s E5:e r:q | E5:e E5:e E5:e E5:e E5:e E5:e E5:e E5:e | A5:e A5:e A5:e A5:e A5:e A5:e A5:e A5:e |
+      Ab5:e Ab5:e Ab5:e Ab5:e Ab5:e Ab5:e Ab5:e Ab5:e | G5:s F#5:s G5:e r:q G5:s F#5:s G5:e r:q | G5:s F#5:s G5:e r:q G5:s F#5:s G5:e r:q | G5:s F#5:s G5:e r:q G5:s F#5:s G5:e r:q |
+      G5:s F#5:s G5:e r:q G5:s F#5:s G5:e r:q | F#5:s G5:s F#5:e r:q F#5:s G5:s F#5:e r:q | G5:e Eb5:s D5:s Eb5:e r:e r:q r:e Bb5:e | A5:e D5:s C#5:s D5:e r:e r:q r:e A5:e |
+      G5:e C5:s B4:s C5:e r:e r:q r:e G5:e | F#5:e A5:s G5:s A5:e r:e r:e C6:s Bb5:s C6:e r:e | r:e Eb6:s D6:s Eb6:e r:e r:e D6:s C6:s D6:e r:e | r:e C6:s Bb5:s C6:e r:e r:e A5:s G5:s F#5:e D5:e |
+      Eb5:e. D5:s C5:s Bb4:s A4:s G4:s D5:e C5:s Bb4:s A4:e G4:s F#4:s | G4:e D4:s C4:s D4:e G4:s F#4:s G4:e B3:s A3:s B3:e G4:s F#4:s | G4:e G3:s A3:s B3:e C#4:e D4:s C#4:s D4:s E4:s D4:s F#4:s D4:s G4:s | D4:s C#4:s D4:s E4:s D4:s A4:s D4:s B4:s D4:s C#4:s D4:s E4:s D4:s C5:s D4:s D5:s |
+      B4:e A4:s G4:s A4:e G4:s F#4:s G4:e F#4:s E4:s D4:s G4:s D4:s G4:s | E4:e D4:s C4:s B3:s G4:s B3:s G4:s C4:e B3:s A3:s G3:s G4:s A3:s G4:s | B3:s G4:s C#4:s G4:s D4:s F#4:s D4:s G4:s D4:s A4:s D4:s B4:s D4:s C5:s D4:s D5:s | B4:e A4:s G4:s D4:e F#4:e G4:e r:e r:q |
+      r:h r:e B4:s A4:s B4:e D5:s C5:s | D5:e G5:s F#5:s G5:e B5:s A5:s B5:e A5:s G5:s F#5:s E5:s D5:s C5:s | B4:s D5:s C5:s B4:s A4:s G4:s F#4:s E4:s D4:s G4:s F#4:s E4:s D4:s C4:s B3:s A3:s | B3:e A3:s G3:s D4:e D4:e G3:q. r:e
+    `,
+  },
+  {
+    slug: "bach-brandenburg-3-finale",
+    title: "Brandenburg Concerto No. 3, 3rd movement",
+    composer: "Johann Sebastian Bach (1685–1750), BWV 1048",
+    key: "G major",
+    fifths: 1,
+    time: [12, 8],
+    bpm: 108,
+    level: "Advanced",
+    source: "https://www.digitale-sammlungen.de/en/view/bsb11131972",
+    // Violin I, complete.
+    notes: `
+      G4:s F#4:s G4:s A4:s B4:s C5:s D5:s E5:s D5:s C5:s B4:s A4:s B4:e D5:e G5:e F#5:s G5:s F#5:s E5:s D5:s C5:s | B4:e G4:e D5:e D5:e D5:e D5:e D5:e D5:e D5:e D5:e D5:e D5:e | B5:s C6:s B5:s A5:s G5:s F#5:s E5:s D5:s E5:s F#5:s G5:s E5:s A5:s B5:s A5:s G5:s F#5:s E5:s D5:s C#5:s D5:s E5:s F#5:s D5:s | G5:s A5:s G5:s F#5:s E5:s D5:s C#5:s B4:s C#5:s D5:s E5:s C#5:s D5:e F#5:e A5:e C#5:e E5:e A5:e |
+      D5:e F#5:e A5:e A4:e E5:e A5:e D5:s C#5:s D5:s E5:s F#5:s G5:s A5:s B5:s A5:s G5:s F#5:s E5:s | D5:e F#5:e A4:e E5:e G5:e A4:e F#5:e F#5:e F#5:e F#5:e F#5:e F#5:e | E5:e E5:e E5:e E5:e E5:e E5:e D5:e D5:e D5:e D5:e D5:e D5:e | C#5:s E5:s A4:s E5:s C#5:s E5:s D5:s F#5:s A4:s F#5:s D5:s F#5:s E5:s G5:s A4:s G5:s E5:s G5:s F#5:s A5:s A4:s A5:s F#5:s A5:s |
+      G5:s C#5:s G5:s C#5:s G5:s C#5:s F#5:s D5:s F#5:s D5:s F#5:s D5:s E5:s A4:s E5:s A4:s E5:s A4:s D5:s A4:s D5:s A4:s D5:s A4:s | C#5:e A4:e A4:e A4:e A4:e A4:e A5:s C6:s D5:s C6:s A5:s C6:s A5:s C6:s D5:s C6:s A5:s C6:s | B5:s C6:s D6:s C6:s B5:s A5:s G5:s A5:s B5:s A5:s G5:s F#5:s E5:s F#5:s G5:s F#5:s E5:s D5:s C#5:s D5:s E5:s D5:s C#5:s B4:s | A4:s B4:s A4:s G4:s F#4:s G4:s E4:s F#4:s G4:s A4:s B4:s C#5:s D5:s B4:s A4:s G4:s F#4:s E4:s D4:q. :|:
+      D4:e F#4:e A4:e C#4:e E4:e A4:e D4:e F#4:e A4:e A3:e E4:e A4:e | B4:e B4:e B4:e B4:e B4:e B4:e B4:e B4:e B4:e B4:e B4:e B4:e | E5:s F#5:s G5:s E5:s D#5:s E5:s C5:s E5:s G5:s E5:s D#5:s E5:s B4:s E5:t F#5:t G5:s E5:s D#5:s E5:s A4:s E5:s G5:s E5:s D#5:s E5:s | B4:s E5:t F#5:t G5:s E5:s D#5:s E5:s C5:s E5:s G5:s E5:s D#5:s E5:s B4:s E5:t F#5:t G5:s E5:s B4:s D#5:s E5:s C5:s B4:s A4:s G4:s F#4:s |
+      E4:s D#4:s E4:s F#4:s G4:s A4:s B4:s C5:s B4:s A4:s G4:s F#4:s G4:e B4:e E5:e D#5:s E5:s D#5:s C#5:s B4:s A4:s | G4:e E4:e B5:e B5:e B5:e B5:e B5:e B5:e B5:e B5:e B5:e B5:e | G5:s A5:s G5:s F#5:s E5:s D5:s C#5:s B4:s C#5:s D5:s E5:s C#5:s F#5:s G5:s F#5:s E5:s D5:s C#5:s B4:s A#4:s B4:s C#5:s D5:s B4:s | E5:s F#5:s E5:s D5:s C#5:s B4:s A#4:s G#4:s A#4:s B4:s C#5:s A#4:s B4:e D5:e F#5:e A#4:e C#5:e F#5:e |
+      B4:e D5:e F#5:e F#4:e C#5:e F#5:e B4:s A#4:s B4:s C#5:s D5:s E5:s F#5:s G5:s F#5:s E5:s D5:s C#5:s | B4:e D5:e F#4:e C#5:e E5:e F#4:e D5:e D5:e D5:e D5:e D5:e D5:e | C#5:e C#5:e C#5:e C#5:e C#5:e C#5:e B4:e B4:e B4:e B4:e B4:e B4:e | A#4:s C#5:s F#4:s C#5:s A#4:s C#5:s B4:s D5:s F#4:s D5:s B4:s D5:s C#5:s E5:s F#4:s E5:s C#5:s E5:s D5:s F#5:s F#4:s F#5:s D5:s F#5:s |
+      E5:s A#4:s E5:s A#4:s E5:s A#4:s D5:s B4:s D5:s B4:s D5:s B4:s C#5:s F#4:s C#5:s F#4:s C#5:s F#4:s B4:s F#4:s B4:s F#4:s B4:s F#4:s | A#4:e F#4:e F#4:e F#4:e F#4:e F#4:e F#5:s A5:s B4:s A5:s F#5:s A5:s F#5:s A5:s B4:s A5:s F#5:s A5:s | G5:s A5:s B5:s A5:s G5:s F#5:s E5:s F#5:s G5:s F#5:s E5:s D5:s C#5:s D5:s E5:s D5:s C#5:s B4:s A#4:s B4:s C#5:s B4:s A#4:s G#4:s | F#4:s G4:s F#4:s E4:s D4:s E4:s C#4:s D4:s E4:s F#4:s G#4:s A#4:s B4:s G4:s F#4:s E4:s D4:s C#4:s B3:s C#4:s D4:s E4:s F#4:s G4:s |
+      A4:e A4:e A4:e A4:e A4:e A4:e A4:s C5:s B4:s A4:s G4:s F#4:s G4:s F#4:s E4:s F#4:s G4:s A4:s | B4:s C5:s D5:s C5:s B4:s A4:s G#4:s A4:s B4:s A4:s G#4:s F#4:s E4:s G#4:s A4:s B4:s C5:s D5:s E5:s D5:s C5:s B4:s C5:s A4:s | F5:e F5:e F5:e F5:s G4:s B4:s D5:s B4:s G4:s E5:e E5:e E5:e E5:s F4:s A4:s C5:s A4:s F4:s | G5:e G5:e G5:e G5:e G5:e G5:e G5:e G5:e G5:e G5:e G5:e G5:e |
+      G5:e G5:e G5:e G5:e G5:e G5:e G5:e G5:e G5:e G5:e G5:e G5:e | C5:s Eb5:s A4:s Eb5:s C5:s B4:s C5:s Eb5:s A4:s Eb5:s C5:s Eb5:s G4:e B4:e D5:e B4:e D5:e G5:e | C4:e C4:e C4:e C4:e C4:e C4:e C4:e C4:e C4:e C4:e C4:e C4:e | C4:e C4:e C4:e C4:e C4:e C4:e E4:e G4:e D4:e E4:e C4:e G3:e |
+      C4:e E4:e G4:e B3:e D4:e G4:e C4:e E4:e G4:e G3:e D4:e G4:e | C4:s B3:s C4:s D4:s E4:s F4:s G4:s A4:s G4:s F4:s E4:s D4:s C4:e E4:e G4:e D5:e F5:e G4:e | E5:e E5:e E5:e E5:e E5:e E5:e D5:e D5:e D5:e D5:e D5:e D5:e | C5:e C5:e C5:e C5:e C5:e C5:e B4:s A4:s G4:s A4:s B4:s C5:s D5:s E5:s D5:s C5:s B4:s A4:s |
+      B4:e D5:e G5:e F#5:s G5:s F#5:s E5:s D5:s C5:s B4:e G4:e D5:e D5:e D5:e D5:e | D5:e D5:e D5:e D5:e D5:e D5:e B5:s C6:s B5:s A5:s G5:s F#5:s E5:s D5:s E5:s F#5:s G5:s E5:s | A5:s B5:s A5:s G5:s F#5:s E5:s D5:s C5:s D5:s E5:s F#5:s D5:s G5:s A5:s G5:s F#5:s E5:s D5:s C5:s B4:s C5:s D5:s E5:s B4:s | C5:e A4:e F#4:e D5:e B4:e G4:e C5:e A4:e F#4:e B4:e G4:e D4:e |
+      A4:e F#4:e D4:e B4:e G4:e D4:e F#5:s A5:s D5:s A5:s F#5:s A5:s G5:s B5:s D5:s B5:s G5:s B5:s | F#5:e D4:e D4:e D4:e D4:e D4:e D5:s F5:s G4:s F5:s D5:s F5:s D5:s F5:s G4:s F5:s D5:s F5:s | E5:s F5:s G5:s F5:s E5:s D5:s C5:s D5:s E5:s D5:s C5:s B4:s A4:s B4:s C5:s B4:s A4:s G4:s F#4:s G4:s A4:s G4:s F#4:s E4:s | D4:s E4:s D4:s C4:s B3:s C4:s A3:s B3:s C4:s D4:s E4:s F#4:s G4:s B4:s D5:s G4:s B4:s D5:s G5:s D5:s B4:s G4:s G3:e :|
+    `,
+  },
+];
+
+/** Every page the player can show: the tunes plus the generated scales. */
+export const allTunes: Tune[] = [...tunes, ...scales];
+
+export function getTune(slug: string): Tune | undefined {
+  return allTunes.find((t) => t.slug === slug);
+}

@@ -1,0 +1,295 @@
+import type { ScoreData } from "./score";
+
+const EPS = 1e-6;
+/** How far ahead of the audio clock notes are scheduled, in seconds. */
+const LOOKAHEAD = 0.2;
+const TICK_MS = 40;
+
+export type EngineOptions = {
+  metronome: boolean;
+  countIn: boolean;
+  loop: boolean;
+  melody: boolean;
+};
+
+/**
+ * Plays a score with the Web Audio API and reports which cursor step is
+ * sounding. Positions are in whole notes; `bpm` is quarter notes per minute.
+ *
+ * Notes are scheduled a fraction of a second ahead on the audio clock, so
+ * timing stays steady even when the page is busy rendering.
+ */
+export class PlaybackEngine {
+  onStep: (index: number) => void = () => {};
+  onPlayingChange: (playing: boolean) => void = () => {};
+
+  private ctx: AudioContext | null = null;
+  private bus: GainNode | null = null;
+  private melodyGain: GainNode | null = null;
+  private score: ScoreData | null = null;
+  private options: EngineOptions = {
+    metronome: false,
+    countIn: true,
+    loop: false,
+    melody: true,
+  };
+  private bpm = 90;
+  private playing = false;
+
+  /** Step the cursor rests on while paused, and where play() starts from. */
+  private step = 0;
+  private startPos = 0;
+  private anchorTime = 0;
+  private anchorPos = 0;
+  private nextNote = 0;
+  private nextClick = 0;
+  /** Added to note positions on each pass when looping. */
+  private loopBase = 0;
+  private countInEnd = 0;
+  private timer: ReturnType<typeof setInterval> | null = null;
+  private raf = 0;
+
+  setScore(score: ScoreData) {
+    this.stop();
+    this.score = score;
+  }
+
+  setOptions(options: Partial<EngineOptions>) {
+    this.options = { ...this.options, ...options };
+    if (this.melodyGain && this.ctx) {
+      this.melodyGain.gain.setTargetAtTime(
+        this.options.melody ? 1 : 0,
+        this.ctx.currentTime,
+        0.02,
+      );
+    }
+  }
+
+  setBpm(bpm: number) {
+    if (this.playing && this.ctx) {
+      // Re-anchor so the position stays continuous across the tempo change.
+      const now = this.ctx.currentTime;
+      this.anchorPos = this.posAt(now);
+      this.anchorTime = now;
+    }
+    this.bpm = bpm;
+  }
+
+  get isPlaying() {
+    return this.playing;
+  }
+
+  async play() {
+    const score = this.score;
+    if (!score || this.playing || score.steps.length === 0) return;
+    this.ctx ??= new AudioContext();
+    const ctx = this.ctx;
+    if (ctx.state !== "running") await ctx.resume();
+    if (this.playing || this.score !== score) return;
+
+    this.bus = ctx.createGain();
+    this.bus.connect(ctx.destination);
+    this.melodyGain = ctx.createGain();
+    this.melodyGain.gain.value = this.options.melody ? 1 : 0;
+    this.melodyGain.connect(this.bus);
+
+    const from = score.steps[this.step] ?? 0;
+    this.startPos = from;
+    this.loopBase = 0;
+    this.nextNote = score.notes.findIndex((n) => n.pos >= from - EPS);
+    if (this.nextNote < 0) this.nextNote = score.notes.length;
+
+    // A count-in is one full measure of clicks. If the piece starts with a
+    // pickup, the pickup takes the place of the end of that measure.
+    let lead = 0;
+    if (this.options.countIn) {
+      lead =
+        from < score.pickupLen - EPS
+          ? score.measureLen - score.pickupLen + from
+          : score.measureLen;
+    }
+    this.countInEnd = from;
+    this.anchorPos = from - lead;
+    this.anchorTime = ctx.currentTime + 0.12;
+    this.nextClick = Math.ceil(
+      (this.anchorPos - score.pickupLen) / score.beatLen - EPS,
+    );
+
+    this.playing = true;
+    this.onPlayingChange(true);
+    this.timer = setInterval(() => this.tick(), TICK_MS);
+    this.tick();
+    const frame = () => {
+      if (!this.playing) return;
+      this.reportStep();
+      this.raf = requestAnimationFrame(frame);
+    };
+    this.raf = requestAnimationFrame(frame);
+  }
+
+  pause() {
+    if (!this.playing) return;
+    this.halt();
+    this.onPlayingChange(false);
+  }
+
+  /** Stops and returns to the beginning. */
+  stop() {
+    this.halt();
+    this.step = 0;
+    this.onStep(0);
+    this.onPlayingChange(false);
+  }
+
+  /** Jumps to a cursor step, continuing to play if already playing. */
+  seek(index: number) {
+    const wasPlaying = this.playing;
+    this.halt();
+    const last = (this.score?.steps.length ?? 1) - 1;
+    this.step = Math.max(0, Math.min(index, last));
+    this.onStep(this.step);
+    if (wasPlaying) void this.play();
+  }
+
+  dispose() {
+    this.halt();
+    void this.ctx?.close();
+    this.ctx = null;
+  }
+
+  private halt() {
+    this.playing = false;
+    if (this.timer) clearInterval(this.timer);
+    this.timer = null;
+    cancelAnimationFrame(this.raf);
+    const { ctx, bus } = this;
+    if (ctx && bus) {
+      // Fade out quickly, which also silences anything already scheduled.
+      bus.gain.setTargetAtTime(0, ctx.currentTime, 0.015);
+      setTimeout(() => bus.disconnect(), 150);
+    }
+    this.bus = null;
+    this.melodyGain = null;
+  }
+
+  private posAt(time: number) {
+    return this.anchorPos + ((time - this.anchorTime) * this.bpm) / 240;
+  }
+
+  private timeAt(pos: number) {
+    return this.anchorTime + ((pos - this.anchorPos) * 240) / this.bpm;
+  }
+
+  private tick() {
+    const { score, ctx } = this;
+    if (!score || !ctx || !this.playing) return;
+    const now = ctx.currentTime;
+    const horizon = this.posAt(now + LOOKAHEAD);
+    const { loop } = this.options;
+
+    for (;;) {
+      if (this.nextNote >= score.notes.length) {
+        if (!loop || score.notes.length === 0) break;
+        this.loopBase += score.total;
+        this.nextNote = 0;
+      }
+      const note = score.notes[this.nextNote];
+      const pos = note.pos + this.loopBase;
+      if (pos >= horizon) break;
+      const seconds = (note.dur * 240) / this.bpm;
+      this.playNote(note.midi, Math.max(this.timeAt(pos), now), seconds);
+      this.nextNote++;
+    }
+
+    for (;;) {
+      const pos = score.pickupLen + this.nextClick * score.beatLen;
+      if (pos >= horizon) break;
+      if (!loop && pos >= score.total - EPS) break;
+      if (this.options.metronome || pos < this.countInEnd - EPS) {
+        const beat =
+          ((this.nextClick % score.beatsPerMeasure) + score.beatsPerMeasure) %
+          score.beatsPerMeasure;
+        this.playClick(Math.max(this.timeAt(pos), now), beat === 0);
+      }
+      this.nextClick++;
+    }
+
+    if (!loop && this.posAt(now) >= score.total) this.stop();
+  }
+
+  private reportStep() {
+    const { score, ctx } = this;
+    if (!score || !ctx) return;
+    let pos = this.posAt(ctx.currentTime);
+    let index: number;
+    if (pos < this.startPos) {
+      index = this.step; // still counting in
+    } else {
+      if (this.options.loop && score.total > 0) pos %= score.total;
+      // Last step that starts at or before the current position.
+      let lo = 0;
+      let hi = score.steps.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (score.steps[mid] <= pos + EPS) lo = mid;
+        else hi = mid - 1;
+      }
+      index = lo;
+    }
+    if (index !== this.step) {
+      this.step = index;
+      this.onStep(index);
+    }
+  }
+
+  /** A simple bowed-string-like voice: filtered sawtooth with vibrato. */
+  private playNote(midi: number, time: number, seconds: number) {
+    const { ctx, melodyGain } = this;
+    if (!ctx || !melodyGain) return;
+    const frequency = 440 * 2 ** ((midi - 69) / 12);
+    const end = time + Math.max(0.08, seconds * 0.94);
+
+    const osc = ctx.createOscillator();
+    osc.type = "sawtooth";
+    osc.frequency.value = frequency;
+
+    const vibrato = ctx.createOscillator();
+    vibrato.frequency.value = 5.5;
+    const depth = ctx.createGain();
+    depth.gain.setValueAtTime(0, time);
+    depth.gain.setValueAtTime(0, time + 0.18);
+    depth.gain.linearRampToValueAtTime(frequency * 0.006, time + 0.45);
+    vibrato.connect(depth).connect(osc.frequency);
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = Math.min(6000, frequency * 5);
+    filter.Q.value = 0.7;
+
+    const amp = ctx.createGain();
+    amp.gain.setValueAtTime(0, time);
+    amp.gain.linearRampToValueAtTime(0.22, time + 0.04);
+    amp.gain.setValueAtTime(0.22, end);
+    amp.gain.linearRampToValueAtTime(0, end + 0.07);
+
+    osc.connect(filter).connect(amp).connect(melodyGain);
+    osc.start(time);
+    vibrato.start(time);
+    osc.stop(end + 0.1);
+    vibrato.stop(end + 0.1);
+  }
+
+  private playClick(time: number, accent: boolean) {
+    const { ctx, bus } = this;
+    if (!ctx || !bus) return;
+    const osc = ctx.createOscillator();
+    osc.type = "square";
+    osc.frequency.value = accent ? 1760 : 1175;
+    const amp = ctx.createGain();
+    amp.gain.setValueAtTime(accent ? 0.2 : 0.12, time);
+    amp.gain.exponentialRampToValueAtTime(0.0001, time + 0.05);
+    osc.connect(amp).connect(bus);
+    osc.start(time);
+    osc.stop(time + 0.06);
+  }
+}
