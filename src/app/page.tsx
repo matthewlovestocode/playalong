@@ -20,6 +20,16 @@ export default function Home() {
           Pick a tune, slow it down as much as you like, and follow the cursor
           while you play. Free, with no account needed.
         </p>
+        <p className="mt-3 text-muted">
+          New to reading music?{" "}
+          <Link
+            href="/learn"
+            className="font-medium text-accent underline underline-offset-2"
+          >
+            Learn to read sheet music
+          </Link>{" "}
+          in five short lessons.
+        </p>
       </section>
 
       <section aria-labelledby="scales-heading">

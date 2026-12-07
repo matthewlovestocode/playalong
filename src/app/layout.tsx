@@ -30,14 +30,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         <header className="border-b border-line">
-          <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+          <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4">
             <Link href="/" className="text-lg font-semibold tracking-tight">
               <span aria-hidden="true" className="mr-1.5 text-accent">
                 𝄞
               </span>
               Playalong
             </Link>
-            <nav className="flex gap-5 text-sm font-medium text-muted">
+            <nav className="flex gap-4 whitespace-nowrap text-sm font-medium text-muted sm:gap-5">
+              <Link href="/learn" className="hover:text-ink">
+                Learn
+              </Link>
               <Link href="/scales" className="hover:text-ink">
                 Scales
               </Link>

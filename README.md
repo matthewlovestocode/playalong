@@ -11,6 +11,8 @@ instrument). Pick a tune, set the tempo, and follow the cursor as you play.
   can play it yourself
 - Complete classical pieces with their repeats and first/second endings
 - Over a hundred scales and arpeggios in every key, generated in code
+- A Learn section: five lessons on reading sheet music, with examples you
+  can play
 - A Compose page: click notes onto a staff, play the tune back, and download
   it as MusicXML
 - Open your own MusicXML files (`.musicxml`, `.xml`, `.mxl`) — they are read in
@@ -84,6 +86,8 @@ editions of them may not.
 | `src/lib/score.ts` | Reads notes and cursor steps out of a rendered score |
 | `src/lib/engine.ts` | Web Audio playback: scheduling, tempo, metronome, loop |
 | `src/components/Player.tsx` | The score view and transport controls |
+| `src/components/Snippet.tsx` | A short playable example, used in the lessons |
+| `src/app/learn/` | The lessons on reading sheet music |
 
 ## Deploying
 
