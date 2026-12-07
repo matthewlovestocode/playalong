@@ -27,6 +27,11 @@ export const lessons = [
     title: "From the page to the violin",
     blurb: "Where each written note lives on the four strings.",
   },
+  {
+    slug: "bow",
+    title: "Holding the bow",
+    blurb: "Where each finger goes, with a photo and a diagram.",
+  },
 ] as const;
 
 export type LessonSlug = (typeof lessons)[number]["slug"];

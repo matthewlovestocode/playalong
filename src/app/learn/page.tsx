@@ -5,7 +5,7 @@ import { lessons } from "@/lib/lessons";
 export const metadata: Metadata = {
   title: "Learn to read sheet music",
   description:
-    "Five short lessons on reading sheet music for violin: the staff, rhythm, key signatures, repeats, and where the notes are on the instrument.",
+    "Six short lessons on reading sheet music for violin: the staff, rhythm, key signatures, repeats, where the notes are on the instrument, and how to hold the bow.",
 };
 
 export default function LearnPage() {
@@ -16,7 +16,7 @@ export default function LearnPage() {
           Learn to read sheet music
         </h1>
         <p className="mt-2 text-lg text-muted">
-          Five short lessons that take you from “what are these dots?” to
+          Six short lessons that take you from “what are these dots?” to
           playing your first tune. Every example has a Play button, so you can
           hear what the notation means.
         </p>
