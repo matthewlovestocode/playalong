@@ -26,6 +26,8 @@ export type NoteResult = {
   timing: Timing | null;
   /** How far from its proper time the note started, in milliseconds. */
   offsetMs: number | null;
+  /** How far off the start could be and still count as on time, in ms. */
+  toleranceMs: number | null;
 };
 
 /** One look at the microphone. */
@@ -199,7 +201,14 @@ export function judge(
     .map((r) => r.midi)
     .filter((m): m is number => m !== null);
   if (voiced.length < during.length * MIN_VOICED) {
-    return { pitch: "missed", cents: 0, heard: null, timing: null, offsetMs: null };
+    return {
+      pitch: "missed",
+      cents: 0,
+      heard: null,
+      timing: null,
+      offsetMs: null,
+      toleranceMs: null,
+    };
   }
   const errors = voiced.map((m) => errorFrom(target, m));
   const close = errors.filter((e) => Math.abs(e) < 0.5);
@@ -210,14 +219,14 @@ export function judge(
       heard: Math.round(median(voiced)),
       timing: null,
       offsetMs: null,
+      toleranceMs: null,
     };
   }
 
   const cents = Math.round(median(close) * 100);
   const pitch: PitchVerdict =
     Math.abs(cents) <= TOLERANCE_CENTS ? "right" : cents > 0 ? "sharp" : "flat";
-  const { timing, offsetMs } = findStart(target, previous, history);
-  return { pitch, cents, heard: null, timing, offsetMs };
+  return { pitch, cents, heard: null, ...findStart(target, previous, history) };
 }
 
 /** Finds when the note really started, and how that compares with the score. */
@@ -225,7 +234,7 @@ function findStart(
   target: Target,
   previous: Target | null,
   history: Reading[],
-): { timing: Timing | null; offsetMs: number | null } {
+): Pick<NoteResult, "timing" | "offsetMs" | "toleranceMs"> {
   // When the note should have started, worked out from the reading nearest
   // to that point in the score.
   let nearest: Reading | undefined;
@@ -234,12 +243,14 @@ function findStart(
       nearest = r;
     }
   }
-  if (!nearest) return { timing: null, offsetMs: null };
+  if (!nearest) return { timing: null, offsetMs: null, toleranceMs: null };
   const spw = nearest.secondsPerWhole;
   const expected = nearest.time + (target.pos - nearest.pos) * spw;
 
   // Search up to halfway into the notes either side.
   const durSeconds = target.dur * spw;
+  // Allow 15% of the note's length, but at least 50 ms and at most 90.
+  const toleranceMs = Math.round(Math.max(50, Math.min(90, durSeconds * 150)));
   const before = Math.min(
     SEARCH_SECONDS,
     previous ? (previous.dur * spw) / 2 : SEARCH_SECONDS,
@@ -271,12 +282,10 @@ function findStart(
       best = r.time;
     }
   }
-  if (best === null) return { timing: null, offsetMs: null };
+  if (best === null) return { timing: null, offsetMs: null, toleranceMs };
 
   const offsetMs = Math.round((best - expected) * 1000);
-  // Allow 15% of the note's length, but at least 50 ms and at most 90.
-  const tolerance = Math.max(50, Math.min(90, durSeconds * 150));
   const timing: Timing =
-    Math.abs(offsetMs) <= tolerance ? "on" : offsetMs < 0 ? "early" : "late";
-  return { timing, offsetMs };
+    Math.abs(offsetMs) <= toleranceMs ? "on" : offsetMs < 0 ? "early" : "late";
+  return { timing, offsetMs, toleranceMs };
 }

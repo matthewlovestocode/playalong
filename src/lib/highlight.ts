@@ -18,7 +18,11 @@ export const hiddenCursor = {
   alpha: 0,
 } as const;
 
-type Colorable = { sourceNote?: Note; setColor?: (color: string) => void };
+type Colorable = {
+  sourceNote?: Note;
+  setColor?: (color: string) => void;
+  getSVGGElement?: () => SVGGElement;
+};
 
 /** Colours one note of the score, without engraving it again. */
 export function colorNote(
@@ -30,6 +34,17 @@ export function colorNote(
     | Colorable
     | undefined;
   graphical?.setColor?.(color);
+}
+
+/** The SVG group a note of the score is drawn in, if it has been drawn. */
+export function noteElement(
+  osmd: OpenSheetMusicDisplay,
+  note: Note,
+): SVGGElement | null {
+  const graphical = osmd.EngravingRules.GNote(note) as unknown as
+    | Colorable
+    | undefined;
+  return graphical?.getSVGGElement?.() ?? null;
 }
 
 /**

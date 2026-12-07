@@ -6,14 +6,16 @@ import { PlaybackEngine } from "@/lib/engine";
 import {
   colorNote,
   hiddenCursor,
+  noteElement,
   NOTE_COLOR,
   NoteHighlighter,
 } from "@/lib/highlight";
 import { openMicrophone, type Microphone } from "@/lib/microphone";
-import { nearestNote } from "@/lib/pitch";
+import { midiFrequency, nearestNote } from "@/lib/pitch";
 import {
   PracticeScorer,
   targetsFrom,
+  TOLERANCE_CENTS,
   type NoteResult,
   type Target,
   type Verdict,
@@ -67,6 +69,8 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
   const highlighterRef = useRef<NoteHighlighter | null>(null);
   /** Colours "Check me" has given notes, which the highlight returns them to. */
   const marksRef = useRef(new Map<Note, string>());
+  /** Which judged note each drawn note belongs to, for hovering. */
+  const elementsRef = useRef(new Map<Element, number>());
 
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [error, setError] = useState("");
@@ -84,6 +88,11 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
   const [heard, setHeard] = useState<string | null>(null);
   const [tally, setTally] = useState<Tally>(emptyTally);
   const [rhythm, setRhythm] = useState(true);
+  const [hover, setHover] = useState<{
+    result: NoteResult;
+    target: Target;
+    rect: DOMRect;
+  } | null>(null);
   const rhythmRef = useRef(rhythm);
 
   // Load and render the score, then hand its notes to the playback engine.
@@ -137,6 +146,7 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
         targetsRef.current = targetsFrom(score.notes);
         resultsRef.current.clear();
         marksRef.current.clear();
+        elementsRef.current.clear();
         scorerRef.current = null;
         setTally(emptyTally());
         const tempo = initialBpm ?? score.bpm ?? DEFAULT_BPM;
@@ -190,6 +200,9 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
       if (result) marksRef.current.set(note.source, color);
       else marksRef.current.delete(note.source);
       colorNote(osmd, note.source, color);
+      const element = noteElement(osmd, note.source);
+      if (element && result) elementsRef.current.set(element, index);
+      else if (element) elementsRef.current.delete(element);
     }
   }, []);
 
@@ -200,9 +213,9 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
     const onResize = () => {
       clearTimeout(timer);
       timer = setTimeout(() => {
-        const osmd = osmdRef.current;
-        if (!osmd) return;
-        for (const [note, color] of marksRef.current) colorNote(osmd, note, color);
+        elementsRef.current.clear();
+        setHover(null);
+        for (const [index, result] of resultsRef.current) markNote(index, result);
         highlighterRef.current?.refresh();
       }, 600);
     };
@@ -211,7 +224,34 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
       clearTimeout(timer);
       window.removeEventListener("resize", onResize);
     };
+  }, [markNote]);
+
+  /** Shows the details of the judged note under the pointer, if any. */
+  const showDetail = useCallback((event: React.PointerEvent | React.MouseEvent) => {
+    let element = event.target as Element | null;
+    while (element && element !== event.currentTarget) {
+      const index = elementsRef.current.get(element);
+      const result = index === undefined ? undefined : resultsRef.current.get(index);
+      if (index !== undefined && result) {
+        setHover({
+          result,
+          target: targetsRef.current[index],
+          rect: element.getBoundingClientRect(),
+        });
+        return;
+      }
+      element = element.parentElement;
+    }
+    setHover(null);
   }, []);
+
+  // The details are placed beside the note, so hide them on scrolling.
+  useEffect(() => {
+    if (!hover) return;
+    const hide = () => setHover(null);
+    window.addEventListener("scroll", hide, { passive: true, capture: true });
+    return () => window.removeEventListener("scroll", hide, { capture: true });
+  }, [hover]);
 
   /** Counts the marks on the score. */
   const updateTally = useCallback(() => {
@@ -236,7 +276,9 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
   const clearMarks = useCallback(() => {
     for (const index of resultsRef.current.keys()) markNote(index, null);
     resultsRef.current.clear();
+    elementsRef.current.clear();
     scorerRef.current = null;
+    setHover(null);
     setTally(emptyTally());
   }, [markNote]);
 
@@ -373,7 +415,21 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
             Couldn’t open this score. {error}
           </p>
         )}
-        <div ref={containerRef} className="min-h-24 w-full overflow-x-auto" />
+        <div
+          ref={containerRef}
+          className="min-h-24 w-full overflow-x-auto"
+          onPointerOver={showDetail}
+          onPointerLeave={() => setHover(null)}
+          onClick={showDetail}
+        />
+        {hover && (
+          <NoteDetail
+            result={hover.result}
+            target={hover.target}
+            rect={hover.rect}
+            rhythm={rhythm}
+          />
+        )}
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-paper/95 backdrop-blur">
@@ -529,6 +585,137 @@ function CheckPanel({
           : "The tune’s own sound is off so the microphone hears only you; turn Melody on if you wear headphones."}
       </p>
     </div>
+  );
+}
+
+const midiName = (midi: number) => {
+  const note = nearestNote(midiFrequency(midi));
+  return `${note.name}${note.octave}`;
+};
+
+/** Furthest the chart reaches either side, in milliseconds and cents. */
+const CHART_MS = 250;
+const CHART_CENTS = 50;
+
+/**
+ * How one judged note went: a chart with timing across (early to late) and
+ * pitch up and down (flat to sharp), and the numbers in words.
+ */
+function NoteDetail({
+  result,
+  target,
+  rect,
+  rhythm,
+}: {
+  result: NoteResult;
+  target: Target;
+  rect: DOMRect;
+  rhythm: boolean;
+}) {
+  const verdict = verdicts.find((v) => v.id === verdictOf(result, rhythm))!;
+  const expected = target.midis.map(midiName).join(" + ");
+  const tuned = result.pitch === "right" || result.pitch === "sharp" || result.pitch === "flat";
+
+  const width = 216;
+  const height = tuned ? 286 : 96;
+  const left = Math.max(8, Math.min(window.innerWidth - width - 8, rect.left + rect.width / 2 - width / 2));
+  const above = rect.top - height - 10 > 8;
+  const top = above ? rect.top - height - 10 : rect.bottom + 10;
+
+  const ms = result.offsetMs;
+  const msText = ms ? `${Math.abs(ms)} ms ${ms < 0 ? "early" : "late"}` : "";
+  const timingText =
+    ms === null
+      ? "Couldn’t tell when it started"
+      : Math.abs(ms) <= (result.toleranceMs ?? 0)
+        ? ms
+          ? `On time (${msText})`
+          : "On time"
+        : msText;
+  const { cents } = result;
+  const centsText = cents ? `${Math.abs(cents)} cents ${cents < 0 ? "flat" : "sharp"}` : "";
+  const pitchText =
+    Math.abs(cents) <= TOLERANCE_CENTS
+      ? cents
+        ? `In tune (${centsText})`
+        : "In tune"
+      : centsText;
+
+  return (
+    <div
+      role="tooltip"
+      className="pointer-events-none fixed z-20 rounded-lg border border-line bg-white p-3 text-sm shadow-lg"
+      style={{ left, top, width }}
+    >
+      <p className="flex items-baseline justify-between gap-2">
+        <strong className="text-base">{expected}</strong>
+        <span className="font-medium" style={{ color: verdict.color }}>
+          {verdict.label}
+        </span>
+      </p>
+      {result.pitch === "wrong" && (
+        <p className="mt-1 text-muted">
+          Heard {result.heard !== null ? midiName(result.heard) : "another note"} instead.
+        </p>
+      )}
+      {result.pitch === "missed" && (
+        <p className="mt-1 text-muted">No clear note was heard while it should have sounded.</p>
+      )}
+      {tuned && (
+        <>
+          <Quadrant result={result} />
+          <p className="tabular-nums">{pitchText}</p>
+          <p className="tabular-nums">
+            {timingText}
+            {!rhythm && result.offsetMs !== null && (
+              <span className="text-muted"> · rhythm not checked</span>
+            )}
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** The chart: early–late across, flat–sharp up and down, the allowance shaded. */
+function Quadrant({ result }: { result: NoteResult }) {
+  // The plot, with room around it for the axis labels.
+  const pad = 16;
+  const plot = 128;
+  const size = plot + pad * 2;
+  const mid = size / 2;
+  const reach = plot / 2 - 6;
+  const x = (ms: number) =>
+    mid + (Math.max(-CHART_MS, Math.min(CHART_MS, ms)) / CHART_MS) * reach;
+  const y = (cents: number) =>
+    mid -
+    (Math.max(-CHART_CENTS, Math.min(CHART_CENTS, cents)) / CHART_CENTS) * reach;
+  const tolMs = result.toleranceMs ?? 0;
+  const dotY = y(result.cents);
+  return (
+    <svg viewBox={`0 0 ${size} ${size}`} className="mx-auto my-1 block w-44" aria-hidden="true">
+      <rect x={pad} y={pad} width={plot} height={plot} rx="6" fill="var(--paper)" stroke="var(--line)" />
+      <rect
+        x={x(-tolMs)}
+        y={y(TOLERANCE_CENTS)}
+        width={x(tolMs) - x(-tolMs)}
+        height={y(-TOLERANCE_CENTS) - y(TOLERANCE_CENTS)}
+        fill="#dcfce7"
+        stroke="#86efac"
+      />
+      <line x1={mid} y1={pad} x2={mid} y2={pad + plot} stroke="var(--line)" />
+      <line x1={pad} y1={mid} x2={pad + plot} y2={mid} stroke="var(--line)" />
+      <text x={mid} y={pad - 5} textAnchor="middle" fontSize="9" fill="var(--muted)">sharp</text>
+      <text x={mid} y={size - 4} textAnchor="middle" fontSize="9" fill="var(--muted)">flat</text>
+      <text x={pad - 5} y={mid} textAnchor="middle" fontSize="9" fill="var(--muted)" transform={`rotate(-90 ${pad - 5} ${mid})`}>early</text>
+      <text x={size - pad + 5} y={mid} textAnchor="middle" fontSize="9" fill="var(--muted)" transform={`rotate(90 ${size - pad + 5} ${mid})`}>late</text>
+      {result.offsetMs !== null ? (
+        <circle cx={x(result.offsetMs)} cy={dotY} r="5" fill="var(--ink)" />
+      ) : (
+        // Start not found: only the pitch is known.
+        <line x1={pad + 6} y1={dotY} x2={pad + plot - 6} y2={dotY} stroke="var(--ink)" strokeWidth="2" strokeDasharray="3 3" />
+      )}
+    </svg>
   );
 }
 
