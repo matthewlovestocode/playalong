@@ -44,6 +44,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/scales" className="hover:text-ink">
                 Scales
               </Link>
+              <Link href="/tuner" className="hover:text-ink">
+                Tuner
+              </Link>
               <Link href="/compose" className="hover:text-ink">
                 Compose
               </Link>

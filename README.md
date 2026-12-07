@@ -15,6 +15,8 @@ instrument). Pick a tune, set the tempo, and follow the cursor as you play.
 - Over a hundred scales and arpeggios in every key, generated in code
 - A Learn section: six lessons on reading sheet music and holding the bow, with examples you
   can play
+- A tuner for violin, viola and cello that listens through your microphone,
+  with reference tones for each open string and an adjustable A (415–460 Hz)
 - A Compose page: click notes onto a staff, play the tune back, and download
   it as MusicXML
 - Open your own MusicXML files (`.musicxml`, `.xml`, `.mxl`) — they are read in
@@ -96,6 +98,7 @@ so are modern fakebook and website transcriptions of traditional tunes.
 | `src/lib/scales.ts` | Generates the scales and arpeggios for every key |
 | `src/lib/musicxml.ts` | Turns a tune into MusicXML |
 | `src/lib/score.ts` | Reads notes and cursor steps out of a rendered score |
+| `src/lib/pitch.ts` | Pitch detection for the tuner (McLeod Pitch Method) |
 | `src/lib/engine.ts` | Web Audio playback: scheduling, tempo, metronome, loop |
 | `src/components/Player.tsx` | The score view and transport controls |
 | `src/components/Snippet.tsx` | A short playable example, used in the lessons |
