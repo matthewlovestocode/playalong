@@ -44,6 +44,8 @@ export type Tune = {
   short?: string;
   /** Where the transcription was checked against, for attribution. */
   source?: string;
+  /** Credit a source's licence asks for, shown under the title. */
+  credit?: string;
   notes: string;
 };
 
@@ -175,14 +177,14 @@ export const tunes: Tune[] = [
     time: [4, 4],
     bpm: 100,
     level: "Easy",
-    source: "https://de.wikipedia.org/wiki/Tochter_Zion,_freue_dich",
+    source: "https://archive.org/details/judasmaccabaeuso00hand",
     notes: `
       D5:h B4:q. C5:e | D5:h G4:h | A4:e B4:e C5:e D5:e C5 B4 | A4:w |
-      D5:e C5:e D5:e E5:e D5 D5 | G5:h D5:h | C5 B4 A4 A4 | G4:w |
-      B4:e A4:e B4:e C5:e B4 B4 | A4:h G4:h | C5 B4 A4 G4 | F#4:w |
-      G4:e F#4:e G4:e A4:e G4 G4 | E5:h C#5:h | D5 E5:e D5:e C#5:q. D5:e | D5:w |
-      D5:h B4:q. C5:e | D5:h G4:h | A4:e B4:e C5:e D5:e C5 B4 | A4:w |
-      D5:e C5:e D5:e E5:e D5 D5 | G5:h D5:h | C5 B4 A4 A4 | G4:w
+      B4:e C5:e D5:e E5:e D5 D5 | G5:h D5:h | C5 B4:e A4:e A4:q. G4:e | G4:w |
+      B4:e A4:e B4:e C5:e B4 B4 | A4 B4:e A4:e G4 G4 | C5 B4 A4 G4 | F#4:w |
+      E5:e D#5:e E5:e F#5:e E5 F#5 | G5:h E5:h | F#5 E5:e D5:e C#5:q. D5:e | D5:w |
+      D5:h B4:q. C5:e | D5:h r G4 | A4:e B4:e C5:e D5:e C5 B4 | A4:w |
+      B4:e C5:e D5:e E5:e D5 D5 | G5:h D5:h | C5 B4:e A4:e A4:q. G4:e | G4:w
     `,
   },
   {
@@ -256,7 +258,7 @@ export const tunes: Tune[] = [
     bpm: 100,
     pickup: 0.5,
     level: "Intermediate",
-    source: "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=659",
+    source: "https://archive.org/details/b26976821",
     // The tune is in the pianist's left hand; here it is an octave higher.
     notes: `
       C4:e |
@@ -370,6 +372,8 @@ export const tunes: Tune[] = [
     bpm: 92,
     level: "Intermediate",
     source: "https://www.mutopiaproject.org/cgibin/make-table.cgi?searchingfor=pachelbel+canon",
+    credit:
+      "Transcribed from the Mutopia Project editions typeset by Michael Fischer v. Mollard (CC BY 4.0) and from Jim Paterson, mfiles.co.uk (CC BY 3.0).",
     // The complete first-violin part from its entry, with note values doubled
     // (the original's quarters are halves here) for easier reading.
     notes: `
@@ -461,7 +465,7 @@ export const tunes: Tune[] = [
     bpm: 92,
     pickup: 0.5,
     level: "Intermediate",
-    source: "https://www.mutopiaproject.org/cgibin/make-table.cgi?searchingfor=vivaldi+spring",
+    source: "https://commons.wikimedia.org/wiki/File:Il_cimento_dell%27armonia_e_delle_inventione_._Concerti_a_4_e_5_consacrati_all%27illustrissimo_signore_il_Signor_Venceslao_conte_di_Marzin..._da_Antonio_Vivaldi..._Opera_ottava._Libro_primo_-_bpt6k320397r_(16_of_40).jpg",
     notes: `
       E5:e |
       G#5:e G#5:e G#5:e F#5:s E5:s B5:q. B5:s A5:s | G#5:e G#5:e G#5:e F#5:s E5:s B5:q. B5:s A5:s |
@@ -615,8 +619,7 @@ export const tunes: Tune[] = [
     time: [4, 4],
     bpm: 100,
     level: "Easy",
-    source:
-      "https://github.com/rdj/music/blob/HEAD/beethoven-anh5-no1-sonatina-in-g-major.ly",
+    source: "https://archive.org/details/BSG_4SCSUP5047_8NOR",
     notes: `
       G4:h A4:e G4:e A4:e B4:e | G4:q G5:e D5:e D5:e B4:e B4:e G4:e |
       C5:h B4:e A4:e B4:e C5:e | A4:q D5:e E5:e D5:e B4:e C5:e A4:e |
@@ -730,7 +733,7 @@ export const tunes: Tune[] = [
     bpm: 120,
     pickup: 1,
     level: "Intermediate",
-    source: "https://it.wikipedia.org/wiki/Sinfonia_n._40_(Mozart)",
+    source: "https://commons.wikimedia.org/wiki/File:No_(3)_Simphonies_p%C3%A9riodiques_%C3%A0_plusieurs_instrumens_compos%C3%A9es_par_W.A._Mozart_-_bpt6k11778342_(04_of_38).jpg",
     notes: `
       Eb5:e D5:e | D5 Eb5:e D5:e D5 Eb5:e D5:e | D5 Bb5 r Bb5:e A5:e | G5 G5:e F5:e Eb5 Eb5:e D5:e | C5 C5 r D5:e C5:e |
       C5 D5:e C5:e C5 D5:e C5:e | C5 A5 r A5:e G5:e | F#5 F#5:e Eb5:e D5 D5:e C5:e | Bb4 Bb4 r Bb5:e A5:e | A5 C6 F#5 A5 |

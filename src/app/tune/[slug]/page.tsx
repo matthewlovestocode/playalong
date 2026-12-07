@@ -55,6 +55,9 @@ async function TuneView({ params }: { params: Promise<{ slug: string }> }) {
             .
           </p>
         )}
+        {tune.credit && (
+          <p className="mt-1 text-sm text-muted">{tune.credit}</p>
+        )}
       </div>
       <Player source={tuneToMusicXml(tune)} bpm={tune.bpm} />
     </div>

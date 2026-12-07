@@ -102,4 +102,6 @@ with `pnpm build` and publish `out`.
 
 ## License
 
-[MIT](LICENSE). The bundled tunes are public-domain melodies.
+[MIT](LICENSE). The bundled tunes are public-domain music; [SOURCES.md](SOURCES.md)
+lists where each transcription came from. One (the Pachelbel Canon) is taken
+from Creative Commons Attribution editions and is credited on its page.
