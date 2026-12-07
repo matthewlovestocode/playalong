@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { OpenSheetMusicDisplay } from "opensheetmusicdisplay";
 import { PlaybackEngine } from "@/lib/engine";
+import { hiddenCursor, NoteHighlighter } from "@/lib/highlight";
 import { extractScore } from "@/lib/score";
 
 type Props = {
@@ -35,6 +36,7 @@ export default function Snippet({ source, bpm = 80, metronome, label }: Props) {
     let cancelled = false;
     let osmd: OpenSheetMusicDisplay | null = null;
     let cursorStep = 0;
+    let highlighter: NoteHighlighter | null = null;
     const engine = new PlaybackEngine();
     engineRef.current = engine;
     engine.setOptions({
@@ -43,7 +45,12 @@ export default function Snippet({ source, bpm = 80, metronome, label }: Props) {
       melody: true,
       loop: false,
     });
-    engine.onPlayingChange = setPlaying;
+    // Light the notes only while the example plays.
+    engine.onPlayingChange = (isPlaying) => {
+      setPlaying(isPlaying);
+      if (isPlaying) highlighter?.update();
+      else highlighter?.clear();
+    };
     engine.onStep = (index) => {
       const cursor = osmd?.cursor;
       if (!cursor) return;
@@ -55,6 +62,7 @@ export default function Snippet({ source, bpm = 80, metronome, label }: Props) {
         cursor.next();
         cursorStep++;
       }
+      highlighter?.update();
     };
 
     (async () => {
@@ -71,9 +79,7 @@ export default function Snippet({ source, bpm = 80, metronome, label }: Props) {
           drawComposer: false,
           drawMetronomeMarks: false,
           followCursor: false,
-          cursorsOptions: [
-            { type: 0, color: "#c2410c", alpha: 0.45, follow: false },
-          ],
+          cursorsOptions: [{ ...hiddenCursor, follow: false }],
         });
         await osmd.load(source);
         if (cancelled) return;
@@ -81,6 +87,7 @@ export default function Snippet({ source, bpm = 80, metronome, label }: Props) {
         engine.setScore(extractScore(osmd));
         engine.setBpm(bpm);
         osmd.cursor.show();
+        highlighter = new NoteHighlighter(osmd);
         setReady(true);
       } catch (cause) {
         if (cancelled) return;

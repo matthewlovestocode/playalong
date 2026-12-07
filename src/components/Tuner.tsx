@@ -1,13 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  detectPitch,
-  loudness,
-  midiFrequency,
-  nearestNote,
-  type NearestNote,
-} from "@/lib/pitch";
+import { openMicrophone, SILENCE, type Microphone } from "@/lib/microphone";
+import { midiFrequency, nearestNote, type NearestNote } from "@/lib/pitch";
 
 const instruments = [
   { id: "violin", name: "Violin", strings: [55, 62, 69, 76] },
@@ -17,17 +12,6 @@ const instruments = [
 
 type InstrumentId = (typeof instruments)[number]["id"];
 
-/** Samples analysed per reading: about 43 ms at 48 kHz. */
-const WINDOW = 2048;
-/**
- * Quieter than this (RMS, about −54 dBFS) counts as silence. Without the
- * browser's automatic gain, a laptop microphone hears an instrument across
- * the room at little more than 0.01, so this has to be low; the clarity
- * check below keeps room noise out.
- */
-const SILENCE = 0.002;
-/** Readings less periodic than this are bow noise or room sound. */
-const MIN_CLARITY = 0.8;
 /** Below this the microphone is sending nothing at all, not just quiet. */
 const NO_SIGNAL = 0.0002;
 /** Warn about a dead microphone after this long without any signal, in ms. */
@@ -54,9 +38,7 @@ export default function Tuner() {
   const a4Ref = useRef(a4);
   const audioRef = useRef<{
     ctx: AudioContext;
-    stream: MediaStream;
-    /** Held so the browser can't garbage-collect it, which silences it. */
-    source: MediaStreamAudioSourceNode;
+    mic: Microphone;
     frame: number;
   } | null>(null);
   const toneRef = useRef<{ stop: () => void } | null>(null);
@@ -73,7 +55,7 @@ export default function Tuner() {
       const audio = audioRef.current;
       if (audio) {
         cancelAnimationFrame(audio.frame);
-        audio.stream.getTracks().forEach((track) => track.stop());
+        audio.mic.close();
         void audio.ctx.close();
       }
       toneRef.current?.stop();
@@ -87,38 +69,16 @@ export default function Tuner() {
       return;
     }
     setStatus("starting");
-    // Create the audio context during the click. Made later, after the
-    // permission prompt, Safari and Chrome may start it suspended, and a
-    // suspended context hands the analyser nothing but silence.
+    // Created during the click, so the browser lets it start.
     const ctx = new AudioContext();
-    let stream: MediaStream;
+    let mic: Microphone;
     try {
-      // Voice-call processing (echo and noise cancellation, automatic
-      // gain) smears musical notes, so ask for the raw signal.
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          echoCancellation: false,
-          noiseSuppression: false,
-          autoGainControl: false,
-        },
-      });
+      mic = await openMicrophone(ctx);
     } catch {
       void ctx.close();
       setStatus("denied");
       return;
     }
-    await ctx.resume();
-
-    const analyser = ctx.createAnalyser();
-    analyser.fftSize = WINDOW;
-    const source = ctx.createMediaStreamSource(stream);
-    source.connect(analyser);
-    // Some browsers only process nodes that lead to the speakers, so route
-    // the analyser there through a muted gain.
-    const mute = ctx.createGain();
-    mute.gain.value = 0;
-    analyser.connect(mute).connect(ctx.destination);
-    const samples = new Float32Array(WINDOW);
 
     // A short median of recent frequencies steadies the needle without
     // making it slow to follow a change of note.
@@ -128,19 +88,15 @@ export default function Tuner() {
     let smoothLevel = 0;
 
     const tick = () => {
-      if (ctx.state === "suspended") void ctx.resume();
-      analyser.getFloatTimeDomainData(samples);
+      const { rms, pitch } = mic.read();
       const now = performance.now();
-      const rms = loudness(samples);
 
       smoothLevel = Math.max(rms, smoothLevel * 0.9);
       setLevel(smoothLevel);
       if (rms > NO_SIGNAL) lastSignal = now;
       setNoSignal(now - lastSignal > NO_SIGNAL_MS);
 
-      const pitch = rms > SILENCE ? detectPitch(samples, ctx.sampleRate) : null;
-
-      if (pitch && pitch.clarity >= MIN_CLARITY) {
+      if (pitch) {
         recent.push(pitch.frequency);
         if (recent.length > 5) recent.shift();
         const sorted = [...recent].sort((x, y) => x - y);
@@ -155,12 +111,7 @@ export default function Tuner() {
       if (audioRef.current) audioRef.current.frame = requestAnimationFrame(tick);
     };
 
-    audioRef.current = {
-      ctx,
-      stream,
-      source,
-      frame: requestAnimationFrame(tick),
-    };
+    audioRef.current = { ctx, mic, frame: requestAnimationFrame(tick) };
     setStatus("listening");
   }
 
@@ -169,7 +120,7 @@ export default function Tuner() {
     if (!audio) return;
     audioRef.current = null;
     cancelAnimationFrame(audio.frame);
-    audio.stream.getTracks().forEach((track) => track.stop());
+    audio.mic.close();
     void audio.ctx.close();
     setStatus("off");
     setFresh(false);

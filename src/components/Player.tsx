@@ -1,13 +1,45 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { OpenSheetMusicDisplay } from "opensheetmusicdisplay";
+import type { Note, OpenSheetMusicDisplay } from "opensheetmusicdisplay";
 import { PlaybackEngine } from "@/lib/engine";
+import {
+  colorNote,
+  hiddenCursor,
+  NOTE_COLOR,
+  NoteHighlighter,
+} from "@/lib/highlight";
+import { openMicrophone, type Microphone } from "@/lib/microphone";
+import { nearestNote } from "@/lib/pitch";
+import {
+  PracticeScorer,
+  targetsFrom,
+  type NoteResult,
+  type Target,
+  type Verdict,
+} from "@/lib/practice";
 import { extractScore } from "@/lib/score";
 
 const MIN_BPM = 30;
 const MAX_BPM = 200;
 const DEFAULT_BPM = 90;
+/**
+ * How far the microphone lags the audio clock, in seconds: half the pitch
+ * detector's window plus typical input latency. Readings are placed this
+ * much earlier in the score.
+ */
+const MIC_DELAY = 0.05;
+
+const verdicts: { id: Verdict; label: string; color: string }[] = [
+  { id: "right", label: "Right", color: "#15803d" },
+  { id: "sharp", label: "Sharp", color: "#d97706" },
+  { id: "flat", label: "Flat", color: "#d97706" },
+  { id: "wrong", label: "Wrong note", color: "#dc2626" },
+  { id: "missed", label: "Not heard", color: "#9ca3af" },
+];
+
+type Tally = Record<Verdict, number>;
+const emptyTally = (): Tally => ({ right: 0, sharp: 0, flat: 0, wrong: 0, missed: 0 });
 
 type Props = {
   /** MusicXML text, or a file (.musicxml, .xml or compressed .mxl). */
@@ -23,6 +55,13 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
   const osmdRef = useRef<OpenSheetMusicDisplay | null>(null);
   const engineRef = useRef<PlaybackEngine | null>(null);
   const cursorStep = useRef(0);
+  const micRef = useRef<Microphone | null>(null);
+  const targetsRef = useRef<Target[]>([]);
+  const scorerRef = useRef<PracticeScorer | null>(null);
+  const resultsRef = useRef(new Map<number, NoteResult>());
+  const highlighterRef = useRef<NoteHighlighter | null>(null);
+  /** Colours "Check me" has given notes, which the highlight returns them to. */
+  const marksRef = useRef(new Map<Note, string>());
 
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [error, setError] = useState("");
@@ -35,6 +74,10 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
   const [countIn, setCountIn] = useState(true);
   const [melody, setMelody] = useState(true);
   const [loop, setLoop] = useState(false);
+  const [checking, setChecking] = useState(false);
+  const [micError, setMicError] = useState("");
+  const [heard, setHeard] = useState<string | null>(null);
+  const [tally, setTally] = useState<Tally>(emptyTally);
 
   // Load and render the score, then hand its notes to the playback engine.
   useEffect(() => {
@@ -56,6 +99,7 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
         cursor.next();
         cursorStep.current++;
       }
+      highlighterRef.current?.update();
       setStep(index);
     };
 
@@ -69,7 +113,7 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
           autoBeam: true,
           drawPartNames: false,
           followCursor: true,
-          cursorsOptions: [{ type: 0, color: "#c2410c", alpha: 0.45, follow: true }],
+          cursorsOptions: [{ ...hiddenCursor, follow: true }],
         });
         osmdRef.current = osmd;
         await osmd.load(source);
@@ -78,7 +122,16 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
         const score = extractScore(osmd);
         osmd.cursor.show();
         cursorStep.current = 0;
+        const highlighter = new NoteHighlighter(osmd);
+        highlighter.baseColor = (note) => marksRef.current.get(note) ?? NOTE_COLOR;
+        highlighter.update();
+        highlighterRef.current = highlighter;
         engine.setScore(score);
+        targetsRef.current = targetsFrom(score.notes);
+        resultsRef.current.clear();
+        marksRef.current.clear();
+        scorerRef.current = null;
+        setTally(emptyTally());
         const tempo = initialBpm ?? score.bpm ?? DEFAULT_BPM;
         engine.setBpm(tempo);
         setOriginalBpm(tempo);
@@ -99,6 +152,7 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
       cancelled = true;
       engine.dispose();
       engineRef.current = null;
+      highlighterRef.current = null;
       osmdRef.current?.clear();
       osmdRef.current = null;
       container.innerHTML = "";
@@ -115,12 +169,133 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
     engineRef.current?.setBpm(next);
   }, []);
 
+  /** Colours a judged note on the score, or back to black with null. */
+  const markNote = useCallback((index: number, result: NoteResult | null) => {
+    const osmd = osmdRef.current;
+    const target = targetsRef.current[index];
+    if (!osmd || !target) return;
+    const color = result
+      ? verdicts.find((v) => v.id === result.verdict)!.color
+      : NOTE_COLOR;
+    for (const note of target.notes) {
+      if (!note.source) continue;
+      if (result) marksRef.current.set(note.source, color);
+      else marksRef.current.delete(note.source);
+      colorNote(osmd, note.source, color);
+    }
+  }, []);
+
+  // Resizing the window engraves the score again, in black: put the marks
+  // and the highlight back once it has settled.
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const onResize = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const osmd = osmdRef.current;
+        if (!osmd) return;
+        for (const [note, color] of marksRef.current) colorNote(osmd, note, color);
+        highlighterRef.current?.refresh();
+      }, 600);
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
+
+  const clearMarks = useCallback(() => {
+    for (const index of resultsRef.current.keys()) markNote(index, null);
+    resultsRef.current.clear();
+    scorerRef.current = null;
+    setTally(emptyTally());
+  }, [markNote]);
+
   const togglePlay = useCallback(() => {
     const engine = engineRef.current;
     if (!engine) return;
-    if (engine.isPlaying) engine.pause();
-    else void engine.play();
-  }, []);
+    if (engine.isPlaying) {
+      engine.pause();
+      return;
+    }
+    // Starting again from the top: a fresh attempt.
+    if (micRef.current && cursorStep.current === 0) clearMarks();
+    void engine.play();
+  }, [clearMarks]);
+
+  const toggleChecking = useCallback(
+    async (on: boolean) => {
+      setMicError("");
+      if (!on) {
+        micRef.current?.close();
+        micRef.current = null;
+        setChecking(false);
+        setHeard(null);
+        return;
+      }
+      const engine = engineRef.current;
+      if (!engine) return;
+      try {
+        // Uses the playback clock, so readings line up with the score.
+        const ctx = engine.context;
+        void ctx.resume();
+        micRef.current = await openMicrophone(ctx);
+      } catch (cause) {
+        setMicError(
+          cause instanceof Error && cause.message === "unsupported"
+            ? "This browser can’t use the microphone here. It needs a secure (https) page."
+            : "The microphone was blocked. Allow it in your browser’s site settings and try again.",
+        );
+        return;
+      }
+      setChecking(true);
+      // The tune's own sound would be heard as your playing.
+      setMelody(false);
+    },
+    [],
+  );
+
+  // While checking and playing, read the microphone every frame and hand
+  // the pitch, placed at its moment in the score, to the scorer.
+  useEffect(() => {
+    const engine = engineRef.current;
+    const mic = micRef.current;
+    if (!checking || !playing || !engine || !mic) return;
+    scorerRef.current ??= new PracticeScorer(targetsRef.current);
+    const scorer = scorerRef.current;
+    scorer.onResult = (index, result) => {
+      resultsRef.current.set(index, result);
+      markNote(index, result);
+      const next = emptyTally();
+      for (const r of resultsRef.current.values()) next[r.verdict]++;
+      setTally(next);
+    };
+
+    let frame = 0;
+    const tick = () => {
+      const { pitch } = mic.read();
+      const midi = pitch ? 69 + 12 * Math.log2(pitch.frequency / 440) : null;
+      if (pitch) {
+        const note = nearestNote(pitch.frequency);
+        setHeard(`${note.name}${note.octave}`);
+      } else {
+        setHeard(null);
+      }
+      const pos = engine.positionAt(engine.context.currentTime - MIC_DELAY);
+      if (pos !== null) scorer.add(pos, midi);
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frame);
+      scorer.finish();
+      setHeard(null);
+    };
+  }, [checking, playing, markNote]);
+
+  // Release the microphone when leaving the page.
+  useEffect(() => () => micRef.current?.close(), []);
 
   // Space bar starts and stops playback.
   useEffect(() => {
@@ -139,6 +314,20 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
 
   return (
     <div className={compact ? "" : "pb-44 sm:pb-32"}>
+      {micError && (
+        <p role="alert" className="mb-3 rounded-lg border border-line bg-white p-3 text-sm text-accent">
+          {micError}
+        </p>
+      )}
+      {checking && (
+        <CheckPanel
+          tally={tally}
+          heard={heard}
+          playing={playing}
+          melody={melody}
+          onClear={clearMarks}
+        />
+      )}
       <div className="rounded-xl border border-line bg-white p-2 shadow-sm sm:p-6">
         {status === "loading" && (
           <p className="p-6 text-center text-muted">Engraving the score…</p>
@@ -211,10 +400,85 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
               <Toggle label="Metronome" on={metronome} onChange={setMetronome} />
               <Toggle label="Count-in" on={countIn} onChange={setCountIn} />
               <Toggle label="Loop" on={loop} onChange={setLoop} />
+              <Toggle
+                label="Check me"
+                on={checking}
+                onChange={(on) => void toggleChecking(on)}
+              />
             </div>
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Live feedback and the running tally while your playing is checked. */
+function CheckPanel({
+  tally,
+  heard,
+  playing,
+  melody,
+  onClear,
+}: {
+  tally: Tally;
+  heard: string | null;
+  playing: boolean;
+  melody: boolean;
+  onClear: () => void;
+}) {
+  const judged = Object.values(tally).reduce((a, b) => a + b, 0);
+  return (
+    <div className="mb-3 flex flex-col gap-2 rounded-xl border border-line bg-white p-4 text-sm shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <p className="font-medium" aria-live="polite">
+          {judged > 0 ? (
+            <>
+              {tally.right} of {judged} notes right
+              <span className="ml-1 font-normal text-muted">
+                ({Math.round((tally.right / judged) * 100)}%)
+              </span>
+            </>
+          ) : playing ? (
+            "Listening…"
+          ) : (
+            "Press Play and play along. Each note is marked as you go."
+          )}
+        </p>
+        <p className="tabular-nums text-muted">
+          {playing ? <>Hearing: <strong className="text-ink">{heard ?? "–"}</strong></> : null}
+        </p>
+      </div>
+      <ul className="flex flex-wrap gap-x-4 gap-y-1">
+        {verdicts.map((v) => (
+          <li key={v.id} className="flex items-center gap-1.5">
+            <span
+              aria-hidden="true"
+              className="inline-block size-2.5 rounded-full"
+              style={{ background: v.color }}
+            />
+            {v.label}
+            <span className="tabular-nums text-muted">{tally[v.id]}</span>
+          </li>
+        ))}
+        {judged > 0 && (
+          <li className="ml-auto">
+            <button
+              type="button"
+              onClick={onClear}
+              className="text-accent underline underline-offset-2"
+            >
+              Clear marks
+            </button>
+          </li>
+        )}
+      </ul>
+      <p className="text-xs text-muted">
+        Only the pitch of each note is checked, not its rhythm.{" "}
+        {melody
+          ? "The tune is playing aloud, so the microphone may hear it as you: wear headphones."
+          : "The tune’s own sound is off so the microphone hears only you; turn Melody on if you wear headphones."}
+      </p>
     </div>
   );
 }

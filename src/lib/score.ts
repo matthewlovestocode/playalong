@@ -1,10 +1,16 @@
-import type { OpenSheetMusicDisplay } from "opensheetmusicdisplay";
+import type { Note, OpenSheetMusicDisplay } from "opensheetmusicdisplay";
 
 /**
  * Everything the playback engine needs to know about a score.
  * All positions and lengths are measured in whole notes (a quarter = 0.25).
  */
-export type NoteEvent = { pos: number; dur: number; midi: number };
+export type NoteEvent = {
+  pos: number;
+  dur: number;
+  midi: number;
+  /** The note in the score, for marking it after it is played. */
+  source?: Note;
+};
 
 export type ScoreData = {
   /** Position of every cursor step, in playing order (repeats unrolled). */
@@ -46,7 +52,7 @@ export function extractScore(osmd: OpenSheetMusicDisplay): ScoreData {
           dur = tie.Duration.RealValue;
         }
         // OSMD's halfTone is 12 below the MIDI note number.
-        notes.push({ pos, dur, midi: note.halfTone + 12 });
+        notes.push({ pos, dur, midi: note.halfTone + 12, source: note });
       }
     }
     iterator.moveToNext();

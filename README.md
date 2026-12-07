@@ -9,6 +9,8 @@ instrument). Pick a tune, set the tempo, and follow the cursor as you play.
 - Tempo control from 30 to 200 bpm, changeable while playing
 - Metronome, one-bar count-in, loop, and a switch to mute the melody so you
   can play it yourself
+- "Check me": the page listens through your microphone while you play along
+  and marks each note on the score as right, sharp, flat, wrong or not heard
 - A library split by genre — classical, old-time and bluegrass fiddle, Celtic
   fiddle, folk songs, hymns and carols, and études — with complete pieces,
   repeats and first/second endings
@@ -98,7 +100,9 @@ so are modern fakebook and website transcriptions of traditional tunes.
 | `src/lib/scales.ts` | Generates the scales and arpeggios for every key |
 | `src/lib/musicxml.ts` | Turns a tune into MusicXML |
 | `src/lib/score.ts` | Reads notes and cursor steps out of a rendered score |
-| `src/lib/pitch.ts` | Pitch detection for the tuner (McLeod Pitch Method) |
+| `src/lib/pitch.ts` | Pitch detection (McLeod Pitch Method) |
+| `src/lib/microphone.ts` | Opens the microphone and reads pitch from it |
+| `src/lib/practice.ts` | Judges each note you play for "Check me" |
 | `src/lib/engine.ts` | Web Audio playback: scheduling, tempo, metronome, loop |
 | `src/components/Player.tsx` | The score view and transport controls |
 | `src/components/Snippet.tsx` | A short playable example, used in the lessons |

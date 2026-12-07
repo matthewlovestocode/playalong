@@ -79,6 +79,28 @@ export class PlaybackEngine {
     return this.playing;
   }
 
+  /**
+   * The audio context playback runs on, created if needed. Call this from a
+   * click handler the first time, so the browser lets it start.
+   */
+  get context(): AudioContext {
+    this.ctx ??= new AudioContext();
+    return this.ctx;
+  }
+
+  /**
+   * Where in the score playback was at audio-clock `time`, in whole notes
+   * (wrapped round when looping), or null when stopped or still counting in.
+   */
+  positionAt(time: number): number | null {
+    const { score } = this;
+    if (!this.playing || !score) return null;
+    let pos = this.posAt(time);
+    if (pos < this.startPos) return null;
+    if (this.options.loop && score.total > 0) pos %= score.total;
+    return pos;
+  }
+
   async play() {
     const score = this.score;
     if (!score || this.playing || score.steps.length === 0) return;
