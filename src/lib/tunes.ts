@@ -9560,6 +9560,21 @@ export const tunes: (Tune & { genre: Genre })[] = [
     `,
     accompaniment: [
       {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          r:e | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:q. D4:t D4:t D4:t D4:t | D4:s C4:s C4:e r:e C4:t C4:t C4:t C4:t | C4:s B3:s B3:e r:e B3:e | D4:s D4:s D4:s D4:s D4:s F#4:s G4:s D4:s | G4:q r:e D4:t D4:t D4:t D4:t | D4:s C4:s C4:e r:e C4:t C4:t C4:t C4:t | C4:s B3:s B3:e r:e F4:e | E4:s G4:s G4:s G4:s F#4:s F#4:s F#4:s C4:s | B3:q r | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          r:e | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:q. G3:t G3:t G3:t G3:t | G3:s F#3:s F#3:e r:e F#3:t F#3:t F#3:t F#3:t | G3:s G3:s G3:e r:e B3:e | C4:s C4:s C4:s C4:s C4:s A3:s G3:s F#3:s | G3:q r:e G3:t G3:t G3:t G3:t | G3:s F#3:s F#3:e r:e F#3:t F#3:t F#3:t F#3:t | G3:s G3:s G3:e r:e B3:e | C4:s C4:s C4:s C4:s C4:s C4:s C4:s A3:s | G3:q r | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h
+        `,
+      },
+      {
         name: "Bass",
         instrument: "cello",
         notes: `
@@ -9592,6 +9607,21 @@ export const tunes: (Tune & { genre: Genre })[] = [
       [1 G4:e E4:e D4:e B3:e :| [2 G4:q.
     `,
     accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          r:e | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h |: D4:q. G4:e | B4:e A4:e G4:s D4:e. | E4:q. A4:e | C5:e A4:e E4:s E4:e. | D4:e D4:e D4:s D4:e G4:s | F#4:e F#4:e F#4:e. D4:s | D4:e D4:e D4:e D4:e | D4:q. r:e | D4:q. G4:e | B4:e A4:e G4:s D4:e. | E4:q. A4:e | C5:e A4:e E4:s E4:e. | D4:e D4:e D4:s D4:e G4:s | F#4:e F#4:e F#4:e. F#4:s | G4:e. G4:s G4:e F#4:e | [1 G4:e E4:e D4:e B3:e :| [2 G4:q.
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          r:e | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h |: D3:q. G3:e | B3:e A3:e G3:s D3:e. | E3:q. A3:e | C4:e A3:e E3:s E3:e. | C4:e C4:e C4:s C4:e B3:s | A3:e A3:e A3:e. C4:s | B3:e A3:e B3:e C4:e | B3:q. r:e | D3:q. G3:e | B3:e A3:e G3:s D3:e. | E3:q. A3:e | C4:e A3:e E3:s E3:e. | C4:e C4:e C4:s C4:e B3:s | A3:e A3:e A3:e. A3:s | B3:e. E4:s D4:e C4:e | [1 B3:e E4:e D4:e B3:e :| [2 B3:q.
+        `,
+      },
       {
         name: "Bass",
         instrument: "cello",
