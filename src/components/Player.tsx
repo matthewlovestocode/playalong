@@ -27,6 +27,15 @@ const MIN_BPM = 30;
 const MAX_BPM = 200;
 const DEFAULT_BPM = 90;
 
+/**
+ * Printing engraves the score as pages of this size: the printable area of a
+ * US Letter sheet with half-inch margins (see @page in globals.css), less a
+ * little room at the foot. A4 is taller, so the same pages fit it too.
+ * Width in CSS pixels (96 to the inch), so notes print at their screen size.
+ */
+const PRINT_WIDTH_PX = 7.5 * 96;
+const PRINT_PAGE_RATIO = 9.6 / 7.5;
+
 const verdicts: { id: Verdict; label: string; color: string }[] = [
   { id: "right", label: "Right", color: "#15803d" },
   { id: "early", label: "Early", color: "#7c3aed" },
@@ -247,6 +256,35 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
     };
   }, [markNote]);
 
+  // Printing: engrave the score as separate pages at the printed width, so
+  // nothing runs off the right edge and page breaks fall between systems.
+  // Afterwards, go back to one continuous score sized to the window.
+  useEffect(() => {
+    const engrave = (pages: boolean) => {
+      const osmd = osmdRef.current;
+      const container = containerRef.current;
+      if (!osmd || !container || status !== "ready") return;
+      container.style.width = pages ? `${PRINT_WIDTH_PX}px` : "";
+      if (pages) osmd.setCustomPageFormat(PRINT_WIDTH_PX, PRINT_WIDTH_PX * PRINT_PAGE_RATIO);
+      else osmd.setPageFormat("Endless");
+      osmd.render();
+      elementsRef.current.clear();
+      setHover(null);
+      for (const [index, result] of resultsRef.current) markNote(index, result);
+      // The blue playing note is for the screen, not the printed copy.
+      if (pages) highlighterRef.current?.clear();
+      else highlighterRef.current?.refresh();
+    };
+    const before = () => engrave(true);
+    const after = () => engrave(false);
+    window.addEventListener("beforeprint", before);
+    window.addEventListener("afterprint", after);
+    return () => {
+      window.removeEventListener("beforeprint", before);
+      window.removeEventListener("afterprint", after);
+    };
+  }, [markNote, status]);
+
   /** Shows the details of the judged note under the pointer, if any. */
   const showDetail = useCallback((event: React.PointerEvent | React.MouseEvent) => {
     let element = event.target as Element | null;
@@ -430,7 +468,9 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
       )}
       <div className="rounded-xl border border-line bg-white p-2 shadow-sm sm:p-6 print:border-0 print:p-0 print:shadow-none">
         {status === "loading" && (
-          <p className="p-6 text-center text-muted">Engraving the score…</p>
+          <p className="p-6 text-center text-muted print:hidden">
+            Engraving the score…
+          </p>
         )}
         {status === "error" && (
           <p role="alert" className="p-6 text-center text-accent">
@@ -439,7 +479,7 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
         )}
         <div
           ref={containerRef}
-          className="min-h-24 w-full overflow-x-auto"
+          className="osmd-score min-h-24 w-full overflow-x-auto print:overflow-visible"
           onPointerOver={showDetail}
           onPointerLeave={() => setHover(null)}
           onClick={showDetail}
@@ -455,7 +495,7 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-paper/95 backdrop-blur print:hidden">
-        <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3">
           {mixing && (
             <MixPanel
               parts={parts}

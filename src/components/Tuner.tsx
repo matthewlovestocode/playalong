@@ -178,7 +178,7 @@ export default function Tuner() {
   return (
     <div className="flex flex-col gap-6">
       <div className="max-w-2xl">
-        <h1 className="text-3xl font-semibold tracking-tight">Tuner</h1>
+        <h1 className="font-display text-4xl font-semibold tracking-tight">Tuner</h1>
         <p className="mt-2 text-muted">
           Play an open string and turn the peg (or the fine tuner) until the
           needle sits in the middle. The sound from your microphone is

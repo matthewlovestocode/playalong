@@ -40,7 +40,7 @@ export default function OpenFile() {
   return (
     <div className="flex flex-col gap-5">
       <div className="max-w-2xl">
-        <h1 className="text-3xl font-semibold tracking-tight">Open a file</h1>
+        <h1 className="font-display text-4xl font-semibold tracking-tight">Open a file</h1>
         <p className="mt-2 text-muted">
           Play along with any MusicXML score. Most notation apps can export one:
           look for “Export → MusicXML”. Your file is read in your browser and is

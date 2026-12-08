@@ -26,7 +26,7 @@ export function Lesson({
         <p className="mt-2 text-sm text-muted">
           Lesson {index + 1} of {lessons.length}
         </p>
-        <h1 className="text-3xl font-semibold tracking-tight">
+        <h1 className="font-display text-4xl font-semibold tracking-tight">
           {lesson.title}
         </h1>
         <p className="mt-2 text-lg text-muted">{intro}</p>

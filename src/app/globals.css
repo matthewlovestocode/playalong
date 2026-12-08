@@ -19,12 +19,48 @@
   --color-accent-dark: var(--accent-dark);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fraunces), Georgia, serif;
 }
 
 body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+html {
+  /* Keep anchors and the following score cursor clear of the sticky header. */
+  scroll-padding-top: 5rem;
+}
+
+/* Five faint staff lines, as on a page of manuscript paper. */
+.staff-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 15px,
+    color-mix(in srgb, var(--line) 70%, transparent) 15px,
+    color-mix(in srgb, var(--line) 70%, transparent) 16px
+  );
+}
+
+/*
+ * Dropdowns: replace the browser's arrow, which sits jammed against the
+ * right edge, with a chevron inset from it and room for the text beside it.
+ */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236b625a' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 1rem;
+  padding-right: 2.5rem !important;
+  cursor: pointer;
+}
+
+select:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 :focus-visible {
@@ -83,4 +119,54 @@ body {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+/* Printing: the score's pages, one per sheet, scaled to the paper. */
+/* Our own margin content replaces the browser's date, title and address.
+   Page numbers bottom right; a tune page adds its licence bottom left. */
+@page {
+  margin: 0.5in;
+  @top-left { content: ""; }
+  @top-center { content: ""; }
+  @top-right { content: ""; }
+  @bottom-left { content: ""; }
+  @bottom-center { content: ""; }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 8pt system-ui, sans-serif;
+    color: #6b625a;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  /* OSMD puts each engraved page in its own div (#osmdCanvasPage1, ...). */
+  .osmd-score > div {
+    break-after: page;
+  }
+
+  .osmd-score > div:last-of-type {
+    break-after: auto;
+  }
+
+  .osmd-score svg {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  /* The playback cursor and any highlight stay on screen. */
+  /* The blue playing note, in case the print handler didn't run. */
+  .osmd-score [fill="#2563eb"] {
+    fill: #000 !important;
+  }
+  .osmd-score [stroke="#2563eb"] {
+    stroke: #000 !important;
+  }
+
+  .osmd-score img[id^="cursorImg"] {
+    display: none !important;
+  }
 }

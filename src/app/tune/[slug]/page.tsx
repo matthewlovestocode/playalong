@@ -16,7 +16,14 @@ export async function generateMetadata({
   params,
 }: PageProps<"/tune/[slug]">): Promise<Metadata> {
   const tune = getTune((await params).slug);
-  return tune ? { title: tune.title } : {};
+  if (!tune) return {};
+  const description = `${tune.title}${tune.composer ? ` by ${tune.composer}` : ""}: free play-along sheet music in ${tune.key}. Play it slowly, have each note checked, then print or download it.`;
+  return {
+    title: tune.title,
+    description,
+    alternates: { canonical: `/tune/${tune.slug}/` },
+    openGraph: { title: tune.title, description, url: `/tune/${tune.slug}/` },
+  };
 }
 
 export default function TunePage({ params }: PageProps<"/tune/[slug]">) {
@@ -57,65 +64,87 @@ async function TuneView({ params }: { params: Promise<{ slug: string }> }) {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <div>
-        <Link
-          href={
-            tune.group
-              ? `/scales#${tune.group}`
-              : genre
-                ? `/#${genre.id}`
-                : "/"
-          }
-          className="text-sm text-muted hover:text-ink print:hidden"
-        >
-          {tune.group ? "← All scales" : `← ${genre?.title ?? "All tunes"}`}
-        </Link>
-        <p className="mt-2 text-sm text-muted">
-          {tune.group ? "Scale" : tune.level}
-          {genre && ` · ${genre.title}`} · {tune.key} · {tune.time[0]}/
-          {tune.time[1]}
-        </p>
-        {tune.source && (
-          <p className="mt-1 text-sm text-muted">
-            Public-domain music. Transcription checked against{" "}
+      <div className="rounded-2xl border border-line bg-white p-5 print:hidden">
+        <nav aria-label="Breadcrumb" className="text-sm text-muted print:hidden">
+          <Link href={tune.group ? "/scales" : "/#library"} className="hover:text-ink">
+            {tune.group ? "Scales" : "Library"}
+          </Link>
+          {!tune.group && genre && (
+            <>
+              <span aria-hidden="true" className="mx-1.5">/</span>
+              <Link href={`/#${genre.id}`} className="hover:text-ink">
+                {genre.title}
+              </Link>
+            </>
+          )}
+        </nav>
+        <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl print:sr-only">
+          {tune.title}
+        </h1>
+        {tune.composer && (
+          <p className="text-muted print:hidden">{tune.composer}</p>
+        )}
+        <ul className="mt-3 flex flex-wrap gap-1.5 text-xs print:hidden">
+          {[tune.group ? "Scale" : tune.level, tune.key, `${tune.time[0]}/${tune.time[1]}`, `${tune.bpm} bpm`].map(
+            (item) => (
+              <li key={item} className="rounded-full bg-paper px-2.5 py-1 text-muted">
+                {item}
+              </li>
+            ),
+          )}
+          {tune.accompaniment?.length ? (
+            <li className="rounded-full bg-accent/10 px-2.5 py-1 font-medium text-accent">
+              With {tune.accompaniment.map((part) => part.name).join(", ")}
+            </li>
+          ) : null}
+        </ul>
+        <div className="mt-4 flex flex-col gap-4 border-t border-line pt-4 sm:flex-row sm:items-end sm:justify-between print:border-0 print:pt-0">
+          <div className="space-y-1 text-sm text-muted">
+            {tune.source && (
+              <p>
+                Public-domain music. Transcription checked against{" "}
+                <a
+                  href={tune.source}
+                  className="underline underline-offset-2 hover:text-ink"
+                  rel="noreferrer"
+                >
+                  {new URL(tune.source).hostname.replace(/^www\./, "")}
+                </a>
+                .
+              </p>
+            )}
+            {tune.credit && <p>{tune.credit}</p>}
+            <p>
+              {licence.id === "CC0-1.0"
+                ? "Free to print, copy and share: public domain under "
+                : "Free to print, copy and share, with the credit above, under "}
+              <a
+                href={licence.url}
+                rel="license noreferrer"
+                className="underline underline-offset-2 hover:text-ink"
+              >
+                {licence.name}
+              </a>
+              .
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2 print:hidden">
             <a
-              href={tune.source}
-              className="underline underline-offset-2 hover:text-ink"
-              rel="noreferrer"
+              href={download}
+              download
+              className="rounded-full border border-line px-4 py-2 text-sm font-medium transition hover:border-ink"
             >
-              {new URL(tune.source).hostname.replace(/^www\./, "")}
+              Download MusicXML
             </a>
-            .
-          </p>
-        )}
-        {tune.credit && (
-          <p className="mt-1 text-sm text-muted">{tune.credit}</p>
-        )}
-        <p className="mt-1 text-sm text-muted">
-          {licence.id === "CC0-1.0"
-            ? "Free to print, copy and share: this sheet music is in the public domain under "
-            : "Free to print, copy and share, with the credit above, under "}
-          <a
-            href={licence.url}
-            rel="license noreferrer"
-            className="underline underline-offset-2 hover:text-ink"
-          >
-            {licence.name}
-          </a>
-          .
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2 print:hidden">
-          <a
-            href={download}
-            download
-            className="rounded-full border border-line px-4 py-1.5 text-sm font-medium transition hover:bg-white"
-          >
-            Download MusicXML
-          </a>
-          <PrintButton className="rounded-full border border-line px-4 py-1.5 text-sm font-medium transition hover:bg-white" />
+            <PrintButton className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper transition hover:bg-ink/85" />
+          </div>
         </div>
       </div>
       <Player source={tuneToMusicXml(tune, rightsNotice(tune))} bpm={tune.bpm} />
+      {/* The licence in each printed page's bottom-left margin. */}
+      <style>{`@page { @bottom-left { content: "${
+        licence.id === "CC0-1.0" ? "Public domain (CC0)" : "CC BY 4.0"
+      }"; font: 8pt system-ui, sans-serif; color: #6b625a; } }`}</style>
     </div>
   );
 }

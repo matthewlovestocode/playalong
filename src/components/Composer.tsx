@@ -350,7 +350,7 @@ function Editor() {
   return (
     <div className="flex flex-col gap-6 pb-44 sm:pb-32">
       <div className="max-w-2xl">
-        <h1 className="text-3xl font-semibold tracking-tight">Compose</h1>
+        <h1 className="font-display text-4xl font-semibold tracking-tight">Compose</h1>
         <p className="mt-2 text-muted">
           Click the staff to write a note, then press Play to hear it. Your tune
           is saved in this browser.
@@ -527,7 +527,7 @@ function Editor() {
           Edit as text
         </summary>
         <p className="mt-2 text-sm text-muted">
-          The same notes in Playalong’s notation: pitch and octave, then a
+          The same notes in this site’s text notation: pitch and octave, then a
           length (w, h, q, e, s), for example <code>F#4:e</code> or{" "}
           <code>r:h</code>. Repeats are <code>|:</code> and <code>:|</code>.
         </p>

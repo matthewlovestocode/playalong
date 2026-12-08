@@ -1,7 +1,11 @@
-# Playalong
+# musicteacher.tech
 
-Free, open-source play-along sheet music for violin (and any other melody
-instrument). Pick a tune, set the tempo, and follow the cursor as you play.
+Sheet music transcribed from old public-domain music books, made into
+play-along scores at [musicteacher.tech](https://musicteacher.tech). Pick a
+tune, set the tempo, and follow the cursor as you play. "Check me" grades each
+note. Everything is free to print, copy, share and adapt (CC0), so teachers
+can hand out a class set without paying per sheet, per student. The About
+page explains the project and where each book comes from.
 
 - Real engraved notation, rendered in the browser with
   [OpenSheetMusicDisplay](https://opensheetmusicdisplay.org/)
