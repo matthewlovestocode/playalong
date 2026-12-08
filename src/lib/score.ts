@@ -117,5 +117,6 @@ export function extractScore(osmd: OpenSheetMusicDisplay): ScoreData {
 
 /** Which recordings to play a part with, going by its name. */
 function voiceFor(name: string): InstrumentName {
-  return /cello|bass|basso|fagott|bassoon|continuo/i.test(name) ? "cello" : "violin";
+  // The viola plays on the cello's recordings, which reach well into its range.
+  return /cello|viola|bass|basso|fagott|bassoon|continuo/i.test(name) ? "cello" : "violin";
 }

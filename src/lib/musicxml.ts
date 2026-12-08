@@ -1,5 +1,5 @@
 import type { InstrumentName } from "./samples";
-import type { Tune } from "./tunes";
+import type { Clef, Tune } from "./tunes";
 
 /** Divisions per quarter note used in the generated MusicXML. */
 const DIVISIONS = 24;
@@ -125,18 +125,22 @@ function noteXml(note: ParsedNote): string {
   }${tied ? `<notations>${tied}</notations>` : ""}</note>`;
 }
 
-const CLEFS: Record<InstrumentName, string> = {
-  violin: "<clef><sign>G</sign><line>2</line></clef>",
-  cello: "<clef><sign>F</sign><line>4</line></clef>",
+const CLEFS: Record<Clef, string> = {
+  treble: "<clef><sign>G</sign><line>2</line></clef>",
+  alto: "<clef><sign>C</sign><line>3</line></clef>",
+  bass: "<clef><sign>F</sign><line>4</line></clef>",
 };
+
+const DEFAULT_CLEF: Record<InstrumentName, Clef> = { violin: "treble", cello: "bass" };
 
 /**
  * Turns a built-in tune into MusicXML: one staff for the part you play,
- * and one below it for each accompanying part.
+ * and one below it for each accompanying part. `rights` is a copyright or
+ * licence notice to carry in the file.
  */
-export function tuneToMusicXml(tune: Tune): string {
+export function tuneToMusicXml(tune: Tune, rights?: string): string {
   const parts = [
-    { name: tune.part ?? "Violin", instrument: "violin" as const, notes: tune.notes },
+    { name: tune.part ?? "Violin", instrument: "violin" as const, notes: tune.notes, clef: undefined },
     ...(tune.accompaniment ?? []),
   ];
   const measures = parts.map((part, index) =>
@@ -155,8 +159,10 @@ export function tuneToMusicXml(tune: Tune): string {
 <score-partwise version="3.1">
   <work><work-title>${escapeXml(tune.title)}</work-title></work>
   ${
-    tune.composer
-      ? `<identification><creator type="composer">${escapeXml(tune.composer)}</creator></identification>`
+    tune.composer || rights
+      ? `<identification>${
+          tune.composer ? `<creator type="composer">${escapeXml(tune.composer)}</creator>` : ""
+        }${rights ? `<rights>${escapeXml(rights)}</rights>` : ""}</identification>`
       : ""
   }
   <part-list>
@@ -170,7 +176,7 @@ export function tuneToMusicXml(tune: Tune): string {
   ${parts
     .map(
       (part, index) => `<part id="P${index + 1}">
-    ${partBody(tune, measures[index], CLEFS[part.instrument], index === 0)}
+    ${partBody(tune, measures[index], CLEFS[part.clef ?? DEFAULT_CLEF[part.instrument]], index === 0)}
   </part>`,
     )
     .join("\n  ")}

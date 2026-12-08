@@ -7,9 +7,11 @@ instrument). Pick a tune, set the tempo, and follow the cursor as you play.
   [OpenSheetMusicDisplay](https://opensheetmusicdisplay.org/)
 - Playback with recordings of a real violin, and the notes lit up as they
   play while the page scrolls for you
-- Accompaniment on some pieces, played by recorded strings on a staff of its
-  own (Pachelbel's Canon has the other two violins and the cello ground bass; the Bach Double Concerto
-  has the second violin), with a switch to turn it off
+- Accompaniment on 29 classical pieces: the other string parts (violins,
+  viola, cello, continuo) of the Pachelbel Canon, Eine kleine Nachtmusik, the
+  Haydn "Emperor", Bach's Air, violin concertos and Brandenburgs, Vivaldi's
+  L'estro armonico, Grieg's Peer Gynt and more, each on its own staff, played
+  by recorded strings, with a switch to turn them off
 - A mixer with a volume slider for each part and for the metronome
 - Tempo control from 30 to 200 bpm, changeable while playing
 - Metronome, one-bar count-in, loop, and a switch to mute the melody so you
@@ -132,9 +134,16 @@ with `pnpm build` and publish `out`.
 
 ## License
 
-[MIT](LICENSE). The bundled tunes are public-domain music; [SOURCES.md](SOURCES.md)
-lists where each transcription came from. One (the Pachelbel Canon) is taken
-from Creative Commons Attribution editions and is credited on its page. The
-photograph in the "Holding the bow" lesson is by Martin Morgenstern and is
-licensed CC BY-SA 3.0, not MIT; see SOURCES.md. The violin and cello
-recordings are from Versilian Studios' VSCO 2 Community Edition (CC0).
+- **Sheet music and lessons: [CC0 1.0](LICENSE-CONTENT.md)**, public domain,
+  free to print, copy, share and adapt for any purpose without asking.
+  Exceptions: Pachelbel's Canon is CC BY 4.0, because it is transcribed from
+  Creative Commons Attribution editions (credited on its page), and the
+  photograph in the "Holding the bow" lesson is Martin Morgenstern's,
+  CC BY-SA 3.0. [SOURCES.md](SOURCES.md) lists where each tune came from.
+- **Code: [MIT](LICENSE).**
+- **Violin and cello recordings:** Versilian Studios' VSCO 2 Community
+  Edition (CC0).
+
+Every tune page has **Download MusicXML** (opens in MuseScore, Finale,
+Sibelius and other notation software) and **Print** buttons, and states its
+licence.

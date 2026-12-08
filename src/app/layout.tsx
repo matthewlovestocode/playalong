@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <header className="border-b border-line">
+        <header className="border-b border-line print:hidden">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4">
             <Link href="/" className="text-lg font-semibold tracking-tight">
               <span aria-hidden="true" className="mr-1.5 text-accent">
@@ -56,9 +56,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </nav>
           </div>
         </header>
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 print:p-0">
           {children}
         </main>
+        <footer className="border-t border-line print:hidden">
+          <p className="mx-auto max-w-5xl px-4 py-4 text-xs text-muted">
+            The sheet music and lessons are free to print, copy and share: they are
+            in the public domain under{" "}
+            <a
+              href="https://creativecommons.org/publicdomain/zero/1.0/"
+              rel="license noreferrer"
+              className="underline underline-offset-2 hover:text-ink"
+            >
+              CC0
+            </a>
+            , except where a page says otherwise. The code is open source under the
+            MIT licence.
+          </p>
+        </footer>
       </body>
     </html>
   );

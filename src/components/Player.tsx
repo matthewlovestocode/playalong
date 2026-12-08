@@ -410,9 +410,9 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
   const ready = status === "ready";
 
   return (
-    <div className={compact ? "" : "pb-44 sm:pb-32"}>
+    <div className={compact ? "" : "pb-44 sm:pb-32 print:pb-0"}>
       {micError && (
-        <p role="alert" className="mb-3 rounded-lg border border-line bg-white p-3 text-sm text-accent">
+        <p role="alert" className="mb-3 rounded-lg border border-line bg-white p-3 text-sm text-accent print:hidden">
           {micError}
         </p>
       )}
@@ -428,7 +428,7 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
           onClear={clearMarks}
         />
       )}
-      <div className="rounded-xl border border-line bg-white p-2 shadow-sm sm:p-6">
+      <div className="rounded-xl border border-line bg-white p-2 shadow-sm sm:p-6 print:border-0 print:p-0 print:shadow-none">
         {status === "loading" && (
           <p className="p-6 text-center text-muted">Engraving the score…</p>
         )}
@@ -454,7 +454,7 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
         )}
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-paper/95 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-paper/95 backdrop-blur print:hidden">
         <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3">
           {mixing && (
             <MixPanel
@@ -639,7 +639,7 @@ function CheckPanel({
 }) {
   const judged = Object.values(tally).reduce((a, b) => a + b, 0);
   return (
-    <div className="mb-3 flex flex-col gap-2 rounded-xl border border-line bg-white p-4 text-sm shadow-sm">
+    <div className="mb-3 flex flex-col gap-2 rounded-xl border border-line bg-white p-4 text-sm shadow-sm print:hidden">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <p className="font-medium" aria-live="polite">
           {judged > 0 ? (
