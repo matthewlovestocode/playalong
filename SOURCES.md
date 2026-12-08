@@ -229,7 +229,9 @@ Some tunes carry the other string parts of the original (see `accompaniment`
 in `src/lib/tunes.ts`). Each was converted from the same kind of edition as
 the tune, and checked bar by bar against it: the edition's version of the
 tune's own part matches the transcription. Viola parts play on the cello
-recordings.
+recordings. For piano pieces, the "Bass" part is the piano's bass line,
+taken from the left hand (the lowest note of each chord or beat), played on
+the cello; notes below the cello's range are raised an octave.
 
 | Tune | Parts | Source | Licence of the source |
 | --- | --- | --- | --- |
@@ -262,6 +264,23 @@ recordings.
 | Åse's Death (Peer Gynt Suite No. 1) | Violin 2, Viola, Cello, Bass | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/GriegE/O46/02-lamortdase-strings/02-lamortdase-strings-lys) | Public domain |
 | Anitra's Dance (Peer Gynt Suite No. 1) | Violin 2, Viola, Cello | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/GriegE/O46/03-anitrasdance/03-anitrasdance-lys) | Public domain |
 | Canonic Sonata No. 1 in G, 3rd movement (Allegro) | Violin 2 | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/TelemannGP/TelemannGP-canons-sonate1) | Public domain |
+| Romance No. 2 in F | Violin 1, Violin 2, Viola, Cello | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/BeethovenLv/O50/Romanze_Opus50/Romanze_Opus50-lys) | Public domain |
+| Romance No. 1 in G | Violin 1, Violin 2, Viola, Cello | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/BeethovenLv/O40/Romanze_Opus40/Romanze_Opus40-lys) | Public domain |
+| Symphony No. 7, Allegretto (theme) | Viola, Cello | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/BeethovenLv/O92/Symphony7_2/Symphony7_2-lys) | Public domain |
+| March of the Wooden Soldiers (Album for the Young) | Bass (from the piano’s left hand) | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/TchaikovskyPI/O39/05MarchOfTheWoodenSoldiers/05MarchOfTheWoodenSoldiers.ly) | Public domain |
+| Old French Song, Op. 39 No. 16 | Bass (from the piano’s left hand) | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/TchaikovskyPI/O39/16OldFrenchSong/16OldFrenchSong.ly) | Public domain |
+| Minuet in F, K. 2 | Bass (from the piano’s left hand) | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/MozartWA/KV2/menuet_k2/menuet_k2.ly) | Public domain |
+| Minuet in G, BWV Anh. 114 | Bass (from the piano’s left hand) | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/BachJS/BWVAnh114/anna-magdalena-04/anna-magdalena-04.ly) | Public domain |
+| Musette in D, BWV Anh. 126 | Bass (from the piano’s left hand) | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/BachJS/BWVAnh126/anna-magdalena-22/anna-magdalena-22.ly) | Public domain |
+| Für Elise, WoO 59 | Bass (from the piano’s left hand) | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/BeethovenLv/WoO59/fur_Elise_WoO59/fur_Elise_WoO59.ly) | Public domain |
+| Lullaby (Wiegenlied), Op. 49 No. 4 | Bass (from the piano’s left hand) | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/BrahmsJ/O49/Wiegenlied/Wiegenlied-lys/Wiegenlied.ly) | Public domain |
+| Après un rêve | Bass (from the piano’s left hand) | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/FaureG/O7/apres/apres.ly) | Public domain |
+| Ave Maria (Méditation on Bach's Prelude in C) | Bass (from the piano’s left hand) | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/GounodC/AveMaria-PianoViolin/AveMaria-PianoViolin.ly) | Public domain |
+| Ave Maria (Ellens dritter Gesang), Op. 52 No. 6 | Bass (from the piano’s left hand) | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/SchubertF/D839/SchubertF-D839_AveMaria/SchubertF-D839_AveMaria.ly) | Public domain |
+| Songs My Mother Taught Me (Als die alte Mutter), Op. 55 No. 4 | Bass (from the piano’s left hand) | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/DvorakA/O55/dvorak-als-die-alte-mutter/dvorak-als-die-alte-mutter.ly) | Public domain |
+| Träumerei (Kinderszenen No. 7) | Bass (from the piano’s left hand) | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/SchumannR/O15/SchumannOp15No07/SchumannOp15No07.ly) | Public domain |
+| Waltz in A-flat | Bass (from the piano’s left hand) | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/BrahmsJ/O39/waltz-op39-15/waltz-op39-15.ly) | Public domain |
+| Die Forelle (The Trout) | Bass (from the piano’s left hand) | [Mutopia](https://github.com/MutopiaProject/MutopiaProject/blob/master/ftp/SchubertF/D550/forelle/forelle-lys) | Public domain |
 
 ## Images
 
