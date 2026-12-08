@@ -13,7 +13,7 @@ const DURATIONS: Record<string, { divisions: number; type: string }> = {
   t: { divisions: 3, type: "32nd" },
 };
 
-type ParsedNote = {
+export type ParsedNote = {
   step: string | null; // null = rest
   alter: number;
   octave: number;
@@ -30,7 +30,7 @@ type ParsedNote = {
 };
 
 /** Bar lines, repeat signs and first/second endings. */
-type Mark = "|" | "|:" | ":|" | ":|:" | "[1" | "[2";
+export type Mark = "|" | "|:" | ":|" | ":|:" | "[1" | "[2";
 const MARKS = new Set<string>(["|", "|:", ":|", ":|:", "[1", "[2"]);
 
 type Measure = {
@@ -45,7 +45,7 @@ type Measure = {
 
 const TOKEN = /^(?:([A-G])(##|bb|#|b)?(\d)|r)(?::([whqest])(3)?(\.)?)?(~)?$/;
 
-function parseNotes(source: string): (ParsedNote | Mark)[] {
+export function parseNotes(source: string): (ParsedNote | Mark)[] {
   const items = source
     .split(/\s+/)
     .filter(Boolean)

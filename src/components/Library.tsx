@@ -1,7 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import {
+  idlePreview,
+  previewState,
+  stopPreview,
+  subscribePreview,
+  togglePreview,
+} from "@/lib/previewPlayer";
 
 export type LibraryTune = {
   slug: string;
@@ -53,6 +60,9 @@ export default function Library({
   const genre = genres.find((g) => g.id === hash)?.id ?? null;
   const [query, setQuery] = useState("");
   const [level, setLevel] = useState<string | null>(null);
+  const preview = useSyncExternalStore(subscribePreview, previewState, () => idlePreview);
+  // Leaving the library (e.g. opening a tune) ends any preview.
+  useEffect(() => stopPreview, []);
 
   const matches = useMemo(() => {
     const words = fold(query).split(/\s+/).filter(Boolean);
@@ -186,7 +196,10 @@ export default function Library({
                 <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {l.tunes.map((tune) => (
                     <li key={tune.slug}>
-                      <TuneCard tune={tune} />
+                      <TuneCard
+                        tune={tune}
+                        preview={preview.slug === tune.slug ? preview.status : "idle"}
+                      />
                     </li>
                   ))}
                 </ul>
@@ -206,25 +219,65 @@ function chip(active: boolean) {
   }`;
 }
 
-function TuneCard({ tune }: { tune: LibraryTune }) {
+function TuneCard({
+  tune,
+  preview,
+}: {
+  tune: LibraryTune;
+  preview: "idle" | "loading" | "playing";
+}) {
+  const active = preview !== "idle";
   return (
-    <Link
-      href={`/tune/${tune.slug}`}
-      className="group flex h-full flex-col rounded-xl border border-line bg-white p-4 transition hover:-translate-y-0.5 hover:border-accent hover:shadow-md"
-    >
-      <span className="font-semibold leading-snug group-hover:text-accent">
-        {tune.title}
-      </span>
-      <span className="mt-0.5 text-sm text-muted">{tune.composer}</span>
-      <span className="mt-auto flex flex-wrap items-center gap-1.5 pt-3 text-xs text-muted">
-        <span className="rounded-full bg-paper px-2 py-0.5">{tune.key}</span>
-        <span className="rounded-full bg-paper px-2 py-0.5">{tune.time}</span>
-        {tune.accompanied && (
-          <span className="rounded-full bg-accent/10 px-2 py-0.5 font-medium text-accent">
-            With accompaniment
-          </span>
+    <div className="group relative h-full">
+      <Link
+        href={`/tune/${tune.slug}`}
+        className={`flex h-full flex-col rounded-xl border bg-white p-4 pr-11 transition hover:-translate-y-0.5 hover:border-accent hover:shadow-md ${
+          active ? "border-accent shadow-md" : "border-line"
+        }`}
+      >
+        <span className="font-semibold leading-snug group-hover:text-accent">
+          {tune.title}
+        </span>
+        <span className="mt-0.5 text-sm text-muted">{tune.composer}</span>
+        <span className="mt-auto flex flex-wrap items-center gap-1.5 pt-3 text-xs text-muted">
+          <span className="rounded-full bg-paper px-2 py-0.5">{tune.key}</span>
+          <span className="rounded-full bg-paper px-2 py-0.5">{tune.time}</span>
+          {tune.accompanied && (
+            <span className="rounded-full bg-accent/10 px-2 py-0.5 font-medium text-accent">
+              With accompaniment
+            </span>
+          )}
+        </span>
+      </Link>
+      <button
+        type="button"
+        onClick={() => void togglePreview(tune.slug)}
+        aria-label={`${active ? "Stop" : "Listen to"} ${tune.title}${
+          tune.accompanied && !active ? ", with accompaniment" : ""
+        }`}
+        aria-pressed={active}
+        title={active ? "Stop" : tune.accompanied ? "Listen, with accompaniment" : "Listen"}
+        className={`absolute top-3.5 right-3.5 flex size-7 items-center justify-center rounded-full transition group-hover:-translate-y-0.5 ${
+          active
+            ? "bg-accent text-white"
+            : "border border-line bg-paper text-ink hover:border-accent hover:bg-accent hover:text-white"
+        }`}
+      >
+        {preview === "loading" ? (
+          <span
+            aria-hidden="true"
+            className="size-3 animate-spin rounded-full border-2 border-white/40 border-t-white"
+          />
+        ) : preview === "playing" ? (
+          <svg aria-hidden="true" viewBox="0 0 16 16" className="size-2.5 fill-current">
+            <rect x="3" y="3" width="10" height="10" rx="1.5" />
+          </svg>
+        ) : (
+          <svg aria-hidden="true" viewBox="0 0 16 16" className="ml-px size-2.5 fill-current">
+            <path d="M4 2.5v11a.5.5 0 0 0 .76.43l9-5.5a.5.5 0 0 0 0-.86l-9-5.5A.5.5 0 0 0 4 2.5z" />
+          </svg>
         )}
-      </span>
-    </Link>
+      </button>
+    </div>
   );
 }
