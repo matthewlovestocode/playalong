@@ -26,11 +26,11 @@ export type PartInfo = { name: string; instrument: InstrumentName };
 export type ScoreData = {
   /** Position of every cursor step, in playing order (repeats unrolled). */
   steps: number[];
-  /** The notes of your part: the first instrument in the score. */
+  /** The notes of your part: the instrument chosen as yours. */
   notes: NoteEvent[];
   /** The notes of every other instrument's part. */
   accompaniment: AccompanimentEvent[];
-  /** Every part, yours first. */
+  /** Every part, yours first, then the others in score order. */
   parts: PartInfo[];
   /** Total length of the piece. */
   total: number;
@@ -44,24 +44,33 @@ export type ScoreData = {
   bpm: number | null;
 };
 
-/** Walks a rendered score once and collects the notes and cursor steps. */
-export function extractScore(osmd: OpenSheetMusicDisplay): ScoreData {
+/**
+ * Walks a rendered score once and collects the notes and cursor steps.
+ * `yours` is the index of the instrument you play (the first by default).
+ */
+export function extractScore(osmd: OpenSheetMusicDisplay, yours = 0): ScoreData {
   const steps: number[] = [];
   const notes: NoteEvent[] = [];
   const accompaniment: AccompanimentEvent[] = [];
   let total = 0;
   const instruments = osmd.Sheet.Instruments;
-  const solo = instruments[0];
-  const parts: PartInfo[] = instruments.map((instrument) => ({
+  const solo = instruments[yours] ?? instruments[0];
+  // Your part first, then the rest in score order.
+  const order = [solo, ...instruments.filter((instrument) => instrument !== solo)];
+  const parts: PartInfo[] = order.map((instrument) => ({
     name: instrument.Name,
     instrument: voiceFor(instrument.Name),
   }));
 
   osmd.cursor.reset();
   const iterator = osmd.cursor.Iterator;
+  let first = true;
   while (!iterator.EndReached) {
     const pos = iterator.CurrentEnrolledTimestamp.RealValue;
-    steps.push(pos);
+    // The cursor only stops where a shown part has something, so with parts
+    // hidden, a moment when only they play is not a step (but still sounds).
+    if (first || iterator.CurrentVisibleVoiceEntries().length > 0) steps.push(pos);
+    first = false;
     for (const entry of iterator.CurrentVoiceEntries) {
       if (entry.IsGrace) continue;
       for (const note of entry.Notes) {
@@ -79,7 +88,7 @@ export function extractScore(osmd: OpenSheetMusicDisplay): ScoreData {
         const instrument = note.ParentStaff?.ParentInstrument;
         if (!instrument || instrument === solo) notes.push(event);
         else {
-          const part = instruments.indexOf(instrument);
+          const part = order.indexOf(instrument);
           accompaniment.push({ ...event, part, instrument: parts[part]?.instrument ?? "violin" });
         }
       }
@@ -91,15 +100,15 @@ export function extractScore(osmd: OpenSheetMusicDisplay): ScoreData {
   accompaniment.sort((a, b) => a.pos - b.pos);
 
   const sheet = osmd.Sheet;
-  const first = sheet.SourceMeasures[0];
-  const signature = first?.ActiveTimeSignature;
+  const opening = sheet.SourceMeasures[0];
+  const signature = opening?.ActiveTimeSignature;
   const numerator = signature?.Numerator ?? 4;
   const denominator = signature?.Denominator ?? 4;
   const measureLen = numerator / denominator;
   // Compound meters (6/8, 9/8, 12/8) are counted in dotted quarters.
   const compound = denominator === 8 && numerator > 3 && numerator % 3 === 0;
   const beatLen = compound ? 3 / 8 : 1 / denominator;
-  const firstLen = first?.Duration.RealValue ?? measureLen;
+  const firstLen = opening?.Duration.RealValue ?? measureLen;
 
   return {
     steps,

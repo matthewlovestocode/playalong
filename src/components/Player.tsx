@@ -22,6 +22,7 @@ import {
   verdictOf,
 } from "@/lib/practice";
 import { extractScore, type PartInfo } from "@/lib/score";
+import { PRINT_PARTS_EVENT, type PrintPartsDetail } from "./PrintParts";
 
 const MIN_BPM = 30;
 const MAX_BPM = 200;
@@ -35,6 +36,35 @@ const DEFAULT_BPM = 90;
  */
 const PRINT_WIDTH_PX = 7.5 * 96;
 const PRINT_PAGE_RATIO = 9.6 / 7.5;
+
+/** How a part is named in the address, e.g. "violin-2" for ?part=violin-2. */
+function partSlug(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+/** The part named in the address (?part=…), as an index into `names`. */
+function partFromAddress(names: string[]): number | null {
+  const wanted = new URLSearchParams(window.location.search).get("part");
+  const index = wanted ? names.findIndex((name) => partSlug(name) === wanted) : -1;
+  return index >= 0 ? index : null;
+}
+
+/**
+ * Shows every part, or only the chosen one, engraves the score, and reads
+ * it with that part as yours (the first part when showing them all).
+ */
+function engraveParts(osmd: OpenSheetMusicDisplay, chosen: number | null) {
+  showParts(osmd, chosen === null ? null : [chosen]);
+  osmd.render();
+  return extractScore(osmd, chosen ?? 0);
+}
+
+/** Shows only the parts listed (by index in the score), or every part with null. */
+function showParts(osmd: OpenSheetMusicDisplay, shown: number[] | null) {
+  osmd.Sheet.Instruments.forEach((instrument, index) => {
+    instrument.Visible = shown === null || shown.includes(index);
+  });
+}
 
 const verdicts: { id: Verdict; label: string; color: string }[] = [
   { id: "right", label: "Right", color: "#15803d" },
@@ -94,6 +124,16 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
   const [accompaniment, setAccompaniment] = useState(true);
   /** Every part of the score, yours first. */
   const [parts, setParts] = useState<PartInfo[]>([]);
+  /** Names of the score's parts, in score order, for choosing one. */
+  const [partNames, setPartNames] = useState<string[]>([]);
+  /** The one part shown and played as yours, or null for the full score. */
+  const [chosenPart, setChosenPart] = useState<number | null>(null);
+  const chosenRef = useRef<number | null>(null);
+  useEffect(() => {
+    chosenRef.current = chosenPart;
+  }, [chosenPart]);
+  /** The parts to print, while printing a selection from the page's buttons. */
+  const printPartsRef = useRef<number[] | null>(null);
   /** Volume of each part, 0 to 1, yours first. */
   const [volumes, setVolumes] = useState<number[]>([]);
   const [clickVolume, setClickVolume] = useState(1);
@@ -153,8 +193,11 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
         // With more than one part, label each staff with its instrument.
         const instruments = osmd.Sheet.Instruments;
         osmd.setOptions({ drawPartNames: instruments.length > 1 });
-        osmd.render();
-        const score = extractScore(osmd);
+        const names = instruments.map((instrument) => instrument.Name);
+        const chosen = instruments.length > 1 ? partFromAddress(names) : null;
+        const score = engraveParts(osmd, chosen);
+        setPartNames(names);
+        setChosenPart(chosen);
         osmd.cursor.show();
         cursorStep.current = 0;
         const highlighter = new NoteHighlighter(osmd);
@@ -267,6 +310,10 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
       container.style.width = pages ? `${PRINT_WIDTH_PX}px` : "";
       if (pages) osmd.setCustomPageFormat(PRINT_WIDTH_PX, PRINT_WIDTH_PX * PRINT_PAGE_RATIO);
       else osmd.setPageFormat("Endless");
+      // Printing a selection of parts shows just those; otherwise the view.
+      const printing = pages ? printPartsRef.current : null;
+      const chosen = chosenRef.current;
+      showParts(osmd, printing ?? (chosen === null ? null : [chosen]));
       osmd.render();
       elementsRef.current.clear();
       setHover(null);
@@ -276,7 +323,10 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
       else highlighterRef.current?.refresh();
     };
     const before = () => engrave(true);
-    const after = () => engrave(false);
+    const after = () => {
+      printPartsRef.current = null;
+      engrave(false);
+    };
     window.addEventListener("beforeprint", before);
     window.addEventListener("afterprint", after);
     return () => {
@@ -340,6 +390,47 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
     setHover(null);
     setTally(emptyTally());
   }, [markNote]);
+
+  /** Shows only one part (or every part, with null) and makes it yours. */
+  const choosePart = useCallback(
+    (chosen: number | null) => {
+      const osmd = osmdRef.current;
+      const engine = engineRef.current;
+      if (!osmd || !engine) return;
+      clearMarks();
+      const score = engraveParts(osmd, chosen);
+      osmd.cursor.reset();
+      cursorStep.current = 0;
+      engine.setScore(score);
+      targetsRef.current = targetsFrom(score.notes);
+      highlighterRef.current?.refresh();
+      setStep(0);
+      setStepCount(Math.max(1, score.steps.length));
+      setParts(score.parts);
+      setVolumes(score.parts.map((_, part) => defaultVolume(part)));
+      setChosenPart(chosen);
+      // Keep the choice in the address, so a link opens on that part.
+      const url = new URL(window.location.href);
+      if (chosen === null) url.searchParams.delete("part");
+      else url.searchParams.set("part", partSlug(osmd.Sheet.Instruments[chosen].Name));
+      window.history.replaceState(window.history.state, "", url);
+    },
+    [clearMarks],
+  );
+
+  // The page's "Print parts" buttons: print just the parts ticked there.
+  // The score goes back to what was showing once printing is done.
+  useEffect(() => {
+    const onPrintParts = (event: Event) => {
+      if (status !== "ready") return;
+      const { parts: shown } = (event as CustomEvent<PrintPartsDetail>).detail;
+      engineRef.current?.pause();
+      printPartsRef.current = shown;
+      window.print();
+    };
+    window.addEventListener(PRINT_PARTS_EVENT, onPrintParts);
+    return () => window.removeEventListener(PRINT_PARTS_EVENT, onPrintParts);
+  }, [status]);
 
   const togglePlay = useCallback(() => {
     const engine = engineRef.current;
@@ -466,6 +557,33 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
           onClear={clearMarks}
         />
       )}
+      {partNames.length > 1 && (
+        <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm print:hidden">
+          <label className="flex items-center gap-2">
+            <span className="font-medium">Part</span>
+            <select
+              value={chosenPart ?? ""}
+              disabled={!ready}
+              onChange={(event) =>
+                choosePart(event.target.value === "" ? null : Number(event.target.value))
+              }
+              className="rounded-full border border-line bg-white px-3 py-1.5 text-ink"
+            >
+              <option value="">Full score</option>
+              {partNames.map((name, index) => (
+                <option key={index} value={index}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <span className="text-muted">
+            {chosenPart === null
+              ? "Pick a part to see, print and be graded on it alone. The others still play along."
+              : `Showing and printing the ${partNames[chosenPart]} part alone. The other parts still play along.`}
+          </span>
+        </div>
+      )}
       <div className="rounded-xl border border-line bg-white p-2 shadow-sm sm:p-6 print:border-0 print:p-0 print:shadow-none">
         {status === "loading" && (
           <p className="p-6 text-center text-muted print:hidden">
@@ -566,7 +684,11 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
             )}
 
             <div className="flex flex-wrap gap-2">
-              <Toggle label="Melody" on={melody} onChange={setMelody} />
+              <Toggle
+                label={chosenPart === null ? "Melody" : (parts[0]?.name ?? "Melody")}
+                on={melody}
+                onChange={setMelody}
+              />
               {parts.length > 1 && (
                 <Toggle
                   label={parts.length === 2 ? parts[1].name : "Accompaniment"}

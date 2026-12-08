@@ -87,7 +87,11 @@ export class PlaybackEngine {
     this.stop();
     this.score = score;
     this.events = [
-      ...score.notes.map((n) => ({ ...n, instrument: "violin" as const, part: 0 })),
+      ...score.notes.map((n) => ({
+        ...n,
+        instrument: score.parts[0]?.instrument ?? ("violin" as const),
+        part: 0,
+      })),
       ...score.accompaniment,
     ].sort((a, b) => a.pos - b.pos);
     // Start fetching the recordings now, so Play is instant.

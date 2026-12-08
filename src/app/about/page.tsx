@@ -95,7 +95,7 @@ export default function AboutPage() {
         </p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2">
           {[
-            ["Print a class set", "Use the Print button on any piece. Make as many copies as you have students."],
+            ["Print a class set", "Use the Print button on any piece, as the full score or one part at a time. Make as many copies as you have students."],
             ["Hand it out and share it", "Email it to parents, put it in a shared folder, post it on your studio’s website."],
             ["Change it", "Download the MusicXML and open it in MuseScore, Finale, Sibelius or Dorico to add fingerings, bowings or a simpler version."],
             ["Sell or publish it, if you want", "Use it in your own method book or workbook. You don’t have to credit us."],

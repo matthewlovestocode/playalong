@@ -63,7 +63,9 @@ export class NoteHighlighter {
   /** Call after the cursor has moved. */
   update() {
     this.clear();
-    const notes = this.osmd.cursor.GNotesUnderCursor() as unknown as Colorable[];
+    // Notes of hidden parts have nothing drawn.
+    const notes = (this.osmd.cursor.GNotesUnderCursor() as unknown as (Colorable | undefined)[])
+      .filter((note): note is Colorable => Boolean(note));
     for (const note of notes) note.setColor?.(PLAYING_COLOR);
     this.lit = notes;
   }
