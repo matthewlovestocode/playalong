@@ -11,13 +11,13 @@ page explains the project and where each book comes from.
   [OpenSheetMusicDisplay](https://opensheetmusicdisplay.org/)
 - Playback with recordings of a real violin, and the notes lit up as they
   play while the page scrolls for you
-- Accompaniment on 139 pieces: the other string parts (violins,
+- Accompaniment on 150 pieces: the other string parts (violins,
   viola, cello, continuo) of the Pachelbel Canon, Eine kleine Nachtmusik,
   Haydn's "Emperor" and "Surprise", Mozart's 40th, Bach's orchestral suites,
   violin concertos and Brandenburgs, Vivaldi's Spring and L'estro armonico,
   Grieg's Peer Gynt and more; a cello bass line from the piano part of pieces
   like Für Elise, The Swan, the Méditation, the Spring Sonata and Foster's
-  songs, and from Schumann's accompaniment to three of Bach's solo violin
+  songs, and from Schumann's accompaniment to eleven of Bach's solo violin
   movements; four-part harmony for carols and songs from old hymnals
   and songbooks; and bass lines for 19 old-time and 17 Celtic fiddle tunes
   transcribed from 19th-century piano editions, O'Neill's piano book (1910)

@@ -246,6 +246,37 @@ export const tunes: (Tune & { genre: Genre })[] = [
       E4 E4 F#4 D4 | E4 F#4:e G4:e F#4 D4 | E4 F#4:e G4:e F#4 E4 | D4 E4 A3:h |
       F#4 F#4 G4 A4 | A4 G4 F#4 E4 | D4 D4 E4 F#4 | E4:q. D4:e D4:h
     `,
+    accompaniment: [
+      {
+        name: "Orchestra violin 1",
+        instrument: "violin",
+        notes: `
+          A4 A4 A4 A4 | A4 A4 A4 A4 | A4 A4 A4 A4 | A4 r A4 r | A4 A4 A4 A4 | A4 A4 A4 A4 | A4 A4 A4 A4 | A4 r A4 r | r A4 r A4 | r A4 r A4 | r A4 r A4 | A4 A4 A4 A4 | A4 A4 A4 A4 | A4 A4 A4 A4 | A4 A4 A4 A4 | A4 r A4 r
+        `,
+      },
+      {
+        name: "Orchestra violin 2",
+        instrument: "violin",
+        notes: `
+          A3 A3 A3 A3 | A3 A3 A3 A3 | A3 A3 A3 A3 | A3 r A3 r | A3 D4 E4 F#4 | F#4 E4 D4 G4 | F#4 A3 A3 A3 | A3 r A3 r | r A3 r A3 | r A3 r A3 | r A3 r A3 | A3 A3 A3 A3 | A3 A3 A3 A3 | A3 A3 A3 A3 | A3 A3 A3 A3 | A3 r A3 r
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          F#3 F#3 G3 A3 | A3 G3 F#3 E3 | D3 D3 E3 F#3 | F#3 r E3 r | F#3 F#3 G3 A3 | A3 G3 F#3 E3 | D3 D3 E3 F#3 | E3 r D3 r | E3 E3 F#3 D3 | E3 F#3:e G3:e F#3 D3 | E3 F#3:e G3:e F#3 E3 | D3 E3 A3 F#3 | F#3 F#3 G3 A3 | A3 G3 F#3 E3 | D3 D3 E3 F#3 | E3 r D3 r
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          F#3 F#3 G3 A3 | A3 G3 F#3 E3 | D3 D3 E3 F#3 | F#3 r E3 r | F#3 F#3 G3 A3 | A3 G3 F#3 E3 | D3 D3 E3 F#3 | E3 r D3 r | E3 E3 F#3 D3 | E3 F#3:e G3:e F#3 D3 | E3 F#3:e G3:e F#3 E3 | D3 E3 A2 F#3 | F#3 F#3 G3 A3 | A3 G3 F#3 E3 | D3 D3 E3 F#3 | E3 r D3 r
+        `,
+      },
+    ],
   },
   {
     slug: "amazing-grace",
@@ -861,6 +892,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       B5:e A5:e A5:e G5:e G5:e F#5:e F#5:e E5:e | E5 G5 B5 r |
       A5:e F#5:e C#5:e D5:e G5:e E5:e B4:e C#5:e | D5 D6 D5:h
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          |: D2 r A2 r | D2 r D2 r | C#2 r D2 r | A2 r A2 r | D2 r A2 r | D2 r D2 r | D2 r E2 r | A2 r A2 r :| C#2 r E2 r | C#3 A3 A2 A3 | D2 r A2 r | D3 A3 A2 A3 | G2 r B2 r | E2 r G2 r | A2 r A2 r | D2 r r:h |: D2 D2 E2 E2 | F#2 r r:h | D4 D4 A3 A3 | F#3 F#3 C#3 r | G2 B3 G2 B3 | F#2 F#3 F#2 F#3 | C#2 r D2 r | A2 A2 A2 r :|: A2:e E3:e A3:e E3:e A2:e E3:e A3:e E3:e | D3:e F#3:e A3:e F#3:e D3:e F#3:e A3:e F#3:e | A2:e E3:e A3:e E3:e A2:e E3:e A3:e E3:e | D3:e F#3:e A3:e F#3:e D3:e F#3:e A3:e F#3:e | G2 r G2 r | D2 r D2 r | G2 r A2 r | D2 D2 D2 r :| D2 r A2 r | D2 r D2 r | C#2 r D2 r | A2 r A2 r | D2 r A2 r | D2 r D2 r | D2 r E2 r | A2 r A2 r | C#2 r E2 r | C#2 r A2 r | D2 r A2 r | D3 A3 A2 A3 | G2 r B2 r | E2 r G2 r | A2 r A2 r | D2 r r:h
+        `,
+      },
+    ],
   },
   {
     slug: "vivaldi-spring",
@@ -3080,6 +3120,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       D4 D4 | E4:e G4:e F#4:e E4:e | A4 A4 | A4:e B4:e F#4:e G4:e | E4 E4 | E4:e G4:e F#4:e E4:e | D4:e D5:e C#5:e B4:e | A4:e G4:e F#4:e E4:e |
       D4 D4 | E4:e G4:e F#4:e E4:e | A4 A4 | A4:e B4:e F#4:e G4:e | E4 E4 | E4:e G4:e F#4:e E4:e | D4:e A4:e E4:e F#4:e | D4:h
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          D4:e D3:e D3:e D3:e | A2:e A2:e A2:e A2:e | D3:e D3:e D3:e D3:e | D3:e D3:e D3:e D3:e | A2:e A2:e A2:e A2:e | A2:e A2:e A2:e A2:e | D3:e D3:e D3:e D3:e | A2:e A2:e A2:e A2:e | D3:e D3:e D3:e D3:e | A2:e A2:e A2:e A2:e | D3:e D3:e D3:e D3:e | D3:e D3:e D3:e D3:e | A2:e A2:e A2:e A2:e | A2:e A2:e A2:e A2:e | D3:e D3:e A2:e A2:e | D3:e D3:e D3:e D3:e
+        `,
+      },
+    ],
   },
   {
     slug: "shenandoah",
@@ -4642,6 +4691,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       F#4:e E#4:e F#4:e A#3:e F#4:e E5:e | D#5:e F#5:e A5:e C6:e B5:e A5:e | G5:e F#5:e E#5:e F#5:e C#5:e D5:e | E5:e A#4:e B4:e C#5:e F#4:e A#4:e |
       B3:e D4:e F#4:e B4:e D5:e F#5:e | B5:h r:e :|
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | B2:q r:q r:q | F#2:q r:q r:q | r:q r:q B2:q | C#3:q r:q A2:q | D3:q r:q r:q | G3:q r:q E3:q | F#3:q r:q B2:q | E3:q r:q A#2:q | r:q C#3:q E#2:q | F#2:q r:q r:q | B2:q r:q r:q | E2:q r:q r:q | A2:q r:q r:q | D3:q r:q F#3:q | G3:q r:q G3:q | G3:h G3:q | F#3:q G3:q A3:q | D3:q r:q D4:q | E4:q r:q C#4:q | B3:q E#3:q F#3:q | G#3:q r:q E#3:q | F#3:q r:q A3:q | B3:q r:q D#3:q | E3:q C#3:q D3:q | C#3:q r:q E#3:q | F#3:q r:q A3:e A#3:e | B3:q r:q D4:e C4:e | B3:q r:q A#3:q | B3:q r:q E#3:q | F#3:q A3:q C#3:q | F#3:h. | F#3:h r:e :|: r:e | F#3:q E3:q D3:q | C#3:q F#3:q F#2:q | B2:h D4:q | C#4:q D#4:h | E4:h G4:q | F#4:q G#4:h | A4:q A3:q A#3:q | B3:q r:q D#3:q | E3:q F#3:q G3:q | B3:h D#3:q | E3:q D4:q C4:q | B3:h G#3:q | A3:h r:q | A3:h A3:q | G3:q A3:q B3:q | E3:q r:q E4:q | D4:q r:q D4:q | C#4:q r:q C#3:q | D3:q E3:q G#3:q | A3:q r:q A2:q | A3:h A2:q | A3:h A2:q | A3:h A2:q | A3:h A2:q | D3:h D3:q | D3:h D3:q | F#3:e G3:e A3:q A2:q | D3:q r:q D3:q | C#3:q r:q A#2:q | B2:q r:q B2:q | C#3:q r:q E#3:q | F#3:q r:q A#3:q | B3:h E3:q | A3:h D3:q | G3:q r:q G3:q | F#3:q r:q B2:q | E3:q r:q E2:q | E3:q r:q A#2:q | B2:q r:q C#3:q | D3:e D#3:e E3:q E3:q | E3:q r:q G#2:q | A2:q r:q A#2:q~ | A#2:q F#3:q A#2:q | B2:q r:q D#3:q | E3:q D3:q E3:e D3:e | C#3:q D3:e E3:e F#3:q | B2:h. | B3:h r:e :|
+        `,
+      },
+    ],
   },
   {
     slug: "bach-partita-1-tempo-di-borea",
@@ -4717,6 +4775,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       G5:e A5:e G5:e F#5:e E5:e D5:e C#5:e B4:e | A#5:e B5:e A#5:e G#5:e F#5:e E5:e D5:e C#5:e | D5:e B4:e D5:e F#5:e B5:e F#5:e D5:e B4:e | G5:e F#5:e E5:e D5:e C#5:e B4:e A#4:e G5:e |
       F#5:e D5:e C#5:e E5:e D5:e B4:e F#4:e A#4:e | B3:h r:e :|
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e F#3:q | B2:q r:q B2:q r:q | A#3:h r:q E4:q | D4:q E4:q F#4:q F#3:q | B3:q r:q r:q B2:q | B3:q r:q B2:q r:q | A3:q r:q r:q A2:q | A3:q r:q A2:q r:q | G3:q r:q r:q G2:q | G3:q r:q G2:q r:q | E3:h r:q G3:q | F#3:q F#3:q G3:q A3:q | B2:q r:q r:q B3:q | A2:q r:q r:q D3:q | G2:q F#4:q E4:q D4:q | C#4:q r:q r:q D4:q | C#4:q r:q r:q B3:q | A3:q r:q r:q C#3:q | D3:q r:q G3:q r:q | A3:q B3:q G3:q A3:q | D3:h~ D3:e :|: r:e D3:q | A2:q r:q A2:q r:q | A2:q r:q r:q A3:q | A2:q r:q A2:q r:q | A2:q r:q r:q A2:q | G2:q r:e A2:e B2:e r:e B3:e r:e | C4:q r:q r:q C4:q | B3:q G3:q A3:q B3:q | E3:q r:q r:q D4:q | A3:q r:q A2:q r:q | D3:q r:q r:q D3:q | C#3:q r:q F#3:q r:q | C#3:h. r:q | r:q D4:q C#4:q F#3:q | B2:h. r:q | r:q C#4:q B3:q A3:q | G#3:h r:q C#3:q | F#2:q r:q C#4:q C#3:q | F#3:q r:q r:q F#2:q | B2:q r:q B3:q r:q | E3:q E3:q r:h | r:q A3:q A2:q A3:q | D3:q D4:q E3:q G3:q | F#3:q C4:q B3:q B2:q | A#2:h r:q A#2:q | B2:q r:q E3:q r:q | F#3:q F#3:q r:q F#3:q | E4:h. D4:q | C#4:h r:q C#4:q | E4:h r:q C#4:q | B3:h r:q D4:e C#4:e | B3:q r:q r:q B3:q | C#4:q r:q r:q C#4:q | D4:q E4:q F#4:q F#3:q | B3:q r:q r:q B3:q | G2:q r:q r:q G3:q | D3:q r:q r:q D3:q | D#3:q r:q r:q F#3:q | G3:q r:q r:q E3:q | E#3:q r:q D4:q r:q | F#3:q r:q r:q F#3:q | F#4:q r:q G#4:q r:q | A#4:q r:q r:q A#3:q | B3:q r:q r:q D4:q | C#4:q r:q r:q F#3:q | B2:q r:q B2:q r:q | A#3:h r:q C#3:q | D3:q E2:q F#2:q F#3:q | B2:h r:e :|
+        `,
+      },
+    ],
   },
   {
     slug: "bach-double-concerto-vivace",
@@ -6184,6 +6251,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       A3:s A5:s G#5:s A5:t F#5:t F#5:q. E5:e | E5:s E6:s D#6:s C#6:s B5:s E6:s A5:s E6:s G#5:s E6:s F#5:s E6:s |
       E5:s E5:s D#5:s C#5:s B4:s E5:s A4:s E5:s G#4:s E5:s F#4:s E5:s | E4:s G#4:s B4:s D#5:s E5:s G#5:s B5:s D#6:s E6:e r:e |
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:q r:q r:q | E3:e r:e r:q r:q | E2:e r:e r:q r:e B2:e | E2:e r:e r:q r:e B2:e | E3:e r:e r:q r:e B2:e | E2:e r:e r:q r:e B2:e | E2:e r:e B2:q B3:q | E3:e r:e r:q r:e A3:e | E3:e r:e r:q r:e B3:e | E3:e r:e r:e A4:e G#4:e F#4:e | E4:e r:e r:q r:e B3:e | E3:e r:e r:e A4:e G#4:e F#4:e | E4:e r:e E3:e r:e r:q | r:q E3:e r:e r:q | r:q E3:e r:e r:q | r:q E3:e r:e r:q | E3:e r:e r:q r:q | r:q D#5:h | r:q D5:h | r:q C#5:h | r:q B4:h | r:q B4:h | r:q A4:h | r:q A4:h | r:q G#4:h | r:q G#4:h | r:q F#4:h | r:q F#4:h | E3:e r:e r:q r:q | E4:e r:e r:q r:q | E2:e r:e E3:e r:e r:q | E3:e r:e r:q E2:e r:e | E#2:e r:e r:q r:q | C#4:e r:e r:q r:q | C#3:e r:e C#2:e r:e r:q | C#3:e r:e r:q C#3:q | F#3:q r:e F##3:e G#3:e G#2:e | C#3:q r:e E3:e G#3:e C#3:e | G#3:e r:e G#3:q. G#3:e | G#3:e r:e G#3:h | G#3:q C#4:h | G#3:q r:q r:q | G#2:q G#3:h | G#2:q G#3:h | G#2:q G#3:h | G#2:q G#3:h | G#2:q G#3:h | G#2:q G#3:h | G#2:q G#3:h | r:q G#3:h | C#2:e r:e r:q r:q | C#3:e r:e r:e. F#3:s E3:e. D#3:s | F#2:e r:e r:q r:q | F#2:e r:e r:q r:q | B2:e r:e r:q r:q | B2:e r:e r:q r:q | E3:e r:e r:q r:q | E2:e r:e r:q r:q | A2:e r:e r:q r:e E4:e | A2:e r:e r:e D4:e C#4:e B3:e | A3:e r:e r:q r:e E4:e | A2:e r:e r:e D4:e C#4:e B3:e | A3:e r:e r:q A2:e r:e | A2:q r:q A2:e r:e | A2:e r:e r:q A2:e r:e | A2:q r:q A2:e r:e | A2:e r:e r:q r:q | r:h. | r:h. | r:h. | r:h. | r:h. | r:h. | r:h. | r:h. | E3:h.~ | E3:h. | E2:h. | A2:e r:e r:q r:q | A3:e r:e r:q r:q | A2:e r:e A2:e r:e r:q | A#2:e r:e r:q r:e A#2:e | B2:e r:e r:q r:q | B3:e r:e r:q r:q | B2:e r:e B#2:e r:e r:q | B#2:e r:e B#2:e r:e r:e G#2:e | C#3:e r:e r:q r:q | F#2:e r:e r:q r:q | B2:e r:e r:q r:q | C#3:e r:e C#3:e r:e r:q | C#3:e r:e C#3:e r:e r:q | C#3:e r:e C#3:e r:e r:q | C#3:e r:e C#3:e r:e C#3:e r:e | F#2:e r:e G#3:q A3:q | B3:q B3:q C#4:q | D4:q G#3:q A3:q | B3:h D4:q | C#3:h C#3:q | C#3:h C#3:q | C#3:h C#3:q | C#3:h C#3:q | C#3:q C#4:h | C#4:q C#4:h | C#4:q F#4:h | C#4:e r:e C#4:h | r:q C#4:q. F#4:e | G4:e B3:e C#4:e E#3:e F#3:e D3:e | C#3:q. B2:e C#3:q | F#2:q r:q F#3:q | B3:q B3:h | E3:q r:q C#4:q | F#3:e G#4:e F#4:h | B3:h B3:q | B3:h B2:q | B2:h B3:q | B3:h B2:q | B2:h B2:q | E3:h E3:q | A2:q r:q F#2:q | B2:q r:q B2:q | B2:q r:q B2:q | B3:q r:q B3:q | B3:h r:q | B2:q r:q r:q | B2:h B2:q | B2:h B2:q | B2:q B2:q B2:q | B2:q r:q B2:q | E3:q G#2:e A2:e B2:q | E3:q E3:h | E3:q E3:h | E3:q E3:h | E3:h. | E3:h E3:q | A2:q B2:h | E3:q r:e E3:q E3:e | E3:q r:e E3:q E3:e | E3:q E2:q r:q |
+        `,
+      },
+    ],
   },
   {
     slug: "bach-partita-2-giga",
@@ -6240,6 +6316,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       G#4:s A4:s B4:s C#5:s D5:s E5:s F5:s E5:s D5:s C#5:s D5:s G#4:s A4:s C#5:s D5:s E5:s F5:s G5:s A5:s Bb5:s E5:s F5:s G5:s C#5:s |
       D5:s D4:s F4:s A4:s D5:s E5:s F5:s D5:s F5:s A5:s D6:s C#6:s D6:s A5:s F5:s D5:s A4:s F4:s D4:q :|
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          A2:e | D2:e r:e r:e D4:e r:e r:e C#4:e r:e r:e r:e r:e E2:e | A2:e r:e r:e C#4:e r:e r:e D3:e r:e r:e r:e r:e A2:e | D2:e r:e r:e G3:e r:e r:e C4:e r:e r:e F3:e r:e r:e | Bb3:e r:e r:e E3:e r:e r:e A3:e r:e r:e r:e r:e A2:e | D2:q F2:e A2:q A2:e D2:q. r:e r:e D4:e | E4:e r:e r:e E3:e r:e r:e F3:e r:e r:e r:e r:e F4:e | D4:q C4:e F4:q. E4:q A3:e D4:q G3:e | C4:q D4:e F4:q C4:e F4:q r:e r:e r:e F2:e | Bb2:e r:e r:e Bb3:e r:e r:e G2:e r:e r:e G2:e r:e r:e | C3:q.~ C3:e D3:e E3:e F3:q.~ F3:e G3:e A3:e | C3:q.~ C3:e D3:e E3:e F3:q.~ F3:e G3:e A3:e | Bb3:q. G4:q. A3:q. F4:q. | G3:q. F4:q. F3:q. r:e r:e F3:e | G3:q F3:e E3:q D3:e C3:q. r:e r:e C3:e | C#3:q r:e A3:q r:e D3:q r:e r:e r:e D3:e | D4:q r:e E4:q G#3:e A3:q r:e r:e r:e A3:e | D4:q C4:e B3:q A3:e B2:q. r:e r:e G#3:e | A3:q C4:e D4:q E4:e A3:e r:e r:e D4:e r:e D3:e | E3:q r:e E3:q r:e A2:q.~ A2:q A2:e~ | A2:h. A2:q.~ A2:q :|: E3:e | A2:e r:e r:e Bb2:e r:e G2:e A2:e r:e r:e r:e r:e E3:e | A2:e r:e r:e A2:e r:e r:e D3:e r:e r:e r:e r:e D3:e | D3:q r:e C3:q r:e D3:q r:e r:e r:e F#3:e | G3:q r:e A3:q r:e Bb3:q r:e r:e r:e Bb3:e | A3:q. r:e r:e A3:e Bb3:q r:e r:e r:e Bb3:e | A3:q. r:e r:e A3:e Bb3:q r:e r:e r:e G3:e | C4:q.~ C4:q F3:e Bb3:q.~ Bb3:q Eb3:e | A3:q. D3:q. G3:q. r:e r:e Bb3:e | C4:q Eb4:e A3:q C4:e F#3:q A3:e D3:q F#3:e | G3:q C4:e D4:q D3:e G3:q. r:e r:e G3:e | C4:q r:e r:e r:e E3:e F3:q r:e r:e r:e Bb2:e | E3:q r:e r:e r:e A2:e D3:q r:e r:e D4:e F4:e | G4:q~ G4:s F4:s E4:q. F4:q~ F4:s E4:s D4:q. | E4:q~ E4:s D4:s C#4:q A3:e D4:q.~ D4:q D3:e | G2:q r:e A2:q r:e Bb2:q r:e r:e r:e G2:e | A2:q. r:e r:e C#4:e D4:q B3:e C4:q A3:e | Bb3:q G3:e A3:q F3:e G3:q.~ G3:q G3:e | A2:q. r:e r:e A2:e A2:q r:e A2:q r:e | A2:q. G#3:q. A3:q. r:e r:e A3:e | D2:e F3:e A3:e D4:q E4:e D3:q. D2:q :|
+        `,
+      },
+    ],
   },
   {
     slug: "bach-violin-concerto-a-minor-allegro",
@@ -9166,6 +9251,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       F#5:s B4:s D#4:s F#4:s B4:s D#5:s F#5:s A5:s G5:s E5:s B4:s D5:s C5:s E5:s G5:s B4:s | A#4:s G5:s F#5:s E4:s D4:s B5:s A#5:s B5:s E#5:s F#5:s A#4:s B4:s F#4:s D5:s C#5:s A#4:s |
       B4:s B3:s D4:s F#4:s B4:s D5:s F#5:s A#5:s B5:s F#5:s D5:s B4:s B3:e. :|
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          F#3:s | B2:e r:e E3:e r:e r:e C#3:e D3:e D#3:e | E3:e r:e r:e C#3:e F#3:e r:e F#3:e F#2:e | B2:e r:e r:e B2:e F#2:e r:e r:e F#2:e | G2:e r:e E2:e r:e A2:e r:e D3:e G2:e | A2:e r:e r:e F#2:e B2:e r:e r:e D#3:e | E3:e r:e r:e C#3:e F#3:e A#3:e B3:e D4:e | E3:q A3:e D4:e C#4:e r:e B3:e E#3:e | F#3:e r:e r:e A#2:e B2:q D3:e C#3:e | D3:s G3:s F#3:s E3:s D3:e B2:e C#3:e r:e r:e F#3:e | C#3:e r:e F#2:e F#3:e B2:q B3:e D4:s C#4:s | B3:e r:e r:e C#3:e F#3:q A3:e C#4:e | F#3:q. F#3:e F#3:e r:e r:e. :|: F#3:s | F#2:e r:e r:e F#3:e B2:e r:e r:e C#3:e | D3:e r:e E3:e r:e F#3:e E3:e D#3:e B3:e | E3:e r:e A3:e r:e G3:e F#3:q B2:e | E3:e r:e G#3:e r:e A3:e r:e r:e C4:e | B3:e r:e r:e B2:e E3:e r:e r:e B2:e | C3:e r:e G2:q~ G2:e G2:e A2:e B2:e | E2:q r:e E3:e A3:e r:e B2:e C#3:e | D3:e r:e r:e D4:e C#4:e F#3:e~ F#3:e F#3:e | B2:e r:e B3:q A3:q. A3:e | A3:q. D#3:e E3:e F3:e E3:e D3:e | C#3:e D3:s C#3:s B2:e G3:e D3:e E3:e F#3:e F#2:e | B2:e r:e B3:h r:e. :|
+        `,
+      },
+    ],
   },
   {
     slug: "bach-partita-1-corrente-double",
@@ -9202,6 +9296,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       F#4:s G4:s F#4:s E5:s C#6:s B5:s C#6:s E5:s F#4:s G4:s F#4:s E5:s | D#5:s B4:s D#5:s F#5:s A5:s G5:s F#5:s E5:s D#5:s C6:s B5:s A5:s | G5:s F#5:s E#5:s F#5:s C#5:s D5:s A#4:s B4:s E#4:s F#4:s A#4:s B4:s | E5:s A#5:s C#6:s E5:s D5:s B5:s C#5:s B4:s F#4:s C#5:s B5:s A#5:s |
       B5:s D6:s B5:s F#5:s B5:s F#5:s D5:s F#5:s D5:s B4:s F#5:s D5:s | B4:s D5:s B4:s F#4:s B4:s F#4:s D4:s F#4:s B3:e. :|
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:s | B2:q r:q E#2:q | F#2:q r:q F#2:q | B2:q r:q E2:q | A2:q r:q A2:q | D3:q r:q F#2:q | G2:q E2:q E3:q | F#2:q r:q B2:q | E2:q r:q A#2:q | r:q B2:q E#2:q | F#2:q r:q F#3:q | B2:q r:q r:q | E2:q r:q E3:q | A2:q r:q C#3:q | D3:q r:q F#3:q | G3:q r:q G4:q | G3:h G3:q | F#3:q B3:q A2:q | D3:q r:q D4:q | E4:q r:q C#4:q | B3:q E#3:q F#3:q | G#3:q r:q E#3:q | F#3:q r:q A3:q | B3:q r:q D#3:q | E3:q E#3:q F#3:q | G#3:q r:q E#3:q | F#3:q r:q A3:e. A#3:s | B3:q r:q D4:e C4:e | B3:q G3:q B3:q | B3:q r:q E#3:q | F#3:q B#2:q C#3:q | F#3:h B3:q | F#3:h r:e. :|: r:s | F#3:h E4:q | F#3:h A#3:q | B3:h B2:q | C#3:q D#3:q B2:q | E3:h E4:q | F#3:q G#3:q E3:q | A3:q A3:q. A#3:e | B3:h r:q | B2:h. | B2:h. | B3:h C4:q | B3:h D4:q | C4:h A2:q | A3:h D#3:q | E3:q A2:q B2:q | E2:q r:q E3:q | E4:h G#3:q | A3:h F#3:q | B3:h E3:q | A3:h A2:q | A3:h A2:q | A3:h A2:q | A3:h A2:q | A2:h A2:q | D3:h D4:q | G3:h E3:q | F#3:q D3:e G#2:e A2:q | D2:q r:q D3:q | C#3:q r:q A#2:q | B2:q r:q B2:q | C#3:q r:q E#3:q | F#3:q r:q A#3:q | B3:h E3:q | A3:h D3:q | G3:q r:q G3:q | F#3:q r:q B2:q | E3:q r:q E2:q | E3:q r:q A#2:q | B2:q D3:q F#3:e E3:e | D3:q r:q D2:q | D3:h G#2:q | A2:q r:q r:e C#3:s B2:s | A#2:q r:q A#3:q | B3:q r:q r:e B3:e | E4:e D4:e B3:e G3:e F#3:e E#3:e | F#3:q. E#3:e F#3:e F#2:e | B2:q r:q r:e F#3:e | B2:h r:e. :|
+        `,
+      },
+    ],
   },
   {
     slug: "bach-partita-1-sarabande-double",
@@ -9234,6 +9337,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       A#5:e B5:e E#5:e F#5:e C#5:e D5:e F#4:e B4:e A#4:e | [1 B4:e F#4:e D4:e B3:e D4:e F#4:e B4:e C#5:e D5:e :|
       [2 B3:e D4:e F#4:e B4:e D5:e F#5:e B5:q.
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          |: B3:q. E4:q. A3:q. | D4:q. r:q. r:q. | G4:q. E4:q. E#4:q. | F#4:q. r:q. A#3:q. | D4:q. C#4:q. B3:q. | A3:h. A#3:q. | B3:q. E3:q. E#3:q. | [1 F#3:q. r:q. F#3:q. :| [2 F#3:q. r:q. r:q. |: F#4:h. E4:q. | D4:h. D3:q. | D4:e. B3:e. C#4:q. B3:q. | A3:h. A3:q. | r:h. r:q. | r:h. r:q. | r:h. r:q. | r:h. E3:q. | A3:h. A3:q. | F#4:h~ F#4:s E4:e. D4:q. | r:h. r:q. | A3:h. A3:e. C#4:e. | E4:q. r:q. A#3:q. | B3:h. A3:q. | G3:h. E3:q. | F#3:q. r:q. C#4:q. | B3:q. E4:q. D4:q. | E4:h. E3:q. | E4:q. D4:q. C#4:q. | F#4:h. F#3:q. | F#3:h. F#3:q. | C#4:h. C#4:q. | D4:q~ D4:t G4:s. F#4:q. F#3:q. | [1 B3:q. r:q. E#4:q. :| [2 B2:q. r:q. r:q.
+        `,
+      },
+    ],
   },
   {
     slug: "bach-violin-concerto-e-major-adagio",
@@ -12142,6 +12254,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       A4:s F4:s C5:s Eb4:s D4:s C5:s | Bb4:s G4:s D5:s F4:s E4:s D5:s | C5:s A4:s Eb5:s G4:s F#4:s Eb5:s | D5:s Bb4:s G5:s Bb4:s A4:s C5:s | Bb4:s G4:s F#4:s A4:s D4:s C4:s | Bb3:s G4:s F#4:s A4:s G4:s Bb4:s |
       C4:s A4:s G4:s Bb4:s A4:s C5:s | D4:s Bb4:s A4:s C5:s Bb4:s D5:s | Eb4:s C5:s B4:s D5:s C5:s Eb5:s | F#4:s Eb5:s D5:s C5:s Bb4:s A4:s | Bb4:s D5:s G5:s Bb5:s G5:s D5:s | Bb4:s G4:s D4:e F#5:e | G5:q. :|
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          |: G2:e r:e r:e | r:q. | r:q. | r:q. | G2:e r:e r:e | D2:e r:e r:e | r:e r:e D2:e | G2:e r:e r:e | G3:e r:e C4:e | F3:e r:e Bb3:e | Eb3:e r:e A3:e | D3:e r:e r:e | G2:e r:e r:e | C3:e r:e C4:e | F2:e r:e r:e | Bb2:e r:e Bb3:e | Eb3:e r:e r:e | r:e r:e C3:e | F3:e r:e r:e | r:e r:e D3:e | G3:e r:e r:e | r:e r:e Eb3:e | F3:e r:e r:e | r:e r:e F3:e | Bb2:e r:e r:e | Bb3:e r:e r:e | Bb3:e r:e r:e | Bb3:e r:e r:e | Bb3:q. | Bb3:e C4:e D4:e | Eb3:e G3:e F#3:e | G3:e r:e r:e | C3:e r:e D3:e | G3:e r:e Bb3:e | A3:e r:e C#4:e | D4:e E4:e F4:e | G3:e r:e Bb3:e | C4:e D4:e E4:e | F3:q. | Bb3:q D4:e | E4:e E3:e G3:e | A3:q A3:e | D3:e G3:e C4:e | G3:e E3:e F#3:e | G3:e C#3:e D3:e | A2:q G2:e | F2:q r:e | E2:q E3:e | D2:q r:e | G2:q G3:e | A2:e r:e r:e | D3:q F2:e~ | F2:e G2:e A2:e | D2:q. :|: D2:e r:e r:e | D2:e r:e r:e | r:q. | D3:e r:e F#3:e | D3:e r:e r:e | r:e r:e C3:e | D3:e r:e r:e | G2:e r:e r:e | G2:e r:e r:e | F2:e r:e D2:e | G2:e r:e r:e | C3:e r:e r:e | C3:e r:e F3:e | Bb2:e r:e Eb3:e | Ab2:e r:e D3:e | G2:e r:e r:e | C3:e r:e r:e | F3:e r:e r:e | Bb2:e r:e r:e | Eb3:q E3:e | F3:e r:e r:e | F3:e r:e r:e | Eb3:e r:e r:e | D3:e r:e G2:e | C3:e r:e r:e | F3:e r:e r:e | Eb3:e F3:e G3:e | C3:q C4:e | F3:q r:e | r:q. | r:q. | Bb3:e r:e G3:e | A3:q r:e | r:q. | F#3:e r:e D4:e | G3:q Bb3:e | A3:q C4:e | Bb3:q B3:e | C4:q Eb4:e | D3:q r:e | G3:q Eb3:e | F3:q D4:e | Eb3:q C3:e | D3:q Bb3:e | C3:q A2:e | Bb2:q G2:e | F#2:e G2:e A2:e | Bb2:q r:e | A2:e Bb2:e C3:e | Bb2:e C3:e D3:e | G2:e G3:e A3:e | Bb3:e F#3:e G3:e | C3:e D3:e C3:e | Bb2:e C3:e Bb2:s C3:s | A2:e C3:e D3:e | Bb2:q r:e | C3:e r:e Eb3:e | D3:e r:e r:e | G2:e r:e r:e | C3:e r:e r:e | F2:e G2:e A2:e | Bb2:e r:e r:e | Eb3:e F3:e G3:e | A2:e r:e r:e | D3:e r:e r:e | G2:e r:e r:e | C3:e r:e C#3:e | D3:e F#3:e G3:e | Eb3:e r:e E3:e | F3:e A3:e Bb3:e | G3:e r:e Bb3:e | A3:e C4:e A3:e | Bb3:e Eb4:e C4:e | D4:e D3:e D3:e | G2:e r:e r:e | G2:e r:e r:e | G2:e r:e r:e | G2:q. | G2:e r:e r:e | G2:e r:e r:e | r:s. C3:t D3:e D3:e | G2:q. :|
+        `,
+      },
+    ],
   },
   {
     slug: "vivaldi-concerto-a-minor-op3-no8-allegro",
