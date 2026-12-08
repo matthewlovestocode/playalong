@@ -2646,6 +2646,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       G5:e D5:e G5:e G5:e D5:e G5:e | G5:e D5:e G5:e B5:e A5:e G5:e | F#5:e D5:e F#5:e F#5:e D5:e F#5:e | F#5:e D5:e F#5:e A5:e G5:e F#5:e |
       E5:e G5:e G5:e D5:e G5:e G5:e | C5:e G5:e G5:e B4:e G5:e G5:e | C5:e B4:e C5:e A4:e D5:e C5:e | [1 B4:e G4:e G4:e G4:q. :| [2 B4:e G4:e G4:e G4:e
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:q |: G2:q. D3:q. | G2:q. G3:q. | D2:q. F#2:q. | A2:q. C3:q. | G2:q. D3:q. | G2:q. G3:q. | D2:q. F#2:q. | [1 G2:q. G3:q. :| [2 G2:q. G3:q. |: G2:q. G3:q. | G2:q. G3:q. | D2:q. F#3:q. | D2:q. F#2:q. | C3:q. B2:q. | A2:q. G2:q. | D2:q. F#2:q. | [1 G2:q. G3:q. :| [2 G2:q. G3:e
+        `,
+      },
+    ],
   },
   {
     slug: "kesh-jig",
@@ -9321,6 +9330,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       G4:e A4:e B4:e C5:e D5:e G4:e B4:e G4:e | B4:e B4:e B4:e A4:e B4 B4:e A4:e | G4:e A4:e B4:e C5:e D5:e G4:e B4:e G4:e | A4:e A4:e A4:e G4:e A4 A4:e B4:e |
       G4:e A4:e B4:e C5:e D5:e G4:e B4:e G4:e | B4:e B4:e B4:e A4:e B4 B4:e D5:e | E5:e E5:e E5:e D5:e E5 D5:e F#5:e | [1 G5:e E5:e D5:e B4:e A4 A4:e B4:e :| [2 G5:e E5:e D5:e B4:e A4 A4:e
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e |: G2 B3 G3 C4 | G3 B3 D3 B3 | G3 B3 D3 B3 | F#3 C4 D3 C4 | G3 B3 G3 C4 | G3 B3 D3 B3 | C3 A3 E3 A3 | D3 G3 D3 r :|: G3 B3 D3 B3 | G3 B3 D3 B3 | G3 B3 D3 B3 | F#3 C4 D3 C4 | G3 B3 D3 B3 | G3 B3 B2 D3 | C3 A3 D3 A3 | [1 G3 B3 D3 r :| [2 G3 B3 D3 r:e
+        `,
+      },
+    ],
   },
   {
     slug: "flowers-of-edinburgh",
@@ -9340,6 +9358,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       G5:e F#5:e G5:e A5:e B5 G5 | F#5:e E5:e F#5:e G5:e A5 F#5 | E5:e D5:e E5:e F#5:e G5:e F#5:e E5:e D5:e | B4 E5 E5 G5 |
       D5:e B4:e G4:e B4:e D5 D5 | E5:e D5:e E5:e F#5:e G5:e F#5:e E5:e D5:e | C5:e B4:e A4:e G4:e E4:e F#4:e G4:e A4:e | [1 B4 G4 G4 D5 :| [2 B4 G4 G4
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r |: G2 B3 D3 G3 | G2 D4 G3 C4 | D2 A3 D3 F#3 | D2 F#3 C2 E2 | G2 B3 D3 G3 | G2 B3 C3 G3 | G2 B3 D2 F#2 | [1 G2 r G3 r :| [2 G2 r G3 r |: G2 B3 D3 G3 | D2 A3 D3 F#3 | C3 C4 E3 G3 | G2 r C3 B2 | G2 B3 D3 G3 | C3 A2 G2 r | G2 B3 D2 F#2 | [1 G2 r G3 r :| [2 G2 r G3
+        `,
+      },
+    ],
   },
   {
     slug: "st-patricks-day",
@@ -9437,6 +9464,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       E5:e F#5:e E5:e E5:e F#5:e G5:e | A5:q. F#5:q. | E5:e D5:e E5:e F#5:e D5:e B4:e | A4:e F#4:e A4:e F#5:e A5:e F#5:e |
       D5:e D5:e D5:e D5
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | D3:q F#3:e F#3:q F#3:e | E3:q E3:e F#3:q F#3:e | D3:q F#3:e F#3:q F#3:e | A2:q G3:e G3:q r:e | D3:q F#3:e F#3:q F#3:e | G3:q G3:e F#3:q F#3:e | A3:q A3:e A3:q A3:e | D3:q A3:e A3:q r:e | D3:q D3:e D3:q D3:e | D3:q D3:e D3:q D3:e | D3:q D3:e D3:q r:e | A2:q A2:e A2:q r:e | D3:q. A3:q. | G3:q G3:e G3:q G3:e | A3:q A3:e A3:q A3:e | D3:q A3:e A3:q
+        `,
+      },
+    ],
   },
   {
     slug: "fairy-dance",
@@ -9457,6 +9493,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       F#5:e F#5:s A5:s G5:s F#5:s E5:s D5:s | C#5:s A4:s B4:s C#5:s D5:s E5:s F#5:s G5:s | A5:e A5:e B5:e. F#5:s | G5:e G5:e A5:e. G5:s |
       F#5:e F#5:s A5:s G5:s F#5:s E5:s D5:s | C#5:s A4:s B4:s C#5:s D5:e :|
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e |: D3:e F#3:e D3:e F#3:e | C#3:e E3:e C#3:e E3:e | D3:e F#3:e G2:e E3:e | A2:e E3:e D3:e r:e | D3:e F#3:e D3:e F#3:e | C#3:e E3:e C#3:e E3:e | D3:e F#3:e G2:e E3:e | A2:e E3:e D3:e :|: r:e | D3:e F#3:e D#3:e F#3:e | E3:e G3:e C#3:e E3:e | D3:e F#3:e G2:e E3:e | A2:e E3:e D3:e r:e | D3:e F#3:e D#3:e F#3:e | E3:e G3:e C#3:e E3:e | D3:e F#3:e G2:e E3:e | A2:e E3:e D3:e :|
+        `,
+      },
+    ],
   },
   {
     slug: "masons-apron",
@@ -9477,6 +9522,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       D5:s B4:s F#5:s B4:s F#5:e E5:s D5:s | C#5:s A4:s E5:s A4:s F#5:s A4:s E5:s A4:s | C#5:s A4:s E5:s A4:s F#5:s E5:s D5:s C#5:s | B4:s C#5:s D5:s E5:s F#5:s E5:s F#5:s A5:s |
       A4:s3 A4:s3 A4:s3 C#5:s B4:s A4:e
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | B3:e B3:e B3:e B3:e | B3:e B3:e B3:e B3:e | A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | B3:e C#4:e D4:e D4:e | E4:e E3:e A3:e A3:s r:s | A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | B3:e B3:e B3:e B3:e | B3:e B3:e B3:e B3:e | A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | B3:e C#4:e D4:e D4:e | E4:e E3:e A3:e
+        `,
+      },
+    ],
   },
   {
     slug: "jordan-is-a-hard-road",
@@ -9703,6 +9757,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       E5 C5:e E5 C5:e | E5 C5:e E5 F#5:e | G5 A5:e B5 A5:e | G5:e F#5:e E5:e D5:e C5:e B4:e |
       D5:e E5:e F#5:e G5:e D5:e B4:e | A4:e B4:e A4:e A4 :|
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | G2:q D3:e D3:q D3:e | D3:q D3:e D3:q r:e |  G3:q G3:e G3:q G3:e |  D3:q D3:e D3:q D3:e |  G3:q G3:e G3:q G3:e |  G3:q G3:e G3:q G3:e |  G3:q G3:e G3:q G3:e |  D3:q D3:e D3:e r:e :|: r:e |  G3:q G3:e G3:q G3:e |  G3:q G3:e G3:q G3:e |  G3:q G3:e G3:q G3:e |  G3:q G3:e G3:q G3:e |  G3:q G3:e G3:q G3:e |  G3:q G3:e G3:q G3:e |  G3:q G3:e G3:q G3:e |  D3:q D3:e D3:e r:e :|
+        `,
+      },
+    ],
   },
   {
     slug: "rakes-of-kildare",
@@ -9763,6 +9826,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       C5:e E5:s C5:s B4:e D5:s B4:s | A4:s G4:s A4:s B4:s A4:s G4:s E4:e | G5:s F#5:s G5:s E5:s D5:s B4:s G4:s B4:s | C5:s A4:s B4:s G4:s A4:s G4:s E4:s F#4:s |
       G4:s A4:s G4:s E4:s D4:s E4:s G4:s A4:s | B4:s G4:s A4:s F#4:s G4:e :|
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | A2:e C4:e G2:e r:e | A2:e C4:e E3:e A3:e | G2:e B3:e D3:e G3:e | A2:e C4:e E3:e A3:e | A2:e C4:e G2:e r:e | A2:e C4:e E3:e A3:e | G2:e B3:e D3:e G3:e | D2:e F#2:e G2:e :|: r:e | G2:e B3:e D3:e G3:e | C3:e G3:e G2:e B3:e | A2:e r:e G2:e r:e | A2:e C4:e E3:e A3:e | G2:e B3:e C3:e G3:e | G2:e B3:e A2:e r:e | G2:e B3:e D3:e G3:e | D2:e F#2:e G2:e :|
+        `,
+      },
+    ],
   },
   {
     slug: "pop-goes-the-weasel",
@@ -10172,6 +10244,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       G5:e F#5:e G5:e B5:e A5:e G5:e F#5:e E5:e D5:e | E5:e F#5:e G5:e A5:e F#5:e D5:e G5:q D5:e | G5:e F#5:e G5:e E5:e F#5:e G5:e A5:e F#5:e D5:e | G5:e F#5:e G5:e E5:e F#5:e G5:e A5:q A5:e |
       B5:e A5:e G5:e A5:e G5:e F#5:e G5:e F#5:e D5:e | E5:e F#5:e G5:e A5:e F#5:e D5:e G5:q
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | G2:q. G3:q. G3:q. | G2:q. C3:q. A2:q. | G2:q. G3:q. G3:q. | D2:q. G2:q. G3:q :| r:e | C2:q. G3:q. A2:q. | C2:q. G3:q. D3:q. | G2:q. G3:q. F#2:q. | E2:q. F#2:q. G2:q. | C2:q. G3:q. A2:q. | C2:q. G3:q. D3:q. | G3:q. F#3:q. D3:q. | C3:q. A2:q. G2:q
+        `,
+      },
+    ],
   },
   {
     slug: "boys-of-ballysadare",
@@ -10228,6 +10309,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       A4:q. A4 :| [2 C5 D5:e E5 A5:e | G5 E5:e D5 E5:e | C5 A4:e B4:e A4:e G4:e |
       A4:q. A4
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | A2:q. E3:q. | A2:q. E3:q. | C2:q. G3:q r:e | E2:q. G2:q. | A2:q. A3:q. | E3:q. D3:q. | C3:q. B2:q. | A2:q. A3 :|: r:e | A2:q. A3:q. | E4:q. C4:q. | A2:q. A3:q. | C2:q. G3:q. [1 A2:q. A3:q. | E4:q. C4:q. | E2:q. G2:q. | A2:q. A3 :| [2 A2:q. A3:q. | E3:q. D3:q. | C3:q. B2:q. | A2:q. A3
+        `,
+      },
+    ],
   },
   {
     slug: "beauties-of-ireland",
@@ -10244,6 +10334,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       F#4 D4:e D4:e F#4:e D4:e D4:e F#4:e D4:e D4:e F#4:e D4:e | E4 A3:e A3:e C#4:e A3:e A3:e C#4:e A3:e A3:e C#4:e A3:e | F#4 D4:e D4:e F#4:e D4:e D4:e F#4:e D4:e D4:e F#4:e D4:e | [1 B4:e C#5:e D5:e E5:e D5:e C#5:e D5 B4:e A4 G4:e :| [2 B4:e C#5:e D5:e E5:e D5:e C#5:e D5 r:e D5 |: A5:e |
       F#5 D5:e D5:e E5:e F#5:e G5:e A5:e G5:e F#5:e G5:e F#5:e | E5:e C#5:e A4:e A4:e C#5:e A4:e E5:e C#5:e A4:e A4:e C#5:e A4:e | F#5 D5:e D5:e E5:e F#5:e G5:e B5:e G5:e F#5:e A5:e F#5:e | [1 E5:e C#5:e A4:e A4:e B4:e C#5:e D5 r:e D5 :| [2 E5:e C#5:e A4:e A4:e B4:e C#5:e D5 B4:e A4 G4:e
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          D2:q. D3:q. F#2:q. D2:q. | A2:q. A2:q. A2:q. C#2:q. | D2:q. D3:q. D2:q. F#2:q. | [1 G2:q. G3:q. D3:q. A2:q. :| [2 G2:q. G3:q. D2:q r:e F#3:q |: r:e | D2:q. F#3:q. G2:q. F#2:q. | A2:q. A3:q. A2:q. A3:q. | D2:q. F#3:q. G3:q. F#3:q. | [1 E3:q. C#3:q. D2:q r:e F#3:q :| [2 E3:q. C#3:q. D3:q. A2:q.
+        `,
+      },
+    ],
   },
   {
     slug: "get-up-old-woman-and-shake-yourself",
@@ -10264,6 +10363,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       D5 B4:e B4:e A4:e B4:e | G4 E4:e E4 B4:s C#5:s | D5 B4:e B4:e A4:e B4:e | D5:e E5:e F#5:e G5:e F#5:e E5:e |
       D5:e C5:e B4:e B4:e A4:e B4:e | G4 E4:e E4 :|
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | E2:q. E3:q. | E2:q. E3:q. | D2:q. F#3:q. | D2:q. F#2:q. | G2:q. G3:q. | G2:q. G3:q. | D3:q. B2:q. | E2:q. E3 :|: r:e | G2:q. G3:q. | D3:q. A2:q. | G2:q. G3:q. | E2:q. E3:q. | G2:q. G3:q. | G2:q. G3:q. | D3:q. B2:q. | E2:q. E3 :|
+        `,
+      },
+    ],
   },
   {
     slug: "northern-road",
@@ -10284,6 +10392,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       B4:q. D5:q. [1 A4:e B4:e C#5:e D5:e E5:e D5:e | C#5:e B4:e A4:e D5 A4:e | B4:e C#5:e D5:e E4:e F#4:e E4:e | G4:q. B4:q. :| [2 F#5:e A5:e F#5:e G5:e E5:e C#5:e |
       F#5:e D5:e B4:e A4:e F#4:e D4:e | E4:e F#4:e E4:e E4 F#4:e | G4:q. B4:q.
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | D2:q. F#3:q r:e | D2:q. F#2:q. | A2:q. F#2:q. | D2:q. F#3:q. | D2:q. F#3:q r:e | D2:q. F#2:q. | E2:q. E3:q. | G2:q. B2:q. :|: D2:q. F#3:q. | D2:q. F#3:q. | D2:q. F#2:q. | G2:q. G3:q. [1 D2:q. F#3:q. | A2:q. F#2:q. | E2:q. E3:q. | G2:q. B2:q. :| [2 F#3:q. E3:q. | D3:q. A2:q. | E2:q. E3:q. | G2:q. B2:q.
+        `,
+      },
+    ],
   },
   {
     slug: "trip-it-up-stairs",
@@ -10304,6 +10421,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       F#5 F#5:e F#5:e G5:e F#5:e | E5 E5:e E5 G5:e | A5:e G5:e E5:e E5 F#5:e | G5:e F#5:e G5:e A5:e G5:e F#5:e |
       E5:e D5:e C5:e B4:e A4:e G4:e | F#4 D4:e D4:e E4:e D4:e | F#4 D4:e D4:e E4:e D4:e :|
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          G2:q. G3:q. | D2:q. F#2:q. | E2:q. E3:q. | E2:q. E3:q. | G2:q. G3:q. | D3:q. B2:q. | D2:q. D3:q. | D2:q. D3:q. :|: D2:q. D3:q. | A2:q. F#2:q. | E2:q. E3:q. | E2:q. E3:q. | D3:q. C#3:q. | B2:q. A2:q. | D2:q. D3:q. | D2:q. F#2:q. :|: G2:q. G3:q. | D2:q. F#3:q. | E2:q. E3:q. | E2:q. E3:q. | G2:q. A2:q. | C3:q. B2:q. | D2:q. D3:q. | D2:q. D3:q. :|
+        `,
+      },
+    ],
   },
   {
     slug: "tobins-favorite",
@@ -10407,6 +10533,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       F#5:e B5:e B5:e F#5:e A5:e A5:e | F#5:e E5:e D5:e E5:q E5:e | F#5:e B5:e B5:e A5:e F#5:e E5:e | D5:e B4:e C#5:e D5:e E5:e F#5:e |
       G5:e F#5:e E5:e D5:e F#5:e E5:e | D5:e B4:e B4:e B4:q :|
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e |: D2:q. F#3:q. | G2:q. F#2:q. | D2:q. F#3:q. | G2:q. G3:q. | D2:q. F#3:q. | G2:q. G3:q. | E2:q. F#2:q. | G2:q. G3:q :|: r:e | D2:q. F#3:q. | D2:q. F#3:q. | D2:q. F#2:q. | A2:q. A3:q. | D2:q. F#3:q. | G2:q. G3:q. | E2:q. F#2:q. | G2:q. G3:q :|
+        `,
+      },
+    ],
   },
   {
     slug: "bucks-of-oranmore",
@@ -10497,6 +10632,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       A5:e F#5:e E5:e D5:e B4:e C#5:e D5:e E5:e | F#5 F#5:e D5:e G5 G5:e E5:e | F#5 F#5:e D5:e B4:e C#5:e D5:e E5:e | F#5:e A5:e F#5:e D5:e G5:e B5:e G5:e E5:e |
       A5:e F#5:e E5:e D5:e B4:e C#5:e D5:e
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | D2:q A3:q D3:q F#3:q | G2:q D4:q G3:q B3:q | D2:q A3:q D3:q F#3:q | G2:q D4:q G3:q B3:q | D2:q A3:q D3:q F#3:q | G2:q D4:q B3:q B3:q | D2:q A3:q D3:q F#3:q | E2:q G3:q G2:q r:q | D2:q F#3:q E2:q r:q | D2:q F#3:q E3:q G3:q | D2:q F#3:q G2:q F#2:q | D2:q r:q G2:q F#2:q | D2:q F#3:q E2:q r:q | D2:q F#3:q E3:q G3:q | D3:q r:q G2:q r:q | D2:q r:q G2:q F#2:e r:e | D2:q A3:q D3:q F#3:q | G2:q D4:q G3:q B3:q | D2:q A3:q D3:q F#3:q | G2:q D4:q G3:q B3:q | D2:q A3:q D3:q F#3:q | G2:q D4:q B3:q B3:q | D2:q A3:q D3:q F#3:q | E2:q G3:q G2:q r:q | D2:q F#3:q E2:q r:q | D2:q F#3:q E3:q G3:q | D2:q F#3:q G2:q F#2:q | D2:q r:q G2:q F#2:q | D2:q F#3:q E2:q r:q | D2:q F#3:q E3:q G3:q | D3:q r:q G2:q r:q | D2:q r:q G2:q F#2:e
+        `,
+      },
+    ],
   },
   {
     slug: "harvest-home",
@@ -10577,6 +10721,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       A4:e D5:e D5:e E5:e F#5:e D5:e E5:e D5:e | C#5:e A4:e D5:e C#5:e A4 D5:e E5:e | F#5:e E5:e F#5:e G5:e A5:e F#5:e G5:e E5:e | F#5:e D5:e E5:e D5:e D5:e C#5:e A4:e G4:e |
       F#4:e E4:e F#4:e D4:e G4:e B4:e A4:e G4:e | F#4 D4 D4 :|
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r | D2 A3 D3 F#3 | A2 E4 A3 C#4 | D2 A3 D3 F#3 | A2 E4 A3 D4 | D2 A3 D3 F#3 | A2 E4 A3 C#4 | D2 F#3 G2 r | D2 r D3 :|: r | D2 A3 D3 F#3 | C#3 B2 A2 G2 | D2 A3 D3 F#3 | A2 E4 A3 D4 | D2 A3 D3 F#3 | A2 E4 A3 C#4 | D2 F#3 G2 r | D2 r D3 :|
+        `,
+      },
+    ],
   },
   {
     slug: "money-musk",
