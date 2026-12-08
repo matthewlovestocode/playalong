@@ -11,18 +11,19 @@ page explains the project and where each book comes from.
   [OpenSheetMusicDisplay](https://opensheetmusicdisplay.org/)
 - Playback with recordings of a real violin, and the notes lit up as they
   play while the page scrolls for you
-- Accompaniment on 150 pieces: the other string parts (violins,
+- Accompaniment on 218 pieces: the other string parts (violins,
   viola, cello, continuo) of the Pachelbel Canon, Eine kleine Nachtmusik,
-  Haydn's "Emperor" and "Surprise", Mozart's 40th, Bach's orchestral suites,
-  violin concertos and Brandenburgs, Vivaldi's Spring and L'estro armonico,
-  Grieg's Peer Gynt and more; a cello bass line from the piano part of pieces
-  like Für Elise, The Swan, the Méditation, the Spring Sonata and Foster's
-  songs, and from Schumann's accompaniment to eleven of Bach's solo violin
-  movements; four-part harmony for carols and songs from old hymnals
-  and songbooks; and bass lines for 19 old-time and 17 Celtic fiddle tunes
-  transcribed from 19th-century piano editions, O'Neill's piano book (1910)
-  and Burchenal's dance books (1918, 1924), each on its own staff, played by
-  recorded strings, with a switch to turn them off
+  Haydn's "Emperor", "Surprise", "Clock" and "London", Mozart's 40th, Bach's
+  orchestral suites, violin concertos and Brandenburgs, Vivaldi's Spring and
+  L'estro armonico, Grieg's Peer Gynt and more; a cello bass line from the
+  piano part of pieces like Für Elise, The Swan, the Méditation, Raff's
+  Cavatina, the Spring Sonata, Handel's sonatas and Foster's songs, and from
+  Schumann's accompaniment to Bach's solo violin music; four-part harmony
+  for carols, hymns and songs from old hymnals and songbooks; and bass lines
+  for old-time, Irish and Scottish fiddle tunes from 19th-century piano
+  editions, O'Neill's piano book (1910), Moffat's Dance Music of the North
+  (1908) and Burchenal's dance books (1918, 1924), each on its own staff,
+  played by recorded strings, with a switch to turn them off
 - A mixer with a volume slider for each part and for the metronome
 - Tempo control from 30 to 200 bpm, changeable while playing
 - Metronome, one-bar count-in, loop, and a switch to mute the melody so you

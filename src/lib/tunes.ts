@@ -12989,6 +12989,2886 @@ export const tunes: (Tune & { genre: Genre })[] = [
       },
     ],
   },
+  {
+    slug: "rakes-of-mallow",
+    title: "The Rakes of Mallow",
+    composer: "Traditional (Irish)",
+    genre: "celtic",
+    key: "G major",
+    fifths: 1,
+    time: [2, 4],
+    bpm: 100,
+    level: "Easy",
+    source: "https://archive.org/details/rinncenaeirannna0000burc/page/n101/mode/1up",
+    notes: `
+      |: G4:e B4:e G4:e B4:e | G4:e B4:e C5:s B4:s A4:s G4:s | F#4:e A4:e F#4:e A4:e |
+      F#4:e A4:e D5:s C5:s B4:s A4:s | G4:e B4:e G4:e B4:e | G4:e B4:e E5:s D5:s C5:s B4:s | C5:s B4:s A4:s G4:s F#4:s G4:s A4:s B4:s |
+      G4 G4 :|: G5:e F#5:s E5:s D5:e C5:e | B4:e C5:e D5 | G5:e F#5:s E5:s D5:e C5:e |
+      B4:e D5:e A4 | G5:e F#5:s E5:s D5:e C5:e | B4:e G4:e C5 | C5:s B4:s A4:s G4:s F#4:s G4:s A4:s B4:s |
+      G4 G4 :|
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          |: G3:e r:e G3:e r:e | G3:e r:e G3:e r:e | D3:e r:e D3:e r:e | D3:e D3:e D3:e r:e | G3:e r:e G3:e r:e | G3:e r:e G3:e r:e | C3:e E3:e D3:e F#3:e | G3 G3 :|: G3:e B3:e B3:e B3:e | G3:e B3:e D3:e B3:e | G3:e B3:e B3:e B3:e | G3:e B3:e D3:e r:e | G3:e B3:e B3:e B3:e | G3:e B3:e C3 | D3:e D3:e D3:e D3:e | G3 G3 :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "off-she-goes",
+    title: "Off She Goes",
+    composer: "Traditional (Irish single jig)",
+    genre: "celtic",
+    key: "D major",
+    fifths: 2,
+    time: [6, 8],
+    bpm: 150,
+    level: "Easy",
+    source: "https://archive.org/details/rinncenaeirannna0000burc/page/n59/mode/1up",
+    notes: `
+      |: F#4 A4:e G4 B4:e | A4:e B4:e C#5:e D5:q. | F#4 A4:e G4 B4:e |
+      A4:e F#4:e D4:e E4:q. | F#4 A4:e G4 B4:e | A4:e B4:e C#5:e D5:q. | F#5 D5:e G5 F#5:e |
+      E5:e D5:e C#5:e D5:q. :|: F#5:e A5:e F#5:e D5 F#5:e | G5:e B5:e G5:e E5 G5:e | F#5:e A5:e F#5:e D5 F#5:e |
+      E5:e C#5:e A4:e A4 r:e | F#5:e A5:e F#5:e D5 F#5:e | G5:e B5:e G5:e E5 G5:e | F#5 D5:e G5 F#5:e |
+      E5:e D5:e C#5:e D5:q. :|
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          |: D3 D3:e D3 D3:e | D3 D3:e D3:q. | D3 D3:e D3 D3:e | D3 D3:e A2:q. | D3 D3:e D3 D3:e | D3 D3:e D3:q. | D3 D3:e G3 G3:e | A3 A3:e D3:q. :|: D3 D3:e D3 D3:e | G3 G3:e G3 G3:e | A3 A3:e A3 A3:e | A3 A3:e A3 r:e | D3 D3:e D3 D3:e | G3 G3:e G3 G3:e | D3 D3:e G3 G3:e | A3 A3:e D3:q. :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "salamanca-reel",
+    title: "The Salamanca Reel",
+    composer: "Traditional (Irish reel)",
+    genre: "celtic",
+    key: "D major",
+    fifths: 2,
+    time: [2, 4],
+    bpm: 72,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/rinncenaeirannna0000burc/page/n93/mode/1up",
+    notes: `
+      |: D5:s. B4:t | A4:s D4:s F#4:s3 E4:s3 D4:s3 A4:s D4:s F#4:s3 E4:s3 D4:s3 | A4:s D5:s C#5:s D5:s F#5:s E5:s D5:s C#5:s |
+      B4:s E4:s G4:s3 F#4:s3 E4:s3 B4:s E4:s G4:s3 F#4:s3 E4:s3 | B4:s E5:s E5:s D5:s C#5:s E5:s E5:s G5:s | F#5:s B4:s D5:s3 C#5:s3 B4:s3 B5:s B4:s D5:s3 C#5:s3 B4:s3 | F#5:s E5:s D5:s C#5:s D5:s B5:s A5:s G5:s |
+      F#5:s G5:s E5:s C#5:s D5:s A4:s B4:s G4:s | F#4:s G4:s E4:s F#4:s D4:e :|: F#5:s G5:s | A5:s F#5:s D5:s F#5:s B5:s G5:s E5:s G5:s |
+      F#5:s G5:s E5:s C#5:s D5:s C#5:s B4:s A4:s | B4:s D5:s C#5:s E5:s D5:s F#5:s E5:s G5:s | F#5:s A5:s G#5:s B5:s A5:e A4:s3 B4:s3 C#5:s3 | D5:s E5:s F#5:s G5:s A5:s F#5:s B5:s G5:s |
+      F#5:s E5:s D5:s C#5:s D5:s B5:s A5:s G5:s | F#5:s E5:s D5:s C#5:s D5:s A4:s B4:s G4:s | F#4:s G4:s E4:s F#4:s D4:e :|
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          |: r:e | D3:e D3:e D3:e D3:e | D3:e D3:e D3:e D3:e | E3:e E3:e E3:e E3:e | E3:e E3:e C#3:e C#3:e | B2:e B2:e B2:e B2:e | A2:e A2:e B2:e B2:e | A2:e A2:e D3:e G3:e | A3:e A2:e D3:e :|: r:e | D3:e D3:e D3:e D3:e | D3:e D3:e D3:e r:e | D3:e D3:e D3:e D3:e | D3:e E3:e A3:e r:e | D3:e D3:e D3:e D3:e | C#3:e C#3:e D3:e r:e | A2:e A2:e D3:e G3:e | A3:e A2:e D3:e :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "old-dan-tucker",
+    title: "Old Dan Tucker",
+    composer: "Dan Emmett (1843)",
+    genre: "fiddle",
+    key: "C major",
+    fifths: 0,
+    time: [2, 4],
+    bpm: 100,
+    pickup: 0.5,
+    level: "Easy",
+    source: "https://archive.org/details/americancountryd01burc/page/n85/mode/1up",
+    notes: `
+      G4:e | C5:e C5:e C5:e G4:e | C5:e C5:e C5:e. G4:s | C5:e C5:s C5:s C5:e E5:e |
+      G4:e G4:s G4:s A4:e G4:e | C5:e C5:s C5:s C5:e G4:e | C5:e C5:e C5:e G4:e | C5:e C5:e C5:s C5:s E5:s E5:s |
+      G4:e G4:e A4:e. G4:s | E5:e. E5:s E5 | D5:e C5:e A4:e C5:e | D5:e. D5:s D5 |
+      G4:e G4:e A4:e C5:e | E5:e. D5:s G5 | A5:e G5:e E5:e C5:e | D5:e D5:e E5:e. G4:s |
+      G4:e G4:e A4:e C5:e
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | C3:e E3:e E3:e r:e | C3:e C3:e C3:e r:e | C3:e E3:e E3:e E3:e | C3:e F3:e F3:e r:e | C3:e E3:e E3:e r:e | C3:e C3:e C3:e r:e | C3:e E3:e E3:e E3:e | C3:e F3:e F3:e r:e | C3:e E3:e E3:e r:e | F2:e F3:e D3:e F3:e | G2:e F3:e F3:e r:e | C3:e E3:e F3:e E3:e | C3:e E3:e E3:e r:e | E3:e G3:e G3:e G3:e | F3:e A3:e G3:e B3:e | C3:e E3:e E3:e E3:e
+        `,
+      },
+    ],
+  },
+  {
+    slug: "sir-roger-de-coverley",
+    title: "Sir Roger de Coverley",
+    composer: "Traditional (English country dance)",
+    genre: "fiddle",
+    key: "G major",
+    fifths: 1,
+    time: [9, 8],
+    bpm: 150,
+    level: "Easy",
+    source: "https://archive.org/details/americancountryd01burc/page/n34/mode/1up",
+    notes: `
+      G4:e A4:e G4:e G4 B4:e D5:e B4:e G4:e | E4 A4:e A4:e B4:e G4:e F#4:e E4:e D4:e | G4:e F#4:e G4:e B4:e G4:e B4:e D5:e E5:e F#5:e | G5 G4:e F#4:e A4:e G4:e F#4:e E4:e D4:e |
+      G4:e A4:e G4:e G4 B4:e D5:e B4:e G4:e | E4 A4:e A4:e B4:e G4:e F#4:e E4:e D4:e | G4:e F#4:e G4:e B4:e G4:e B4:e D5:e E5:e F#5:e | G5 G4:e F#4:e A4:e G4:e F#4:e E4:e D4:e |
+      |: D5:e B4:e D5:e E5:e C5:e E5:e D5:e B4:e G4:e | E4:e F#4:e G4:e A4:e B4:e G4:e F#4:e E4:e D4:e | D5:q. E5:q. D5:e E5:e F#5:e |
+      G5 G4:e F#4:e A4:e G4:e F#4:e E4:e D4:e | D5:e B4:e D5:e E5:e C5:e E5:e D5:e B4:e G4:e | E4:e F#4:e G4:e A4:e B4:e G4:e F#4:e E4:e D4:e | D5:q. E5:q. D5:e E5:e F#5:e |
+      G5 G4:e F#4:e A4:e G4:e F#4:e E4:e D4:e :|
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          G3 G3:e G3 G3:e G3 G3:e | E3 E3:e E3 E3:e D3 D3:e | G3 G3:e G3 G3:e G3 G3:e | G3 G3:e G3 G3:e G3 G3:e | G3 G3:e G3 G3:e G3 G3:e | E3 E3:e E3 E3:e D3 D3:e | G3 G3:e G3 G3:e G3 G3:e | G3 G3:e G3 G3:e G3 G3:e | |: G3 G3:e E3 E3:e D3 D3:e | E3 E3:e E3 E3:e D3 D3:e | G3 G3:e G3 G3:e G3 G3:e | G3 G3:e G3 G3:e G3 G3:e | G3 G3:e E3 E3:e D3 D3:e | E3 E3:e E3 E3:e D3 D3:e | G3 G3:e G3 G3:e G3 G3:e | G3 G3:e G3 G3:e G3 G3:e :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "keel-row",
+    title: "The Keel Row",
+    composer: "Traditional (Northumbrian)",
+    genre: "celtic",
+    key: "A major",
+    fifths: 3,
+    time: [4, 4],
+    bpm: 100,
+    pickup: 0.5,
+    level: "Easy",
+    source: "https://archive.org/details/dancemusicofscot01rugg/page/n167/mode/1up",
+    notes: `
+      D5:e | C#5 A4:e C#5:e D5 B4:e D5:e | C#5 A4:e C#5:e B4:e G#4:e E4:e D5:e | C#5:e A4:e A4:e C#5:e D5 B4:e D5:e |
+      C#5:e A4:e B4:e G#4:e A4:q. D5:e | C#5 A4:e C#5:e D5 B4:e D5:e | C#5 A4:e C#5:e B4:e G#4:e E4:e D5:e | C#5:e A4:e A4:e C#5:e D5 B4:e D5:e |
+      C#5:e A4:e B4:e G#4:e A4:q. D5:e | C#5:e E5:e E5:e A5:e F#5 E5:e D5:e | C#5:e E5:e A4:e C#5:e B4:e E4:e E4:e D5:e | C#5:e E5:e E5:e A5:e F#5 E5:e D5:e |
+      C#5:e A4:e B4:e G#4:e A4:q. D5:e | C#5:e E5:e E5:e A5:e F#5 E5:e D5:e | C#5:e E5:e A4:e C#5:e B4:e E4:e E4:e D5:e | C#5:e E5:e E5:e A5:e F#5:e A5:e E5:e A5:e |
+      C#5:e A4:e B4:e G#4:e A4:q.
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | A2 A2 E3 E3 | A2 A2 E3 E3 | A2 A2 D3 D3 | E3 E3 A3 A3 | A2 A2 E3 E3 | A2 A2 E3 E3 | A2 A2 D3 D3 | E3 E3 A3 A3:e r:e | A2 C#3 D3 D3 | A2 A2 E3 E3 | A2 C#3 D3 D3 | E3 E3 A3 A3 | A2 C#3 D3 D3 | A2 A2 E3 E3 | A2 C#3 D3 C#3 | E3 E3 A3 A3:e
+        `,
+      },
+    ],
+  },
+  {
+    slug: "handel-violin-sonata-in-d-larghetto",
+    title: "Violin Sonata in D major, 3rd movement (Larghetto)",
+    composer: "George Frideric Handel, HWV 371",
+    genre: "classical",
+    key: "B minor",
+    fifths: 2,
+    time: [3, 4],
+    bpm: 54,
+    level: "Intermediate",
+    source: "https://archive.org/details/sixsonatasforvio00hand",
+    notes: `
+      B4:q. B5:e A#5:e. B5:s | D5:q. B5:e A#5:e. B5:s | C#5:q. G5:e F#5:e. E5:s | D5:e. C#5:s B4:q r:q |
+      D5:q. D6:e C#6:e. D6:s | F#5:q. D6:e C#6:e. D6:s | E5:q. E5:e F#5:e. G5:s | F#5:q. F#5:e F#5:e G#5:s. A5:t |
+      G#5:q. G#5:e G#5:e A#5:s. B5:t | A#5:e. C#6:s E5:q. F#5:e | D5:e. G5:s E5:q. F#5:e | F#5:q C#5:h~ |
+      C#5:q F#4:q D5:q | E#4:q r:e C#5:e B4:q | A4:e. G#4:s G#4:q. F#4:e | F#4:h r:q |
+      r:h. | E5:q. G5:e F#5:e. G5:s | E5:q. E5:e D#5:e. E5:s | F#4:q. E5:e D#5:e. A5:s |
+      G5:s F#5:s E5:e C6:q. B5:e | A#5:q B5:q. F#5:t G#5:t A5:s | G#5:q A5:q. E5:t F#5:t G5:s | F#5:q G5:h~ |
+      G5:q F#5:q. E5:t D5:t C#5:s | D5:q F#5:h~ | F#5:q E5:e. F#5:t G5:t C#5:e. D5:t E5:t | A#4:e. F#4:s D5:h~ |
+      D5:s C#5:s B4:e E5:h~ | E5:s D5:s C#5:e F#5:h~ | F#5:s E5:s D5:e G5:h | G5:e F#5:e B5:q. A5:e |
+      G#5:q C#6:q. B5:e | A#5:e. C#6:s D6:q. B5:e | C6:q. A#5:e B5:q | B5:e C#6:e A#5:q. B5:e |
+      B5:q D5:q B4:q | F#5:h.~ | F#5:e B5:e E5:q. F#5:e | F#5:h.
+    `,
+    accompaniment: [
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          B2:q D2:q C#2:q | B2:q G2:q F#2:q | E2:q F#2:q F#2:q | B2:q D2:q C#2:q |
+          B2:q F#2:q E2:q | D2:q B2:q A2:q | G2:q A2:q A2:q | D2:q C#2:q B2:q |
+          E2:q D2:q C#2:q | F#2:q A#2:q F#2:q | B2:q G2:h | F#2:h E2:q |
+          D2:h B2:q~ | B2:q A2:q G#2:q | F#2:q C#2:q C#2:q | F#2:q D2:q C#2:q |
+          B2:q G2:q F#2:q | E2:q E3:q D3:q | C3:q C2:q B2:q | A2:q B2:q B2:q |
+          E3:q E2:q E4:q~ | E4:q D3:q D4:q~ | D4:q C3:q C4:q~ | C4:q B2:q B3:q |
+          A#3:q A#2:q A#3:q | B3:q B2:q A2:q | G2:q G2:h | F#2:q r:q B2:q |
+          G2:q G#2:q E2:q | A2:q A#2:q F#2:q | B2:q B2:q C#2:q | D2:q D#2:q B2:q |
+          E2:q E#2:q C#2:q | F#2:q B2:q D2:q | E2:q F#2:q G2:q | E2:q F#2:q F#2:q |
+          B2:q r:q r:q | r:q A2:q F#2:q | G2:h G2:q | F#2:h.
+        `,
+      },
+    ],
+  },
+  {
+    slug: "handel-violin-sonata-in-e-largo",
+    title: "Violin Sonata in E major, 3rd movement (Largo)",
+    composer: "George Frideric Handel, HWV 373",
+    genre: "classical",
+    key: "C♯ minor",
+    fifths: 4,
+    time: [3, 2],
+    bpm: 72,
+    level: "Intermediate",
+    source: "https://archive.org/details/sixsonatasforvio00hand",
+    notes: `
+      G#4:h F#4:q E4:q D#4:q C#4:q | B#3:h. C#4:q C#4:h | D#4:h E4:q G#4:q F#4:q E4:q | D#4:h. C#4:q C#4:h |
+      B4:h A4:q G#4:q F#4:q E4:q | D#4:h. D#4:q E4:q A4:q | G#4:q F#4:q F#4:h. E4:q | E4:w. |
+      G#4:h B4:h E#4:h | F#4:h G#4:h A4:h | G#4:q F#4:q E#4:h. F#4:q | F#4:h A4:w |
+      A4:h G#4:w | G#4:h F#4:w | F#4:h. G#4:q E4:q D#4:q | E4:q F#4:q D#4:h. C#4:q |
+      C#4:h E4:h D#4:h | C#4:w. | B#3:w. | G#5:h F#5:q E5:q D#5:q C#5:q |
+      B#4:h. C#5:q C#5:h | D#5:h E5:q G#5:q F#5:q E5:q | D#5:h. C#5:q C#5:h | B5:h A5:q G#5:q F#5:q E5:q |
+      D#5:h. D#5:q E5:q A5:q | G#5:q F#5:q F#5:h. E5:q | E5:w. | G#5:h B5:h E#5:h |
+      F#5:h G#5:h A5:h | G#5:q F#5:q E#5:h. F#5:q | F#5:h A5:w | A5:h G#5:w |
+      G#5:h F#5:w | F#5:h. G#5:q E5:q D#5:q | E5:q F#5:q D#5:h. C#5:q | C#5:h E5:h D#5:h |
+      C#5:w. | B#4:w.
+    `,
+    accompaniment: [
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          C#2:h C#2:h C#2:h | D#2:w E2:h | B#2:h C#3:h F#3:h | G#3:h G#2:h C#3:h |
+          E2:h E2:h E2:h | F#2:w G#2:h | A2:h B2:h B2:h | E2:h B3:q A3:q G#3:q F#3:q |
+          E#3:h D#3:h C#3:h | D3:h B2:h A2:h | B2:h C#3:h C#2:h | F#2:h F#2:h E2:h |
+          D#2:h E2:h D#2:h | C#2:h D#2:h C#2:h | B#2:h G#2:h C#2:h | F#2:h G#2:h G#2:h |
+          C#2:h C#4:h B3:h | A3:w A2:h | G#2:w. | C#2:h C#2:h C#2:h |
+          D#2:w E2:h | B#2:h C#3:h F#3:h | G#3:h G#2:h C#3:h | E2:h E2:h E2:h |
+          F#2:w G#2:h | A2:h B2:h B2:h | E2:h B3:q A3:q G#3:q F#3:q | E#3:h D#3:h C#3:h |
+          D3:h B2:h A2:h | B2:h C#3:h C#2:h | F#2:h F#2:h E2:h | D#2:h E2:h D#2:h |
+          C#2:h D#2:h C#2:h | B#2:h G#2:h C#2:h | F#2:h G#2:h G#2:h | C#2:h C#4:h B3:h |
+          A3:w A2:h | G#2:w.
+        `,
+      },
+    ],
+  },
+  {
+    slug: "fibich-poem",
+    title: "Poème",
+    composer: "Zdeněk Fibich, arr. Roland de Berton",
+    genre: "classical",
+    key: "D major",
+    fifths: 2,
+    time: [12, 8],
+    bpm: 60,
+    pickup: 3,
+    level: "Advanced",
+    source: "https://archive.org/details/concertfoliofoli00elma",
+    notes: `
+      E#4:q. F#4:q. | B4:h. E4:e F#4:e A4:e G4:e F#4:e E#4:e | G4:e F#4:q~ F#4:q. G#4:q. A4:q. | D5:q.~ D5:q C#5:e A#4:e B4:e F#5:e E5:q D5:e |
+      D5:e C#5:q~ C#5:q. F#5:q. F#5:q. | F#5:e E5:e C#5:e D5:e E5:e F#5:e B5:q. A5:q. | B5:e A5:e G6:e G6:e F#6:e E6:e D6:q. D6:q. | D6:e C#6:e F#5:e A5:q. A5:e E5:e F#5:s A5:s G5:e F#5:e E#5:e |
+      G5:q F#5:e~ F#5:q. F#5:q. F#5:q. | F#5:e E5:e C#5:e D5:e E5:e F#5:e B5:q. A5:q. | B5:e A5:e G6:e G6:e F#6:e E6:e D6:q. D6:q. | D6:e C#6:e F#5:e A5:q. A5:e E5:e F#5:s A5:s G5:e F#5:e E#5:e |
+      G5:q F#5:e~ F#5:q. r:s F#4:s E#4:s F#4:s D5:s B4:s r:s D5:s F#5:s G5:e Bb5:s | D6:e C#6:e F#5:e A5:q. A5:e E5:e F#5:s A5:s G5:e F#5:e E#5:e | G5:e F#5:q~ F#5:q. F#5:h.
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          D2:q. C#2:q. |
+          B2:h. E2:q. A2:q. |
+          D2:h. B2:q. A2:q. |
+          F#2:h. B2:q. E2:q. |
+          A2:h. D2:q~ D2:s C#2:s B2:q~ B2:s A2:s |
+          G2:e r:e r:e B2:e r:e r:e E2:q~ E2:s D2:s C#2:q~ C#2:s B2:s |
+          A2:e G3:e A3:e A2:e A3:e A#2:e B2:e F#3:e A3:e G2:e G3:e Bb3:e |
+          A2:h. A2:h. |
+          D2:e A3:e A3:e A3:e G3:e F#3:e D2:q~ D2:s C#2:s B2:q~ B2:s A2:s |
+          G2:e r:e r:e B2:e r:e r:e E2:q~ E2:s D2:s C#2:q~ C#2:s B2:s |
+          A2:e G3:e A3:e A2:e A3:e A#2:e B2:e F#3:e A3:e G2:e G3:e Bb3:e |
+          A2:h. A2:h. |
+          D2:e A3:e A3:e A3:e G3:e F#3:e B2:e F#3:e B3:e G2:e G3:e Bb3:e |
+          A2:h. A2:h. |
+          D2:h. D2:q. D3:q.
+        `,
+      },
+    ],
+  },
+  {
+    slug: "raff-cavatina",
+    title: "Cavatina",
+    composer: "Joachim Raff, Op. 85 No. 3",
+    genre: "classical",
+    key: "D major",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 63,
+    pickup: 1,
+    level: "Advanced",
+    source: "https://archive.org/details/sixmorceauxpourv00raff",
+    notes: `
+      A3:q | A3:h B3:q G4:q | F#4:h. F#4:q | E4 A4 E4 F#4 |
+      G4:h. G4:q | G4:q A4:s G4:s F#4:s G4:s B4:q A4:q | G4 F#4 A4 D5 | D5:q E4:h F#4:q |
+      F#4:h E4:q A3:q | A3:h B3:q G4:q | F#4:h. F#4:q | E4 A4 E4 F#4 |
+      G4:h. G4:q | G#4:q A4:s G#4:s F##4:s G#4:s D5:q C#5:q | C#5:h. A4:q | G#4:q A4:s G#4:s F##4:s G#4:s D5:q. C#5:e |
+      C#5:h B4:q A4:q | G#4 A4 C#5 F#5 | F#5 E5 C#5 D5 | C#5:q E4:s3 F#4:s3 E4:s3 D#4:s3 E4:s3 C#5:s3 C#5:q. B4:e |
+      A4:h. A4:q | A4:q G4:e F#4:e B4:q. F#4:e | F#4:h G4:q B4:q | B4:e C5:e B4:e A4:e D5:q. A#4:e |
+      A#4:h B4:q C#5:q | C#5:e D5:e C#5:e B4:e r:q C#5:q | C#5:e D5:e C#5:e B4:e E6:h | D6:e C#6:e B5:e A5:e G5:e F#5:e E5:e B4:e |
+      D5:h C#5:q E5:q | E5:q D5:e. C#5:s F#5:q. C#5:e | C#5:h D5:q F#5:q | F#5:e G5:e F#5:e E5:e A5:q. E#5:e |
+      E#5:h F#5:q G#5:q | G#5:e A5:e G#5:e F#5:e r:q G#5:q | G#5:e A5:e G#5:e F#5:e F#6:h | A6:e G#6:e F#6:e E6:e D6:e C#6:e B5:e A5:e |
+      G#5:e F#5:e D5:e F#4:e C#5:e C#5:q B4:e | A4:h. A3:q | A3:h Bb3:q G4:q | F#4:h. F4:q |
+      E4 A4 E4 F#4 | G4:h. G4:q | G4:q A4:s G4:s F#4:s G4:s B4:q A4:q | G4 F#4 A4 D5 |
+      D5:q E4:h F#4:q | F#4:h E4:q A4:q | A4:h B4:q G5:q | F#5:h. F#5:q |
+      E5 A5 E5 F#5 | G5:h. G5:q | F#5 B5 F#5 G#5 | A5:h. A5:q |
+      B5 A5 F#5 E5~ | E5:q D6:h D6:q~ | D6:q D6:h D6:q~ | D6:q A5:q F#5:q B5:q |
+      B5:h A5:q G5:q | F#5:h D5:q D4:q | B4:h. A4:q | D4:h. A3:q |
+      A3:h Bb3:q G4:q | F#4:h. F#4:q | G4:h. F4:q | Eb4 Ab3 C4 B3 |
+      A3:h~ A3:e A3:e G#3:e A3:e | F#4:q F#4:h E4:q | D4:w~ | D4:w~ |
+      D4:w~ | D4:w~ | D4:w~ | D4:q r:h
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:q |
+          D2:h D3:h |
+          D2:h A2:q D3:q |
+          A2:h A2:h |
+          E2:h D2:h |
+          C#2:h C#3:h |
+          D3:q. C#3:e B2:q A2:q |
+          G2:h G#2:h |
+          A2:h A2:h |
+          D2:h D3:h |
+          D2:h A2:q D3:q |
+          A2:h A2:h |
+          E2:h B2:q E3:q |
+          E#3:h E#2:h |
+          F#2:h F#3:h |
+          F3:h F2:h |
+          E2:h C#2:h |
+          E2:h C#2:h |
+          E2:w |
+          E2:h~ E2:h |
+          A2:h B2:q C#2:q |
+          D2:h D#2:h |
+          E2:w |
+          Eb2:h D2:h |
+          G2:h. F#2:q |
+          E2:h F#2:h |
+          G2:h G#2:h |
+          A2:h A#2:q B2:q |
+          A2:h A2:h |
+          A#2:h~ A#2:h |
+          B2:w |
+          B2:h C#2:h |
+          C#2:h. C#2:q |
+          B2:h B2:h |
+          D2:h D#2:h |
+          E2:h F#2:h |
+          D2:h E2:h |
+          A2:h A2:h |
+          A2:w |
+          A2:w |
+          A2:h A2:h |
+          F2:h E2:q C2:q |
+          B2:h A2:h |
+          D2:h F#2:h |
+          G2:h G#2:h |
+          A2:h A2:h |
+          D2:h D2:h |
+          D2 A2 F#2 D2 |
+          A2:h A2:h |
+          E2 G2 B2 E2 |
+          B2:h B2:h |
+          F#2 A2 C#2 F#2 |
+          F#2:h F#2:h |
+          G2 G2 G#2 G#2 |
+          A2 A2 Bb2 Bb2 |
+          A2:h A2:h |
+          A2:h A2:h |
+          A2:h A2:h |
+          A2:h A2:h |
+          D2:q r:q D2:q r:q |
+          D2:q r:q D2:q r:q |
+          D2:q r:q D2:q r:q |
+          G2:h G2:h |
+          r:w |
+          A2:h. r:q |
+          r:h A2:h |
+          D2:q r:q r:h |
+          C4:h Bb3:h |
+          A3:h F#3:q D3:q |
+          C3:h Bb2:h |
+          A2:q r:q D2:q r:q |
+          D2:h.
+        `,
+      },
+    ],
+  },
+  {
+    slug: "haydn-clock-symphony-andante",
+    part: "Violin 1",
+    title: "“Clock” Symphony, Andante theme",
+    composer: "Joseph Haydn, Symphony No. 101",
+    genre: "classical",
+    key: "G major",
+    fifths: 1,
+    time: [2, 4],
+    bpm: 60,
+    level: "Intermediate",
+    source: "https://archive.org/details/symphonies00hayd",
+    notes: `
+      r:h | D5:e.~ D5:t B4:t G5:e G5:e | B5:e A5:t G5:t F#5:t E5:t D5:e.~ D5:t E5:t | C5:s. D5:t B4:s. C5:t A4:s. B4:t G4:s. A4:t |
+      F#4:e. G4:s A4:s B4:s C5:s C#5:s | D5:e.~ D5:t B4:t G5:e G5:e | B5:e A5:t G5:t F#5:t E5:t D5:e r:e | C6:s B5:t A5:t G5:t F#5:t E5:t D5:t C5:e B4:e |
+      A4:s. B4:t C5:s. B4:t D5:s. C5:t E5:s. F#4:t | [1 G4:s. A4:t B4:s. D5:t G4:e r:e :| [2 G4:s. A4:t B4:s. D5:t G4:e r:e |: A4:s. B4:t C5:s. D5:t G4:s. A4:t B4:s. D5:t |
+      A4:s. B4:t C5:s. D5:t G4:s. A4:t B4:s. D5:t | C#5:s. D5:t E5:s. F#5:t G5:s. A5:t B5:s. C#6:t | D6:s C#6:t B5:t A5:t G5:t F#5:t E5:t D5:s C#5:t B4:t A4:t G4:t F#4:t E4:t | D4 C#4:e C4:e |
+      B3:e.~ B3:t C4:t A3:e A3:e | C4:e.~ C4:t D4:t B3:e B3:e | G4:e.~ G4:t A4:t F#4:e F#4:e | A4:e.~ A4:t B4:t G4:e G4:e |
+      E5:e D5:t C5:t B4:t A4:t G#4:s A4:s B4:s C5:s | C#5:s D5:s E5:s D5:s A5:s G5:s F#5:s E5:s | D5:s C#5:s C5:s C5:s C5:s B4:s Bb4:s Bb4:s | A4:s D4:s E4:s F#4:s G4:s A4:s B4:s C5:s |
+      D5:s C#5:s D5:s C#5:s D5:s C#5:s D5:s C#5:s | D5:e.~ D5:t B4:t G5:e G5:e | B5:e A5:t G5:t F#5:t E5:t D5:e.~ D5:t E5:t | C5:s. D5:t B4:s. C5:t A4:s. B4:t G4:s. A4:t |
+      F#4:e.~ F#4:t G4:t G#4:s A4:s Bb4:s B4:s | C5:e.~ C5:t A4:t C6:e C6:e | C6:t B5:t C6:t D6:t C6:t B5:t A5:t G5:t F#5:e r:e | G5:s. A5:t F#5:s. G5:t E5:e D5:e |
+      C5:s. D5:t B4:s. C5:t A4:e G4:e | A4:s. B4:t C5:s. A4:t D4:s. E4:t F#4:s. D4:t | G4:s. A4:t B4:s. D5:t G4:e r:e :|
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          B3:e D4:e B3:e D4:e | B3:e D4:e B3:e D4:e | B3:e D4:e B3:e D4:e | D4:e D4:e E4:e E4:e | D4 r | B3:e D4:e B3:e D4:e | B3:e D4:e B3:e D4:e | D4:e D4:e D4:e D4:e | E4 r:e C4:e | [1 B3 r :| [2 B3 r |: F#4:e D4:e r | F#4:e D4:e r | G4:e A3:e r | D5:s C#5:t B4:t A4:t G4:t F#4:t E4:t D4:e r:e | D4 C#4:e C4:e | B3:e.~ B3:t C4:t A3:e A3:e | C4:e.~ C4:t D4:t B3:e B3:e | G4:e.~ G4:t A4:t F#4:e F#4:e | A4:e.~ A4:t B4:t G4:e G4:e | E5:e D5:t C5:t B4:t A4:t G#4:s A4:s B4:s C5:s | C#5:s D5:s E5:s D5:s A5:s G5:s F#5:s E5:s | D5:s C#5:s C5:s C5:s C5:s B4:s Bb4:s Bb4:s | A4:e r:e r | B3:e D4:e B3:e D4:e | B3:e D4:e B3:e D4:e | B3:e D4:e B3:e D4:e | D4:e D4:e E4:e E4:e | D4 r | F#4:e A4:e F#4:e A4:e | F#4:e A4:e C5:e F#4:e | D5:e C5:e B4:e A4:e | G4:e F#4:e E4:e D4:e | E4:e r:e C4:e r:e | B3 r :|
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | [1 r:h :| [2 r:h |: r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | r:h | B4 r | B4 r | B4 r | C5:e B4:e A4:e G4:e | F#4 r | A4 r | A4 r | B4:e A4:e G4:e F#4:e | E4:e D4:e C4:e B3:e | C4:e r:e F#3:e r:e | G3 r :|
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          G3:e B3:e G3:e B3:e | G3:e B3:e G3:e B3:e | G3:e B3:e G3:e B3:e | F#3:e G3:e C4:e C#4:e | D4:e D3:e r | G2:e B3:e G3:e B3:e | G3:e B3:e G3:e B3:e | F#3:e A3:e F#3:e A3:e | C3 r:e D3:e | [1 G3 r :| [2 G3 r |: r B3:e D3:e | r B3:e D3:e | r E3:e A2:e | D3 r | D2:e D3:e E3:e F#3:e | G3:e D3:e F#3:e D3:e | A3:e D3:e G3:e D3:e | B3:e D3:e A3:e D3:e | C4:e D3:e B3:e D3:e | C4:e D3:e C4:e D3:e | B3:e D3:e B3:e D3:e | A3:e F#3:e G3:e C#3:e | D3 r | G2:e B3:e G3:e B3:e | G3:e B3:e G3:e B3:e | G3:e B3:e G3:e B3:e | F#3:e G3:e C4:e C#4:e | D4:e D3:e r | D3:e F#3:e D3:e F#3:e | D3:e F#3:e A3:e C4:e | B3 r | r:h | C3:e r:e D3:e r:e | G2 r :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "mozart-symphony-40-menuetto",
+    part: "Violin 1",
+    title: "Symphony No. 40, Menuetto",
+    composer: "Wolfgang Amadeus Mozart, K. 550",
+    genre: "classical",
+    key: "G minor",
+    fifths: -2,
+    time: [3, 4],
+    bpm: 112,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/gb-lam-30774-2001",
+    notes: `
+      D4 | G4:h Bb4~ | Bb4 A4:e G4:e F#4:e A4:e | G4 D4 G4 |
+      Bb4:h D5~ | D5 C5:e Bb4:e A4:e C5:e | Bb4 G4 D5 | G5:h Bb5~ |
+      Bb5 A5:e F5:e E5:e G5:e | F5 E5:e D5:e C#5:e E5:e | D5 C5:e Bb4:e A4:e C5:e | Bb4 Bb5 A5 |
+      G#5 G5 F5 | E5 G5 C#5 | D5 r :|: r |
+      F5 F5 F5 | Eb6:h. | D6:e Bb5:e F5:e D5:e Bb4 | D5 D5 D5 |
+      C6:h. | Bb5:e G5:e D5:e Bb4:e G4 | C5 C5 C5 | Ab5:h. |
+      G5 F5:e Eb5:e D5:e F5:e | Eb5 D5:e C5:e B4:e D5:e | C5 Bb4:e A4:e Bb4:e G4:e | F#4 C#6:h |
+      D6 r D4 | G4:h Bb4~ | Bb4 A4:e Bb4:e G4:e A4:e | F#4:h A5~ |
+      A5 G5:e Ab5:e F5:e G5:e | Eb5:h Eb6~ | Eb6 D6:e Eb6:e C6:e D6:e | Bb5 F#5 G5 |
+      A4 A5 F#5 | G5 r r | r:h. | r:h. |
+      r:h. | Bb4 r r | A4 r r | G4 r :|
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          D4 | G4:h Bb4~ | Bb4 A4:e G4:e F#4:e A4:e | G4 D4 G4 | Bb4:h D5~ | D5 C5:e Bb4:e A4:e C5:e | Bb4 G4 D4 | G4:h Bb4~ | Bb4 A4:e F4:e E4:e G4:e | F4 E4:e D4:e C#4:e E4:e | D4 C4:e Bb3:e A3:e C4:e | Bb3 Bb4 A4 | G#4 G4 F4 | E4 G4 C#4 | D4 r :|: r | F4 F4 F4 | Eb5:h. | D5:e Bb4:e F4:e D4:e Bb3 | D4 D4 D4 | C5:h. | Bb4:e G4:e D4:e Bb3:e G3 | C4 C4 C4 | Ab4:h. | G4 F4:e Eb4:e D4:e F4:e | Eb4 D4:e C4:e B3:e D4:e | C4 Bb3:e A3:e Bb3:e G3:e | D4 C#5:h | D5 r r | r r G4 | C5:h Eb5~ | Eb5 D5:e Eb5:e C5:e D5:e | Bb4:h D6~ | D6 C6:e D6:e Bb5:e C6:e | A5:h F#5 | G5 C5 Bb4 | Eb4 C5 A4 | Bb4 r r | r:h. | r:h. | r:h. | G4 r r | F#4 r r | G4 r :|
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          r | Bb3 G3 D3 | D4:h D4 | D4 r r | D4 G3 Bb3 | F#3:h D4 | D3 r r | G3 G4 F4 | E4:h A3 | A3 Bb3 G3 | F3 G3 D3 | D4 E4 F4 | B3 C#4 D4 | Bb3:h G3 | F3 r :|: F4 | Bb4:h D5~ | D5 C5:e Bb4:e A4:e C5:e | Bb4 r D4 | G4:h Bb4~ | Bb4 A4:e G4:e F#4:e A4:e | G4 r Bb3 | Eb4:h G4~ | G4 F4:e Eb4:e D4:e F4:e | Eb4 B3:h | C4 D4:h | Eb4 C#5:h | D5 Bb4:e A4:e Bb4:e G4:e | F#4 D4:e C#4:e D4:e C4:e | Bb3 D4 Bb3 | G3 Eb4 A3~ | A3 F#3 D4~ | D4 Bb3 G4~ | G4 F#4 G4 | A4 A3 A4 | G4 A4 G4 | C4 Eb4 D4 | D4 r r | r:h. | r:h. | r:h. | D4 r r | D4 r r | D4 r :|
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          r | G3 Bb3 G3 | D3:h C3 | Bb2 r r | G3 Bb3 G3 | D3:h F#3 | G3 r r | Eb3 Eb4 D4 | C#4:h. | D4 G3 A3 | Bb3 E3 F#3 | G3 C#3 D3 | E3 A2 Bb2 | G3 E3 A3 | D3 r :|: F3 | Bb3:h D4~ | D4 C4:e Bb3:e A3:e C4:e | Bb3 r D3 | G3:h Bb3~ | Bb3 A3:e G3:e F#3:e A3:e | G3 r Bb2 | Eb3:h G3~ | G3 F3:e Eb3:e D3:e F3:e | Eb3 B2:h | C3 D3:h | Eb3 C#4:h | D4 Bb3:e A3:e Bb3:e G3:e | F#3 D3:e C#3:e D3:e C3:e | Bb2 Bb3 G3 | Eb3 C3 C4 | D4 A3 F#3 | G3 D3 B2 | C3 Ab2 G2 | F#2 F#3 D3 | G3 C4 C4 | C4 A3 D4 | G3 r r | r:h. | r:h. | r:h. | D4 r r | D3 r r | G3 r :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "in-the-bleak-midwinter",
+    part: "Violin 1",
+    title: "In the Bleak Midwinter",
+    composer: "Gustav Holst (1906), tune Cranham",
+    genre: "holiday",
+    key: "F major",
+    fifths: -1,
+    time: [4, 4],
+    bpm: 84,
+    level: "Easy",
+    source: "https://archive.org/details/theenglishhymnal00milfuoft/page/n75",
+    notes: `
+      A4:q. Bb4:e C5 A4 | G4:h F4 r | G4:q. A4:e G4 D4 | G4:h. r |
+      A4:q. Bb4:e C5 A4 | G4:h F4 r | G4 A4 G4:q. F4:e | F4:h. r |
+      Bb4:q. A4:e Bb4 C5 | D5 D5 A4 r | C5 A4 G4 F4 | E4:h. r |
+      A4:q. Bb4:e C5 A4 | G4:h F4 r | G4 A4 G4:q. F4:e | F4:w
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          F4:q. F4:e F4 C4 | D4:h D4 r | D4:q. D4:e D4 C4 | Bb3:h. r | C4:q. F4:e F4 C4 | D4:h D4 r | F4 F4 E4:q. F4:e | F4:h. r | F4:q. F4:e F4 Eb4 | D4 D4 F4 r | F4 E4 D4:h | C4:h. r | C4:q. F4:e F4 C4 | D4:h D4 r | F4:h E4:q. F4:e | F4:w
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          C4:q. C4:e C4 F3 | A3:h A3 r | G3:q. D3:e D3 F3 | F3:h E3 r | F3:q. C4:e C4 F3 | A3:h A3 r | D4 D4 Bb3:q. A3:e | A3:h. r | Bb3:q. C4:e Bb3 A3 | Bb3 Bb3 A3 r | F3 C4 Bb3 A3 | G3:h. r | F3:q. C4:e C4 F3 | A3:h A3 r | D4:h Bb3:q. A3:e | A3:w
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          F3:q. G3:e A3 F3 | D3:h D3 r | Bb2:q. C3:e Bb2 A2 | G2:h C3 r | F3:q. G3:e A3 F3 | D3:h D3 r | Bb2 Bb2 C3:q. F3:e | F3:h. r | D3:q. F3:e D3 C3 | Bb2 Bb2 D3 r | A2:h Bb2:h | C3:h. r | F3:q. G3:e A3 F3 | D3:h D3 r | Bb2:h C3:q. F3:e | F3:w
+        `,
+      },
+    ],
+  },
+  {
+    slug: "o-come-o-come-emmanuel",
+    part: "Violin 1",
+    title: "O Come, O Come, Emmanuel",
+    composer: "Traditional (15th-century French melody)",
+    genre: "holiday",
+    key: "E minor",
+    fifths: 1,
+    time: [4, 4],
+    bpm: 76,
+    pickup: 1,
+    level: "Easy",
+    source: "https://archive.org/details/christmasinsongs00mcca/page/n92",
+    notes: `
+      E4 | G4 B4 B4 B4 | A4 C5 B4 A4 | G4:h. A4 |
+      B4 G4 E4 G4 | A4 F#4 E4 D4 | E4:h. A4 | A4 E4 E4 F#4 |
+      G4:h F#4 E4 | D4:h. G4 | A4 B4 B4 B4 | A4 C5 B4 A4 |
+      G4:h. D5 | D5:h. B4 | B4:h. B4 | A4 C5 B4 A4 |
+      G4:h. A4 | B4 G4 E4 G4 | A4 F#4 E4 D4 | E4:h.
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          B3 | E4 F#4 E4 D4 | E4:h D4 C4 | B3:h. D4 | D4 D4 E4 E4 | E4 D4 C#4 D4 | C#4:h. C#4 | D4 E4 B3 D#4 | E4:h D4 C#4 | D4:h. B3 | D4 D4 D4 D4 | E4:h D4 C4 | B3:h. G4 | F#4:h. G4 | F#4:h. G4 | G4:h. F#4 | G4:h. F#4 | G4 D4 E4 E4 | E4 D4 A3 B3 | C#4:h.
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          G3 | B3 A3 G3 G3 | G3:h. F#3 | G3:h. F#3 | G3 G3 C4 B3 | A3:h. F#3 | A3:h. G3 | F#3 A3 G3 B3 | B3 A3 A3 G3 | F#3:h. G3 | F#3 F#3 G3 G3 | G3:h. F#3 | G3:h. B3 | A3:h. E4 | D#4:h. E4 | E4:h D4 C4 | B3:h. D4 | D4 D4 C4 B3 | A3:h. G#3 | A3:h.
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          E3 | E3 D#3 E3 B2 | C3 A2 B2 D3 | G2:h. D3 | G2 B2 C3 E3 | C#3 D3 A2 B2 | A2:h. A2 | D3 C#3 E3 B2 | E3 C#3 D3 A2 | D3:h. E3 | D3 B2 G2 B2 | C3 A2 B2 D3 | G2:h. G3 | D3:h. E3 | B2:h. E3 | C3 A2 B2 D3 | G3:h. D3 | G3 B2 C3 E3 | C#3 D3 C#3 B2 | A2:h.
+        `,
+      },
+    ],
+  },
+  {
+    slug: "it-came-upon-the-midnight-clear",
+    part: "Violin 1",
+    title: "It Came Upon the Midnight Clear",
+    composer: "Richard Storrs Willis (1850), tune Carol",
+    genre: "holiday",
+    key: "B♭ major",
+    fifths: -2,
+    time: [6, 8],
+    bpm: 72,
+    pickup: 0.5,
+    level: "Easy",
+    source: "https://archive.org/details/carolsoldcarolsn00hutc/page/n522",
+    notes: `
+      F4:e | D5:q C5:e C5:e Bb4:e G4:e | F4:q G4:e F4:q F4:e | G4:e A4:e Bb4:e Bb4:e C5:e D5:e |
+      C5:q.~ C5:q F4:e | D5:q A4:e C5:e Bb4:e G4:e | F4:q G4:e F4:q F4:e | G4:q G4:e A4:e G4:e F4:e |
+      Bb4:q.~ Bb4:q D5:e | D5:q D4:e D4:e E4:e F#4:e | G4:q A4:e Bb4:q D5:e | C5:e Bb4:e A4:e G4:e A4:e G4:e |
+      F4:q.~ F4:q F4:e | D5:q A4:e C5:e Bb4:e G4:e | F4:q G4:e F4:q F4:e | G4:q G4:e A4:e G4:e F4:e |
+      Bb4:q.~ Bb4:q
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          D4:e | D4:q D4:e Eb4:q Eb4:e | D4:q Eb4:e D4:q D4:e | Eb4:q Eb4:e E4:q E4:e | F4:q.~ F4:q F4:e | D4:q D4:e Eb4:q Eb4:e | D4:q Eb4:e D4:q F4:e | Eb4:q Eb4:e Eb4:q Eb4:e | D4:q.~ D4:q D4:e | D4:q D4:e D4:q D4:e | D4:q D4:e D4:q D4:e | F4:q F4:e E4:q E4:e | F4:q.~ F4:q Eb4:e | D4:q D4:e Eb4:q Eb4:e | D4:q Eb4:e D4:q F4:e | Eb4:q Eb4:e Eb4:q Eb4:e | D4:q.~ D4:q
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          F3:e | F3:q F#3:e G3:q A3:e | Bb3:q F3:e F3:q Bb3:e | Bb3:q Bb3:e Bb3:q Bb3:e | A3:q.~ A3:q F3:e | F3:q F#3:e G3:q A3:e | Bb3:q F3:e F3:q Bb3:e | Bb3:q C4:e C4:e Bb3:e A3:e | Bb3:q.~ Bb3:q D3:e | D3:q F#3:e F#3:e G3:e A3:e | G3:q F#3:e G3:q G3:e | A3:e D4:e C4:e Bb3:e C4:e Bb3:e | A3:q.~ A3:q A3:e | Bb3:q F#3:e G3:q A3:e | Bb3:q F3:e F3:q Bb3:e | Bb3:q C4:e C4:e Bb3:e A3:e | Bb3:q.~ Bb3:q
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          Bb2:e | Bb2:q Bb2:e Bb2:q Bb2:e | Bb2:q A2:e Bb2:q Bb2:e | Eb3:e F3:e G3:e G3:q C3:e | F3:q.~ F3:q F3:e | Bb2:q Bb2:e Bb2:q Bb2:e | Bb2:q A2:e Bb2:q D3:e | Eb3:q C3:e F3:q F3:e | Bb2:q.~ Bb2:q D3:e | D3:q D3:e D3:q C3:e | Bb2:q D3:e G3:q Bb2:e | C3:q C3:e C3:q C3:e | F3:q.~ F3:q F3:e | Bb2:q Bb2:e Bb2:q Bb2:e | Bb2:q A2:e Bb2:q D3:e | Eb3:q C3:e F3:q F3:e | Bb2:q.~ Bb2:q
+        `,
+      },
+    ],
+  },
+  {
+    slug: "once-in-royal-davids-city",
+    title: "Once in Royal David's City",
+    composer: "Henry John Gauntlett (1849), tune Irby",
+    genre: "holiday",
+    key: "F major",
+    fifths: -1,
+    time: [4, 4],
+    bpm: 84,
+    pickup: 2,
+    level: "Beginner",
+    source: "https://archive.org/details/theenglishhymnal00milfuoft/page/n746",
+    notes: `
+      |: C4 E4 | F4:q. F4:e F4:e E4:e F4:e G4:e | G4 F4 F4 A4 |
+      C5:q. A4:e A4:e G4:e F4:e E4:e | F4:h :| D5 D5 | C5:q. F4:e Bb4 Bb4 |
+      A4:h D5 D5 | C5:q. A4:e A4:e G4:e F4:e E4:e | F4:h
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          |: A3 G3 | F3:q. A2:e C3 C3 | F3 F3 F3 D3 | A2:q. A2:e Bb2 C3 | F3:h :| Bb2:e C3:e D3:e E3:e | F3:q. A3:e G3 C3 | F3:h Bb2:e C3:e D3:e E3:e | F3:q. A2:e Bb2 C3 | F2:h
+        `,
+      },
+    ],
+  },
+  {
+    slug: "the-holly-and-the-ivy",
+    title: "The Holly and the Ivy",
+    composer: "Traditional (English carol, collected by Cecil Sharp)",
+    genre: "holiday",
+    key: "G major",
+    fifths: 1,
+    time: [3, 4],
+    bpm: 100,
+    level: "Easy",
+    source: "https://archive.org/details/englishfolkcarol00shar/page/n34",
+    notes: `
+      r:h G4 | G4:e G4:e G4 E5 | D5 B4:q. G4:e | G4:e G4:e G4 E5 |
+      D5:h D5:e C5:e | B4:e A4:e G4 B4:e B4:e | E4:e E4:e D4 G4:e A4:e | B4:e C5:e B4 A4 |
+      G4:h r:e G4:e | G4:e G4:e G4 E5 | D5 B4 G4:e G4:e | G4:e G4:e G4 E5 |
+      D5:h D5:e C5:e | B4:e A4:e G4 B4 | E4:e E4:e D4 G4:e A4:e | B4:e C5:e B4 A4 |
+      G4:h r
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          G2:h G2~ | G2:h. | G2:h C3 | B2:e C3:e E3 C3 | D3 E3 F#3 | G3 B2:e A2:e G2 | C3 B2 A2 | D3:h C3 | B2:e C3:e B2 E3 | G3:h. | G3:h. | G3:e B3:e D4 C4 | B3:e C4:e B3 F#2 | G2 E2:e B2:e E3:e G3:e | E3:h E3 | D3:h D3 | G2:h.
+        `,
+      },
+    ],
+  },
+  {
+    slug: "jolly-old-saint-nicholas",
+    part: "Violin 1",
+    title: "Jolly Old Saint Nicholas",
+    composer: "Traditional (American, 19th c.)",
+    genre: "holiday",
+    key: "A major",
+    fifths: 3,
+    time: [2, 4],
+    bpm: 100,
+    level: "Beginner",
+    source: "https://archive.org/details/franklinsquares04mccagoog/page/n84",
+    notes: `
+      C#5:e C#5:e C#5:e C#5:e | B4:e B4:e B4 | A4:e A4:e A4:e A4:e | C#5:h |
+      F#4:e F#4:e F#4:e F#4:e | E4:e E4:e A4 | G#4:e A4:e B4:e C#5:e | B4:h |
+      C#5:e C#5:e C#5:e C#5:e | B4:e B4:e B4 | A4:e A4:e A4:e A4:e | C#5:h |
+      F#4:e F#4:e F#4:e F#4:e | E4:e E4:e A4 | B4:e A4:e B4:e C#5:e | A4:h
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          A4:e A4:e A4:e A4:e | G#4:e G#4:e G#4 | F#4:e F#4:e F#4:e F#4:e | E4:h | D4:e D4:e D4:e D4:e | C#4:e C#4:e C#4 | B3:e C#4:e E4:e A4:e | G#4:h | A4:e A4:e A4:e A4:e | G#4:e G#4:e G#4 | F#4:e F#4:e F#4:e F#4:e | E4:h | D4:e D4:e D4:e D4:e | C#4:e C#4:e C#4 | D4:e C#4:e D4:e E4:e | C#4:h
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          A2:e A2:e A2:e A2:e | E3:e E3:e E3 | D3:e D3:e D3:e D3:e | A2:h | D3:e D3:e D3:e D3:e | A2:e A2:e A2 | E3:e E3:e E3:e E3:e | E3:h | A2:e A2:e A2:e A2:e | E3:e E3:e E3 | D3:e D3:e D3:e D3:e | A2:h | D3:e D3:e D3:e D3:e | A2:e A2:e A2 | E3:e E3:e E3:e E3:e | A2:h
+        `,
+      },
+    ],
+  },
+  {
+    slug: "cock-o-the-north",
+    title: "The Cock o' the North",
+    composer: "Traditional (Scottish pipe quickstep)",
+    genre: "celtic",
+    key: "A major",
+    fifths: 3,
+    time: [6, 8],
+    bpm: 100,
+    pickup: 1,
+    level: "Easy",
+    source: "https://archive.org/details/dancemusicnorth00moffgoog/page/n97/mode/1up",
+    notes: `
+      E5:e D5:e |: C#5:e D5:e C#5:e C#5:e B4:e A4:e | A4:e C#5:e E5:e F#5 E5:e | C#5:e D5:e C#5:e C#5:e B4:e A4:e |
+      B4:q.~ B4:e E5:e D5:e | C#5:e D5:e C#5:e C#5:e B4:e A4:e | A4:e C#5:e E5:e F#5 E5:e | C#5:e D5:e C#5:e B4 E5:e |
+      A4:q.~ A4 :|: E5:e | A5 E5:e F#5 E5:e | A5 E5:e F#5 E5:e |
+      C#5:e D5:e C#5:e C#5:e B4:e A4:e | B4:q.~ B4 E5:e | A5 E5:e F#5 E5:e | A5 E5:e F#5 E5:e |
+      C#5:e D5:e C#5:e B4 E5:e | A4:q.~ A4 E5:e | A5 E5:e F#5 E5:e | A5 E5:e F#5 E5:e |
+      C#5:e D5:e C#5:e C#5:e B4:e A4:e | B4:q.~ B4:e E5:e D5:e | C#5:e D5:e C#5:e C#5:e B4:e A4:e | A4:e C#5:e E5:e F#5 E5:e |
+      C#5:e D5:e C#5:e B4 E5:e | A4:q.~ A4:e :|
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e r:e |: A2:e r:e A2:e A2:e r:e r:e | A2:e r:e r:e A2:q. | A2:e r:e r:e A2:e r:e r:e | E2:e B2:e E3:e E2:e r:e r:e | A2:e r:e A2:e A2:e r:e r:e | A2:e r:e r:e A2:q. | E2:e r:e r:e E2:e r:e r:e | A2:e E3:e A3:e A2 :|: r:e | A2:e r:e r:e A2:q. | A3:e r:e r:e A3:q. | A2:e r:e A2:e A2:e r:e r:e | E2:e B2:e E3:e E2:e r:e r:e | A2:e r:e r:e A2:q. | A3:e r:e r:e A3:q. | E2:e r:e r:e E2:e r:e r:e | A2:e E3:e A3:e A2:e r:e r:e | A2:e r:e r:e A2:q. | A3:e r:e r:e A3:q. | A2:e r:e A2:e A2:e r:e r:e | E2:e B2:e E3:e E2:e r:e r:e | A2:e r:e A2:e A2:e r:e r:e | A2:e r:e r:e A2:q. | E2:e r:e r:e E2:e r:e r:e | A2:e E3:e A3:e A2:e :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "barren-rocks-of-aden",
+    title: "The Barren Rocks of Aden",
+    composer: "Traditional (Scottish pipe march)",
+    genre: "celtic",
+    key: "D major",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 84,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/dancemusicnorth00moffgoog/page/n93/mode/1up",
+    notes: `
+      D5:s E5:s |: F#5:e. G5:s F#5:e E5:e D5:e F#5:e A4:s A4:s D5:e | C#5:e E5:e A4:s A4:s E5:e F#5:e A4:e D5:e D5:s E5:s | F#5:e. G5:s F#5:e E5:e D5:e F#5:e A4:s A4:s D5:e |
+      C#5:e E5:e A4:s A4:s F#5:e D5 D5:e :|: F#5:s G5:s | A5:e. F#5:s D5:e F#5:e E5:e F#5:e A4:e E5:s F#5:s | G5:e. E5:s C#5:e E5:e D5:e F#5:e A4:e F#5:s G5:s |
+      A5:e. F#5:s D5:e F#5:e E5:e F#5:e A4:e E5:s F#5:s | G5:e A4:s A4:s C#5:e A5:e D5 D5:e :|
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e |: D2:w | D2:h D2:h | D2:w | D2:h D2:q. :|: r:e | D2:h D2:h | D2:h D2:h | D2:h D2:h | D2:h D2:q. :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "bonnie-lass-o-bon-accord",
+    title: "The Bonnie Lass o' Bon Accord",
+    composer: "James Scott Skinner",
+    genre: "celtic",
+    key: "A major",
+    fifths: 3,
+    time: [4, 4],
+    bpm: 60,
+    pickup: 0.5,
+    level: "Advanced",
+    source: "https://archive.org/details/dancemusicnorth00moffgoog/page/n98/mode/1up",
+    notes: `
+      |: E4:e | A4:e. B4:s C#5:e. B4:s A4:e A3:e C#4:e E4:e | A4:s G#4:s A4:s F#5:s E5:s C#5:s B4:s A4:s B4:q. C#5:e |
+      A4:e. B4:s C#5:e. B4:s A4:e C#4:e E4:e G4:e | F#4:s D4:s F#4:s A4:s G#4:s E4:s G#4:s B4:s A4:q. :| E5:s3 F#5:s3 G#5:s3 | A5:e. C#5:s D5:e F#5:e E5:e A4:e A5:e G#5:s F#5:s |
+      E5:e A4:e F#5:s E5:s D5:s C#5:s B4:q. E5:s3 F#5:s3 G#5:s3 | A5:e. C#5:s D5:e F#5:e E5:s A4:s C#5:s A4:s A5:e G4:e | F#4:s D4:s F#4:s A4:s G#4:s E4:s G#4:s B4:s A4:q. E5:s3 F#5:s3 G#5:s3 | A5:e. C#5:s D5:e F#5:e E5:e A4:e A5:e G#5:s F#5:s |
+      E5:e A4:e F#5:s E5:s D5:s C#5:s B4:q. C#5:e | A3:s C#4:s E4:s A4:s C#5:e. B4:s A4:e C#4:e E4:e G4:e | F#4:s D4:s F#4:s A4:s G#4:s E4:s G#4:s B4:s A4:q. |: E4:e |
+      A4:e. B4:s C5:e. B4:s A4:e A3:e C4:e E4:e | A4:s G#4:s A4:s B4:s C5:s A4:s D5:s C5:s B4:q. E4:e | [1 A4:e. B4:s C5:e. B4:s A4:e C4:e D4:e F4:e | E4:s D4:s E4:s F4:s E4:s D4:s C4:s B3:s A3:q. :|
+      [2 A4:e. B4:s C5:e. B4:s A4:e C5:e D5:e F5:e | E5:s D5:s E5:s F5:s E5:e G#4:e A4:q. E5:s3 F#5:s3 G#5:s3 | A5:e. G5:s F5:e E5:e F5:e E5:e D5:e C5:e | C5:s B4:s A4:s B4:s C5:s A4:s D5:s C5:s B4:q. E5:s3 F#5:s3 G#5:s3 |
+      A5:e. G5:s F5:e E5:e D5:s C5:s B4:s C5:s D5:s E5:s F5:s D5:s | E5:s D5:s E5:s F5:s E5:s D5:s C5:s B4:s A4:q. E5:s3 F#5:s3 G#5:s3 | A5:e. G5:s F5:e E5:e F5:e E5:e D5:e C5:e | C5:s B4:s A4:s B4:s C5:s A4:s D5:s C5:s B4:q. C#5:e |
+      A3:s C#4:s E4:s A4:s C#5:e. B4:s A4:e C#4:e E4:e G4:e | F#4:s D4:s F#4:s A4:s G#4:s E4:s G#4:s B4:s A4:q. r:e
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          |: r:e | A2 E2 A2:q. r:e | C#3:e. E3:s A3:e r:e E3:e B2:e E2:e r:e | A2 E2 A2:q. r:e | D3:e B2:e E3:e E2:e A2:e E3:e A3:e :| r:e | A2:h A2:q. r:e | C#3 D3 E3:e B2:e E2:e r:e | A2 A2 A2:e G#2:e F#2:e E2:e | E2:e B2:e E2:e E2:e A2:e E2:e A2:e r:e | A2:h A2:q. r:e | C#3 D3 E3:e B2:e E2:e r:e | A2 E2 F#2 C#3 | D2 E2 A2:e E2:e A2:e |: r:e | A2 E2 A2:q. r:e | A3:q. D3:e E3:e. E3:s E3:s D3:s C3:s B2:s | [1 A2 E3 A2:e. G2:s F2:e D2:e | E2 E2 A2:e E2:e A2:e :| [2 A2 E3 A2:e. G2:s F2:e D2:e | E2 E3 A2:e E3:e A3:e r:e | A2:h D3:e C3:e B2:e A2:e | A2:q. D2:e E2:q. r:e | A2:h F3:e F3:e r:e D3:s F3:s | E3 E2 A2:q. r:e | A2:h D3:e C3:e B2:e A2:e | A2:q. D2:e E2:e B2:e E2:e r:e | A2 E2 F#2 C#3 | D2 E2 A2:e E2:e A2:e r:e
+        `,
+      },
+    ],
+  },
+  {
+    slug: "girl-i-left-behind-me",
+    title: "The Girl I Left Behind Me",
+    composer: "Traditional (Irish/English air)",
+    genre: "folk",
+    key: "F major",
+    fifths: -1,
+    time: [2, 4],
+    bpm: 72,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/B20899804/page/n37/mode/1up",
+    notes: `
+      F5:s E5:s | D5:e C5:s Bb4:s A4:e. G4:s | A4:e. F4:s D4:e r:s E4:s | F4:e F4:e F4:s G4:s A4:s Bb4:s |
+      C5:e. Bb4:s A4:e F5:s E5:s | D5:e C5:s Bb4:s A4:e. G4:s | A4:e F4:e D4:e r:s G4:s | F4:s E4:s D4:s C4:s D4:e E4:e |
+      F4 F4:e r:s F4:s | A4:s C5:e. D5:e E5:e | F5:e. C5:s A4:e r:s F4:s | A4:e C5:e D5:e E5:e |
+      F5 E5:e F5:s E5:s | D5:e C5:s Bb4:s A4:e G4:e | A4:e F4:e D4:e r:s F4:s | F4:s E4:s D4:s C4:s D4:e E4:e |
+      F4 F4:e
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | F2:e r:e r | F2:e r:e F2:e r:e | F3:e D3:e C3:e F2:e | E3:e C3:e F3:e r:e | F2~ F2:e r:e | F2:e r:e Bb2:e r:e | C3 C2 | F2 F2:e r:e | F3:s F3:e. F3:e r:e | F3 F3:e r:e | F3 F3 | F3:e D3:e C3:e r:e | F3:e r:e F2:e r:e | A2:e D2:e D2:e r:s G2:s | C2:e r:e C2:e r:e | F2 F2:e
+        `,
+      },
+    ],
+  },
+  {
+    slug: "bonnie-dundee",
+    title: "Bonnie Dundee",
+    composer: "Traditional (Scottish), words by Walter Scott",
+    genre: "folk",
+    key: "F major",
+    fifths: -1,
+    time: [6, 8],
+    bpm: 108,
+    pickup: 0.5,
+    level: "Easy",
+    source: "https://archive.org/details/B20899804/page/n44/mode/1up",
+    notes: `
+      A4:s Bb4:s | C5:e. D5:s C5:e C5:e. D5:s C5:e | F5:e E5:e D5:e C5 Bb4:s Bb4:s | A4:e C5:e C4:e A4:e C5:e A4:e |
+      G4:e. G4:s G4:e G4 A4:s Bb4:s | C5:e. D5:s C5:e C5:e. D5:s C5:e | F5:e E5:e D5:e C5 Bb4:s Bb4:s | A4:s C5:e. C4:e G4:s C5:e. C4:e |
+      F4:s F4:e. F4:e F4 C4:e | F4:e F4:e F4:e Bb4 A4:e | G4:e C4:e C4:e C4 C4:e | G4:e. G4:s G4:e G4:e A4:e Bb4:e |
+      Bb4:e A4:e A4:e A4 C4:e | A4:e. G4:s A4:e Bb4:e. A4:s Bb4:e | C5:e Bb4:e C5:e D5 C5:s Bb4:s | A4:e C5:e C4:e G4:e C5:e C4:e |
+      F4:s F4:e. F4:e F4
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | F2:e r:e r:e F2:e r:e r:e | F2:e r:e r:e F2:e r:e r:e | F2:e r:e r:e F2:e r:e r:e | C2:e r:e C3:e C3:e r:e r:e | F2:e r:e r:e F2:e r:e r:e | F2:e r:e r:e F2:e r:e r:e | C2:e r:e r:e C2:e r:e r:e | F2:e r:e F2:e F2 r:e | F2:e r:e r:e F2:e r:e r:e | C2:e r:e r:e C2:e r:e r:e | C2:e r:e r:e C2:e r:e r:e | F2:e r:e r:e F2:e r:e r:e | F2:q. G2:q. | A2:q. Bb2 r:e | C2 r:e C2 r:e | F2:e r:e F2:e F2
+        `,
+      },
+    ],
+  },
+  {
+    slug: "varsovienne",
+    title: "Varsovienne (Put Your Little Foot)",
+    composer: "Traditional (couple dance)",
+    genre: "fiddle",
+    key: "G major",
+    fifths: 1,
+    time: [3, 4],
+    bpm: 108,
+    level: "Intermediate",
+    source: "https://archive.org/details/B20899804/page/n114/mode/1up",
+    notes: `
+      D5:e3 E5:e3 D5:e3 B4 G5 | G5:h F#5 | C5:e3 D5:e3 C5:e3 A4 E5 | E5:h D5 |
+      D5:e3 E5:e3 D5:e3 B4 G5 | A5:q. G5:e F#5:e E5:e | D5:e C6:e B5:e A5:e G5:e F#5:e | G5:h D5 |
+      D5:e3 E5:e3 D5:e3 B4 G5 | G5:h F#5 | C5:e3 D5:e3 C5:e3 A4 E5 | E5:h D5 |
+      D5:e3 E5:e3 D5:e3 B4 G5 | A5:q. G5:e F#5:e E5:e | D5:e C6:e B5:e A5:e G5:e F#5:e | G5:h A4 |
+      A4:e F#5:e F#5 A4 | A4:e F#5:e F#5 A4 | A4:e F#5:e F#5:e A5:e G5:e F#5:e | F#5 E5:e. D#5:s E5 |
+      A4:e E5:e E5 A4 | A4:e E5:e E5 A4 | C#5:e E5:e E5:e G5:e F#5:e E5:e | E5 D5:e. C#5:s D5 |
+      A4:e F#5:e F#5 A4 | A4:e F#5:e F#5 A4 | A4:e F#5:e F#5:e A5:e G5:e F#5:e | F#5 E5:e. D#5:s E5 |
+      A4:e E5:e E5 A4 | A4:e E5:e E5 A4 | A4:e E5:e E5:e G5:e F#5:e E5:e | E5 D5 D5 |
+      D5:e3 E5:e3 D5:e3 B4 G5 | G5:h F#5 | C5:e3 D5:e3 C5:e3 A4 E5 | E5:h D5 |
+      D5:e3 E5:e3 D5:e3 B4 G5 | A5:q. G5:e F#5:e E5:e | D5:e C6:e B5:e A5:e G5:e F#5:e | G5:h D5 |
+      D5:e3 E5:e3 D5:e3 B4 G5 | G5:h F#5 | C5:e3 D5:e3 C5:e3 A4 E5 | E5:h D5 |
+      D5:e3 E5:e3 D5:e3 B4 G5 | A5:q. G5:e F#5:e E5:e | D5:e C6:e B5:e A5:e G5:e F#5:e | G5:h r
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          G2 D3 G3 | A2 A3 A3 | D2 A3 A3 | G2 B3 B3 | G2 B3 B3 | C3 G3 G3 | D3 A3 A3 | G2 B3 B3 | G2 B3 B3 | A2 A3 A3 | D2 A3 A3 | G2 B3 B3 | G2 B3 B3 | C3 G3 G3 | D3 A3 A3 | G2 B3 r | D3 F#3 F#3 | D3 F#3 F#3 | D3 F#3 F#3 | A2 E3 E3 | A2 E3 E3 | A2 E3 E3 | A2 E3 E3 | D3 F#3 F#3 | D3 F#3 F#3 | D3 F#3 F#3 | D3 F#3 F#3 | A2 E3 E3 | A2 E3 E3 | A2 E3 E3 | A2 E3 E3 | D3 F#3 F#3 | G2 D3 G3 | A2 A3 A3 | D2 A3 A3 | G2 B3 B3 | G2 B3 B3 | C3 G3 G3 | D3 A3 A3 | G2 B3 B3 | G2 B3 B3 | A2 A3 A3 | D2 A3 A3 | G2 B3 B3 | G2 B3 B3 | C3 G3 G3 | D3 A3 A3 | G2 B3 r
+        `,
+      },
+    ],
+  },
+  {
+    slug: "cook-in-the-kitchen",
+    title: "The Cook in the Kitchen",
+    composer: "Traditional (Irish double jig)",
+    genre: "celtic",
+    key: "G major",
+    fifths: 1,
+    time: [6, 8],
+    bpm: 160,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/popularselection00onei/page/n8/mode/1up",
+    notes: `
+      D4:e | G4:e. D4:s G4:e G4:e A4:e G4:e | F#4:e D4:e E4:e F#4:q A4:e | G4:e. D4:s G4:e G4:e F#4:e G4:e |
+      A4:e D5:e D5:e C5:e A4:e G4:e | G4:e. D4:s G4:e G4:e A4:e G4:e | F#4:e D4:e E4:e F#4:q D5:e | C5:e A4:e G4:e F#4:e G4:e A4:e |
+      A4:e G4:e G4:e G4:q :|: A4:e | B4:e. C5:s B4:e B4:e A4:e G4:e | A4:e B4:e A4:e A4:e G4:e F#4:e |
+      G4:e A4:e G4:e G4:e F#4:e G4:e | A4:e D5:e D5:e C5:e A4:e G4:e | B4:e. C5:s B4:e B4:e A4:e G4:e | A4:e B4:e A4:e A4:q D5:e |
+      C5:e A4:e G4:e F#4:e G4:e A4:e | A4:e G4:e G4:e G4:q :|: B4:e | D5:q E5:e F#5:q G5:e |
+      A5:q G5:e F#5:q D5:e | C5:e A4:e G4:e F#4:e G4:e A4:e | A4:e D5:e D5:e C5:e A4:e G4:e | D5:q E5:e F#5:q G5:e |
+      A5:q G5:e F#5:q D5:e | C5:e A4:e G4:e F#4:e G4:e A4:e | A4:e G4:e G4:e G4:q :|
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | G2:q. G3:q. | D2:q. F#3:q. | G2:q. G3:q. | D2:q. F#2:q. | G2:q. G3:q. | D2:q. F#3:q. | D2:q. F#2:q. | G2:q. G3:q :|: r:e | G2:q. G3:q. | D2:q. F#3:q. | G2:q. G3:q. | D2:q. F#2:q. | G2:q. G3:q. | D2:q. F#3:q. | D2:q. F#2:q. | G2:q. G3:q :|: r:e | D2:q. F#3:q. | F#3:q. D3:q. | C3:q. A2:q. | D2:q. F#2:q. | D2:q. F#3:q. | F#3:q. D3:q. | C3:q. A2:q. | G2:q. G3:q :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "cuckoos-nest",
+    title: "The Cuckoo's Nest",
+    composer: "Traditional (Irish hornpipe)",
+    genre: "celtic",
+    key: "G major",
+    fifths: 1,
+    time: [2, 4],
+    bpm: 60,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/popularselection00onei/page/n24/mode/1up",
+    notes: `
+      D5:s C5:s | B4:s A4:s B4:s A4:s G4:s B4:s D5:s G5:s | F#5:s D5:s C5:s B4:s C5:s E5:s D5:s C5:s | B4:s A4:s B4:s G4:s F#4:s G4:s A4:s B4:s |
+      C5:e A4:e A4:e D5:s C5:s | B4:s A4:s B4:s A4:s G4:s B4:s D5:s G5:s | F#5:s D5:s C5:s B4:s C5:s E5:s D5:s C5:s | B4:s A4:s B4:s G4:s F#4:s G4:s A4:s C5:s |
+      B4:e G4:e G4:e :|: B4:s C5:s | D5:s B4:s G4:s B4:s D5:s B4:s G4:s B4:s | D5:s C5:s B4:s A4:s G4:e A4:s B4:s |
+      C5:s A4:s F#4:s A4:s C5:s A4:s F#4:s A4:s | C5:s B4:s A4:s G4:s F#4:e B4:s A4:s | G4:s A4:s B4:s C5:s D5:e G5:e | F#5:s D5:s C5:s B4:s C5:s E5:s D5:s C5:s |
+      B4:s A4:s B4:s G4:s F#4:s G4:s A4:s C5:s | B4:e G4:e G4:e :|: B4:s C5:s | D5:s G5:s G5:s F#5:s G5:s A5:s B5:s G5:s |
+      A5:s F#5:s D5:s C#5:s D5:e D5:s E5:s | F5:s E5:s D5:s E5:s F#5:s G5:s A5:s F#5:s | G5:s F#5:s D5:s B4:s C5:s E5:s D5:s C5:s | B4:s A4:s B4:s A4:s G4:s B4:s D5:s G5:s |
+      F#5:s D5:s C5:s B4:s C5:s E5:s D5:s C5:s | B4:s A4:s B4:s G4:s F#4:s G4:s A4:s C5:s | B4:e G4:e G4:e :|
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | G2:e D4:e G3:e B3:e | D2:e A3:e D3:e F#3:e | G2:e B3:e D3:e G3:e | D2:e A3:e D3:e F#3:e | G2:e D4:e G3:e B3:e | D2:e A3:e D3:e F#3:e | G2:e B3:e D2:e F#2:e | G2:e r:e G3:e :|: r:e | G2:e B3:e D3:e G3:e | G2:e B3:e D3:e G3:e | D2:e A3:e D3:e F#3:e | D2:e F#2:e A2:e B2:e | G2:e D4:e G3:e B3:e | D2:e A3:e D3:e F#3:e | G2:e B3:e D2:e F#2:e | G2:e r:e G3:e :|: r:e | G2:e B3:e D3:e G3:e | D2:e A3:e D3:e F#3:e | F2:q F#2:q | G2:e G3:e C3:e B2:e | G2:e D4:e G3:e B3:e | D2:e A3:e D3:e F#3:e | G2:e B3:e D2:e F#2:e | G2:e r:e G3:e :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "cup-of-tea",
+    title: "The Cup of Tea",
+    composer: "Traditional (Irish reel)",
+    genre: "celtic",
+    key: "E Dorian",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 140,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/popularselection00onei/page/n20/mode/1up",
+    notes: `
+      A4:e | B4:e A4:e G4:e F#4:e G4:e E4:e E4:e F#4:e | G4:e E4:e B4:e E4:e G4:e E4:e E4:e A4:e | B4:e A4:e G4:e F#4:e G4:e E4:e E4:e G4:e |
+      F#4:e D4:e A4:e G4:e F#4:e D4:e D4:e A4:e | B4:e A4:e G4:e F#4:e G4:e E4:e E4:e F#4:e | G4:e E4:e B4:e E4:e G4:e E4:e E4:e A4:e | B4:e A4:e G4:e F#4:e G4:e A4:e B4:e C#5:e |
+      D5:e B4:e A4:e G4:e F#4:e D4:e D4:e A4:e | D5:q E5:e G5:e F#5:e D5:e E5:e C#5:e | D5:q E5:e G5:e F#5:e B4:e B4:e C#5:e | D5:q E5:e G5:e F#5:e D5:e E5:e C#5:e |
+      D5:e B4:e A4:e G4:e F#4:e D4:e D4:e A4:e | D5:q E5:e G5:e F#5:e D5:e E5:e C#5:e | D5:e F#5:e A5:e F#5:e G5:q F#5:e G5:e | A5:e F#5:e G5:e E5:e F#5:e D5:e E5:e C#5:e |
+      D5:e B4:e A4:e G4:e F#4:e D4:e D4:e G4:e | F#4:e A4:e D5:e A4:e F#4:e A4:e B4:e A4:e | F#4:e A4:e D5:e A4:e F#4:e E4:e E4:e G4:e | F#4:e A4:e D5:e A4:e F#4:e A4:e B4:e C#5:e |
+      D5:e B4:e A4:e G4:e F#4:e D4:e D4:e G4:e | F#4:e A4:e D5:e A4:e F#4:e A4:e B4:e A4:e | F#4:e A4:e D5:e A4:e F#4:e E4:e E4:e E5:e | F#5:q E5:e C#5:e D5:e B4:e A4:e F#4:e |
+      G4:e B4:e A4:e G4:e F#4:e D4:e D4:e
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | E2 B3 E3 G3 | E2 B3 E3 G3 | E2 B3 E3 G3 | D2 A3 D3 F#3 | E2 B3 E3 G3 | E2 B3 E3 G3 | E2 B3 E3 G3 | D2 F#2 A2 r:e r:e | D2 A3 D3 F#3 | D2 A3 G2 r | D2 A3 D3 F#3 | D4 A3 D3 r | D2 A3 D3 F#3 | D2 F#3 G2 r | F#3 E3 D3 C#3 | B2 r D2 r:e r:e | D2 A3 D3 F#3 | D2 A3 F#2 E2 | D2 A3 D3 F#3 | D4 A3 D3 r | D2 A3 D3 F#3 | D2 A3 F#2 E2 | D3 C#3 B2 A2 | G2 r D2 r:e
+        `,
+      },
+    ],
+  },
+  {
+    slug: "drops-of-brandy",
+    title: "Drops of Brandy",
+    composer: "Traditional (Irish slip jig)",
+    genre: "celtic",
+    key: "G major",
+    fifths: 1,
+    time: [9, 8],
+    bpm: 160,
+    level: "Easy",
+    source: "https://archive.org/details/popularselection00onei/page/n15/mode/1up",
+    notes: `
+      D5:e E5:e D5:e B4:e G4:e B4:e B4:e G4:e B4:e | D5:e E5:e D5:e B4:e G4:e B4:e C5 A4:e | D5:e E5:e D5:e B4:e G4:e B4:e B4:e G4:e B4:e | C5:e B4:e C5:e A4:e F#4:e A4:e C5 A4:e |
+      D5:e E5:e D5:e B4:e G4:e B4:e B4:e G4:e B4:e | D5:e E5:e D5:e B4:e G4:e B4:e C5:e B4:e A4:e | D5:e E5:e D5:e B4:e C5:e D5:e G5:e D5:e B4:e | C5:e B4:e C5:e A4:e F#4:e A4:e C5:e B4:e A4:e |
+      G4:e B4:e D5:e G5:e D5:e B4:e G5:e D5:e B4:e | G4:e B4:e D5:e G5:e D5:e B4:e C5 A4:e | G4:e B4:e D5:e G5:e D5:e B4:e G5:e D5:e B4:e | C5:e B4:e C5:e A4:e F#4:e A4:e C5 A4:e |
+      G4:e B4:e D5:e G5:e D5:e B4:e G5:e D5:e B4:e | G4:e B4:e D5:e G5:e D5:e B4:e C5:e B4:e A4:e | G4:e B4:e D5:e G5:e B5:e A5:e G5:e D5:e B4:e | C5:e B4:e C5:e A4:e F#4:e A4:e C5:e B4:e A4:e
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          G2:q. G3:q. G3:q. | G2:q. G3:q. C3:q. | G2:q. G3:q. G3:q. | D2:q. F#2:q. A2:q. | G2:q. G3:q. G3:q. | G2:q. G3:q. C3:q. | G2:q. G3:q. G3:q. | D2:q. F#2:q. A2:q. | G2:q. G3:q. G3:q. | G2:q. G3:q. C3:q. | G2:q. G3:q. G3:q. | D2:q. F#2:q. A2:q. | G2:q. G3:q. G3:q. | G2:q. G3:q. C3:q. | G2:q. D3:q. B2:q. | D2:q. F#2:q. A2:q.
+        `,
+      },
+    ],
+  },
+  {
+    slug: "red-haired-boy",
+    title: "The Red-Haired Boy",
+    composer: "Traditional (Irish hornpipe)",
+    genre: "celtic",
+    key: "A Mixolydian",
+    fifths: 2,
+    time: [2, 4],
+    bpm: 60,
+    pickup: 0.5,
+    level: "Intermediate",
+    source: "https://archive.org/details/popularselection00onei/page/n23/mode/1up",
+    notes: `
+      A4:s G#4:s | E4:s A4:s A4:s G#4:s A4:s B4:s C#5:s D5:s | E5:s F#5:s E5:s C#5:s D5:e C#5:s D5:s | E5:s D5:s C#5:s B4:s A4:s B4:s C#5:s A4:s |
+      B4:s G#4:s E4:s F#4:s G4:e E4:s D4:s | E4:s A4:s A4:s G#4:s A4:s B4:s C#5:s D5:s | E5:s F#5:s E5:s C#5:s D5:e C#5:s D5:s | E5:s A5:s A5:s B5:s A5:s G#5:s E5:s D5:s |
+      C#5:e A4:e A4:e :|: E5:s F#5:s | G5:s F#5:s G5:s A5:s G5:e E5:s F#5:s | G5:s F#5:s E5:s C#5:s D5:e C#5:s D5:s |
+      E5:s D5:s C#5:s B4:s A4:s B4:s C#5:s A4:s | B4:s G#4:s E4:s F#4:s G4:e E4:s D4:s | E4:s A4:s A4:s G#4:s A4:s B4:s C#5:s D5:s | E5:s F#5:s E5:s C#5:s D5:e C#5:s D5:s |
+      E5:s A5:s A5:s B5:s A5:s G#5:s E5:s D5:s | C#5:e A4:e A4:e :|
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | A2:e C#4:e A3:e C#4:e | A2:e C#3:e D3 | A2:e C#4:e A3:e C#4:e | E2:e G#2:e G2 | A2:e C#4:e A3:e C#4:e | A2:e C#3:e D3 | A2:e C#4:e E2:e G#2:e | A2:e r:e A3:e :|: r:e | E2:e B3:e E3:e G3:e | A2:e C#3:e D3 | A2:e C#4:e A3:e C#4:e | E2:e G#2:e G2 | A2:e C#4:e A3:e C#4:e | A2:e C#3:e D3 | A2:e C#4:e E2:e G#2:e | A2:e r:e A3:e :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "rights-of-man",
+    title: "The Rights of Man",
+    composer: "Traditional (Irish hornpipe)",
+    genre: "celtic",
+    key: "E minor",
+    fifths: 1,
+    time: [2, 2],
+    bpm: 140,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/popularselection00onei/page/n23/mode/1up",
+    notes: `
+      G4:e A4:e | B4:e3 C5:e3 D5:e3 A4:e B4:e G4:e A4:e G4:e F#4:e | E4:e F#4:e G4:e A4:e B4 E5:e F#5:e | G5:e F#5:e E5:e D5:e E5:e D5:e B4:e D5:e |
+      C5:e B4:e A4:e G4:e A4 G4:e A4:e | B4:e3 C5:e3 D5:e3 A4:e B4:e G4:e A4:e G4:e F#4:e | E4:e F#4:e G4:e A4:e B4 E5:e F#5:e | G5:e F#5:e E5:e D5:e B4:e G5:e F#5:e G5:e |
+      E5 E4 E4 :|: G5:e A5:e | B5:e A5:e B5:e G5:e E5:e F#5:e G5:e A5:e | B5:e A5:e B5:e G5:e E5:e G5:e F#5:e E5:e |
+      D5 D5:e C#5:e D5:e E5:e F#5:e G5:e | A5:e F#5:e B5:e F#5:e A5:e F#5:e D5:e F#5:e | E5:e D#5:e E5:e F#5:e G5:e F#5:e G5:e A5:e | B5:e3 A5:e3 G5:e3 A5:e F#5:e G5:e F#5:e E5:e F#5:e |
+      G5:e F#5:e E5:e D5:e B4:e G5:e F#5:e G5:e | E5 E4 E4 :|
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r | G2 D4 G3 B3 | C3 C4 E3 G3 | C2 G3 G2 B3 | D2 F#2 A2 r | G2 D4 G3 B3 | C3 C4 E3 G3 | C2 G3 B2 r | E2 r E3 :|: r | G2 B3 C3 G3 | G2 B3 C3 G3 | D2 A3 D3 F#3 | D3 B2 A2 F#2 | C2 C4 E3 G3 | G2 D3 C3 A2 | C2 G3 B2 r | E2 r E3 :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "teetotalers-reel",
+    title: "The Teetotaler's Reel",
+    composer: "Traditional (Irish reel)",
+    genre: "celtic",
+    key: "E minor",
+    fifths: 1,
+    time: [2, 2],
+    bpm: 150,
+    level: "Intermediate",
+    source: "https://archive.org/details/popularselection00onei/page/n21/mode/1up",
+    notes: `
+      G4:q G4:e F#4:e G4:e A4:e B4:e C5:e | D5:q G5:e E5:e D5:e B4:e A4:e C5:e | B4:e E4:e E4:e D4:e E4:e F#4:e G4:e A4:e | B4:e G4:e A4:e F#4:e G4:e F#4:e E4:e D4:e |
+      G4:q G4:e F#4:e G4:e A4:e B4:e C5:e | D5:e B4:e G5:e E5:e D5:e B4:e A4:e C5:e | B4:e E4:e E4:e D4:e E4:e F#4:e G4:e A4:e | B4:e C5:e A4:e F#4:e G4:q G4:e A4:e |
+      B4:e E5:e E5:e D5:e E5:q. F#5:e | G5:e F#5:e A5:e F#5:e G5:e F#5:e E5:e D5:e | A4:e D5:e D5:e C5:e D5:q. E5:e | F#5:e G5:e A5:e F#5:e G5:e F#5:e E5:e D5:e |
+      B4:e E5:e E5:e D5:e E5:q. F#5:e | G5:e F#5:e A5:e F#5:e G5:e F#5:e E5:e D5:e | E5:e F#5:e E5:e D5:e B4:e A4:e B4:e3 C5:e3 D5:e3 | E5:e3 F#5:e3 G5:e3 A5:e F#5:e G5:e E5:e D5:e B4:e
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          G2 B3 D3 G3 | G2 C3 B2 A2 | E2 B3 E3 G3 | E2 F#2 G2 A2 | G2 B3 D3 G3 | G2 C3 B2 A2 | E2 B3 E3 G3 | D2 F#2 G2 r | E2 B3 E3 G3 | E2 B3 E3 G3 | D2 A3 D3 F#3 | D2 F#3 G2 r | E2 B3 E3 G3 | E2 B3 E3 G3 | C3 G3 G2 B2 | E3 D3 C3 B2
+        `,
+      },
+    ],
+  },
+  {
+    slug: "top-of-cork-road",
+    title: "The Top of Cork Road",
+    composer: "Traditional (Irish double jig)",
+    genre: "celtic",
+    key: "D major",
+    fifths: 2,
+    time: [6, 8],
+    bpm: 160,
+    pickup: 0.5,
+    level: "Easy",
+    source: "https://archive.org/details/popularselection00onei/page/n12/mode/1up",
+    notes: `
+      F#5:s E5:s | D5:e A4:e F#4:e D4:e F#4:e A4:e | B4:e E5:e D5:e C#5:e B4:e A4:e | D5:e C#5:e D5:e E5:e F#5:e G5:e |
+      A5:e E5:e D5:e C#5:e B4:e A4:e | D5:e A4:e F#4:e D4:e F#4:e A4:e | B4:e E5:e D5:e C#5:e B4:e A4:e | D5:e C#5:e D5:e E5:e F#5:e G5:e |
+      F#5:e D5:e D5:e D5:q :|: G5:e | F#5:e D5:e F#5:e F#5:e G5:e A5:e | E5:e C#5:e D5:e E5:e F#5:e G5:e |
+      D5:e C#5:e D5:e F#5:e E5:e D5:e | C#5:e A4:e A4:e A4:q C#5:e | B4:e G4:e B4:e B4:e C#5:e D5:e | A4:e F#4:e A4:e D4:e F#4:e A4:e |
+      D5:e C#5:e D5:e E5:e F#5:e G5:e | F#5:e D5:e D5:e D5:q :|
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | D2:q. D3:q. | G2:q. E2:q. | D2:q. E2:q. | A2:q. A3:q. | D2:q. D3:q. | B2:q. A2:q. | G2:q. E2:q. | D2:q. F#3:q :|: r:e | D2:q. F#3:q. | A2:q. A3:q. | D2:q. F#2:q. | A2:q. A3:q. | G2:q. G3:q. | D2:q. D3:q. | G2:q. E2:q. | D2:q. F#3:q :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "bach-partita-3-menuet",
+    title: "Menuet I & II from Partita No. 3",
+    composer: "Johann Sebastian Bach, Partita No. 3 for solo violin, BWV 1006",
+    genre: "classical",
+    key: "E major",
+    fifths: 4,
+    time: [3, 4],
+    bpm: 104,
+    level: "Intermediate",
+    source: "https://digital.ulb.hhu.de/ihd/id/3818044",
+    notes: `
+      |: G#5 G#5:e F#5:e G#5 | E5 F#5:e D#5:e E5 | B4 C#5 D#5 |
+      E5:e D#5:e E5:e F#5:e E5:e F#5:e | G#5 F#5 F#5:e G#5:s A5:s | G#5:e F#5:e G#5:e A5:e B5:e G#5:e | E5 A5 G#5 |
+      F#5:h. :|: B5 B5:e A#5:e B5 | D#5 E5:e C#5:e D#5 | B5 B5:e A#5:e B5 |
+      B4:h. | A5 G#5 F#5 | E5 E5:e F#5:e G#5 | G#5:e F#5:e A5 G#5 |
+      F#5:e E5:e F#5:e D#5:e E5:e F#5:e | G#5 C#5 B#4 | C#5:q. E5:e D#5:e E5:e | G#4:e A4:e B4:e C#5:e D5:e E4:e |
+      A3:e E4:e D5:e B4:e C#5:e A4:e | F#4:e G#4:e A4:e B4:e C#5:e A4:e | G#3:e F#4:e C#5:e A4:e B4:e G#4:e | E4:e F#4:e G#4:e A4:e B4:e G#4:e |
+      A4:e E4:e F#4:e A4:e D#4:e F#4:e | G#4:e B4:e C#5:e E5:e F#5:e A5:e | E5:e D#5:e E5:e D#5:e C#5:e B4:e | G#5 G#5:e F#5:e G#5 |
+      E5 F#5:e D#5:e E5 | G#4:e B4:e E4:e G#4:e B4:e D5:e | A3:e E4:e D5:e B4:e C#5:e A4:e | F#4:e E5:e D#5:e F#5:e A5:e E4:e |
+      D#4:e B4:e F#5:e A5:e G#5 | F#5 B4 D#5 | E5:h. :| |:
+      B4:h.~ | B4:h.~ | B4:h. | A4:h. |
+      E4:e G#4:e G#4:e B4:e B4:e E5:e | D#5:e B4:e B4:e D#5:e D#5:e F#5:e | F#5:e G#5:e A5:e F#5:e B5 | A5:e G#5:e A5:e G#5:e F#5:e E5:e |
+      B4:h.~ | B4:h. | E5:h.~ | E5:h F#4 |
+      B4:e D#5:e D#5:e F#5:e F#5:e B5:e | C#5:e D#5:e E5:e G#5:e A#4:e F#5:e | E5:e D#5:e C#5:e B4:e F#4:e A#4:e | B3:h. :|:
+      D#5 E5:e D#5:e C#5:e B4:e | E5:e F#5:e G#5:e A5:e B5:e G#5:e | F#5:e E#5:e F#5:e E#5:e D#5:e C#5:e | F#5:e G#5:e A5:e C#5:e F#4 |
+      E#4:e C#5:e B5:e G#5:e A5:e F#5:e | G#5:e C#5:e D5:e B4:e E#4:e C#5:e | B5:e G#5:e A5:e F#5:e C#5:e E#5:e | F#5:e C#5:e A4:e C#5:e F#5:e G#5:e |
+      A5 B5:e A5:e G#5:e F#5:e | G#5:e A5:e B5:e D5:e G#4:e D5:e | C#5:e E5:e A5:e F#5:e G#5:e E5:e | D#5:e C#5:e E5:e D#5:e C#5:e B4:e |
+      G#5 A5:e G#5:e F#5:e E5:e | F#5:e D#5:e B5:h | G#4:e B4:e C#5:e A4:e F#4:e D#5:e | E5:h. :|
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          |: E3 B2 B2 | C#3 r r | G#2 A2 F#2 | E2 r r | E3 B2 D#3 | E3 r r | C#3 D#3 E3 | B2:h. :|: B2 F#2 B2 | B2:h r | B2 E2 B2 | B2:h A2 | G#2 r r | C#2 r r | F#2 F#3 G#2 | C#3 r A2 | E2 F#2 G#2 | C#2:q. r:e r | B2 r G#2 | A2:h A2 | D#2 r F#3 | G#2:h G#3 | C#3 r C#2:e E2:e | F#2:h B2 | E3 A2 F#2 | B2:h. | E3 B2 B2 | C#3 r r | r G#2:q. E3:e | A2 E3:h | r F#3:q. D#4:e | D#3:h E3 | A2 B2 B2 | E2:h. :| |: E3:h. | E3:h B2 | E3:h. | E3:h B2 | E3:h. | B2:h. | B2 C#3 D#3 | D#3 E3 r | E3:h. | E3:h B2 | E3:h. | F#3:h E3 | D#3:h. | E3:h C#3 | D#3 E3 F#3 | B2:h. :|: B2:h. | B2:h. | D3 r C#3 | F#3 r A3 | G#3 E#3 F#3 | C#3 r C#3 | C#3 F#3 B3 | A3 r F#4:e r:e | B3 r D#4 | E4 r E3 | A3 D#4 E4 | B3 r B3 | E3:h G#3 | B3 D#3:h | E3 A2 B2 | E2:h. :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "bach-partita-3-giga",
+    title: "Giga from Partita No. 3",
+    composer: "Johann Sebastian Bach, Partita No. 3 for solo violin, BWV 1006",
+    genre: "classical",
+    key: "E major",
+    fifths: 4,
+    time: [6, 8],
+    bpm: 120,
+    pickup: 0.5,
+    level: "Advanced",
+    source: "https://digital.ulb.hhu.de/ihd/id/3818044",
+    notes: `
+      B5:e | G#5:e E5:e B4:e E4:s F#4:s G#4:s A4:s B4:s C#5:s | D#5:s E5:s F#5:e F#5:e A4:s G#4:s A4:e F#5:e | B3:s C#4:s D#4:s E4:s F#4:s G#4:s A4:s G#4:s A4:s C#5:s B4:s A4:s |
+      G#4:s F#4:s G#4:s A4:s B4:s G#4:s E4:e. F#4:s G#4:s A4:s | B4:s G#4:s E4:s G#4:s B4:s D5:s C#5:s E5:s A5:s E5:s C#5:s A4:s | B4:s G#4:s E4:s G#4:s B4:s D5:s C#5:s E5:s A5:s E5:s C#5:s A4:s | D#5:s F#5:s A5:s F#5:s D#5:s B4:s E5:s A5:s G#5:s F#5:s G#5:s E5:s |
+      B4:s D#5:s F#5:e A5:e G#5:s F#5:s E5:s F#5:s G#5:s E5:s | A#4:s C#5:s E5:e G#5:e F#5:s E5:s D#5:s C#5:s B4:s A4:s | G#4:s B4:s D#5:e F#5:e E5:s D#5:s C#5:s D#5:s E5:s C#5:s | F#4:s C#5:s B4:s C#5:s D#5:s B4:s E4:s G#4:s C#5:s D#5:s E5:s F#5:s |
+      G#5:s F#5:s E5:s D#5:s C#5:s E5:s B5:s A#5:s G#5:s F#5:s E5:s D#5:s | E5:s D#5:s E5:e E5:e C#4:s E4:s G#4:s E4:s C#4:s E4:s | A#4:s C#5:s E5:e E5:e A#3:s C#4:s F#4:s C#4:s A#3:s C#4:s | F#4:s E5:s D#5:s C#5:s B4:s A#4:s F#5:e E5:s D#5:s C#5:s D#5:s |
+      B4:e F#4:s E4:s D#4:s C#4:s B3:q :|: F#5:e | D#5:e B4:e F#4:s G#4:s A4:s B4:s C#5:s D#5:s E5:s F#5:s | G#5:s A5:s B5:e B5:e D5:s C#5:s D5:e B5:e |
+      E#4:s F#4:s G#4:s A4:s B4:s D5:s C#5:s D#5:s E#5:s F#5:s G#5:s B5:s | A5:s G#5:s B5:s A5:s G#5:s F#5:s G#5:e C#5:e G#5:e | A5:s F#5:s C#5:s F#5:s A5:s F#5:s D5:s B4:s F#4:s B4:s D5:s B4:s | G#5:s E5:s B4:s E5:s G#5:s E5:s C#5:s A4:s E4:s A4:s C#5:s A4:s |
+      F#5:s E5:s F#5:s G#5:s A5:s B5:s C#5:e D5:s C#5:s B4:s C#5:s | A4:e E4:s D4:s C#4:s B3:s A3:q C#5:e | D#4:s F#4:s A4:s C#5:s B4:s A4:s G#4:s B4:s D#5:s F#5:s E5:s D#5:s | C#4:s E4:s G#4:s B4:s A4:s G#4:s F#4:s A4:s C#5:s E5:s D#5:s C#5:s |
+      B4:s D#5:s F#5:s A5:s G#5:s F#5:s B5:e A5:s G#5:s F#5:s E5:s | D#5:s C#5:s D#5:s E5:s F#5:s D#5:s B4:s C#5:s D#5:s E5:s F#5:s G#5:s | A5:s G#5:s A5:e A5:e F#4:s A4:s C#5:s A4:s F#4:s A4:s | D#5:s F#5:s A5:e A5:e D#4:s F#4:s B4:s F#4:s D#4:s F#4:s |
+      B3:s A5:s G#5:s F#5:s E5:s D#5:s B5:e A5:s G#5:s F#5:s G#5:s | E5:e B4:s A4:s G#4:s F#4:s E4:q :|
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e | E2:e r:e r:e r:q G#4:e | F#4:e r:e E4:e D#4:e r:e C#4:e | B2:e r:e r:e r:q D#4:e | E4:e r:e r:e E2:e r:e r:e | r:e r:e E3:e A3:q r:e | r:e r:e E3:e A3:q r:e | r:e r:e B3:e E4:q r:e | r:e r:e B3:e E4:q r:e | r:e r:e E4:e D#4:q r:e | r:e r:e B3:e C#4:q B3:e | A#3:q B3:e E3:q. | r:e r:e E3:e F#3:q r:e | r:e r:e F#2:e F#3:q. | r:e r:e F#2:e F#3:q. | r:e r:e E3:e D#3:q E3:e | F#3:q F#2:e B2:q :|: r:e | B2:e r:e r:e r:q A3:e | G#3:e r:e F#3:e E3:e r:e D3:e | C#2:e r:e r:e r:q E#3:e | F#3:e r:e A3:e C#4:e r:e C#4:e | F#3:q r:e B3:q r:e | E3:q r:e A3:q r:e | D4:q D#4:e E4:q E3:e | A3:e r:e r:e A2:e r:e r:e | r:e r:e B2:e E3:q r:e | r:e r:e A2:e D#3:q r:e | r:e r:e G#2:e C#3:q A2:e | B2:q.~ B2:q r:e | r:e r:e B2:e B3:q. | r:e r:e B2:e B3:q. | r:e r:e A3:e G#3:q A3:e | B3:q B2:e E2:q :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "bach-suite-1-menuet",
+    part: "Violin 1",
+    title: "Menuet I & II from Orchestral Suite No. 1",
+    composer: "Johann Sebastian Bach, BWV 1066",
+    genre: "classical",
+    key: "C major",
+    fifths: 0,
+    time: [3, 4],
+    bpm: 112,
+    level: "Intermediate",
+    source: "https://archive.org/details/bach-gesellschaft-ausgabe",
+    notes: `
+      C5 E5:e C5:e G5 |: A5 F5:q. E5:s F5:s | G5 E5:e C5:e F5 | D5:e C5:e D5:e E5:e F5:e D5:e |
+      E5 G5:e E5:e C6 | F#5 E5:e D5:e C5:e B4:e | E5 A4:q. G4:e | [1 G4:h. |
+      C5 E5:e C5:e G5 :| [2 G4:h. |: G4 B4:e G4:e D5 | F5 D5:q. C5:s D5:s |
+      E5 C5:e A4:e A5 | G#5:e A5:e B5:e G#5:e E5:e D5:e | C5 E5:e C5:e A5 | B4:e C5:e D5:q. F5:e |
+      E5 D5:e C5:e B4:e C5:e | A4:h. | G4 C5:e G4:e E5 | A4:e B4:e B4:q. A4:s B4:s |
+      C5 F5:e C5:e A5 | B4:e C5:e C5:q. B4:s C5:s | D5 B4:e G4:e F5 | E5 A5:e G5:e A5:e F5:e |
+      G5 C5 B4 | [1 C5:h. :| [2 C5:h. |: E4 A4 G4 |
+      Bb4 A4 D5 | B4 C5 F4 | D4:h C4 | E4 A4 G4 |
+      C5 B4 E5 | D5 G4 F#4 | G4:h. :|: G4 C5 B4 |
+      E5 D5 F5 | G#4 A4 D5 | B4:h A4 | C4 F4 E4 |
+      A4 G4 Bb4 | A4 G4 F4 | D4:h. | E4 A4 G4 |
+      Bb3 A3 C4 | F#4 A4 B4 | C4 B3 D4 | F4 B4 C5 |
+      F#4 G4 F5 | E5 C5 B4 | C5:h. :| C5 E5:e C5:e G5 |
+      A5 F5:q. E5:s F5:s | G5 E5:e C5:e F5 | D5:e C5:e D5:e E5:e F5:e D5:e | E5 G5:e E5:e C6 |
+      F#5 E5:e D5:e C5:e B4:e | E5 A4:q. G4:e | G4:h. | G4 B4:e G4:e D5 |
+      F5 D5:q. C5:s D5:s | E5 C5:e A4:e A5 | G#5:e A5:e B5:e G#5:e E5:e D5:e | C5 E5:e C5:e A5 |
+      B4:e C5:e D5:q. F5:e | E5 D5:e C5:e B4:e C5:e | A4:h. | G4 C5:e G4:e E5 |
+      A4:e B4:e B4:q. A4:s B4:s | C5 F5:e C5:e A5 | B4:e C5:e C5:q. B4:s C5:s | D5 B4:e G4:e F5 |
+      E5 A5:e G5:e A5:e F5:e | G5 C5 B4 | C5:h.
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          G4 C5 C5 |: C5 A4 A4 | D5 C5 D5 | B4 D5 B4 | C5:h E5 | D5 A4 G4 | G4:e A4:e F#4:q. D4:e | [1 D4:h. | G4 C5 C5 :| [2 D4:h. |: D4 G4 G4 | B4 B4:q. A4:s B4:s | C5 C5 B4 | B4:h G#4 | A4 C5 A4 | A4 G#4:e A4:e B4 | C5 B4:e A4:e G#4:e A4:e | E4:q. F4:e F4:e. E4:t F4:t | G4:h G4 | F4 G4:h | G4 C5 A4 | G4 G4:h | G4 B4 D5 | C5 C5 D5 | C5 A4 G4 | [1 G4:h. :| [2 G4:h. |: C4 F4 E4 | G4 F4 A4 | G4:h C4 | C4 B3 G3 | C4 E4 D4 | F#4 G4 C5 | B4 D4 D4 | D4:h. :|: D4 E4 D4 | B4 G#4 A4 | F4 E4 A4 | A4 G#4 E4 | A3 C4 E4 | F4 Bb3 C4 | C4:h C4 | B3 C4 D4 | C4:h C4 | E4 F4 r | D4:h. | F#4 G4 r | D4 F4 G4 | C4 D4 r | C4 G4 G4 | G4:h. :| G4 C5 C5 | C5 A4 A4 | D5 C5 D5 | B4 D5 B4 | C5:h E5 | D5 A4 G4 | G4:e A4:e F#4:q. D4:e | D4:h. | D4 G4 G4 | B4 B4:q. A4:s B4:s | C5 C5 B4 | B4:h G#4 | A4 C5 A4 | A4 G#4:e A4:e B4 | C5 B4:e A4:e G#4:e A4:e | E4:q. F4:e F4:e. E4:t F4:t | G4:h G4 | F4 G4:h | G4 C5 A4 | G4 G4:h | G4 B4 D5 | C5 C5 D5 | C5 A4 G4 | G4:h.
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          E4 G4 G4 |: F4 C4 F4 | D4 G4 A4 | G4:h G4 | G4 E4 A4 | A4 F#4 D4 | C4:e B3:e C4:e A3:e D4 | [1 B3:h. | E4 G4 G4 :| [2 B3:h. |: B3 D4 D4 | D4 G#4 B4 | A4 A4 F4 | E4:h E4 | E4 A4 E4 | F4:h E4:e D4:e | A4 F4 B3 | C4:h. | C4 E4 C4 | C4 D4:h | E4 C4 D4 | D4 C4:e B3:e C4:e A3:e | B3 D4 G4 | G4 F4 F4 | E4 E4 D4 | [1 E4:h. :| [2 E4:h. |: G3 C4:h | E4 C4 F4 | D4 E4 F4 | A3 G3 E3 | G3 A3 B3 | C4 D4 A3 | B3 B3 A3 | B3:h. :|: B3 G3:h | B3 D4 C4 | B3 C4 A3 | F4 E4 C4 | C4:h Bb3 | C4 D4 G4 | F4 G3 A3 | G3:h. | G3 E3 Bb3 | G3 A3 r | C4 F#3 G3 | A3 B3 r | B3 D4 G3 | A3 G3 r | G3 E4 D4 | E4:h. :| E4 G4 G4 | F4 C4 F4 | D4 G4 A4 | G4:h G4 | G4 E4 A4 | A4 F#4 D4 | C4:e B3:e C4:e A3:e D4 | B3:h. | B3 D4 D4 | D4 G#4 B4 | A4 A4 F4 | E4:h E4 | E4 A4 E4 | F4:h E4:e D4:e | A4 F4 B3 | C4:h. | C4 E4 C4 | C4 D4:h | E4 C4 D4 | D4 C4:e B3:e C4:e A3:e | B3 D4 G4 | G4 F4 F4 | E4 E4 D4 | E4:h.
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          C4 C3 E3 |: F3 A3:e F3:e D4 | B3 C4 F3 | G3 B3 G3 | C4 B3 A3 | D3 F#3:e D3:e G3 | C3 D3 D2 | [1 G2:e D3:e G3:e A3:e G3:e F3:e | E3 C3 E3 :| [2 G2 B2 D3 |: G3 D3 B2 | G#2 B2:e G#2:e E3 | C3 F3 D3 | E3 G#3:e E3:e E4 | A3 A2 C3 | D3 F3:e D3:e G#3 | A3 D3 E3 | A2 C3:e A2:e F3 | E3 C3 C4 | F3:e E3:e F3:e D3:e G3 | E3 A3 F3 | G3 E4:e D4:e E4:e C4:e | B3 G3 B3 | C3 F3:e D3:e B3 | E3 F3 G3 | [1 C3:e B2:e C3:e D3:e E3:e F3:e :| [2 C3:h. |: C3:h r | C3 F3 D3 | G3 E3 A3 | F3 G3 C3 | C4:h B3 | A3 G3 F#3 | G3 B2 D3 | G2:h. :|: G2:h r | G#2 B2 A2 | D3 C3 F3 | D3 E3 A2 | A3:h G3 | F3:h E3 | F3 E3 D3 | G2 C3 B2 | C3 D3 E3 | F2:h r | A3 F#3 D3 | G2:h r | G3 D3 E3 | A2 B2 r | C3 E2 G2 | C2:h. :| C4 C3 E3 | F3 A3:e F3:e D4 | B3 C4 F3 | G3 B3 G3 | C4 B3 A3 | D3 F#3:e D3:e G3 | C3 D3 D2 | G2 B2 D3 | G3 D3 B2 | G#2 B2:e G#2:e E3 | C3 F3 D3 | E3 G#3:e E3:e E4 | A3 A2 C3 | D3 F3:e D3:e G#3 | A3 D3 E3 | A2 C3:e A2:e F3 | E3 C3 C4 | F3:e E3:e F3:e D3:e G3 | E3 A3 F3 | G3 E4:e D4:e E4:e C4:e | B3 G3 B3 | C3 F3:e D3:e B3 | E3 F3 G3 | C3:h.
+        `,
+      },
+    ],
+  },
+  {
+    slug: "bach-suite-1-gavotte",
+    part: "Violin 1",
+    title: "Gavotte I from Orchestral Suite No. 1",
+    composer: "Johann Sebastian Bach, BWV 1066",
+    genre: "classical",
+    key: "C major",
+    fifths: 0,
+    time: [2, 2],
+    bpm: 112,
+    pickup: 2,
+    level: "Intermediate",
+    source: "https://archive.org/details/bach-gesellschaft-ausgabe",
+    notes: `
+      |: E5 F5 | G5 A5:e F5:e G5 C5 | A5 F5 D5 E5 |
+      F5 G5:e E5:e F5:e D5:e G5 | E5 D5:e C5:e F5:e E5:e D5:e C5:e | D5 E5:e C5:e D5:e B4:e E5 | C5 B4:e A4:e D5:e C5:e B4:e A4:e |
+      D5 G5 B4 A4:e G4:e | G4:h :|: B4 C5 | D5 E5:e C5:e D5 Bb5 |
+      C#5 B4:e A4:e B4:e C#5:e D5:e E5:e | F5 E5:e D5:e E5:e C#5:e A5 | F5 E5:e D5:e G5:e F5:e E5:e D5:e | E5 F5:e D5:e E5:e C5:e F5 |
+      D5 C5:e B4:e E5:e D5:e C5:e B4:e | D5:e C5:e B4:e A4:e B4 G#4 | A4:h C5 E5 | A4 B4:e C5:e D5:e E5:e F5~ |
+      F5 B4 E5 G5 | C5 D5:e E5:e F5:e G5:e A5~ | A5 G5:e F5:e E5:e D5:e G5 | Bb4 C5:e A4:e Bb4 G5 |
+      Bb4:e A4:e G4:e F4:e C5:e B4:e A4:e G4:e | G5 A5 E5 D5:e C5:e | C5:h :|
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          |: C5 C5 | C5 B4 C5 C5 | C5 D5 B4 C5 | D5 E5:e C5:e D5 B4 | C5:h G4 A4 | G#4 A4 E4 G#4 | A4 E4 A4 F#4 | G4 B4 G4 F#4 | D4:h :|: G4 G4 | B4 C5:e A4:e B4 G4 | A4:h D4 A4 | A4 G4 C#5 C#5 | D5:h D5 B4 | C5:h C5 A4 | G#4:h E4 G#4 | A4 C4 F4 E4 | E4:h E4 G4 | A4 G4 A4 A4 | B4:h B4 B4 | A4 B4 C5 C5 | D5:h A4 B4 | G4 G4 G4 G4 | F4:h A4 B4 | C5 C5 C5 B4 | G4:h :|
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          |: G4 A4 | G4 F4 E4 E4 | F4 A4 G4 G4 | A4 A4 G4 G4 | G4:h C4 E4 | D4 C4 B3 B3 | A3 C4 A3 D4 | D4 D4 D4 C4 | B3:h :|: D4 E4 | G4 G4 G4 G4 | D4:h D4 C#4 | D4 G4 E4 E4 | D4:h D4 G4 | G4:h C4 C4 | D4:h B3 E4 | E4 F4 F4 B3 | C4:h A3 B3 | C4 D4:e E4:e A3 D4 | D4:h B3 E4 | E4 F4:e G4:e C4 F4 | F4:h F4 D4 | E4 E4 E4 E4 | C4:h D4 D4 | E4 C4 G4 F4 | E4:h :|
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          |: C4 A3 | E3 D3 E3 A3:e G3:e | F3 D3 G3 F3:e E3:e | D3 C3 B2 G2 | C3 G3 C4 A3 | B3 A3 G#3 E3 | A3 G3 F#3 D3 | C3:e B2:e A2:e G2:e D3 D2 | G2:h :|: G3 C3 | G2 G3 F3 E3 | A3 G3 F3 E3 | D3 Bb3 A3 A2 | D3 C3 B2 G2 | C3 B2 A2 A3 | B3 A3 G#3 E3 | A3 F3 D3 E3 | A2 E3 A3 G3 | F3 E3 F3 D3 | G3 A3:e F3:e A3:e G3:e F3:e E3:e | A3 G3 A3 F3 | B3 C4:e A3:e C4:e B3:e A3:e G3:e | C4 G3 E3 C3 | F3 E3 D3 F3 | E3 F3 G3 G2 | C2:h :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "bach-suite-1-passepied",
+    part: "Violin 1",
+    title: "Passepied I & II from Orchestral Suite No. 1",
+    composer: "Johann Sebastian Bach, BWV 1066",
+    genre: "classical",
+    key: "C major",
+    fifths: 0,
+    time: [3, 4],
+    bpm: 132,
+    pickup: 1,
+    level: "Intermediate",
+    source: "https://archive.org/details/bach-gesellschaft-ausgabe",
+    notes: `
+      G4 | C5 E5:e D5:e C5:e B4:e |: C5:e D5:e E5:e F5:e G5~ | G5 A5 F5 |
+      D5 C5:e B4:e A4:e G4:e | C5 E5:e D5:e C5:e B4:e | D5:e C5:e B4:e A4:e D5~ | D5 C5:e B4:e A4:e B4:e |
+      [1 G4:h G4 | C5 E5:e D5:e C5:e B4:e :| [2 G4:h |: D5 |
+      B4 C5:e B4:e A4:e G4:e | E5:e F5:e G5:e A5:e Bb5~ | Bb5 A5 G5 | F5 G5:e F5:e E5:e D5:e |
+      C#5:e D5:e E5 A5 | A5 G5:e F5:e E5:e D5:e | C#5:e D5:e E5:e F5:e G5~ | G5 F5:e E5:e D5:e C#5:e |
+      D5:e A4:e F5:e E5:e D5:e C5:e | Bb4:e D5:e G5:e E5:e F5~ | F5:e D5:e F5:e E5:e D5:e C#5:e | D5:h A4:e B4:e |
+      C5 D5:e C5:e B4:e A4:e | B4:e A4:e G4:e A4:e B4:e C5:e | D5:e E5:e F5 E5 | D5:e C5:e B4:e C5:e D5:e E5:e |
+      F5:e G5:e A5 G5~ | G5 Bb4:e A4:e Bb4:e G4:e | A4 D5 B4 | C5:h :|
+      |: G3 | C4 E4:e D4:e C4:e B3:e | C4:e D4:e E4:e F4:e G4~ |
+      G4 A4 F4 | D4 C4:e B3:e A3:e G3:e | C4 E4:e D4:e C4:e B3:e | D4:e C4:e B3:e A3:e D4~ |
+      D4 C4:e B3:e A3:e B3:e | [1 G3:h :| [2 G3:h D4 |: B3 C4:e B3:e A3:e G3:e |
+      E4:e F4:e G4:e A4:e Bb4~ | Bb4 A4 G4 | F4 G4:e F4:e E4:e D4:e | C#4:e D4:e E4 A4 |
+      A4 G4:e F4:e E4:e D4:e | C#4:e D4:e E4:e F4:e G4~ | G4 F4:e E4:e D4:e C#4:e | D4:e A3:e F4:e E4:e D4:e C4:e |
+      Bb3:e D4:e G4:e E4:e F4~ | F4:e D4:e F4:e E4:e D4:e C#4:e | D4:h A3:e B3:e | C4 D4:e C4:e B3:e A3:e |
+      B3:e A3:e G3:e A3:e B3:e C4:e | D4:e E4:e F4 E4 | D4:e C4:e B3:e C4:e D4:e E4:e | F4:e G4:e A4 G4~ |
+      G4 Bb3:e A3:e Bb3:e G3:e | A3 D4 B3 | [1 C4:h D4 :| [2 C4:h G4 |
+      C5 E5:e D5:e C5:e B4:e | C5:e D5:e E5:e F5:e G5~ | G5 A5 F5 | D5 C5:e B4:e A4:e G4:e |
+      C5 E5:e D5:e C5:e B4:e | D5:e C5:e B4:e A4:e D5~ | D5 C5:e B4:e A4:e B4:e | G4:h D5 |
+      B4 C5:e B4:e A4:e G4:e | E5:e F5:e G5:e A5:e Bb5~ | Bb5 A5 G5 | F5 G5:e F5:e E5:e D5:e |
+      C#5:e D5:e E5 A5 | A5 G5:e F5:e E5:e D5:e | C#5:e D5:e E5:e F5:e G5~ | G5 F5:e E5:e D5:e C#5:e |
+      D5:e A4:e F5:e E5:e D5:e C5:e | Bb4:e D5:e G5:e E5:e F5~ | F5:e D5:e F5:e E5:e D5:e C#5:e | D5:h A4:e B4:e |
+      C5 D5:e C5:e B4:e A4:e | B4:e A4:e G4:e A4:e B4:e C5:e | D5:e E5:e F5 E5 | D5:e C5:e B4:e C5:e D5:e E5:e |
+      F5:e G5:e A5 G5~ | G5 Bb4:e A4:e Bb4:e G4:e | A4 D5 B4 | C5:h
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          E4 | E4 G4:e F4:e E4:e D4:e |: E4:e F4:e G4:e A4:e B4 | C5:h C5 | B4 C5 D5 | G4:h G4 | A4:h A4 | B4 G4 F#4 | [1 D4:h E4 | E4 G4:e F4:e E4:e D4:e :| [2 D4:h |: B4 | G4:h G4 | G4 E5 D5 | C#5 E5 C#5 | D5:h G4 | A4 r A4:e B4:e | C#5:e D5:e E5 A5~ | A5 G5:e F5:e E5:e D5:e | C#5 A4 r | F4:h F4 | G4 A4 A4 | D5 Bb4 A4 | A4:h F#4 | G4 A4 F#4 | G4:h F4~ | F4 B4 C5 | B4:e A4:e G4:e A4:e B4:e G4:e | C5:h B4 | C5 F4 E4 | F4 A4 G4 | G4:h :| |: G3 | C4 E4:e D4:e C4:e B3:e | C4:e D4:e E4:e F4:e G4~ | G4 A4 F4 | D4 C4:e B3:e A3:e G3:e | C4 E4:e D4:e C4:e B3:e | D4:e C4:e B3:e A3:e D4~ | D4 C4:e B3:e A3:e B3:e | [1 G3:h :| [2 G3:h D4 |: B3 C4:e B3:e A3:e G3:e | E4:e F4:e G4:e A4:e Bb4~ | Bb4 A4 G4 | F4 G4:e F4:e E4:e D4:e | C#4:e D4:e E4 A4 | A4 G4:e F4:e E4:e D4:e | C#4:e D4:e E4:e F4:e G4~ | G4 F4:e E4:e D4:e C#4:e | D4:e A3:e F4:e E4:e D4:e C4:e | Bb3:e D4:e G4:e E4:e F4~ | F4:e D4:e F4:e E4:e D4:e C#4:e | D4:h A3:e B3:e | C4 D4:e C4:e B3:e A3:e | B3:e A3:e G3:e A3:e B3:e C4:e | D4:e E4:e F4 E4 | D4:e C4:e B3:e C4:e D4:e E4:e | F4:e G4:e A4 G4~ | G4 Bb3:e A3:e Bb3:e G3:e | A3 D4 B3 | [1 C4:h D4 :| [2 C4:h E4 | E4 G4:e F4:e E4:e D4:e | E4:e F4:e G4:e A4:e B4 | C5:h C5 | B4 C5 D5 | G4:h G4 | A4:h A4 | B4 G4 F#4 | D4:h B4 | G4:h G4 | G4 E5 D5 | C#5 E5 C#5 | D5:h G4 | A4 r A4:e B4:e | C#5:e D5:e E5 A5~ | A5 G5:e F5:e E5:e D5:e | C#5 A4 r | F4:h F4 | G4 A4 A4 | D5 Bb4 A4 | A4:h F#4 | G4 A4 F#4 | G4:h F4~ | F4 B4 C5 | B4:e A4:e G4:e A4:e B4:e G4:e | C5:h B4 | C5 F4 E4 | F4 A4 G4 | G4:h
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          C4 | G3:h G3 |: C4:h D4 | E4 C4 F4 | G4 A4 B4 | C5 C4 D4 | E4:h D4 | G4 D4 C4 | [1 B3:h C4 | G3:h G3 :| [2 B3:h |: G4 | D4:h D4 | C4 C5 F4 | E4 A3 A4 | A4:h Bb4 | E4 A3:e B3:e C#4:e D4:e | E4 A4 G4:e F4:e | E4:e D4:e C#4:e D4:e E4 | E4 C#4 r | D4:h D4 | D4 E4 D4 | F4 G4 E4 | F4:h D4 | C4 A3 D4 | D4:h C4 | G3 G4 G4 | G4 D4 G4 | C4 F4 D4 | G4 F4 G4 | C4 F4 D4 | E4:h :| |: G3 | C4 E4:e D4:e C4:e B3:e | C4:e D4:e E4:e F4:e G4~ | G4 A4 F4 | D4 C4:e B3:e A3:e G3:e | C4 E4:e D4:e C4:e B3:e | D4:e C4:e B3:e A3:e D4~ | D4 C4:e B3:e A3:e B3:e | [1 G3:h :| [2 G3:h D4 |: B3 C4:e B3:e A3:e G3:e | E4:e F4:e G4:e A4:e Bb4~ | Bb4 A4 G4 | F4 G4:e F4:e E4:e D4:e | C#4:e D4:e E4 A4 | A4 G4:e F4:e E4:e D4:e | C#4:e D4:e E4:e F4:e G4~ | G4 F4:e E4:e D4:e C#4:e | D4:e A3:e F4:e E4:e D4:e C4:e | Bb3:e D4:e G4:e E4:e F4~ | F4:e D4:e F4:e E4:e D4:e C#4:e | D4:h A3:e B3:e | C4 D4:e C4:e B3:e A3:e | B3:e A3:e G3:e A3:e B3:e C4:e | D4:e E4:e F4 E4 | D4:e C4:e B3:e C4:e D4:e E4:e | F4:e G4:e A4 G4~ | G4 Bb3:e A3:e Bb3:e G3:e | A3 D4 B3 | [1 C4:h D4 :| [2 C4:h C4 | G3:h G3 | C4:h D4 | E4 C4 F4 | G4 A4 B4 | C5 C4 D4 | E4:h D4 | G4 D4 C4 | B3:h G4 | D4:h D4 | C4 C5 F4 | E4 A3 A4 | A4:h Bb4 | E4 A3:e B3:e C#4:e D4:e | E4 A4 G4:e F4:e | E4:e D4:e C#4:e D4:e E4 | E4 C#4 r | D4:h D4 | D4 E4 D4 | F4 G4 E4 | F4:h D4 | C4 A3 D4 | D4:h C4 | G3 G4 G4 | G4 D4 G4 | C4 F4 D4 | G4 F4 G4 | C4 F4 D4 | E4:h
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          C3 | C4 C3 B3 |: A3 G3 F3 | E3 F3 D3 | G3 G2 F3 | E3 C4 B3 | A3 G3 F#3 | G3 B2 D3 | [1 G2 G3:e F3:e E3:e D3:e | C3 C4 B3 :| [2 G2:h |: G2 | G3 A3 B3 | C4 C3 D3 | E3 C#3 A2 | D3 C3 Bb2 | A2 C#3 E3 | G3:h r | G3 E3 C#3 | A2:h r | Bb2 Bb3 A3 | G3 C#3:q. D3:e | Bb2 G2 A2 | D3 D2 D3 | E3 F#3 D3 | G3 G2 A2 | B2 G2 C3 | G2:h G3 | A3:e G3:e F3:e E3:e F3:e D3:e | E3 D3 C3 | F3 D3 G3 | C3:h :| |: r | C4 C4 C4 | A3 A3 A3 | F3 F3 F3 | G3 A3 B3 | C4 C4 C4 | C3 C3 C3 | B2 C3 D3 | [1 G2:h :| [2 G2:h r |: G2 G2 G2 | G3 G3 G3 | C#3 C#3 C#3 | D3 C3 Bb2 | A2 A2 A2 | G3 G3 G3 | E3 E3 E3 | C#3 B2 A2 | D3 E3 F3 | G3 G3 G3 | A3 A3 A3 | D3 F3 A3 | F#3 F#3 F#3 | F3 F3 F3 | B2 B2 C3 | G3 F3 E3 | D3 C3 Bb2 | E2 E2 E2 | F2 D2 G2 | [1 C2:h r :| [2 C2:h C3 | C4 C3 B3 | A3 G3 F3 | E3 F3 D3 | G3 G2 F3 | E3 C4 B3 | A3 G3 F#3 | G3 B2 D3 | G2:h G2 | G3 A3 B3 | C4 C3 D3 | E3 C#3 A2 | D3 C3 Bb2 | A2 C#3 E3 | G3:h r | G3 E3 C#3 | A2:h r | Bb2 Bb3 A3 | G3 C#3:q. D3:e | Bb2 G2 A2 | D3 D2 D3 | E3 F#3 D3 | G3 G2 A2 | B2 G2 C3 | G2:h G3 | A3:e G3:e F3:e E3:e F3:e D3:e | E3 D3 C3 | F3 D3 G3 | C3:h
+        `,
+      },
+    ],
+  },
+  {
+    slug: "bach-suite-3-gigue",
+    part: "Violin 1",
+    title: "Gigue from Orchestral Suite No. 3",
+    composer: "Johann Sebastian Bach, BWV 1068",
+    genre: "classical",
+    key: "D major",
+    fifths: 2,
+    time: [6, 8],
+    bpm: 144,
+    pickup: 0.5,
+    level: "Advanced",
+    source: "https://archive.org/details/bach-gesellschaft-ausgabe",
+    notes: `
+      |: D4:e | A4:q. B4:q. | A4:q.~ A4:e B4:e C#5:e |
+      D5:e C#5:e B4:e A4:e B4:e G4:e | F#4:e E4:e F#4:e D4:e F#4:e A4:e | D5:q. F#5:q. | E5:q.~ E5:q D5:e |
+      C#5:e B4:e A4:e B4:e C#5:e D5:e | C#5:e B4:e C#5:e A4:e C#5:e E5:e | A5:e G5:e A5:e A5:e G5:e A5:e | A5:e G5:e A5:e B4:e D#5:e F#5:e |
+      G5:e F#5:e G5:e G5:e F#5:e G5:e | G5:e F#5:e G5:e A4:e C#5:e E5:e | F#5:e G#5:e A5:e A5:e G#5:e A5:e | D5:e E5:e F#5:e F#5:e E5:e F#5:e |
+      B4:e C#5:e D5:e D5:e C#5:e D5:e | G#4:e A4:e B4:e E4:e G#4:e B4:e | E5:e D5:e C#5:e D5:e C#5:e B4:e | A4:q F#5:e A4:q F#5:e |
+      G#4:q E5:e G4:q E5:e | F#4:q D5:e F4:q D5:e | E4:q.~ E4:e G#4:e B4:e | D5:e G#5:e B5:e D5:e C#5:e B4:e |
+      C#5:s D5:s E5:e A4:e E4:e A4:e G#4:e | A4:q.~ A4:q :|: A4:e | E5:q. F#5:q. |
+      E5:q.~ E5:e F#5:e G5:e | F#5:e E5:e D5:e C#5:e D5:e B4:e | A#4:e B4:e C#5:e F#4:e A#4:e C#5:e | F#5:q. G5:q. |
+      F#5:q.~ F#5:e E5:e D5:e | C#5:e D5:e B4:e F#4:e B4:e A#4:e | B4:q.~ B4:e D5:e C#5:e | D5:e C#5:e D5:e D5:e C#5:e D5:e |
+      D5:e C#5:e D5:e E4:e G#4:e B4:e | E5:e D5:e C#5:e B4:e C#5:e D5:e | C#5:e B4:e C#5:e A4:e C#5:e E5:e | G5:e F#5:e G5:e G5:e F#5:e G5:e |
+      G5:e F#5:e G5:e A4:e C#5:e E5:e | A5:e G5:e F#5:e E5:e F#5:e G5:e | F#5:e E5:e F#5:e D5:e F#5:e E5:e | F#5:e G#5:e A5:e G#5:e A5:e B5:e |
+      C#5:q.~ C#5:e G#5:e B5:e | A5:e G#5:e F#5:e E5:e D5:e C#5:e | B4:q.~ B4:e F#5:e A5:e | G#5:e F#5:e E#5:e F#5:e E5:e D5:e |
+      C#5:e F#5:e E5:e D5:e C#5:e B4:e | A4:e G#4:e F#4:e B4:e A4:e G#4:e | F#4:q.~ F#4:q D4:e | A4:q. B4:q. |
+      C5:q.~ C5:e B4:e A4:e | B4:e D5:e G5:e A4:e G5:e F#5:e | G5:e B5:e A5:e B5:q.~ | B5:e A5:e G5:e F#5:e G5:e E5:e |
+      F#5:e A5:e G5:e A5:q.~ | A5:e G5:e F#5:e E5:e F#5:e D5:e | E5:e G5:e F#5:e G5:q.~ | G5:e F#5:e E5:e D5:e E5:e C#5:e |
+      D5:e F#5:e E5:e F#5:e G5:e A5:e | B4:e C#5:e D5:e E5:e F#5:e D5:e | C#5:e D5:e E5:e F#5:e G5:e E5:e | D5:e E5:e F#5:e G5:e A5:e F#5:e |
+      E5:e F#5:e G5:e A5:e B5:e G5:e | F#5:q.~ F#5:e E5:e D5:e | E5:e C#5:e D5:e A4:e D5:e C#5:e | D4:q D5:e A5:q.~ |
+      A5:e B5:e A5:e G#5:e E5:e F#5:e | G5:e A5:e G5:e F#5:e D5:e E5:e | F5:e G5:e F5:e E5:e C#5:e D5:e | C#5:e D5:e E5:e A4:q.~ |
+      A4:q A5:e B5:q C#6:e | D6:q A5:e F#5:e E5:e D5:e | D5:q.~ D5:q :|
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          |: F#4:e | F#4:q. G4:q. | F#4:q.~ F#4:q G4:e | A4:q G4:e F#4:q E4:e | D4:e C#4:e D4:e A3:e D4:e E4:e | F#4:q. B4:q. | B4:q.~ B4:q B4:e | A4:q A4:e A4:q G#4:e | A4:e G#4:e A4:e E4:e A4:e B4:e | C#5:q r:e C#5:q r:e | B4:q. r:e r:e B4:e | B4:q r:e B4:q r:e | A4:q. r:e r:e C#5:e | D5:q F#5:e E5:q A4:e | B4:q D5:e D5:q D5:e | D5:q B4:e A4:q D5:e | E5:q E4:e G#4:q G#4:e | A4:q A4:e A4:q G#4:e | F#4:h. | E4:h. | D4:h.~ | D4:q.~ D4:e E4:e G#4:e | B4:q G#4:e A4:q B4:e | A4:q E4:e E4:q E4:e | E4:q.~ E4:q :|: C#5:e | C#5:q. D5:q. | C#5:q.~ C#5:e D5:e E5:e | D5:q F#4:e E4:q E4:e | F#4:q.~ F#4:e F#5:e E5:e | D5:q. E5:q. | D5:q.~ D5:q F#4:e | E4:q E4:e F#4:q F#4:e | F#4:q.~ F#4:q F#4:e | B4:q r:e G#4:q r:e | G#4:q r:e B4:q B4:e | B4:q A4:e A4:q G#4:e | A4:e G#4:e A4:e E4:e A4:e C#5:e | E5:q r:e C#5:q r:e | C#5:q r:e E5:q E5:e | E5:q D5:e D5:q C#5:e | D5:e C#5:e D5:e A4:e D5:e C#5:e | D5:q.~ D5:e C#5:e D5:e | E#4:q.~ E#4:q C#5:e | C#5:q.~ C#5:e B4:e A4:e | B4:q.~ B4:q A4:e | D5:q C#5:e B4:q B4:e | A4:q C#5:e B4:e A4:e G#4:e | F#4:q F#4:e F#4:q E4:e | C#4:q.~ C#4:q D4:e | F#4:q. G4:q. | F#4:q.~ F#4:e G4:e A4:e | G4:q B4:e A4:q A4:e | B4:e D5:e C5:e D5:q B4:e | E5:q D5:e C#5:q.~ | C#5:e F#5:e E5:e D#5:q E5:e | D#5:q F#5:e B4:q.~ | B4:q B4:e B4:e E5:e D5:e | C#5:q E5:e A4:q.~ | A4:q A4:e A4:q A4:e | G4:q r:e B4:q r:e | A4:q r:e C#5:q r:e | B4:q r:e D5:q r:e | E5:q r:e E5:q r:e | D5:e C#5:e D5:e B4:q B4:e | C#5:q A4:e B4:q A4:e | F#4:q. r:e r:e C5:e | B4:h. | A4:h. | G4:h.~ | G4:q.~ G4:e A4:e C#5:e | E5:q C#5:e D5:q E5:e | D5:q F#5:e D5:e C#5:e D5:e | A4:q.~ A4:q :|
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          |: D4:e | D4:q. D4:q. | D4:q.~ D4:q G3:e | D4:q D4:e D4:q C#4:e | A3:e G3:e A3:e F#3:e A3:e C#4:e | D4:q. D4:q. | E4:q.~ E4:q E4:e | E4:q C#4:e F#4:q E4:e | E4:e D4:e E4:e C#4:e E4:e G4:e | C#4:q r:e F#4:q r:e | F#4:q. r:e r:e D#4:e | E4:q r:e E4:q r:e | E4:q. r:e r:e A4:e | A4:q D4:e E4:q E4:e | F#4:q B3:e B3:q B3:e | E4:q E4:e F#4:q F#4:e | B3:q G#4:e B4:q D4:e | C#4:q E4:e E4:q D4:e | C#4:q. B3:q.~ | B3:q. A3:q.~ | A3:q. G#3:e B3:e A3:e | B3:e C#4:e D4:e G#3:e B3:e D4:e | G#4:q E4:e A3:q E4:e | E4:q C#4:e B3:q B3:e | C#4:q.~ C#4:q :|: E4:e | A4:q. A4:q. | A4:q.~ A4:q C#4:e | A3:q B3:e G3:q B3:e | C#4:q A#3:e B3:e C#4:e A#3:e | B3:q. B4:q. | B4:q.~ B4:q B3:e | G3:q B3:e C#4:q C#4:e | D4:q.~ D4:q F#4:e | E4:q r:e E4:q r:e | B3:q r:e E4:q E4:e | E4:q F#4:e F#4:q E4:e | E4:e D4:e E4:e C#4:e E4:e A4:e | A4:q r:e A4:q r:e | E4:q r:e A4:q A4:e | A4:q B4:e B4:q A4:e | A4:e G4:e A4:e F#4:e D4:e A4:e | A4:e G#4:e F#4:e B4:q A4:e | G#4:q.~ G#4:q E#4:e | F#4:e G#4:e A4:e A3:q C#4:e | F#4:q.~ F#4:q C#5:e | B4:e A4:e G#4:e F#4:q E#4:e | F#4:q.~ F#4:q G#4:e | C#4:q D4:e G#3:q C#4:e | A3:q.~ A3:q A3:e | D4:q. D4:q. | A3:q. A3:q D4:e | D4:q E4:e E4:q D4:e | D4:q.~ D4:e G4:e F#4:e | B4:q B4:e A4:q G4:e | F#4:q C5:e A4:q E4:e | F#4:q A4:e G4:q F#4:e | E4:q B3:e B4:q F#4:e | E4:q G4:e F#4:q E4:e | D4:q A3:e D4:q D4:e | D4:q r:e E4:q r:e | E4:q r:e F#4:q r:e | F#4:q r:e D4:q r:e | A4:q r:e A4:q r:e | A4:e G4:e A4:e G4:q F#4:e | E4:q F#4:e E4:q E4:e | D4:q. r:e r:e F#4:e | F#4:q. E4:q.~ | E4:q. D4:q.~ | D4:q. C#4:e E4:e D4:e | E4:e F#4:e G4:e C#4:e E4:e G4:e | C#5:q A4:e D4:q G4:e | A4:q D5:e A4:e G4:e F#4:e | F#4:q.~ F#4:q :|
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          |: D3:e | D4:e C#4:e D4:e D4:e C#4:e D4:e | D4:e C#4:e D4:e D3:q E3:e | F#3:q G3:e A3:q A2:e | D3:q.~ D3:q C#3:e | B2:e A2:e B2:e A2:e G#2:e A2:e | G#2:e F#2:e G#2:e E2:e F#2:e G#2:e | A2:q F#3:e D3:q E3:e | A2:q.~ A2:q G2:e | F#2:q G3:e F#3:q E3:e | D#3:q F#3:e D#3:q B2:e | E3:q F#3:e E3:q D3:e | C#3:q E3:e C#3:q A2:e | D3:q D4:e C#4:q C#3:e | B2:q B3:e A3:q A2:e | G#2:q G#3:e F#3:q F#2:e | E2:q E3:e D3:e C#3:e B2:e | C#3:e B2:e A2:e E3:q.~ | E3:e F#3:e E3:e D#3:e B2:e C#3:e | D3:e E3:e D3:e C#3:e A2:e B2:e | C3:e D3:e C3:e B2:e G#2:e A2:e | G#2:e A2:e B2:e E2:q.~ | E2:q E3:e F#3:q G#3:e | A3:q C#3:e E3:q E2:e | A2:q.~ A2:q :|: A2:e | A3:e G#3:e A3:e A3:e G#3:e A3:e | A3:e G#3:e A3:e C#3:q A2:e | D3:q B2:e E3:q G3:e | F#3:q E3:e D3:q C#3:e | B2:e A#2:e B2:e B2:e A#2:e B2:e | B2:e C#3:e D3:e D3:e C#3:e B2:e | E3:e F#3:e G3:e F#3:e E3:e F#3:e | B2:e D3:e F#3:e B3:q A3:e | G#3:q B3:e B3:q G#3:e | E3:q G#3:e G#3:q E3:e | C#3:q F#3:e D3:q E3:e | A2:q A3:e A3:q E3:e | C#3:q E3:e E3:q C#3:e | A2:q C#3:e C#3:q A2:e | F#2:q B2:e G2:q A2:e | D2:q D3:e F#3:q A3:e | D4:q C#4:e B3:q.~ | B3:e G#3:e E#3:e C#3:e E#3:e C#3:e | F#3:q F#2:e F#3:q E3:e | D3:e B2:e D3:e F#3:e D3:e F#3:e | B3:q C#4:e D4:q G#3:e | A3:q F#3:e B3:q E#3:e | F#3:q B2:e C#3:q C#2:e | F#2:e A2:e C#3:e F#3:e E3:e F#3:e | D3:e C#3:e D3:e D3:e C#3:e D3:e | D3:e F#3:e A3:e D4:q F#3:e | G3:q E3:e C3:q D3:e | G2:q.~ G2:e B2:e D3:e | G3:q E3:e A3:q.~ | A3:q E2:e F#2:e A2:e C3:e | F#3:q D#3:e G3:q.~ | G3:q D#2:e E2:e G2:e B2:e | E3:q C#3:e F#3:q.~ | F#3:q C#2:e D2:q F#2:e | G2:q B2:e G#2:q E2:e | A2:q C#3:e A#2:q F#2:e | B2:q A2:e B2:q G2:e | C#3:q B2:e C#3:q A2:e | D3:e E3:e F#3:e G3:q.~ | G3:q F#3:e G3:q A3:e | B3:e A3:e G3:e F#3:e G3:e E3:e | D#3:q B3:e D3:q B3:e | C#3:q A3:e C3:q A3:e | B2:q G3:e Bb2:q G3:e | A2:q.~ A2:e C#3:e E3:e | G3:e C#4:e E4:e G3:e F#3:e E3:e | F#3:e E3:e D3:e A3:q A2:e | D3:q.~ D3:q :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "haydn-surprise-symphony-menuetto",
+    part: "Violin 1",
+    title: "“Surprise” Symphony, Menuetto",
+    composer: "Joseph Haydn, Symphony No. 94",
+    genre: "classical",
+    key: "G major",
+    fifths: 1,
+    time: [3, 4],
+    bpm: 120,
+    pickup: 1,
+    level: "Advanced",
+    source: "https://archive.org/details/symphonies00hayd",
+    notes: `
+      G4:e A4:e | B4 G4 D5 | B4 G4 G5 | F#5 D5 C5 |
+      A5 r D4:e E4:e | F#4 D4 A4 | F#4 D4 D5 | B4 G4 F#4 |
+      G5 r G4:e A4:e | B4 A4 B4 | C5:h. | D5 C5 D5 |
+      E5:h. | C#5 B4 C#5 | D5:h. | C#5 B4 C#5 |
+      D5:e E5:e F#5:e G5:e A5:e B5:e | C#6 E6:e C#6:e A5 | D6 r :|: F#4:e E4:e |
+      D4:e E4:e F#4:e G4:e A4:e B4:e | C5 E5:e C5:e A4 | B4 G4 C#5 | D5:e E5:e F#5:e G5:e A5:e B5:e |
+      C6 E6:e C6:e A5 | B5 G5 C6 | A5 F#5 B5 | G5 E5 A5 |
+      F#5 D5 A4:e Bb4:e | C5 Eb5:e C5:e A4 | Bb4 D5:e Bb4:e G4 | Ab4 C5:e Ab4:e F4 |
+      G4 Bb4:e G4:e Eb4 | F4 Ab4:e F4:e D4 | Eb4 G4:e Eb4:e C4 | G4 Bb4:e G4:e E4 |
+      F#4 D5 D4:e E4:e | F#4 D5 F#4:e G4:e | A4 D5 A4:e B4:e | D5 r r |
+      r:h. | r r G4:e A4:e | B4 G4 D5 | B4 G4 G5 |
+      F#5 D5 C5 | A5 r D4:e E4:e | F#4 D4 A5 | F#4 D4 A5 |
+      F#4 D4 A5 | C6:h B4:e C5:e | D5 r B4:e C5:e | D5 r B4:e C5:e |
+      D5:e E5:e F#5:e G5:e F#5:e E5:e | D5 C5 B4 | A4 G4 A4 | G4:h. |
+      B4 A4 B4 | C5:h. | A4 G4 A4 | G4:h. |
+      B4 A4 B4 | C5:h. | F#4 E4 F#4 | G5 r :|
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          r | r D4 D4 | r D4 D4 | r D4 D4 | D4 r r | r D4 D4 | r F#4 F#4 | r G4 G4 | G4 r r | F4:h. | E4 D4 C4 | B3:h. | C4 r r | G4:h. | F#4 E4 F#4 | G4:h. | F#4:e G4:e A4:e B4:e C#5:e D5:e | E5 G5:e E5:e C#5 | D5 r :|: F#4:e E4:e | D4:e E4:e F#4:e G4:e A4:e B4:e | C5 E5:e C5:e A4 | B4 G4 C#5 | D5 r C4:e B3:e | A3:e B3:e C4:e D4:e E4:e F#4:e | G4 B4:e G4:e E4 | F#4 A4:e F#4:e D#4 | E4 G4:e E4:e C#4 | D4:h r | F#5 r r | G5 r r | D5 r r | Eb5 r r | B4 r r | C5 r r | C#5 r r | D5 r r | D5 r D4:e E4:e | F#4 r F#4:e G4:e | A4 r r | r:h. | r:h. | r D4 D4 | r D4 D4 | r D4 D4 | D4 r r | r D4 D4 | r C5 C5 | r F#5 F#5 | F#5:h G4:e A4:e | B4 r G4:e A4:e | B4 r G4:e A4:e | B4:e C5:e D5:e E5:e D5:e C5:e | B4 A4 G4 | D4 B3 D4 | B3 D4 G4 | F4:h. | E4 G4 E4 | F#4:h. | G4 D4 B3 | F4:h. | E4 G4 E4 | C4:h. | G4 r :|
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          r | r G3 G3 | r G3 G3 | r A3 A3 | A3 r r | r A3 A3 | r A3 A3 | r G3 G3 | G3 r r | D4 C4 D4 | G4 F4 E4 | D4 E4 F4 | G4 B3 C4 | E4:h. | A4 C#4 D4 | E4 D4 E4 | F#4 D4 D4 | A3:h G3 | F#3 r :|: r | r r C4:e B3:e | A3:e B3:e C4:e D4:e E4:e F#4:e | G4 B4:e G4:e E4 | F#4 D4 r | r:h. | r:h. | r:h. | r:h. | r:h. | C5 r r | Bb4 r r | Ab4 r r | G4 r r | F4 r r | Eb4 r r | E4 r r | F#4 r r | F#4 r r | F#4 r r | F#4 r r | r:h. | r:h. | r G3 G3 | r G3 G3 | r F#3 F#3 | F#3 r r | r A3 A3 | r A3 A3 | r A3 A3 | A3:h r | r:h. | r:h. | r:h. | r:h. | r:h. | B3:h. | D4:h. | E4:h. | C4:h. | B3:h. | D4:h. | C4 E4 C4 | A3:h. | B3 r :|
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          r | G3 r r | G3 r r | D3 F#3 A3 | D3 r r | D3 r r | D3 r r | G3 D3 B2 | G2 r r | G3:h.~ | G3:h.~ | G3:h. | C3 B2 C3 | A3:h. | D3 C#3 D3 | G3:h. | F#3 D3 D3 | A2 A2 A2 | D3 r :|: r | r r C3:e B2:e | A2:e B2:e C3:e D3:e E3:e F#3:e | G3 B3:e G3:e E3 | F#3 D3 r | r:h. | r:h. | r:h. | r:h. | r:h. | D3 r r | G3 r r | Bb2 r r | Eb3 r r | G2 r r | C3 r r | A2 r r | D3 r r | D3 r r | D3 r r | D3 r r | r r F#2:e E2:e | D2 r r | G3 r r | G3 r r | D3 F#3 A3 | D3 r r | D3 r r | D3 r r | D3 r r | D3:h r | r:h. | r:h. | r:h. | r:h. | r:h. | G2:e G3:e G2:e G3:e G2:e G3:e | G2:e G3:e G2:e G3:e G2:e G3:e | G2:e G3:e G2:e G3:e G2:e G3:e | G2:e G3:e G2:e G3:e G2:e G3:e | G2:e G3:e G2:e G3:e G2:e G3:e | G2:e G3:e G2:e G3:e G2:e G3:e | G2:e G3:e G2:e G3:e G2:e G3:e | G2:e G3:e G2:e G3:e G2:e G3:e | G2 r :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "haydn-london-symphony-menuetto",
+    part: "Violin 1",
+    title: "“London” Symphony, Menuetto",
+    composer: "Joseph Haydn, Symphony No. 104",
+    genre: "classical",
+    key: "D major",
+    fifths: 2,
+    time: [3, 4],
+    bpm: 120,
+    pickup: 1,
+    level: "Advanced",
+    source: "https://archive.org/details/symphonies00hayd",
+    notes: `
+      D5:e F#5:e | A5 A5 B5 | A5 A5 G#5 | A5 A5 D6:e B5:e |
+      A5 A5 D5:e F#5:e | G5 G5 F#5 | E5 E5 B5 | C#5:h. |
+      D5 r D5:e F#5:e | A5 A5 B5 | A5 A5 G#5 | A5 A5 D6:e B5:e |
+      A5 A5 D5:e F#5:e | G5 G5 F#5 | E5 E5 B5 | C#5:h. |
+      D5 r |: D4:e F#4:e | A4 A4 A#4 | B4 B4 C#5 |
+      D5 D5 F#5 | B5:h D6 | D6 D6 D6 | D6 D6 D6:e C#6:e |
+      B5:e A5:e G#5:e F#5:e E5:e D5:e | C#5:e B4:e A4:e G#4:e F#4:e E4:e | D4:e C#4:e E4:e D4:e C#4:e B3:e | A3:h C#4:e E4:e |
+      G4 G4 F#4 | G4 G4 Bb4 | A4 A4 G#4 | A4 A4 A3:e C#4:e |
+      E4:e C#4:e E4:e G4:e A3:e C#4:e | E4:e C#4:e E4:e G4:e A4:e C#5:e | E5:e C#5:e E5:e G5:e A4:e C#5:e | E5:e C#5:e E5:e G5:e D5:e F#5:e |
+      A5:e F#5:e A5:e D6:e B5:e D6:e | A5 A5 G#5 | A5 A5:e D6:e B5:e D6:e | A5 A5 D5:e F#5:e |
+      G5 G5 F#5 | E5 E5 B5 | G4:h. | F#4 r D6 |
+      C5:h. | B4 r D6 | r:h. | r:h. |
+      E4:h.~ | E4:h. | D5 D5 E5:e F#5:e | D5 D5 A5:e F#5:e |
+      D5 D5 C#6 | D6 r :|
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          r | F#4 F#4 G4 | F#4 F#4 E#4 | F#4 F#4 B4:e G4:e | F#4 F#4 r | D4:h.~ | D4:h G4 | E4:h. | D4 r r | F#4 F#4 G4 | F#4 F#4 E#4 | F#4 F#4 B4:e G4:e | F#4 F#4 r | D4:h.~ | D4:h G4 | E4:h. | D4 r |: r | F#4:h E4 | F#4 F#4 A#4 | B4 B4 A#4 | B4:h F#5 | F#5 F#5 F#5 | F#5 F#5 D6:e C#6:e | B5:e A5:e G#5:e F#5:e E5:e D5:e | C#5:e B4:e A4:e G#4:e F#4:e E4:e | D4:e C#4:e E4:e D4:e C#4:e B3:e | A3:h r | E4 E4 D#4 | E4 E4 F4 | E4 E4 D4 | E4 E4 r | r:h. | r:h. | G4 r r | G4 r F#4:e D5:e | F#5 F#5:e D5:e G5:e D5:e | F#5 F#5 E#5 | F#5 F#5:e D5:e G5:e D5:e | F#5 F#5 r | D5:h.~ | D5:h B4:e G4:e | C#4:h. | D4 r D4 | C5:h. | B4 r B5 | r:h. | r:h. | C#4:h.~ | C#4:h. | D4 D4 E4:e F#4:e | D4 D4 A5:e F#5:e | D5 D5 E5:e F#5:e | D5 r :|
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          D4:e F#4:e | A4 A4 B4 | A4 A4 G#4 | A4 A4 D5:e B4:e | A4 A4 D4:e F#4:e | G4 G4 F#4 | E4 E4 B4 | G4:h. | F#4 r D4:e F#4:e | A4 A4 B4 | A4 A4 G#4 | A4 A4 D5:e B4:e | A4 A4 D4:e F#4:e | G4 G4 F#4 | E4 E4 B4 | G4:h. | F#4 r |: r | D4:h G4 | F#4 F#4 E4 | F#4 F#4 C#4 | D4:h B3:e D4:e | F#4 B3:e D4:e F#4 | B3:e D4:e F#4 E3 | E3 E3 E3 | E3 E3 G#3 | A3 C#4 E4 | A3 A4 r | A3:h.~ | A3:h D4 | C#4 C#4 F4:e D4:e | C#4 C#4 r | r:h. | r:h. | E4 r r | E4 r D4:e F#4:e | A4:e F#4:e A4:e D5:e B4:e D5:e | A4 A4 G#4 | A4 A4:e D5:e B4:e D5:e | A4 A4 D4:e F#4:e | G4 G4 F#4 | E4:h. | E4:h. | D4 r D4 | D4:h. | D4 r r | r:h. | r:h. | G3:h.~ | G3:h. | F#3 r C#5 | D5 r A4:e F#4:e | D5 r C#5 | D5 r :|
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          r | D4:h D3 | D4:h D3 | D4:h D3 | D4:h r | B3:h A3 | G3:h E3 | A3:h. | D3 r r | D4:h D3 | D4:h D3 | D4:h D3 | D4:h r | B3:h A3 | G3:h E3 | A3:h. | D3 r |: r | D4:h C#4 | D4 D4 C#4 | B3 B3 F#3 | B2:h r | r:h. | r r E3:e G#3:e | B3 E3:e G#3:e B3 | E3:e G#3:e B3 E3:e G#3:e | A3 C#3 E3 | A2 A3 r | A2:h r | A2 r r | A2 r r | A2 r r | r:h. | r:h. | r:h. | r:h. | D4 D4 D4 | D4:h. | D4:e D3:e D4:e D3:e D4:e D3:e | D4:h D4:e C#4:e | B3:h A3 | G3:h E3 | A3:h. | D3 r r | F#3:h. | G3 r r | r:h. | r:h. | A2:h.~ | A2:h. | D3 r A2 | D3 r A2 | D3 r A2 | D3 r :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "good-christian-men-rejoice",
+    part: "Violin 1",
+    title: "Good Christian Men, Rejoice",
+    composer: "Traditional (German, 'In dulci jubilo')",
+    genre: "holiday",
+    key: "F major",
+    fifths: -1,
+    time: [6, 8],
+    bpm: 100,
+    pickup: 0.5,
+    level: "Easy",
+    source: "https://archive.org/details/christmasinsongs00mcca/page/n141",
+    notes: `
+      F4:e | F4 F4:e A4 Bb4:e | C5 D5:e C5 C5:e | F4 F4:e A4 Bb4:e |
+      C5 D5:e C5 r:e | C5 D5:e C5 Bb4:e | A4 G4:e F4:q. | F4:q. F4:q. |
+      G4 G4:e A4 G4:e | F4 G4:e A4 r:e | C5 D5:e C5 Bb4:e | A4 G4:e F4 F4:e |
+      G4 G4:e A4 G4:e | F4 G4:e A4 r:e | D4 D4:e E4 E4:e | F4:q. C5:q. |
+      A4 A4:e G4 G4:e | F4:q. r:q.
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          C4:e | D4 C4:e F4:e E4:e D4:e | C4 F4:e E4 F4:e | D4 C4:e F4:e E4:e D4:e | C4 F4:e E4 r:e | F4 F4:e E4 E4:e | F4 E4:e F4:q. | F4:q. F4:q. | F4 F4:e F4 E4:e | F4 F4:e F4 r:e | F4 F4:e E4 G4:e | F4 E4:e D4 F4:e | F4 F4:e F4 E4:e | F4 F4:e F4 r:e | D4 D4:e D4 C#4:e | D4:q. E4:q. | F4 F4:e F4 E4:e | F4:q. r:q.
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          A3:e | Bb3 A3:e C4 Bb3:e | A3 Bb3:e G3 A3:e | Bb3 A3:e C4 Bb3:e | A3 Bb3:e G3 r:e | C4 Bb3:e G3 C4:e | C4 Bb3:e A3:q. | F3:q. A3:q. | D4 D4:e C4 Bb3:e | A3 Bb3:e C4 r:e | C4 Bb3:e G3 C4:e | C4 Bb3:e A3 C4:e | D4 D4:e C4:e D4:e Bb3:e | A3 Bb3:e C4 r:e | A3 A3:e G3 G3:e | A3 Bb3:e G3:q. | F3 A3:e D4 C4:e | A3:q. r:q.
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          F3:e | F3 F3:e F3 F3:e | F3:q. F3 F3:e | F3 F3:e F3 F3:e | F3:q. C3 r:e | A2 Bb2:e C3 C3:e | F3 C3:e F3:q. | F3:q. D3:q. | Bb2 Bb2:e C3 C3:e | F3 F3:e F3 r:e | A2 Bb2:e C3 E3:e | F3 C3:e D3 A2:e | Bb2 Bb2:e C3 C3:e | F3 F3:e F3 r:e | F3 F3:e E3 E3:e | D3:q. C3:q. | F3 D3:e Bb2 C3:e | F3:q. r:q.
+        `,
+      },
+    ],
+  },
+  {
+    slug: "the-minstrel-boy",
+    part: "Violin 1",
+    title: "The Minstrel Boy",
+    composer: "Traditional (Irish air), arr. Balfe, transposed from E-flat major to D major",
+    genre: "celtic",
+    key: "D major",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 96,
+    pickup: 1,
+    level: "Easy",
+    source: "https://archive.org/details/franklinsquares04mccagoog/page/n43",
+    notes: `
+      A3 | D4:q. E4:e G4:e F#4:e E4:e D4:e | F#4 A4 D5 C#5:e. D5:s | B4:q. A4:e F#4:e. G4:s A4:e F#4:e |
+      E4:q.~ E4:s D4:s D4 A3 | D4:q. E4:e G4:e F#4:e E4:e D4:e | F#4 A4 D5 C#5:e. D5:s | B4 A4 F#4:e. G4:s A4:e F#4:e |
+      E4:h D4 D5:e r:e | D5 C#5 B4 r:e C#5:s D5:s | C#5 B4 A4 r:e A4:e | B4:q. F#4:e F#4 F#4 |
+      B4:q. C#5:e D5 D5 | D4:q. E4:e G4:e F#4:e E4:e D4:e | F#4 A4 D5 C#5:e D5:e | B4:q. A4:e F#4:e. G4:s A4:e F#4:e |
+      E4:h D4 r
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          A3 | D4:q. D4:e D4 A3:e A3:e | D4 E4 D4 D4:e. D4:s | D4:q. D4:e D4:q. D4:e | C#4:h D4 A3 | D4:q. D4:e D4 A3:e A3:e | D4 E4 D4 D4:e. D4:s | D4 D4 D4:q. D4:e | C#4:h D4 A4:e r:e | F#4 E4 D4 r:e E4:s D4:s | E4 D4 C#4 r:e E4:e | D4:q. D4:e C#4 C#4 | B3:q. E4:e D4 D4 | D4:q. A3:e A3 C#4:e A3:e | D4 E4 D4 D4:e D4:e | D4:q. D4:e D4:q. D4:e | C#4:h D4 r
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          F#3 | F#3:q. G3:e B3:e A3:e G3:e F#3:e | A3 A3 F#3 A3:e. A3:s | G3:q. A3:e A3:q. A3:e | A3:q. G3:e F#3 F#3 | F#3:q. G3:e B3:e A3:e G3:e F#3:e | A3 A3 F#3 A3:e. A3:s | G3 A3 A3:q. A3:e | A3:q. G3:e F#3 A3:e r:e | A3 A3 B3 r:e A3:s B3:s | A3 G3 A3 r:e C#4:e | B3:q. B3:e A#3 F#3 | F#3:q. A#3:e B3 B3 | A3:q. G3:e E3:e F#3:e G3:e F#3:e | A3 A3 F#3 A3:e A3:e | G3:q. A3:e A3:q. A3:e | A3:q. G3:e F#3 r
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          D3 | D3:q. D3:e D3 D3:e D3:e | D3 C#3 B2 F#2:e. F#2:s | G2:q. F#2:e D3:e. E3:s F#3:e D3:e | A2:h D2 D3 | D3:q. D3:e D3 D3:e D3:e | D3 C#3 B2 F#2:e. F#2:s | G2 F#2 D3:e. G3:s A3:e D3:e | A2:h D3 D3:e r:e | D3 F#3 B2 r:e F#3:s B2:s | E3 E2 A2 r:e F#3:e | B2:q. D3:e F#3 E3 | D3:q. C#3:e B2 F#3 | F#3:q. E3:e C#3:e D3:e A2:e D3:e | D3 C#3 B2 F#2:e F#2:e | G2:q. F#2:e D3:e. E3:s F#3:e D3:e | A2:h D3 r
+        `,
+      },
+    ],
+  },
+  {
+    slug: "men-of-harlech",
+    part: "Violin 1",
+    title: "Men of Harlech",
+    composer: "Traditional (Welsh)",
+    genre: "folk",
+    key: "A major",
+    fifths: 3,
+    time: [4, 4],
+    bpm: 96,
+    level: "Intermediate",
+    source: "https://archive.org/details/franklinsquares02unkngoog/page/n127",
+    notes: `
+      A4:q.~ A4:s G#4:s F#4:q.~ F#4:s G#4:s | A4 B4 C#5 A4 | D5 C#5 B4 A4 | G#4 F#4 G#4 E4 |
+      A4:q.~ A4:s G#4:s F#4:q.~ F#4:s G#4:s | A4 B4 C#5 F#5 | E5:s C#5:q.~ C#5:s B4:q.~ B4:s C#5:s | A4:h. r |
+      A4:q.~ A4:s G#4:s F#4:q.~ F#4:s G#4:s | A4 B4 C#5 A4 | D5 C#5 B4 A4 | G#4 F#4 G#4 E4 |
+      A4:q.~ A4:s G#4:s F#4:q.~ F#4:s G#4:s | A4 B4 C#5 F#5 | E5:q.~ E5:s C#5:s B4:q.~ B4:s C#5:s | A4:h. r |
+      B4:q.~ B4:s A4:s G#4:q.~ G#4:s A4:s | B4 B4 r:h | E5:q.~ E5:s D5:s C#5:q.~ C#5:s D5:s | E5 E5 r r:e. E5:s |
+      E5:q.~ E5:s D5:s C#5:q.~ C#5:s D5:s | E5:q.~ E5:s D5:s C#5:q.~ C#5:s D5:s | E5:e. F#5:s E5:e. D5:s C#5:e. B4:s C#5:e. D5:s | E5 E5 r:h |
+      F#5 F#5 E5 E5 | D5 D5 C#5 C#5 | B4 D5:e C#5:e B4 A4 | G#4 F#4 G#4 E4 |
+      A4:q.~ A4:s G#4:s F#4:q.~ F#4:s G#4:s | A4 B4 C#5 F#5 | E5:s C#5:q.~ C#5:s B4:q.~ B4:s C#5:s | A4:h. r
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          C#4:q.~ C#4:s C#4:s D4:q.~ D4:s D4:s | C#4 E4 E4 E4 | E4 E4 E4 F#4 | E4 D#4 E4 E4 | E4:q.~ E4:s E4:s D4:q.~ D4:s E4:s | E4 E4 E4 A4 | A4:s A4:q.~ A4:s G#4:q.~ G#4:s G#4:s | A4:h. r | C#4:q.~ C#4:s C#4:s D4:q.~ D4:s D4:s | C#4 E4 E4 E4 | E4 E4 E4 F#4 | E4 D#4 E4 E4 | E4:q.~ E4:s E4:s D4:q.~ D4:s E4:s | E4 E4 E4 A4 | A4:q.~ A4:s A4:s G#4:q.~ G#4:s G#4:s | A4:h. r | E4:q.~ E4:s E4:s E4:q.~ E4:s E4:s | E4 E4 r:h | A4:q.~ A4:s A4:s A4:q.~ A4:s A4:s | A4 A4 r r:e. A4:s | G#4:q.~ G#4:s G#4:s A4:q.~ A4:s A4:s | G#4:q.~ G#4:s G#4:s A4:q.~ A4:s A4:s | A4 A4 A4 A4 | A4 A4 r:h | A4 A4 A4 A4 | E4 E4 E4 E4 | E4 E4 E4 F#4 | E4 D#4 E4 E4 | E4:q.~ E4:s E4:s D4:q.~ D4:s E4:s | E4 E4 E4 A4 | A4:s A4:q.~ A4:s G#4:q.~ G#4:s G#4:s | A4:h. r
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          E3:q.~ E3:s E3:s A3:q.~ A3:s A3:s | E3 G#3 A3 C#4 | B3 A3 G#3 B3 | B3 B3 B3 G#3 | A3:q.~ A3:s A3:s A3:q.~ A3:s B3:s | A3 G#3 A3 A3 | C#4:s E4:q.~ E4:s D4:q.~ D4:s E4:s | C#4:h. r | E3:q.~ E3:s E3:s A3:q.~ A3:s A3:s | E3 G#3 A3 C#4 | B3 A3 G#3 A3 | B3 B3 B3 G#3 | A3:q.~ A3:s A3:s A3:q.~ A3:s B3:s | A3 G#3 A3 A3 | C#4:q.~ C#4:s E4:s D4:q.~ D4:s E4:s | C#4:h. r | G#3:q.~ G#3:s F#3:s E3:q.~ E3:s F#3:s | G#3 G#3 r:h | C#4:q.~ C#4:s B3:s A3:q.~ A3:s B3:s | C#4 C#4 r r:e. C#4:s | B3:q.~ B3:s B3:s A3:q.~ A3:s A3:s | B3:q.~ B3:s B3:s A3:q.~ A3:s A3:s | C#4:e. D4:s C#4:e. B3:s A3:e. G#3:s A3:e. B3:s | C#4 C#4 r:h | D4 D4 A3 A3 | G#3 G#3 A3 A3 | G#3 B3:e A3:e G#3 B3 | B3 B3 B3 G#3 | A3:q.~ A3:s A3:s A3:q.~ A3:s B3:s | A3 G#3 A3 A3 | C#4:s E4:q.~ E4:s D4:q.~ D4:s E4:s | C#4:h. r
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          A2:q.~ A2:s A2:s A2:q.~ A2:s A2:s | A2 E3 A3 A3 | G#3 A3 E3 D#3 | E3 B2 E3 D3 | C#3:q.~ C#3:s C#3:s D3:q.~ D3:s D3:s | C#3 B2 A2 D3 | E3:s E3:q.~ E3:s E3:q.~ E3:s E3:s | A3:h. r | A2:q.~ A2:s A2:s A2:q.~ A2:s A2:s | A2 E3 A3 A3 | G#3 A3 E3 F#3 | B3 B2 E3 E3 | C#3:q.~ C#3:s C#3:s D3:q.~ D3:s D3:s | C#3 B2 A2 D3 | E3:q.~ E3:s E3:s E3:q.~ E3:s E3:s | A3:h. r | E3:q.~ E3:s E3:s E3:q.~ E3:s E3:s | E3 E3 r:h | A3:q.~ A3:s A3:s A3:q.~ A3:s A3:s | A3 A3 r r:e. A3:s | E3:q.~ E3:s E3:s A3:q.~ A3:s F#3:s | E3:q.~ E3:s E3:s A3:q.~ A3:s F#3:s | A3 A3 A3 A3 | A3 A3 r:h | D3 D3 C#3 C#3 | B2 B2 A2 A2 | E3 E3 E3 D#3 | E3 B2 E3 E3 | C#3:q.~ C#3:s C#3:s D3:q.~ D3:s D3:s | C#3 B2 A2 D3 | E3:s E3:q.~ E3:s E3:q.~ E3:s E3:s | A3:h. r
+        `,
+      },
+    ],
+  },
+  {
+    slug: "seitz-students-concerto-1",
+    title: "Student's Concerto No. 1: Allegro moderato (first solo)",
+    composer: "Friedrich Seitz, Op. 7",
+    genre: "classical",
+    key: "D major",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 104,
+    level: "Intermediate",
+    source: "https://archive.org/details/studentsconcertov00seit",
+    notes: `
+      A5:q. F#5:s D5:s D6:q C#6:e. B5:s | A5:e A5:s F#5:s D5:s A4:s F#4:s D4:s A3:e r:s D4:s A3:s D4:s F#4:s A4:s | D5:e r:s A4:s F#4:s A4:s D5:s F#5:s A5:e r:s F#5:s D5:s F#5:s A5:s D6:s | A5:q. G5:e F#5:q r:e F#5:e |
+      E5:q B4:h C#5:q | E5:q E5:s D5:s C#5:s B4:s A4:q. A5:e | E5:e E5:s3 A5:s3 C#6:s3 E6:e A5:e E4:e G#5:s F#5:s E5:s D5:s C#5:s B4:s | A4:e A4:s C#5:s E5:s A5:s C#6:s E6:s A6:e r:e r:e. A4:s |
+      A5:q. F#5:s D5:s D6:q C#6:e. B5:s | A5:e A5:s F#5:s D5:s A4:s F#4:s D4:s A3:e r:s D4:s A3:s D4:s F#4:s A4:s | D5:e r:s A4:s F#4:s A4:s D5:s F#5:s A5:e r:s F#5:s D5:s F#5:s A5:s D6:s | C6:h B5:q Bb5:q |
+      Bb5:q. Bb4:e Eb5:e G5:e C6:e Bb5:e | Bb5:q. Ab5:e F5:q Bb4:e. C6:s | C6:q. Bb5:s Ab5:s F5:s D5:s Bb4:s Ab4:s F4:s D4:s Bb3:s Ab3:s | G3:h. G3:e. G4:s |
+      G4:q. F4:e Eb4:q Eb4:e. Bb4:s | Bb4:q. Ab4:e G4:q G4:e. C5:s | C5:q C5:s B4:s C5:s Bb4:s A4:q A4:e. D5:s | D5:q D5:s C#5:s D5:s C5:s Bb4:q Bb4:e. F5:s |
+      F5:q F5:s D5:s E5:s F5:s F5:q F5:s D5:s E5:s F5:s | F5:s D5:s E5:s F5:s F5:s D5:s E5:s F5:s F5:e3 D5:e3 E5:e3 F5:e3 D5:e3 E5:e3 | F#5:e D6:e C#6:e B5:e B5:e A5:e F#5:e D5:e | A4:s A#4:s C#5:s B4:s A4:s G4:s E4:s C#4:s A3:e. C#4:s B4:e. A4:s
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          D3:q D2:q r:h |
+          D3:e r:e D2:e r:e D3:e r:e r:q |
+          D3:e r:e r:q D3:e r:e r:q |
+          r:e A2:e B2:e C#3:e D3:e r:e r:q |
+          G#3:e G#3:e G#3:e G#3:e G3:e G3:e G3:e G3:e |
+          F#3:e F#3:e F#3:e F#3:e F3:e F3:e F3:e F3:e |
+          E3:q r:q E2:q r:q |
+          A2:e r:e A2:e r:e A2:e r:e r:q |
+          D3:q D2:q r:h |
+          D3:e r:e D2:e r:e D3:e r:e r:q |
+          D3:q r:q F#3:q r:q |
+          r:e D3:e E3:e F#3:e G3:e r:e r:q |
+          Eb2:q r:q Eb2:q r:q |
+          D2:q r:q D2:q r:q |
+          Bb2:q r:q Bb2:q r:q |
+          r:e Eb3:e Bb2:e G2:e Eb2:q r:q |
+          G2:h B2:h |
+          Bb2:h Eb3:h |
+          E3:q E2:q F2:q F3:q |
+          F#3:q F#2:q G2:q G3:q |
+          G#2:h A2:h |
+          B2:e r:e B2:e r:e Bb2:e r:e Bb2:e r:e |
+          A2:h A2:h |
+          A2:h A2:q A2:q
+        `,
+      },
+    ],
+  },
+  {
+    slug: "mendelssohn-violin-concerto-andante",
+    title: "Violin Concerto in E minor: Andante (first section)",
+    composer: "Felix Mendelssohn, Op. 64",
+    genre: "classical",
+    key: "C major",
+    fifths: 0,
+    time: [6, 8],
+    bpm: 50,
+    level: "Advanced",
+    source: "https://archive.org/details/concertoforvioli00mend_0",
+    notes: `
+      E5:q. F5:e D5:e B4:e | A5:q. G5:q. | G5:e F5:e E5:e D5:e A4:e F5:e | E5:q. D5:q r:e |
+      G4:e C5:e E5:e D5:q B4:s A4:s | G4:e C5:e E5:e D5:q B4:s A4:s | G4:e C5:e E5:e G5:q E5:s D5:s | C5:e A4:e F5:e D5:q G4:e |
+      E5:q. F5:e D5:e B4:e | A5:q. G5:q. | G5:e F5:e E5:e D5:e A4:e F5:e | F5:q. E5:q r:e |
+      A4:e D5:e F5:e E5:q C#5:s A4:s | A4:e D5:e F5:e A5:q G5:s C5:s | C5:e F5:e A5:e C6:q. | C6:q. C6:e B5:e A5:e |
+      G5:e E5:e C5:e E5:q D5:s E5:s | D5:q. C5:q r:e | D5:q. Eb5:e C5:e A4:e | G5:q. F#5:q F#5:e |
+      F#5:e G5:e F5:e F5:e Eb5:e D5:e | C5:e B4:e C5:e D5:e C5:e Bb4:e | Bb5:q. Bb5:s B5:s C6:s D6:s Eb6:s F6:s | G6:q. G6:e G6:e F6:s Eb6:s |
+      Eb6:e Eb6:e D6:s C6:s C6:e C6:e Bb5:s Ab5:s | B5:s Ab5:s G5:s F5:s D6:s C6:s B5:q. | G5:e C6:e E6:e D6:q B5:s A5:s | G5:e C6:e E6:e D6:q B5:s A5:s |
+      G5:e C6:e E6:e G6:e C7:q | C7:q. C7:e B6:e A6:e | G6:e E6:e C6:e E6:q D6:e | C6:q. C#6:q. |
+      D6:q. D#6:q. | E6:e D6:e G6:e G6:e F6:e E6:e | D6:e E6:e F6:e C6:e. B5:s E6:s D6:s | C6:q
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          C2:q.~ C2:e r:e r:e |
+          C2:q.~ C2:e r:e r:e |
+          C2:q. F2:q. |
+          G2:q. r:e G2:e F2:e |
+          E2:q r:e r:q F2:e |
+          E2:e r:e r:e r:q F2:e |
+          E2:e r:e r:e C2:q. |
+          F2:q. G2:e r:e r:e |
+          C2:q.~ C2:e r:e r:e |
+          C2:q.~ C2:e r:e r:e |
+          C2:q. F2:q E2:e |
+          A2:q. r:e A2:e G2:e |
+          F2:q r:e A2:q. |
+          D2:e r:e r:e C2:q. |
+          F2:e r:e r:e r:e A2:e G2:e |
+          F#2:e r:e r:e F3:q. |
+          E3:q G3:e F3:q G2:e |
+          G2:q. C2:e r:e r:e |
+          G2:q.~ G2:e r:e r:e |
+          G2:q.~ G2:e r:e r:e |
+          r:h. |
+          Ab3:q. Ab2:q. |
+          G2:e F2:e Eb2:e D2:q. |
+          r:e Eb2:e Eb2:e Eb2:q. |
+          Ab2:e r:e r:e Ab2:e r:e r:e |
+          Ab2:q. Ab2:e G2:e F2:e |
+          E2:e r:e r:e r:q F2:e |
+          E2:e r:e r:e r:q F2:e |
+          E2:q r:e C2:q. |
+          F2:q r:e r:q r:e |
+          E3:q A3:e G3:q G2:e |
+          C2:e r:e E4:e A3:e r:e A2:e |
+          D2:e r:e F#4:e B3:e r:e B2:e |
+          C2:q. F2:q. |
+          F2:e E2:e D2:e G2:q G2:e |
+          C2:e r:e
+        `,
+      },
+    ],
+  },
+  {
+    slug: "drigo-serenade",
+    title: "Serenade (Les millions d’Arlequin), first section",
+    composer: "Riccardo Drigo, arr. Leopold Auer",
+    genre: "classical",
+    key: "E-flat major",
+    fifths: -3,
+    time: [3, 8],
+    bpm: 66,
+    level: "Intermediate",
+    source: "https://archive.org/details/serenadeforvioli00drig",
+    notes: `
+      G4:q. | Bb4:q Bb4:e | C5:s3 D5:s3 C5:s3 Bb4:e G4:e | Bb4:q. |
+      Bb4:e C5:s3 Bb4:s3 Ab4:s3 G4:e | G4:q F4:e | F4:s Eb4:s Eb4:q~ | Eb4:q. |
+      G4:q. | Bb4:q Bb4:e | C5:s3 D5:s3 C5:s3 Bb4:e G4:e | Eb5:q.~ |
+      Eb5:e G4:s Ab4:s Bb4:s D5:s | D5:q A4:e | C5:s3 D5:s3 C5:s3 Bb4:q~ | Bb4:q r:e |
+      Bb4:e Ab4:e G4:e | Ab4:e Bb4:e C5:e | C5:s G4:s G4:q~ | G4:e Bb4:e Ab4:e |
+      G4:e F4:e C4:e | D4:q F4:e | C4:s D4:s Bb3:q~ | Bb3:q r:e |
+      Bb4:e Ab4:e G4:e | Ab4:e Bb4:e C5:e | C5:s G4:s G4:q~ | G4:e G4:s D4:s F#4:s G4:s |
+      A4:s G4:s A4:q~ | A4:e A4:s D4:s G4:s A4:s | Bb4:s A4:s Bb4:q~ | Bb4:q. |
+      Bb4:s A4:s Bb4:q~ | Bb4:q.
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          Eb2:e G3:s Eb3:s Bb2:s r:s |
+          Bb2:e Bb3:s F3:s D3:e |
+          Eb2:e G3:s Eb3:s Bb2:s r:s |
+          Bb2:e Bb3:s F3:s D3:e |
+          Eb2:e G3:s Eb3:s Bb2:s r:s |
+          Bb2:e Bb2:s D3:s F3:e |
+          Eb2:e G3:s Eb3:s Bb2:s r:s |
+          Eb3:e Bb3:s Eb4:s G4:s r:s |
+          Eb2:e Bb2:s Eb3:s G3:s r:s |
+          Bb2:e Bb2:e D3:e |
+          Eb2:e Bb2:s Eb3:s G3:s r:s |
+          Eb2:e Bb2:s Eb3:s G3:s r:s |
+          C2:e G2:s C3:s Eb3:s r:s |
+          F2:e Eb3:e F3:e |
+          Bb2:e Bb2:e F3:e |
+          Bb2:e F3:e Bb3:e |
+          Bb2:e r:e Eb3:s r:s |
+          Bb2:e r:e Eb3:e |
+          Bb2:e r:e Bb2:e |
+          Bb2:e r:e Bb2:e |
+          Bb2:e r:e Bb2:e |
+          Bb2:e r:e Ab3:e |
+          Eb2:e Bb2:e Eb3:e |
+          Eb2:e Eb3:e Bb3:e |
+          C2:e r:e C3:e |
+          C2:e r:e C3:e |
+          D2:e r:e D3:e |
+          D2:e r:e D3:e |
+          F#2:e r:e D3:e |
+          D2:e F#3:e D3:e |
+          G2:e D3:e G3:e |
+          G2:e D3:e G3:e |
+          F2:e D3:e Ab3:e |
+          Bb2:e Bb2:e Ab3:e
+        `,
+      },
+    ],
+  },
+  {
+    slug: "bach-partita-2-allemanda",
+    title: "Allemanda from Partita No. 2",
+    composer: "Johann Sebastian Bach, Partita No. 2 for solo violin, BWV 1004",
+    genre: "classical",
+    key: "D minor",
+    fifths: -1,
+    time: [4, 4],
+    bpm: 60,
+    pickup: 0.25,
+    level: "Advanced",
+    source: "https://digital.ulb.hhu.de/ihd/id/3818044",
+    notes: `
+      D4:s | D4:e. E4:s F4:s G4:s A4:s Bb4:s C#4:s Bb4:s A4:s G4:s E5:e. G4:s | F4:s C#4:s D4:s A3:s Bb3:s D4:s F4:s G4:s C#4:s A3:s C#4:s E4:s A4:s3 G4:s3 F4:s3 G4:s3 F4:s3 E4:s3 | F4:s D4:s F4:s A4:s Bb4:s3 A4:s3 G4:s3 A4:s3 G4:s3 F4:s3 E4:s G4:s Bb4:s D5:s C5:s3 Bb4:s3 A4:s3 Bb4:s3 A4:s3 G4:s3 |
+      A4:s F4:s A4:s C5:s F5:s G5:s A5:s C5:s D5:s A4:s Bb4:s D5:s G5:s A5:s Bb5:s D5:s | E5:s Bb4:s C5:s G4:s A4:s Bb4:s C5:s E4:s F4:s A3:s Bb3:s G4:s C4:s E4:s G4:s Bb4:s | A4:s G4:s F4:s A4:s D5:s F4:s E4:s D4:s C#4:s E5:s F5:s G5:s A4:s G5:s F5:s E5:s | F5:s E5:s D5:s E4:s D4:s C4:s B3:s A3:s G#3:s B4:s C5:s D5:s E4:s D5:s C5:s B4:s |
+      C5:s B4:s A4:s B4:s C5:s F5:t E5:t D5:s C5:s Bb4:s A4:s G4:s A4:s Bb4:s E5:t D5:t C5:s Bb4:s | A4:s G4:s F4:s G4:t A4:t D4:s C5:s B4:s A4:s G#4:s F#4:s E4:s F#4:s G#4:s A4:s B4:s C5:s | D5:s E5:s F5:s E5:s D5:s C5:s B4:s A4:s G#5:s A5:s B5:s A5:s G#5:s F#5:s E5:s D5:s | C5:s D5:t E5:t F5:s A5:s B4:s C5:t D5:t E5:s G5:s A4:s B4:t C5:t D5:s F5:s G4:s A4:t B4:t C5:s E5:s |
+      F4:s G4:t A4:t B4:s D5:s E4:s F#4:t G#4:t A4:s C5:s D4:s C#4:s D4:s F4:s Bb4:s C5:s D5:s Bb4:s | F4:s E4:s F4:s Bb4:s D5:s E5:s F5:s D5:s Bb4:s A4:s Bb4:s D5:s F5:s G5:t A5:t Bb5:s A5:s | G#5:s B5:t A5:t G#5:s F5:t E5:t D5:s F5:t E5:t D5:s B4:t A4:t G#4:s B4:s E5:s G#5:s B5:s E5:s D6:s C6:t B5:t | C6:s B5:t A5:t G#5:s A5:s C5:s3 D5:s3 E5:s3 D5:s3 C5:s3 B4:s3 A4:e. B4:s C#5:s D5:s E5:s G4:s |
+      F4:s D4:s F4:s A4:s D5:s F5:s G#5:s D4:s A5:q.~ A5:s :|: E5:s | E5:e. F5:s E5:s D5:s C#5:s B4:s A4:s G4:t A4:t Bb4:s A4:s G4:s F4:s E4:s F4:s | G4:s F4:s E4:s D4:s F5:s A4:s Bb4:s D4:s C4:s G4:s Bb4:s Eb5:s A4:s C5:s F5:s Eb5:s |
+      D5:s A4:s Bb4:s D5:s Eb4:s G4:s A4:s B4:s C5:s D5:s Eb5:s C5:s A5:s3 G5:s3 F#5:s3 G5:s3 F#5:s3 Eb5:s3 | F#5:s C5:t D5:t Eb5:s D5:s C5:s Bb4:t A4:t D5:s C5:s Bb4:s C5:t D5:t Eb5:s G5:s A4:s Bb4:t C5:t D5:s F5:s | G4:s A4:t Bb4:t C5:s Eb5:s F4:s G4:t A4:t Bb4:s D5:s Eb4:s G5:t F5:t Eb5:s C5:t Bb4:t A4:s C5:t Bb4:t A4:s F#4:t E4:t | D4:s F#4:s A4:s C5:s Eb5:s3 D5:s3 C5:s3 F#5:s3 E5:s3 D5:s3 Bb5:s A5:t G5:t F#5:s G5:s Bb4:s3 C5:s3 D5:s3 C5:s3 Bb4:s3 A4:s3 |
+      G4:e. A4:s Bb4:s C5:s D5:s F4:s E4:s C4:s E4:s G4:s Bb4:s E5:t F5:t G5:s Bb4:s | A4:s F4:s A4:s C5:s F5:s A4:s G4:s F4:s C4:s G4:s C5:s D5:s E5:s Bb4:s A4:s G4:s | F4:s D4:s F4:s A4:s D5:s F4:s E4:s D4:s A3:s E4:s A4:s Bb4:s C5:s G4:s F4:s Eb4:s | D4:s Bb3:s D4:s F4:s Bb4:s A4:s G4:s F4:s E5:s F5:t G5:t F5:s E5:s D5:s C5:s Bb4:s G5:s |
+      A4:t G4:t F4:t E4:t F4:s Bb3:s C4:s E4:s G4:s A4:s Bb4:s A4:s G4:s F4:s A5:s E5:s F5:s D5:s | B4:s D5:s F5:s A5:s G5:s E5:s C#5:s G5:s D4:s A4:s C#5:s G5:s F5:s C#5:s D5:s Bb4:s | G4:s Bb4:s D5:s F5:s Eb5:s C5:s A4:s Eb5:s Bb3:s F4:s A4:s Eb5:s D5:s A4:s Bb4:s G4:s | E4:s G4:s Bb4:s D5:s C5:s A4:s F#4:s C5:s Bb4:s A4:s G4:s F#4:s Eb4:s D4:s Eb4:s G4:s |
+      Bb4:s A4:s Bb4:s Eb5:s G5:s F#5:s G5:s Bb5:s C#5:s A4:t B4:t C#5:s E5:s G4:s B4:t A4:t G4:s F4:t E4:t | F4:s A4:t G4:t F4:s E4:t D4:t A3:s E4:s D5:s C#5:s D5:q.~ D5:s :|
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:s | D2:q r:q E2:q r:e. C#2:s | D2:e r:e Bb2:e. G2:s A2:q r:e A2:e | D2:q r:q G2:q A2:e D3:e | C3:q r:e C3:e C3:q r:e C3:e | C3:q C3:e Bb2:e A2:e D3:s Bb2:s C3:q | F2:e r:e r:e F3:e E3:q r:e C#3:e | D3:q r:e D3:e E3:q r:e G#3:e | A3:q r:q r:h | r:q r:e D4:e E4:q E4:q | r:q E4:q r:q E3:q | A3:e r:e r:q r:h | r:e D4:q C4:e D4:h | r:q D3:q r:q D3:q | E3:h r:q G#3:q | A3:q r:e B3:e C#4:q r:e A2:e | D3:q~ D3:e. D3:s A2:q.~ A2:s :|: r:s | A2:q r:q r:q r:e C#3:e | r:e D3:e D4:q C4:q F3:q | Bb3:q Eb4:h C4:e C#4:e | D4:q r:e r:e r:h | Eb4:q D4:q C3:q r:e C3:s C#3:s | D3:q r:e C4:e Bb3:e C4:e D4:e D3:e | G2:q r:e G2:e C3:q r:e E3:e | F3:q r:e B2:e C3:q r:e C#3:e | D3:q r:e D3:e A2:q r:e A2:e | Bb2:q r:e Bb2:e C3:q r:e E3:e | F3:e D3:e C3:e C4:e F3:q r:e F4:e | D4:q E4:h D4:q~ | D4:q C4:h Bb3:q~ | Bb3:q A3:q G3:q G2:q~ | G2:q G3:q G2:q r:e C#3:e | D3:e G2:e A2:e r:s A2:s D3:q.~ D3:s :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "bach-partita-2-corrente",
+    title: "Corrente from Partita No. 2",
+    composer: "Johann Sebastian Bach, Partita No. 2 for solo violin, BWV 1004",
+    genre: "classical",
+    key: "D minor",
+    fifths: -1,
+    time: [3, 4],
+    bpm: 80,
+    pickup: 0.5,
+    level: "Advanced",
+    source: "https://digital.ulb.hhu.de/ihd/id/3818044",
+    notes: `
+      A4:e | A4:q C#4:e3 Bb4:e3 A4:e3 G4:e3 F4:e3 E4:e3 | F4:q A3:e3 G4:e3 F4:e3 E4:e3 D4:e3 C#4:e3 | D4:e. Bb3:s G3:e. F4:s E4:e. D4:s |
+      C#4:e. A3:s C#4:e. E4:s A4:e. G4:s | F4:e3 D4:e3 E4:e3 F4:e3 G4:e3 A4:e3 Bb4:e3 C5:e3 D5:e3 | C5:e. A4:s F4:e. C4:s A3:e. Eb4:s | D4:e3 Bb3:e3 C4:e3 D4:e3 E4:e3 F4:e3 G4:e3 A4:e3 Bb4:e3 |
+      A4:e3 F4:e3 G4:e3 A4:e3 Bb4:e3 C5:e3 D5:e3 Eb5:e3 C5:e3 | D5:e3 Bb4:e3 C5:e3 D5:e3 E5:e3 F5:e3 G5:e3 A5:e3 Bb5:e3 | E4:e. C5:s G5:e. Bb5:s A5:e. G5:s | A5:e3 G5:e3 F5:e3 E5:e3 F5:e3 G5:e3 C5:e3 D5:e3 E5:e3 |
+      F5:e3 C5:e3 Bb4:e3 A4:e3 Bb4:e3 C5:e3 F4:e3 G4:e3 A4:e3 | D4:e. F#4:s A4:e. C5:s Bb4:e. G4:s | Bb4:e3 D5:e3 C5:e3 Bb4:e3 A4:e3 G4:e3 F4:e3 E4:e3 D4:e3 | C#4:e. E4:s A4:e. G5:s F5:e. D5:s |
+      F5:e3 A4:e3 G4:e3 F4:e3 E4:e3 D4:e3 C4:e3 B3:e3 A3:e3 | G#3:e3 D5:e3 E5:e3 F5:e3 E5:e3 D5:e3 C5:e3 D5:e3 B4:e3 | A3:e3 C5:e3 D5:e3 E5:e3 D5:e3 C5:e3 B4:e3 C5:e3 A4:e3 | G#4:e3 D4:e3 E4:e3 F4:e3 E4:e3 D4:e3 C4:e3 D4:e3 B3:e3 |
+      C4:e3 E4:e3 A4:e3 C5:e3 E5:e3 A5:e3 B5:e3 G#5:e3 A5:e3 | F5:e3 C#5:e3 D5:e3 Bb4:e3 G#4:e3 A4:e3 F4:e3 C#4:e3 D4:e3 | G#3:e3 B5:e3 A5:e3 G#5:e3 F5:e3 E5:e3 D5:e3 C5:e3 B4:e3 | C5:e3 E5:e3 D5:e3 C5:e3 B4:e3 A4:e3 E4:e3 A4:e3 G#4:e3 |
+      A3:h~ A3:e :|: E5:e | E5:q G#4:e3 F5:e3 E5:e3 D5:e3 C#5:e3 B4:e3 | C#5:e3 A4:e3 E4:e3 A3:e3 Bb4:e3 A4:e3 G4:e3 F4:e3 E4:e3 |
+      F4:e. D5:s E4:e. G5:s F5:e. E5:s | F5:e. D5:s A4:e. F4:s D4:e. F4:s | A3:e3 Eb5:e3 D5:e3 C5:e3 Bb4:e3 A4:e3 G5:e3 F5:e3 E5:e3 | D5:e. Bb4:s F4:e. D4:s Bb3:e. D5:s |
+      F#4:e3 C6:e3 Bb5:e3 A5:e3 G5:e3 F#5:e3 Eb5:e3 D5:e3 C5:e3 | Bb4:e3 G4:e3 A4:e3 Bb4:e3 C5:e3 D5:e3 Eb5:e3 D5:e3 Eb5:e3 | A4:e3 F4:e3 G4:e3 A4:e3 Bb4:e3 C5:e3 D5:e3 C5:e3 D5:e3 | Eb4:e. D5:s G5:e. Bb4:s C5:e. Eb5:s |
+      F#4:e3 A4:e3 G4:e3 F#4:e3 Eb4:e3 D4:e3 C4:e3 Bb3:e3 A3:e3 | Bb3:e3 D4:e3 G4:e3 Bb4:e3 D5:e3 G5:e3 D5:e3 G5:e3 F#5:e3 | G5:e3 D5:e3 C5:e3 Bb4:e3 A4:e3 G4:e3 F4:e3 E4:e3 D4:e3 | E4:e. G4:s Bb4:e. D5:s C5:e. Bb4:s |
+      A4:e3 F4:e3 G4:e3 A4:e3 B4:e3 C#5:e3 D5:e3 E5:e3 F5:e3 | G5:e3 A5:e3 G5:e3 F5:e3 E5:e3 D5:e3 C#5:e3 B4:e3 A4:e3 | F5:e3 G5:e3 F5:e3 E5:e3 D5:e3 C5:e3 B4:e3 A4:e3 G4:e3 | E5:e3 F5:e3 E5:e3 D5:e3 C5:e3 Bb4:e3 A4:e3 C5:e3 Eb5:e3 |
+      D5:e3 Eb5:e3 D5:e3 C5:e3 Bb4:e3 A4:e3 G#4:e3 D5:e3 B5:e3 | C#5:q A3:e3 A4:e3 B4:e3 C#5:e3 D5:e3 E5:e3 | G4:e3 F#4:e3 G4:e3 C#4:e3 G4:e3 A4:e3 Bb4:e3 A4:e3 G4:e3 | F4:e3 G4:e3 A4:e3 D4:e3 D5:e3 E5:e3 F5:e3 G5:e3 A5:e3 |
+      C5:e3 B4:e3 C5:e3 F#4:e3 C5:e3 D5:e3 Eb5:e3 D5:e3 C5:e3 | Bb4:e3 F#4:e3 G4:e3 Eb5:e3 C#5:e3 D5:e3 Bb5:e3 F#5:e3 G5:e3 | C#6:q C#6:e3 D6:e3 C#6:e3 D6:e3 C6:e3 Bb5:e3 | A5:e3 G5:e3 F5:e3 E5:e3 F5:e3 D5:e3 A4:e3 D5:e3 C#5:e3 |
+      D5:e. B4:s G#4:q~ G#4:e3 A4:e3 B4:e3 | C#4:e3 E4:e3 G4:e3 Bb4:q~ Bb4:e3 A4:e3 G4:e3 | F4:e3 A4:e3 C#5:e3 D5:e3 F5:e3 A5:e3 A3:e3 D4:e3 C#4:e3 | D4:h~ D4:e :|
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r:e |
+          D3:q C#4:h |
+          D3:q A2:q. A2:e |
+          Bb2:q G2:q r:e. G2:s |
+          A2:q r:q A2:e3 B2:e3 C#3:e3 |
+          D2:q r:q D4:e3 C4:e3 Bb3:e3 |
+          A3:q r:q F2:q |
+          Bb2:q r:q Bb2:e3 A2:e3 G2:e3 |
+          C3:q r:e. Bb2:s A2:q |
+          Bb2:q r:q Bb3:e3 A3:e3 G3:e3 |
+          C3:q r:e. E3:s F3:e r:e |
+          D3:q C3:q Bb2:q |
+          A2:q r:q F2:q |
+          Bb2:h Bb3:e. C4:s |
+          Bb3:h Bb2:q |
+          A2:q r:e. C#3:s D3:e. G3:s |
+          F3:q r:e. F3:s D3:e. D#3:s |
+          E3:q r:e. E3:s F#3:e. G#3:s |
+          A3:q r:q C3:q |
+          B2:q A2:q. G#2:e |
+          A2:q r:q F3:q |
+          D3:q C#3:q D3:q |
+          E2:q r:q G#2:q |
+          A2:q D3:q E3:q |
+          A2:h~ A2:e :|: r:e |
+          A2:q D3:h |
+          A2:q A2:q.~ A2:s C#2:s |
+          D2:q G2:q A2:q |
+          D2:q r:q D3:q |
+          C2:q r:q A2:q |
+          Bb2:q r:q Bb2:q |
+          A2:q r:q F#2:q |
+          G2:q r:q G4:q |
+          F3:q r:q F4:q |
+          Eb3:h Eb3:e. C3:s |
+          D3:q r:q D3:q |
+          G2:q r:q C3:q |
+          Bb2:q r:q G2:q |
+          C3:h D3:e. E3:s |
+          F3:q r:q F4:q |
+          E4:h A3:q |
+          D4:h D4:q |
+          C4:h F3:q |
+          Bb3:h E2:q |
+          A2:q A2:q r:q |
+          A2:h. |
+          A2:h. |
+          A2:h. |
+          A2:h. |
+          A2:h Bb2:q |
+          C#3:q D3:q G3:q |
+          F3:q E3:h |
+          A2:q. A2:e A2:e3 B2:e3 C#3:e3 |
+          D3:q F2:q A2:q |
+          D2:h~ D2:e :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "bach-partita-2-sarabanda",
+    title: "Sarabanda from Partita No. 2",
+    composer: "Johann Sebastian Bach, Partita No. 2 for solo violin, BWV 1004",
+    genre: "classical",
+    key: "D minor",
+    fifths: -1,
+    time: [3, 4],
+    bpm: 50,
+    level: "Advanced",
+    source: "https://digital.ulb.hhu.de/ihd/id/3818044",
+    notes: `
+      F5:q Bb4:q. Bb4:e | E5:q A4:q. A4:e | A4:e Bb4:e Bb4:e A4:e A4:e D5:e | D5:s C5:s Bb4:s A4:s G4:q F#4:s. D4:t E4:t F#4:t G4:t A4:t |
+      Bb4:e D5:s C5:s Bb4:s A4:s G4:s F4:s E4:s D4:s C#4:s D4:s | G3:s E4:s C#5:s Bb5:s A5:q. C#5:e | D5:e A4:e G5:q G5:s F5:s E5:s F5:s | E5:h. :|:
+      E5:e. F5:t G5:t C#5:q. C#5:e | D5:s C5:s B4:s C5:s B4:e~ B4:s C5:s E5:s G5:s F5:s A5:t G5:t | G5:q F5:e E5:e F5:e G5:e | E5:e D5:s C5:s Bb5:q~ Bb5:s Ab5:s F#5:s G5:s |
+      F#5:q G5:e D5:e Eb5:e Bb4:e | C5:e D5:s Eb5:s F#4:e D5:e C5:s Bb4:s A4:s G4:s | C5:s Eb5:s Bb5:s A5:s Bb4:s D5:s A5:s G5:s A4:s C5:s G5:s F#5:s | G5:q G3:q G3:s G4:t A4:t Bb4:t C5:t D5:t F4:t |
+      Bb5:e. A5:s G5:s F5:s E5:s D5:t C5:t Bb4:e. A4:s | A4:e C5:s B4:s B4:e C5:e D4:e. C5:s | B4:e D5:s C#5:s C#5:e D5:e E4:s. F5:t E5:s F5:t D5:t | D5:s C#5:s E5:s A4:s A4:s G4:s Bb4:s D4:s D4:s C#4:s E4:s A3:s |
+      E5:q G5:h | G3:s Bb4:s Eb5:s G5:s Eb5:s Bb4:s G4:s Eb4:s Bb5:s C#5:t D5:t E5:s G4:s | F4:s A4:s D5:s A5:s G5:s C#5:s D5:s F5:s A4:s D5:s E5:s C#5:s | [1 D5:e. C5:s Bb4:s A4:s G4:s F4:s E4:s D4:s C#4:s D4:t E4:t :|
+      [2 D5:s D4:s F4:s A4:s G4:s F4:s E4:s D4:s C4:s Bb3:s C4:s A3:s | Bb3:s D5:s C5:s A4:s Bb4:s F#4:s G4:s Bb4:s D5:s F5:s E5:s C#5:s | D5:s B3:s D4:s F4:s G#4:s B4:s D5:s E5:s F5:s C#5:s D5:s G#4:s | A4:s Bb4:t A4:t G4:s F4:s E4:s D4:t C#4:t D4:s G#3:s A3:s E4:s G4:s C#5:s |
+      D5:q D4:h
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          D3:q r:q r:q | C#3:q r:q r:q | D3:e r:e C4:e r:e Bb3:e r:e | Eb3:q C3:q D3:q | G2:q r:q G2:q | G2:e. G3:s F3:q. E3:e | F3:e D3:e E3:e r:e D3:e r:e | A2:h. :|: A2:q A2:q. A3:e | D2:q G2:q. G3:e | C2:q D2:q G2:q | C2:q r:q C4:q | A3:q Bb3:q G4:q~ | G4:q F#4:q G4:q | C4:q D4:q D2:q | G2:q r:q G2:q | C3:q r:q E2:q | F2:q D2:q. F#2:e | G2:q E2:q. G#2:e | A2:q Bb2:q G2:q | F2:h D2:q | G2:h G3:e C#3:e | D3:q E3:e G3:e A3:e A2:e | [1 D3:q r:q D3:q :| [2 D2:h F#3:q | D3:h. | D3:q D4:h | A2:q Bb3:e A3:s G#3:s A3:e A2:e | D3:q D3:h
+        `,
+      },
+    ],
+  },
+  {
+    slug: "handel-violin-sonata-in-a-andante",
+    title: "Violin Sonata in A major, 1st movement (Andante)",
+    composer: "George Frideric Handel, HWV 361",
+    genre: "classical",
+    key: "A major",
+    fifths: 3,
+    time: [4, 4],
+    bpm: 63,
+    level: "Intermediate",
+    source: "https://archive.org/details/sixsonatasforvio00hand",
+    notes: `
+      C#5:q. B4:s. A4:t E5:q. D5:s C#5:s | F#5:q F#5:s. F#5:t G#5:s. A5:t G#5:e. F#5:s E5:e D5:s. C#5:t | C#5:q. B4:s. A4:t A4:q. F#5:s F#5:s | G#4:e E5:s G#4:s F#4:e D#5:e E5:e C#5:e D5:q |
+      D5:e C#5:s B4:s A#4:e F#5:e D5:e B4:e C#5:q | C#5:e B4:t C#5:t D5:s B4:e. A4:t B4:t C#5:e B4:s A4:s F#5:e. C#5:s | C#5:e D5:s C#5:s A4:e. D5:s G#4:e. C#4:s C#5:q~ | C#5:e F#5:s A4:s B4:e. C#5:s C#5:q G#5:q |
+      G#5:e C#5:e F#5:e A5:e B#4:e A5:e G#5:e F#5:e | E5:e. D#5:s D#5:e. C#5:s C#5:q r:q | C#5:q. B4:s. A4:t E5:q. D5:s C#5:s | F#5:q F#5:s. F#5:t G#5:s. A5:t G#5:e F#5:s E5:s B5:q~ |
+      B5:e A5:s G#5:s F#5:e E5:e D#5:e. E5:s A5:e. B5:s | G#5:e. F#5:s F#5:e. E5:s E5:q E5:q~ | E5:e D5:s C#5:s B4:e. A4:s G#4:e F#4:s E4:s A5:q~ | A5:e G#5:s F#5:s E5:e D5:e C#5:e B4:s A4:s F#5:q~ |
+      F#5:e E5:e A5:e D5:e D5:e C#5:e E5:q~ | E5:e D5:e D5:e C#5:e F#5:e B4:q G#5:e | A5:e A4:s. G#4:t A4:e F#5:e C#5:e. B4:s B4:e. A4:s | A4:e F#5:s. E5:t E5:q r:e A5:s. G#5:t G#5:q |
+      r:e C#5:s. B4:t B4:e E5:e A5:e C#5:e D#5:e. E5:s | E5:w
+    `,
+    accompaniment: [
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          A2:e A3:e E3:e F#3:e C#3:e C#4:e G#3:e A3:e | D3:e C#3:e D3:e B2:e E3:e F#3:e G#3:e E3:e | A3:e C#4:s. D4:t E4:e E3:e F#3:e A3:e D#3:e B2:e | E3:e C#3:e A2:e B2:e E2:q r:e E#3:e |
+          F#3:q r:e A#3:e B3:e G#3:e A3:e E3:e | F#3:e D3:e E3:e E2:e A2:q r:e A3:e | G#3:e E#3:e F#3:e B2:e C#3:e C#4:e A3:e F#3:e | D4:q r:e D3:e C#3:e D#3:e E#3:e C#3:e |
+          A3:q r:e F#3:e G#3:e F#3:e E3:e F#3:e | G#3:e F#3:e G#3:e G#2:e C#3:e E3:s D3:s C#3:e B2:e | A2:e A3:e E3:e F#3:e C#3:e C#4:e G#3:e A3:e | D3:e C#3:e D3:e B2:e E3:e F#3:e G#3:e E3:e |
+          C#4:e C#3:e A2:e A3:e B3:e G#3:e C#4:e D#4:e | E4:e A3:e B3:e B2:e E3:e D3:e C#3:e B2:s A2:s | G#2:e A2:e D3:e F#3:e E3:e D3:e C#3:e B2:s A2:s | F#3:e A3:e G#3:e E3:e A3:e A2:e r:e A3:e |
+          G#3:e C#4:e F#3:e B3:e E3:e A3:e r:e G#3:e | F#3:e B3:e E3:e A3:e D3:e D4:s C#4:s D4:e B3:e | C#4:e C#3:e F#3:e D3:e E3:e D3:e E3:e E2:e | A2:q r:e G#2:s. F#2:t F#2:q r:e E2:e |
+          A2:q r:e G#2:e F#2:h | E2:w
+        `,
+      },
+    ],
+  },
+  {
+    slug: "handel-violin-sonata-in-g-minor-andante",
+    title: "Violin Sonata in G minor, 1st movement (Andante)",
+    composer: "George Frideric Handel, HWV 364a",
+    genre: "classical",
+    key: "G minor",
+    fifths: -2,
+    time: [4, 4],
+    bpm: 60,
+    level: "Intermediate",
+    source: "https://archive.org/details/sixsonatasforvio00hand",
+    notes: `
+      G5:q~ G5:s D5:s Bb4:s G4:s Eb5:q~ Eb5:s G5:s F5:s Eb5:s | D5:q r:s F5:s D5:s Bb4:s G5:q~ G5:s A5:t C6:t A5:t G5:t F#5:t G5:t | F#5:q r:s A5:s A5:s A5:s C5:q~ C5:s D5:s Bb4:s A4:s | D5:s F#4:s G4:s A4:s A4:e. G4:s G4:e. G4:s B4:s D5:s F5:s Ab5:s |
+      B4:q~ B4:s F5:s Eb5:s D5:s Eb5:e. D5:s E5:s G5:s Bb5:s G5:s | C#5:e. E5:s C#5:s G5:s A4:s G5:s F5:q F#5:q | G5:s G5:s Bb5:s G5:s F5:s Ab5:s G5:s D5:s Eb5:q E5:e. E5:s | F5:s G5:s Ab5:s G5:s F#5:e. F#5:s G5:s A5:s Bb5:s A5:s G5:s F5:s E5:s D5:s |
+      C#5:e. A4:s D5:s A4:s E5:s A4:s F5:e. D5:s G5:s D5:s A5:s D5:s | Bb5:s C#5:s D5:s E5:s E5:e. D5:s D5:s A5:s G5:s F#5:s G5:s Bb5:s A5:s G5:s | A5:s C#5:s D5:s E4:s E4:e. D4:s D4:e F5:s C5:s B4:s F5:s Eb5:s D5:s | Eb5:h~ Eb5:s F5:s A4:s F5:s F4:s F5:s C5:s Eb5:s |
+      D5:s A4:s Bb4:s C5:s C5:e. Bb4:s Bb4:e. D5:s F5:s G5:s Ab5:s C5:s | B4:s C5:t D5:t Eb5:t F5:t G5:t Bb5:t G5:s. F5:t G5:s. D5:t Eb5:e. F5:s G5:s A5:s Bb5:s D5:s | C5:s D5:t E5:t F5:t G5:t A5:t Bb5:t A5:s. G5:t A5:s F5:t E5:t F5:s G5:s A5:s G5:s F#5:s A5:s D5:s A5:s | G5:e. F5:s Eb5:s G5:s D5:s G5:s C5:q~ C5:s A5:s C5:s A4:s |
+      C5:q. A4:e Bb4:s D5:s Bb4:s G4:s Ab4:s C5:s Eb5:s G4:s | F#4:s D5:s A5:s D5:s C5:s D5:s A5:s C5:s Bb4:s D5:s G5:s B4:s C5:s Eb5:s G5:s Bb4:s | A4:s C5:s F5:s A4:s Bb4:s D5:s G5:s Bb4:s C5:s Eb5:s A4:s Eb5:s F#4:s D5:s A5:s D5:s | C5:s A5:s F#5:s D5:s A5:s F#5:s C5:s F#4:s Eb5:s F#4:s G4:s A4:s A4:e. G4:s |
+      G4:w
+    `,
+    accompaniment: [
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          G2:e A2:e Bb2:e G2:e C3:q. C3:e | Bb2:q D3:q r:s Eb3:s G3:s Eb3:s C3:q | D3:s A2:s A2:s Bb2:s C3:q r:s A2:s A3:s G3:s F#3:e D3:e | G3:e C3:e D3:e D2:e G2:e G3:e F3:q~ |
+          F3:s G3:s Ab3:s F3:s G2:e B2:e C3:q Bb2:e G2:e | A2:s C#3:s E3:s A3:s A2:e C#3:e D3:s F3:s A3:s F3:s D3:s A2:s C3:s D3:s | Bb2:q B2:q C3:s C4:s Eb4:s C4:s Bb3:s Bb3:s Ab3:s G3:s | Ab3:q A3:e. A3:s G3:q Bb3:e G3:e |
+          A3:e G3:e F3:e E3:e D3:e C3:e Bb2:e G2:e | G2:s G3:s F3:s G3:s A3:e A2:e D3:e C3:e Bb2:e E3:e | F3:e G3:e A3:e A2:e D3:q G3:e G2:e | C3:s D3:s Eb3:s D3:s C3:s D3:s C3:s Bb2:s A2:q A3:e A2:e |
+          Bb2:e D3:s Eb3:s F3:e F2:e Bb2:q r:q | G3:q G2:q C3:q Bb3:q | A3:q A2:q D3:e. Eb3:s D3:e C3:e | Bb2:s D3:s A2:s D3:s G2:e Bb3:e A3:s Eb4:s A3:s C4:s A3:e G3:e |
+          F#3:s A3:s F#3:s A3:s D3:e. F#3:s G3:q C3:q | D3:q r:e D4:e G3:q r:e C3:e | F3:e D3:e G3:e Eb3:e A3:e G3:e F#3:e D3:e | D2:q D3:q C3:e Bb2:s C3:s D3:e D2:e |
+          G2:w
+        `,
+      },
+    ],
+  },
+  {
+    slug: "handel-violin-sonata-in-f-adagio",
+    title: "Violin Sonata in F major, 1st movement (Adagio)",
+    composer: "George Frideric Handel, HWV 370",
+    genre: "classical",
+    key: "F major",
+    fifths: -1,
+    time: [3, 4],
+    bpm: 50,
+    level: "Intermediate",
+    source: "https://archive.org/details/sixsonatasforvio00hand",
+    notes: `
+      F5:q C5:q A4:q | F4:h C5:q | D5:q Bb4:q G4:q | E4:h F4:q |
+      Bb4:s C5:s A4:s C5:s Bb4:e E5:s F5:s G5:e Bb4:e | A4:e A5:s G5:s F5:s E5:s D5:s C5:s B4:s D5:s F4:s B4:s | E4:s G4:s A4:s B4:s C5:e E4:s D4:s G3:e B4:e | Bb4:e. C5:t D5:t C5:e C5:e D5:e E5:e |
+      F5:s E5:s F5:s G5:s F5:e F4:e F4:e Eb5:e | Eb5:e D5:s C5:s D5:e F5:s E5:s F5:q | G5:s A5:s A5:s Bb5:s Bb5:s A5:s A5:s G5:s G5:s F5:s F5:s E5:s | E5:q~ E5:s C5:s B4:s C5:s F5:s C5:s B4:s C5:s |
+      G5:q~ G5:s C5:s B4:s C5:s A5:s C5:s B4:s C5:s | Bb5:q~ Bb5:s A5:s G5:s A5:s A5:s G5:s F5:s G5:s | G5:s F5:s E5:s F5:s F5:e Bb5:s A5:s G5:s F5:s E5:s D5:s | C5:e E5:s F5:s G5:e E5:e F5:e C5:e |
+      D5:s C5:s Bb4:s A4:s G4:s F4:s E4:s D4:s C4:e E5:e | F5:e E5:s F5:s C5:e Bb4:s C5:s A4:s Bb4:s C5:s A4:s | F4:h C5:q | D5:s E5:s F5:s D5:s Bb4:s C5:s D5:s Bb4:s G4:s A4:s Bb4:s G4:s |
+      E4:h F4:s A4:s G4:s F4:s | Bb4:s D5:s C5:s Bb4:s G5:s F5:s E5:s D5:s C5:s D5:s Bb4:s C5:s | A4:s Bb4:s C5:s D5:s E5:s F5:s G5:s A5:s B4:e A4:s G4:s | C5:e E4:e E4:e F4:s D4:s C5:e D5:s B4:s |
+      C5:q. C5:e D5:e E5:e | F5:s E5:s F5:s G5:s A5:s F5:s E5:s F5:s A5:s G5:s F5:s E5:s | D5:s C#5:s D5:s E5:s D5:e D5:e E5:e F5:e | E5:s F5:s G5:s A5:s Bb5:e G5:e E5:e D5:e |
+      C#5:q~ C#5:s A4:s B4:s C#5:s D5:s A4:s C#5:s D5:s | E5:q~ E5:s A4:s D5:s E5:s F5:s A4:s E5:s F5:s | G5:q~ G5:s A5:s Bb5:s G5:s E5:s F5:s G5:s E5:s | C#5:q E5:s F5:s G5:s E5:s C#5:s D5:s E5:s C#5:s |
+      G4:q E5:e C#5:e Bb4:e A4:s G4:s | F4:e D5:e E4:q C#5:e. B4:t C#5:t | D5:q r:q D5:s C5:s B4:s C5:s | B4:e. A4:s G4:s A4:s B4:s C5:s D5:s E5:s F5:s G5:s |
+      E5:e. D5:s C5:q C5:s Bb4:s A4:s Bb4:s | A4:e. G4:s F4:s G4:s A4:s Bb4:s C5:s D5:s Eb5:s F5:s | D5:q Bb5:s A5:s G5:s A5:s Bb5:s G5:s A5:s Bb5:s | Bb5:e C5:e Bb5:s A5:s G5:s A5:s Bb5:s G5:s A5:s Bb5:s |
+      Bb5:e C5:e Bb5:s Ab5:s G5:s Ab5:s Bb5:s G5:s Ab5:s Bb5:s | Ab5:e C5:e Ab5:s G5:s F5:s G5:s Ab5:s F5:s G5:s Ab5:s | Ab5:e B4:e Ab5:s G5:s F5:s G5:s G5:s F5:s E5:s F5:s | E5:e C5:s B4:s C5:s D5:s E5:s F5:s E5:s F5:s G5:s A5:s |
+      Bb5:e C5:s B4:s C5:s Bb5:s A5:s G5:s A5:s G5:s F5:s E5:s | F5:s E5:s F5:s G5:s F5:s E5:s F5:s G5:s C5:e E5:e | F5:q C5:q A4:q | F4:h C5:q |
+      D5:s E5:s F5:s D5:s Bb4:s C5:s D5:s Bb4:s G4:s A4:s Bb4:s G4:s | E4:s F4:s G4:s E4:s C4:h | G5:s A5:s Bb5:s G5:s E5:s F5:s G5:s E5:s Bb4:s C5:s D5:s Bb4:s | G4:s A4:s Bb4:s G4:s E4:s D5:s C5:s Bb4:s A4:s F5:s E5:s D5:s |
+      C5:e Bb4:s A4:s G4:q. F4:e | F4:h.
+    `,
+    accompaniment: [
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          F2:h. | F2:e G2:e A2:q F2:q | Bb2:h.~ | Bb2:e D2:e C2:e Bb2:e A2:q |
+          G2:e F2:e E2:e D2:e C2:e E2:e | F2:q. F2:e G2:q | A2:e G2:e F2:q G2:q | C2:q C4:q Bb3:q |
+          A3:q. A3:s G3:s A3:e F3:e | Bb2:q Bb3:e Bb2:e A2:e A3:e | G3:q. A3:e Bb3:e B3:e | C4:e C3:e r:q r:q |
+          C3:e C2:e r:q r:q | C2:h. | C3:q F3:s E3:s D3:s C3:s Bb2:e Bb3:e | Bb3:q Bb2:q A2:q |
+          Bb2:e C3:e D3:e Bb2:e C3:e C2:e | F2:h. | F2:e G2:e A2:q F2:q | Bb2:h.~ |
+          Bb2:e D2:e C2:e Bb2:e A2:q | G2:q C2:q E2:q | F2:h F2:q | E2:q F2:q G2:q |
+          C2:q C4:q Bb3:q | A3:e G3:e F3:q. A3:e | Bb3:q Bb2:q A2:q | G2:h. |
+          A2:e A2:e A2:q r:q | A2:e A2:e A2:q r:q | A2:e A2:e A2:e A2:e A2:e A2:e~ | A2:e A2:e A2:e A2:e A2:e A2:e~ |
+          A2:e A2:e A2:e A2:e A2:e C#3:e | D3:e Bb2:s A2:s G2:e E3:e A2:e A3:e | D3:e E3:e F3:q D3:q | G3:e A3:e B3:q G3:q |
+          C3:e D3:e E3:q C3:q | F2:e G2:e A2:q F2:q | Bb2:e A2:e G2:q F2:q | E2:q E2:q D2:q |
+          C2:h. | C2:h. | B2:e B2:e B2:e B2:e B2:e B2:e | C2:q r:q r:q |
+          C2:q. E2:e F2:e C3:e | D3:e A2:e Bb2:e G2:e C3:e C2:e | F2:h. | F2:e E3:s D3:s C3:s Bb2:s A2:s G2:s F2:s G2:s A2:s F2:s |
+          Bb2:h. | C2:q C3:e Bb3:s A3:s G3:s F3:s E3:s D3:s | C3:h. | C2:q. E2:e F2:e G2:e |
+          A2:e Bb2:e C3:q C2:q | F2:h.
+        `,
+      },
+    ],
+  },
+  {
+    slug: "bach-violin-concerto-a-minor-andante",
+    title: "Violin Concerto in A minor, 2nd movement (Andante)",
+    composer: "Johann Sebastian Bach, BWV 1041",
+    genre: "classical",
+    key: "C major",
+    fifths: 0,
+    time: [4, 4],
+    bpm: 56,
+    level: "Advanced",
+    source: "https://archive.org/details/bach-gesellschaft-ausgabe",
+    notes: `
+      r:w | r:w | r:w | r:w |
+      G5:q G5:t F5:t E5:t D5:t C5:s B4:s C5:s G5:e. G5:t F5:t E5:t D5:t C5:s B4:s | C5:s3 Bb5:s3 A5:s3 C5:s3 A5:s3 G5:s3 B4:s3 G5:s3 F5:s3 C5:s3 F5:s3 E5:s3 D5:s3 F#5:s3 G5:s3 G4:e r:q | r:w | r:w |
+      E5:q E5:s3 C5:s3 B4:s3 C5:s3 E5:s3 A5:s3 A5:e D5:e D5:s3 B4:s3 A4:s3 B4:s3 D5:s3 G5:s3 | G5:s3 F#5:s3 E5:s3 F#5:s3 A5:s3 C6:s3 C6:s3 B5:s3 A5:s3 G5:s3 F#5:s3 E5:s3 D5:q~ D5:s3 F#5:s3 A5:s3 C6:s3 B5:s3 A5:s3 | B5:s3 D6:s3 C6:s3 B5:s3 A5:s3 G5:s3 F5:s3 E5:s3 F5:s3 F5:e~ F5:s3 G4:s3 A4:s3 B4:s3 C5:s3 D5:s3 E5:s3 G5:s3 C6:s3 E5:e | E5:s3 F#5:s3 G5:s3 A5:s3 G5:s3 A5:s3 C5:s3 B4:s3 C5:s3 A5:s. C5:t C5:s3 B4:s3 A4:s3 B4:e~ B4:s3 D5:s3 E5:s3 F#5:s3 G5:s3 A5:s3 |
+      Bb5:q Bb5:s3 A5:s3 G5:s3 Ab5:e~ Ab5:s3 G5:s3 F#5:s3 G5:e~ G5:s3 F5:s3 Eb5:s3 D5:s3 C#5:s3 D5:s3 | C6:s3 B5:s3 A5:s3 B5:s. G5:t F#5:e. G5:s G5:s3 D5:s3 G5:s3 B5:s3 G5:s3 B5:s3 D6:s3 G5:s3 B5:s3 D6:s3 B5:s3 D6:s3 | G6:q r:q r:h | r:w |
+      Bb5:w~ | Bb5:s3 A5:s3 G5:s3 F5:s3 E5:s3 D5:s3 C#5:s3 Bb4:s3 A4:s3 G4:s3 F4:s3 E4:s3 F4:s3 D4:s3 F4:s3 A4:s3 C#5:s3 D5:s3 F5:q~ | F5:s3 G5:s3 A5:s3 Bb5:s3 A5:s3 G5:s3 F5:s3 E5:s3 D5:s3 E5:e~ E5:s3 F5:s3 G5:s3 A5:s3 G5:s3 F5:s3 Eb5:s3 D5:s3 C#5:s3 D5:e~ | D5:s3 A5:s3 G5:s3 A4:s3 G5:s3 F5:s3 A4:s3 F5:s3 E5:s3 G4:s3 E5:s3 D5:s3 E5:s3 G#5:s3 A5:s3 A4:e r:q |
+      r:w | r:w | F5:q~ F5:s3 D5:s3 C#5:s3 D5:s3 F5:s3 Bb5:s3 Bb5:e E5:e~ E5:s3 C5:s3 B4:s3 C5:s3 E5:s3 A5:s3 | A5:s3 G#5:s3 F#5:s3 G#5:s3 B5:s3 D6:s3 D6:s3 C6:s3 B5:s3 A5:s3 G#5:s3 F#5:s3 E5:q~ E5:s3 G#5:s3 B5:s3 D6:s3 C6:s3 B5:s3 |
+      C6:s3 E6:s3 D6:s3 C6:s3 B5:s3 A5:s3 G5:s3 F#5:s3 G5:s3 G5:e~ G5:s3 A4:s3 B4:s3 C#5:s3 D5:s3 E5:s3 F5:s3 A5:s3 D6:s3 F5:e~ | F5:s3 G#5:s3 A5:s3 B5:s3 A5:s3 B5:s3 D5:s3 C5:s3 D5:s3 B5:s. D5:t D5:s3 C5:s3 B4:s3 C5:e~ C5:s3 E5:s3 F#5:s3 G#5:s3 A5:s3 B5:s3 | C6:q C6:s3 B5:s3 A5:s3 Bb5:e~ Bb5:s3 A5:s3 G#5:s3 A5:e~ A5:s3 G5:s3 F5:s3 E5:s3 D#5:s3 E5:s3 | D6:s3 C6:s3 B5:s3 C6:s. A5:t B5:e. A5:s A5:q r:q |
+      r:w | r:h r:s3 E4:s3 D4:s3 E4:s3 A4:s3 B4:s3 C5:s3 A4:s3 G#4:s3 A4:s3 C5:s3 D5:s3 | Eb5:w~ | Eb5:s3 D5:s3 C5:s3 Bb4:s3 A4:s3 G4:s3 F#4:s3 Eb4:s3 D4:s3 C4:s3 Bb3:s3 A3:s3 Bb3:s3 G3:s3 Bb3:s3 D4:s3 F#4:s3 G4:s3 Bb4:s3 G4:s3 Bb4:s3 D5:s3 F#5:s3 G5:s3 |
+      Ab5:w~ | Ab5:s3 G5:s3 F5:s3 Eb5:s3 D5:s3 C5:s3 B4:s3 Ab4:s3 G4:s3 F4:s3 Eb4:s3 D4:s3 Eb4:s3 C4:s3 Eb4:s3 G4:s3 B4:s3 C5:s3 Eb5:q~ | Eb5:s3 F5:s3 G5:s3 Ab5:s3 G5:s3 F5:s3 Eb5:s3 D5:s3 C5:s3 D5:e~ D5:s3 Eb5:s3 F5:s3 G5:s3 F5:s3 Eb5:s3 Db5:s3 C5:s3 B4:s3 C5:e~ | C5:s3 Bb5:s3 Ab5:s3 C5:s3 Ab5:s3 G5:s3 B4:s3 G5:s3 F5:s3 C5:s3 F5:s3 Eb5:s3 D5:s3 F#5:s3 G5:s3 G4:e r:q |
+      r:w | r:w | A4:q~ A4:s3 F4:s3 E4:s3 F4:s3 A4:s3 D5:s3 D5:e G4:e G4:s3 E4:s3 D4:s3 E4:s3 G4:s3 C5:s3 | C5:s3 B4:s3 A4:s3 B4:s3 D5:s3 F5:s3 F5:s3 E5:s3 D5:s3 C5:s3 B4:s3 A4:s3 G4:q~ G4:s3 B4:s3 D5:s3 F5:s3 Eb5:s3 D5:s3 |
+      Eb5:q~ Eb5:s3 D5:s3 C5:s3 Db5:e~ Db5:s3 C5:s3 B4:s3 C5:e~ C5:s3 Bb4:s3 Ab4:s3 G4:s3 F#4:s3 G4:s3 | F5:s3 E5:s3 D5:s3 G5:s. C5:t D5:e. C5:s C5:q r:q | r:w | r:h r:s3 G4:s3 A4:s3 B4:s3 C5:s3 D5:s3 E5:s3 C5:s3 D5:s3 E5:s3 F5:s3 G5:s3 |
+      A5:s3 F5:s3 G5:s3 A5:s3 B5:s3 C6:s3 D6:s3 C6:s3 B5:s3 A5:s3 G5:s3 F5:s3 G5:s3 E5:s3 F5:s3 G5:s3 A5:s3 B5:s3 C6:s3 B5:s3 A5:s3 G5:s3 F5:s3 E5:s3 | F5:s3 E5:s3 D5:s3 E5:s3 D5:s3 C5:s3 B4:e. C5:s C5:h
+    `,
+    accompaniment: [
+      {
+        name: "Orchestra violin 1",
+        instrument: "violin",
+        notes: `
+          G4:e r:e Bb4:e r:e Bb4:e r:e A4:e r:e | D5:e r:e F4:e r:e F4:e r:e E4:e r:e | E5:e r:e A4:e r:e D5:e r:e G4:e r:e | C5:e r:e C5:e r:e C5:e B4:e r:q | E4:e r:e G4:e r:e Bb4:e r:e E5:e r:e | F5:e E5:e D5:e C5:e C5:e B4:e D4:e D5:s E5:t F5:t | G4:e r:e Bb4:e r:e Bb4:e r:e A4:e r:e | D5:e r:e F4:e r:e F4:e r:e E4:e r:e | E5:e r:e A5:e r:e D5:e r:e G5:e r:e | C5:e r:e E5:e r:e A5:e r:e F#5:e r:e | D5:e r:e F5:e r:e F5:e r:e E5:e r:e | A5:e r:e C5:e r:e C5:e B4:s D5:s G5:e r:e | E5:e r:e Eb5:e r:e D5:e r:e G5:e r:e | F#5:e G5:s. B4:t A4:e. G5:s B4:q r:q | D4:e r:e F4:e r:e F4:e r:e E4:e r:e | A4:e r:e C4:e r:e C4:e r:e B3:e r:e | C#5:e r:e E5:e r:e G5:e r:e Bb5:e r:e | C#5:e r:e E5:e r:e E5:e D5:e A4:e r:e | Bb4:e r:e Bb5:e r:e A5:e r:e A4:e r:e | G5:e F5:e E5:e D5:e C#5:e A4:e E4:e E5:s F5:t G5:t | F5:e r:e F5:e r:e F5:e r:e E5:e r:e | C#5:e r:e E5:e r:e E5:e r:e D5:e r:e | E5:e r:e Bb5:e r:e E5:e r:e A5:e r:e | C5:e r:e F5:e r:e B5:e r:e G#5:e r:e | E5:e r:e G5:e r:e G5:e r:e F5:e r:e | B5:e r:e D5:e r:e D5:e C5:s E5:s A5:e r:e | F#5:e r:e F5:e r:e E5:e r:e A5:e r:e | G#5:e A5:e A5:e G#5:e A5:e r:e G5:e r:e | F5:e r:e B4:e r:e E5:e r:e A4:e r:e | D5:e r:e D5:e r:e D5:e C5:e r:q | F#4:e r:e A4:e r:e C5:e r:e Eb5:e r:e | F#4:e r:e A4:e r:e A4:e G4:e r:q | B4:e r:e D5:e r:e F5:e r:e Ab5:e r:e | B4:e r:e D5:e r:e D5:e C5:e G4:e r:e | Ab4:e r:e Ab5:e r:e G5:e r:e G4:e r:e | D5:e Eb5:e B4:e C5:e C5:e B4:e G4:e D5:s E5:t F5:t | G4:e r:e Bb4:e r:e Bb4:e r:e A4:e r:e | D5:e r:e F4:e r:e F4:e r:e E4:e r:e | A4:e r:e C5:e r:e G4:e r:e C5:e r:e | F4:e r:e A4:e r:e D5:e r:e B4:e r:e | C5:e r:e Ab4:e r:e G4:e r:e C5:e r:e | B4:e C5:e C5:e B4:e C5:e G4:e C5:e D5:s E5:t F5:t | E5:e r:e G5:e r:e G5:e r:e F5:e r:e | D5:e r:e F5:e r:e F5:e r:e E5:e r:e | E5:e r:e D5:e r:e D5:e r:e C5:e r:e | B4:e. C5:s B4:e. C5:s C5:h
+        `,
+      },
+      {
+        name: "Orchestra violin 2",
+        instrument: "violin",
+        notes: `
+          E4:e r:e E4:e r:e F4:e r:e F4:e r:e | F4:e r:e D4:e r:e D4:e r:e C4:e r:e | G4:e r:e A4:e r:e A4:e r:e G4:e r:e | G4:e r:e F#4:e r:e G4:e D4:e r:q | C4:e r:e E4:e r:e G4:e r:e Bb4:e r:e | A4:e C5:e F4:e G4:e G4:e D4:e B3:e B4:s C5:t D5:t | E4:e r:e E4:e r:e F4:e r:e F4:e r:e | F4:e r:e D4:e r:e D4:e r:e C4:e r:e | G4:e r:e C5:e r:e F#4:e r:e B4:e r:e | E4:e r:e G4:e r:e C5:e r:e C5:e r:e | B4:e r:e D5:e r:e D5:e r:e C5:e r:e | C5:e r:e A4:e r:e A4:e G4:s B4:s E5:e r:e | G4:e r:e C5:e r:e D4:e r:e D5:e r:e | D5:e D5:e D5:e D5:e D5:q r:q | B3:e r:e B3:e r:e C4:e r:e C4:e r:e | C4:e r:e A3:e r:e A3:e r:e G3:e r:e | G4:e r:e C#5:e r:e E5:e r:e G5:e r:e | G5:e r:e G4:e r:e F4:e F5:e A4:e r:e | D5:e r:e C#5:e r:e C#5:e r:e A4:e r:e | C#5:e D5:e A4:e Bb4:e E4:e C#4:e C#4:e C#5:s D5:t E5:t | A4:e r:e C5:e r:e Bb4:e r:e Bb4:e r:e | E4:e r:e G4:e r:e G4:e r:e F4:e r:e | A4:e r:e D5:e r:e G4:e r:e A4:e r:e | B4:e r:e B4:e r:e D5:e r:e D5:e r:e | C5:e r:e E5:e r:e E5:e r:e D5:e r:e | D5:e r:e B4:e r:e B4:e A4:s B4:s C5:e r:e | A4:e r:e D5:e r:e E4:e r:e E5:e r:e | E5:e E5:e E5:e D5:e C5:e r:e C#5:e r:e | D5:e r:e G#4:e r:e G#4:e r:e A4:e r:e | A4:e r:e G#4:e r:e A4:e E4:e r:q | C4:e r:e F#4:e r:e A4:e r:e C5:e r:e | C5:e r:e C5:e r:e C5:e Bb4:e r:q | F4:e r:e B4:e r:e D5:e r:e F5:e r:e | F5:e r:e F4:e r:e Eb4:e Eb5:e C5:e r:e | C5:e r:e B4:e r:e B4:e r:e G4:e r:e | B4:e C5:e G4:e G4:e G4:e D4:e B3:e B4:s C5:t D5:t | E4:e r:e E4:e r:e F4:e r:e F4:e r:e | F4:e r:e D4:e r:e D4:e r:e C4:e r:e | C4:e r:e A4:e r:e B4:e r:e G4:e r:e | A4:e r:e D4:e r:e D4:e r:e D4:e r:e | A3:e r:e F4:e r:e G4:e r:e G4:e r:e | G4:e G4:e G4:e F4:e E4:e E4:e G4:e B4:s C5:t D5:t | G4:e r:e Bb4:e r:e Bb4:e r:e A4:e r:e | B4:e r:e D5:e r:e D5:e r:e C5:e r:e | C5:e r:e A4:e r:e B4:e r:e G4:e r:e | D5:e G4:e G4:e. G4:s G4:h
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          C4:e r:e G3:e r:e C4:e r:e C4:e r:e | A3:e r:e B3:e r:e G3:e r:e G3:e r:e | C4:e r:e E4:e r:e D4:e r:e D4:e r:e | C4:e r:e A3:e r:e G3:q r:q | C4:e C4:e C4:e C4:e C4:e C4:e C4:e C4:e | C4:e C4:e C4:e C4:e G3:e G4:s A4:s G4:s F4:s E4:s D4:s | C4:e r:e G3:e r:e C4:e r:e C4:e r:e | A3:e r:e B3:e r:e G3:e r:e G3:e r:e | C4:e C4:e C4:e C4:e B3:e B3:e B3:e B3:e | A3:e A3:e G3:e G3:e F#3:e F#3:e D3:e D3:e | G3:e r:e B3:e r:e B3:e r:e G4:e r:e | E4:e r:e F#4:e r:e D4:e G4:s F#4:s E4:e D4:e | C#4:e C#4:e C4:e C4:e B3:e B3:e Bb3:e Bb3:e | A3:e G3:e D4:e D3:e G3:q r:q | G3:e r:e D3:e r:e G3:e r:e G3:e r:e | E3:e r:e F#3:e r:e D3:e r:e D3:e r:e | E4:e r:e G4:e r:e E4:e r:e C#4:e r:e | E4:e r:e A4:e r:e A4:e D4:e D4:e E4:s F4:s | G4:e G4:e G4:e G4:e F4:e F4:e F4:e F4:e | E4:e D4:e C4:e Bb3:e A3:e A4:s Bb4:s A4:s G4:s F4:s E4:s | D4:e r:e A4:e r:e G4:e r:e G4:e r:e | G4:e r:e C#4:e r:e A3:e r:e A4:e r:e | D4:e D4:e D4:e D4:e C4:e C4:e C4:e C4:e | B3:e B3:e A3:e A3:e G#3:e G#3:e E3:e E3:e | A3:e r:e C#4:e r:e D4:e r:e A4:e r:e | F#4:e r:e G4:e r:e E4:e A4:s G#4:s A4:e F4:e | D#4:e D#4:e D4:e D4:e C#4:e C#4:e C4:e C4:e | B3:e A3:e E4:e E3:e A3:e r:e E4:e r:e | A4:e r:e B4:e r:e B4:e r:e E4:e r:e | F4:e r:e E4:e r:e E4:e A3:e r:q | A4:e A4:e A4:e C5:s D5:t Eb5:t F#4:e F#4:e F#4:e A4:s Bb4:t C5:t | D4:e D4:e D4:e F#4:s G4:t A4:t G3:q r:q | D4:e r:e F4:e r:e D4:e r:e B3:e r:e | D4:e r:e G4:e r:e G4:e C4:e C4:e D4:s Eb4:s | F4:e F4:e F4:e F4:e Eb4:e Eb4:e E4:e E4:e | F4:e Eb4:e D4:e C4:e G3:e G4:e D4:e G3:e | C4:e r:e G3:e r:e C4:e r:e C4:e r:e | A3:e r:e B3:e r:e G3:e r:e G3:e r:e | F3:e F3:e F4:e F4:e E4:e E4:e E4:e E4:e | D4:e D4:e C4:e C4:e B3:e B3:e G3:e G3:e | F#3:e F#3:e F3:e F3:e E3:e E3:e Eb3:e Eb3:e | D3:e C3:e G3:e G3:e C3:e C4:e E4:e F4:e | G4:e r:e E4:e r:e E4:e r:e C4:e r:e | F4:e r:e B3:e r:e G3:e r:e G4:e r:e | F4:e r:e A4:e r:e G4:e r:e E4:e r:e | F4:e G4:s. E4:t D4:e. E4:s E4:h
+        `,
+      },
+      {
+        name: "Continuo",
+        instrument: "cello",
+        notes: `
+          C3:e C3:e C3:e E3:s F3:t G3:t C3:e C3:e C3:e F3:s G3:t A3:t | C3:e C3:e C3:e B3:s C4:t D4:t C3:e C3:e C3:e G3:s A3:t B3:t | C3:e C3:e C3:e F#3:s G3:t A3:t B2:e B2:e B2:e E3:s F3:t G3:t | A2:e A2:e A2:e D3:s E3:t F#3:t G2:q r:q | r:w | r:w | C3:e C3:e C3:e E3:s F3:t G3:t C3:e C3:e C3:e F3:s G3:t A3:t | C3:e C3:e C3:e B3:s C4:t D4:t C3:e C3:e C3:e G3:s A3:t B3:t | C3:e r:e r:q r:h | r:w | G2:e G2:e G2:e B2:s C3:t D3:t G2:e G2:e G2:e C3:s D3:t E3:t | G2:e G2:e G2:e F#3:s G3:t A3:t G2:q r:q | r:w | r:w | G2:e G2:e G2:e B2:s C3:t D3:t G2:e G2:e G2:e C3:s D3:t E3:t | G2:e G2:e G2:e F#3:s G3:t A3:t G2:e G2:e G2:e G3:s A3:t B3:t | E3:e E3:e E3:e G3:s A3:t Bb3:t C#3:e C#3:e C#3:e E3:s F3:t G3:t | A2:e A2:e A2:e C#3:s D3:t E3:t D2:q r:q | r:w | r:w | D3:e D3:e D3:e F3:s G3:t A3:t D3:e D3:e D3:e G3:s A3:t Bb3:t | D3:e D3:e D3:e C#4:s D4:t E4:t D3:e D3:e D3:e A3:s B3:t C#4:t | D3:q r:q r:h | r:w | A2:e A2:e A2:e C#3:s D3:t E3:t A2:e A2:e A2:e D3:s E3:t F3:t | A2:e A2:e A2:e G#3:s A3:t B3:t A2:q r:q | r:w | r:h r:e A3:s Bb3:s A3:s G3:s F3:s E3:s | D3:e D3:e D3:e G#3:s A3:t B3:t C3:e C3:e C3:e F#3:s G#3:t A3:t | B2:e B2:e B2:e E3:s F#3:t G#3:t A2:e r:e r:q | r:w | r:w | D3:e D3:e D3:e F3:s G3:t Ab3:t B2:e B2:e B2:e D3:s Eb3:t F3:t | G2:e G2:e G2:e B2:s C3:t D3:t C2:q r:q | r:w | r:h r:e G3:s A3:s G3:s F3:s E3:s D3:s | C3:e C3:e C3:e E3:s F3:t G3:t C3:e C3:e C3:e F3:s G3:t A3:t | C3:e C3:e C3:e B3:s C4:t D4:t C3:e C3:e C3:e C4:s D4:t E4:t | F3:q r:q r:h | r:w | r:w | r:h r:s C4:s B3:s A3:s G3:s F3:s E3:s D3:s | C3:e C3:e C3:e E3:s F3:t G3:t C3:e C3:e C3:e F3:s G3:t A3:t | C3:e C3:e C3:e B3:s C4:t D4:t C3:e C3:e C3:e C4:s D4:t E4:t | F3:e F3:e F3:e B3:s C4:t D4:t E3:e E3:e E3:e A3:s B3:t C4:t | D3:e C3:e G3:e G2:e C2:h
+        `,
+      },
+    ],
+  },
+  {
+    slug: "bach-violin-concerto-a-minor-allegro-assai",
+    title: "Violin Concerto in A minor, 3rd movement (Allegro assai)",
+    composer: "Johann Sebastian Bach, BWV 1041",
+    genre: "classical",
+    key: "A minor",
+    fifths: 0,
+    time: [9, 8],
+    bpm: 108,
+    pickup: 0.5,
+    level: "Advanced",
+    source: "https://archive.org/details/bach-gesellschaft-ausgabe",
+    notes: `
+      E5:e | A5:e G5:e F5:e E5:e D5:e C5:e B4:e C5:e D5:e | C5:e B4:e C5:e A4:e B4:e C5:e E4:e A4:e C5:e | B4:e A4:e B4:e G#4:e A4:e B4:e E4:e B4:e D5:e |
+      C5:e B4:e C5:e A4:e C5:e E5:e A5:e G5:e F#5:e | G5:q. G5:e F#5:e E5:e B5:q B5:e | B5:e A5:e B5:e G5:e F#5:e E5:e B5:q B5:e | B5:q B5:e B5:q B5:e B5:q B5:e |
+      B5:e A5:e B5:e G5:q E5:e F#5:q G#5:e | A5:q A4:e C5:q E5:e G#5:e A5:e B5:e | A5:e G#5:e A5:e E5:e D5:e E5:e C5:e E5:e A5:e | G#5:e F#5:e G#5:e E5:q G#5:e B5:e A5:e G#5:e |
+      A5:q. r:e r:e C5:e E5:q A5:e | D5:q F4:e A4:q D5:e G4:q D5:e | D5:e C5:e D5:e G4:e B4:e D5:e F5:e E5:e D5:e | E5:q F5:e G5:q.~ G5:q B4:e |
+      C5:q G4:e G5:q.~ G5:q A4:e | B4:q G4:e F5:q.~ F5:q D5:e | E5:q G5:e E5:q B4:e C5:e G#4:e A4:e | D5:e C5:e D5:e B5:q G#5:e A5:q B5:e |
+      E5:e D5:e E5:e A4:e C5:e E5:e G5:e F5:e E5:e | F5:e E5:e F5:e D5:e F5:e A5:e A5:e Bb5:e D5:e | E5:e D5:e E5:e C5:e E5:e G#5:e G#5:e A5:e A4:e | D5:q D5:e D5:q D5:e D5:q D5:e |
+      D5:e C5:e B4:e E5:q A4:e E4:q G#4:e | A4:e E4:e C4:e A3:e C4:e E4:e A4:e B4:e C5:e | C5:q B4:e D#5:q.~ D#5:q E5:e | B4:e G#4:e E4:e B3:e E4:e G#4:e B4:e C5:e D5:e |
+      D5:q C5:e G#5:q.~ G#5:q A5:e | F5:e A5:e E5:e F5:e C#5:e D5:e A4:e D5:e F5:e | E5:e A5:e D5:e E5:e B4:e C5:e A4:e C5:e E5:e | D5:e F5:s E5:s D5:s C5:s B4:e D5:s C5:s B4:s A4:s G#4:e B4:s A4:s G#4:s F#4:s |
+      E4:q.~ E4:s F#4:s G#4:s A4:s B4:s C5:s D5:e E5:s D5:s C5:s B4:s | C5:e E5:e B4:e C5:e G#4:e A4:e E4:e A4:e C5:e | D4:e F#4:e A4:e C5:e F#5:e A5:e C5:e D5:s C5:s B4:s A4:s | B4:e D5:e A4:e B4:e F#4:e G4:e D4:e G4:e B4:e |
+      C4:e E4:e G4:e B4:e E5:e G5:e B4:e C5:s B4:s A4:s G4:s | A4:e C5:e G4:e A4:e E4:e F#4:e C4:e F#4:e A4:e | B3:e D#4:e F#4:e A4:e D#5:e F#5:e A4:e B4:s A4:s G4:s F#4:s | G4:e B4:e F#4:e G4:e B4:e D#5:e D#5:q E5:e |
+      A4:e C5:e G#4:e A4:e C5:e D#5:e D#5:q E5:e | B4:e E5:e G5:e B5:e A5:e G5:e F#5:e G5:e E5:e | D#5:e B4:s C#5:s D#5:s E5:s F#5:e D#5:s E5:s F#5:s G5:s A5:e B5:s A5:s G5:s F#5:s | G5:e. F#5:s E5:s D#5:s E5:q. E5:e G5:s F#5:s E5:s D#5:s |
+      E5:q r:e r:q. r:q. | r:h. r:q. | E5:e B4:e G4:e E4:e G4:e B4:e E5:e F#5:e G5:e | G5:q F#5:e A#5:q.~ A#5:q B5:e |
+      F#5:e D#5:e B4:e F#4:e B4:e D#5:e F#5:e G5:e A5:e | A5:q G5:e D#6:q.~ D#6:q E6:e | C6:e E6:e B5:e C6:e G#5:e A5:e E5:e A5:e C6:e | B5:e E6:e A5:e B5:e F#5:e G5:e E5:e G5:e B5:e |
+      C6:s B5:s A5:s G5:s F#5:s E5:s D#5:q. D#5:s G5:s F#5:s E5:s D#5:s C#5:s | B4:q.~ B4:s C#5:s D#5:s E5:s F#5:s G5:s A5:e B5:s A5:s G5:s F#5:s | G5:e B5:e F#5:e G5:e D#5:e E5:e B4:e E5:e G5:e | A4:e C#5:e E5:e G5:e C#6:e E6:e G5:e A5:s G5:s F5:s E5:s |
+      F5:e A5:e E5:e F5:e C#5:e D5:e A4:e D5:e F5:e | G4:e B4:e D5:e F5:e B5:e D6:e F5:e G5:s F5:s E5:s D5:s | E5:e G5:e D5:e E5:e G5:e B5:e B5:q C6:e | F5:e A5:e E5:e F5:e A5:e B5:e B5:q C6:e |
+      G5:h.~ G5:q.~ | G5:q G4:e E5:e D5:e C5:e G5:q G4:e | G5:h.~ G5:q.~ | G5:q G4:e C5:q E5:e F#5:e G5:e A5:e |
+      B4:e A4:e G4:e D6:h.~ | D6:q D5:e B5:e A5:e G5:e D6:q D5:e | D6:h.~ D6:q.~ | D6:q D5:e B4:e D5:e G5:e Bb5:e A5:e G5:e |
+      F5:e E5:e F5:e D5:e F5:e A5:e D6:e C6:e B5:e | C6:e B5:e A5:e G5:e F5:e E5:e D5:e E5:e F5:e | E5:e D5:e E5:e C5:e D5:e E5:e G4:e C5:e E5:e | D5:e C5:e D5:e B4:e C5:e D5:e G4:e D5:e F5:e |
+      E5:e D5:e E5:e C5:e E5:e G5:e Bb5:e A5:e G5:e | A5:e G5:e A5:e E5:e F5:e G5:e A4:e E5:e G5:e | F5:e E5:e F5:e D5:e F#5:e A5:e C6:e B5:e A5:e | B5:e A5:e B5:e F#5:e G5:e A5:e B4:e F#5:e A5:e |
+      G5:e F#5:e G5:e E5:e G#5:e B5:e D6:e C6:e B5:e | C6:e B5:e C6:e G5:e A5:e Bb5:e C5:e G5:e Bb5:e | A5:e G5:e A5:e F5:e A5:e C6:e E6:e D6:e C6:e | D6:e C6:e D6:e A5:e B5:e C6:e D5:e A5:e C6:e |
+      B5:e A5:e B5:e G5:e B5:e D6:e F6:e E6:e D6:e | E6:e D6:e E6:e B5:e C6:e D6:e E5:e B5:e D6:e | C6:s E5:s A4:s E5:s C6:e C6:s E5:s A4:s E5:s C6:e C6:s E5:s A4:s E5:s C6:e | C6:e F5:e A4:e D4:e A4:e F5:e C6:e B5:e C6:e |
+      B5:s F5:s G4:s F5:s B5:e B5:s F5:s G4:s F5:s B5:e B5:s F5:s G4:s F5:s B5:e | B5:e E5:e G4:e C4:e G4:e E5:e B5:e A5:e B5:e | A5:s E5:s F4:s E5:s A5:e A5:s E5:s F4:s E5:s A5:e A5:s E5:s F4:s E5:s A5:e | A5:s D5:s F4:s D5:s A5:e A5:s D5:s F4:s D5:s A5:e A5:s D5:s F4:s D5:s A5:e |
+      G#5:e E4:s F#4:s G#4:s A4:s B4:e G#4:s A4:s B4:s C5:s D5:e B4:s C5:s D5:s E5:s | F5:s E5:s D5:s C#5:s D5:e D5:s E5:s D5:s C#5:s D5:e D5:s E5:s D5:s C#5:s D5:e | B5:h. r:e r:e E5:e | A5:e G5:e F5:e E5:e D5:e C5:e B4:e C5:e D5:e |
+      C5:e B4:e C5:e A4:e B4:e C5:e E4:e A4:e C5:e | B4:e A4:e B4:e G#4:e A4:e B4:e E4:e B4:e D5:e | C5:e E4:e C4:e A3:e C4:e E4:e A4:e B4:e C5:e | C5:q B4:e D#5:q.~ D#5:q E5:e |
+      B4:e G#4:e E4:e B3:e E4:e G#4:e B4:e C5:e D5:e | D5:q C5:e G#5:q.~ G#5:q A5:e | F5:e A5:e E5:e F5:e C#5:e D5:e A4:e D5:e F5:e | E5:e A5:e D5:e E5:e B4:e C5:e A4:e C5:e E5:e |
+      D5:e F5:s E5:s D5:s C5:s B4:e D5:s C5:s B4:s A4:s G#4:e B4:s A4:s G#4:s F#4:s | E4:q.~ E4:s F#4:s G#4:s A4:s B4:s C5:s D5:e E5:s D5:s C5:s B4:s | C5:e B4:e A4:e A4:s B4:s C#5:s D5:s E5:s F5:s G5:e A5:s G5:s F5:s E5:s | F5:e E5:e D5:e D5:s E5:s F#5:s G5:s A5:s B5:s C6:e D6:s C6:s B5:s A5:s |
+      B5:s C6:s D6:s C6:s B5:s A5:s G5:s A5:s B5:s A5:s G5:s F5:s E5:s F5:s G5:s F5:s E5:s D5:s | E5:s E5:s C5:s E5:s E5:e E5:s E5:s C5:s E5:s E5:e E5:s E5:s C5:s E5:s E5:e | E5:s F#5:s C5:s F#5:s E5:e E5:s F#5:s C5:s F#5:s E5:e E5:s F#5:s C5:s F#5:s E5:e | E5:s G#5:s B4:s G#5:s E5:e E5:s G#5:s B4:s G#5:s E5:e E5:s G#5:s B4:s G#5:s E5:e |
+      E5:s A5:s C5:s A5:s E5:e E5:s A5:s C5:s A5:s E5:e E5:s A5:s C5:s A5:s E5:e | E5:s B5:s D5:s B5:s E5:e E5:s B5:s D5:s B5:s E5:e E5:s B5:s D5:s B5:s E5:e | E5:s C6:s E5:s C6:s E5:e E5:s C6:s E5:s C6:s E5:e E5:s C6:s E5:s C6:s E5:e | E5:s C6:s D5:s C6:s E5:e E5:s C6:s D5:s C6:s E5:e E5:s C6:s D5:s C6:s E5:e |
+      E5:s B5:s D5:s B5:s E5:e E5:s B5:s D5:s B5:s E5:e E5:s B5:s D5:s B5:s E5:e | E5:s B5:s C5:s B5:s E5:e E5:s B5:s C5:s B5:s E5:e E5:s B5:s C5:s B5:s E5:e | E5:s A5:s C5:s A5:s E5:e E5:s A5:s C5:s A5:s E5:e E5:s A5:s C5:s A5:s E5:e | E5:s A5:s B4:s A5:s E5:e E5:s A5:s B4:s A5:s E5:e E5:s A5:s B4:s A5:s E5:e |
+      E5:s G#5:s B4:s G#5:s E5:e E5:s G#5:s B4:s G#5:s E5:e E5:s G#5:s B4:s G#5:s E5:e | A5:e G5:e F5:e E5:e D5:e C5:e B4:e C5:e D5:e | C5:e B4:e C5:e A4:e B4:e C5:e E4:e A4:e C5:e | B4:e A4:e B4:e G#4:e A4:e B4:e E4:e B4:e D5:e |
+      C5:e B4:e C5:e A4:e C5:e E5:e A5:e G5:e F#5:e | G5:q.~ G5:e F#5:e E5:e B5:q B5:e | B5:e A5:e B5:e G5:e F#5:e E5:e B5:q B5:e | B5:q B5:e B5:q B5:e B5:q B5:e |
+      B5:e A5:e B5:e G5:q E5:e F#5:q G#5:e | A5:q A4:e C5:q E5:e G#5:e A5:e B5:e | A5:e G#5:e A5:e E5:e D5:e E5:e C5:e E5:e A5:e | G#5:e F#5:e G#5:e E5:q G#5:e B5:e A5:e G#5:e |
+      A5:q. r:e r:e C5:e E5:q A5:e | D5:q F4:e A4:q D5:e G4:q D5:e | D5:e C5:e D5:e G4:e B4:e D5:e F5:e E5:e D5:e | E5:q F5:e G5:q.~ G5:q B4:e |
+      C5:q G4:e G5:q.~ G5:q A4:e | B4:q G4:e F5:q.~ F5:q D5:e | E5:q G5:e E5:q B4:e C5:e G#4:e A4:e | D5:e C5:e D5:e B5:q G#5:e A5:q B5:e |
+      E5:e D5:e E5:e A4:e C5:e E5:e G5:e F5:e E5:e | F5:e E5:e F5:e D5:e F5:e A5:e A5:e Bb5:e D5:e | E5:e D5:e E5:e C5:e E5:e G#5:e G#5:e A5:e A4:e | D5:q D5:e D5:q D5:e D5:q D5:e |
+      D5:e C5:e B4:e E5:q A4:e E4:q G#4:e | A4:h. r:q
+    `,
+    accompaniment: [
+      {
+        name: "Orchestra violin 1",
+        instrument: "violin",
+        notes: `
+          E5:e | A5:e G5:e F5:e E5:e D5:e C5:e B4:e C5:e D5:e | C5:e B4:e C5:e A4:e B4:e C5:e E4:e A4:e C5:e | B4:e A4:e B4:e G#4:e A4:e B4:e E4:e B4:e D5:e | C5:e B4:e C5:e A4:e C5:e E5:e A5:e G5:e F#5:e | G5:q. G5:e F#5:e E5:e B5:q B5:e | B5:e A5:e B5:e G5:e F#5:e E5:e B5:q B5:e | B5:q B5:e B5:q B5:e B5:q B5:e | B5:e A5:e B5:e G5:q E5:e F#5:q G#5:e | A5:q A4:e C5:q E5:e G#5:e A5:e B5:e | A5:e G#5:e A5:e E5:e D5:e E5:e C5:e E5:e A5:e | G#5:e F#5:e G#5:e E5:q G#5:e B5:e A5:e G#5:e | A5:q. r:e r:e C5:e E5:q A5:e | D5:q F4:e A4:q D5:e G4:q D5:e | D5:e C5:e D5:e G4:e B4:e D5:e F5:e E5:e D5:e | E5:q F5:e G5:q.~ G5:q B4:e | C5:q G4:e G5:q.~ G5:q A4:e | B4:q G4:e F5:q.~ F5:q D5:e | E5:q G5:e E5:q B4:e C5:e G#4:e A4:e | D5:e C5:e D5:e B5:q G#5:e A5:q B5:e | E5:e D5:e E5:e A4:e C5:e E5:e G5:e F5:e E5:e | F5:e E5:e F5:e D5:e F5:e A5:e A5:e Bb5:e D5:e | E5:e D5:e E5:e C5:e E5:e G#5:e G#5:e A5:e A4:e | D5:q D5:e D5:q D5:e D5:q D5:e | D5:e C5:e B4:e E5:q A4:e E4:q G#4:e | A4:q r:e r:q. r:q. | r:q. B4:e A4:e B4:e G#4:q r:e | r:h. r:q. | r:q. E5:e D5:e E5:e C5:q r:e | r:q. A5:q r:e r:q. | r:q. A5:q r:e r:q. | r:q. G#5:q r:e r:q. | r:q. B5:q r:e r:q. | r:q. E5:q r:e r:q. | r:q. D5:q r:e r:q. | r:q. D5:q r:e r:q. | r:q. C5:q r:e r:q. | r:q. C5:q r:e r:q. | r:q. B4:q r:e r:q. | r:q. B4:q r:e r:q. | r:q. E5:q r:e r:q. | r:q. E5:q r:e r:q. | r:q. D#5:q. r:e r:e B4:e | E5:e D5:e C5:e B4:e A4:e G4:e F#4:e G4:e A4:e | G4:e F#4:e G4:e E4:e F#4:e G4:e B3:e E4:e G4:e | F#4:e E4:e F#4:e D#4:e E4:e F#4:e B3:e F#4:e A4:e | G4:q r:e r:q. r:q. | r:q. F#5:e E5:e F#5:e D#5:q r:e | r:h. r:q. | r:q. B5:e A5:e B5:e G5:q r:e | r:q. E5:q r:e r:q. | r:q. E5:q r:e r:q. | r:q. A5:q r:e r:q. | r:q. A5:q r:e r:q. | r:q. G5:q r:e r:q. | r:q. G5:q r:e r:q. | r:q. F5:q r:e r:q. | r:q. F5:q r:e r:q. | r:q. E5:q r:e r:q. | r:q. F5:q r:e r:q. | r:e r:e E5:e E5:e D5:e C5:e B4:e C5:e D5:e | C5:e B4:e C5:e G4:e B4:e C5:e E4:e G4:e C5:e | B4:e A4:e B4:e G4:e A4:e B4:e D4:e G4:e B4:e | C5:e B4:e C5:e G4:q E4:e C4:q F#5:e | G5:e F#5:e E5:e D5:e C5:e B4:e A4:e B4:e C5:e | B4:e A4:e B4:e G4:e A4:e B4:e D4:e G4:e B4:e | A4:e G4:e A4:e F#4:e G4:e A4:e D4:e A4:e C5:e | B4:e A4:e B4:e G4:e B4:e D5:e G5:e F5:e E5:e | F5:q A4:e D5:q F5:e G#4:q G#5:e | A5:e G5:e F5:e G5:e F5:e E5:e D5:e E5:e F5:e | E5:e D5:e E5:e C5:e D5:e E5:e G4:e C5:e E5:e | D5:e C5:e D5:e B4:e C5:e D5:e G4:e D5:e F5:e | E5:e D5:e E5:e C5:q r:e E5:q r:e | F5:q r:e r:q. r:e r:e E5:e | F5:e E5:e F5:e D5:q r:e F#5:q r:e | G5:q r:e r:q. r:e r:e F#5:e | G5:e F#5:e G5:e E5:q r:e G#5:q r:e | A5:q r:e r:q. r:e r:e G5:e | A5:e G5:e A5:e F5:q r:e G5:q r:e | A5:q r:e r:q. r:e r:e A5:e | B5:e A5:e B5:e G5:q r:e A5:q r:e | B5:q r:e r:q. r:e r:e G#5:e | A5:q E5:e A5:q E5:e A5:q E5:e | F5:q D5:e F5:q D5:e F5:q D5:e | F5:q D5:e F5:q D5:e F5:q D5:e | E5:q C5:e E5:q C5:e E5:q C5:e | E5:q C5:e E5:q C5:e E5:q C5:e | D5:q B4:e D5:q B4:e D5:q B4:e | G#5:h.~ G#5:q.~ | G#5:h.~ G#5:q.~ | G#5:h. r:e r:e E5:e | A5:e G5:e F5:e E5:e D5:e C5:e B4:e C5:e D5:e | C5:e B4:e C5:e A4:e B4:e C5:e E4:e A4:e C5:e | B4:e A4:e B4:e G#4:e A4:e B4:e E4:e B4:e D5:e | E5:q r:e r:q. r:q. | r:q. B4:e A4:e B4:e G#4:q r:e | r:h. r:q. | r:q. E5:e D5:e E5:e C5:q r:e | r:q. A5:q r:e r:q. | r:q. A5:q r:e r:q. | r:q. D5:q r:e r:q. | D5:q r:e r:q. r:q. | E5:e D5:e E5:e C#5:e E5:e G5:e Bb5:e A5:e G5:e | F5:q r:e r:q. r:q. | D5:e C5:e D5:e B4:e D5:e F5:e Ab5:e G5:e F5:e | E5:q r:e r:e r:e C5:e C5:e B4:e C5:e | A4:q r:e r:e r:e D5:e D5:e C5:e D5:e | B4:q r:e r:e r:e D5:e D5:e C5:e D5:e | C5:q r:e r:e r:e C5:e C5:e B4:e C5:e | B4:q r:e r:e r:e B4:e B4:e A4:e B4:e | A4:q. r:q. r:e r:e A4:e | D5:e C5:e B4:e A4:e G4:e F4:e E4:e F4:e D4:e | B4:q. r:q. r:e r:e B4:e | C5:e B4:e A4:e G4:e F4:e E4:e D4:e E4:e C4:e | A4:q. r:q. r:e r:e A4:e | B4:e A4:e B4:e B3:e D4:e F4:e A4:e G#4:e F#4:e | E4:q. r:q. r:e r:e E5:e | A5:e G5:e F5:e E5:e D5:e C5:e B4:e C5:e D5:e | C5:e B4:e C5:e A4:e B4:e C5:e E4:e A4:e C5:e | B4:e A4:e B4:e G#4:e A4:e B4:e E4:e B4:e D5:e | C5:e B4:e C5:e A4:e C5:e E5:e A5:e G5:e F#5:e | G5:q.~ G5:e F#5:e E5:e B5:q B5:e | B5:e A5:e B5:e G5:e F#5:e E5:e B5:q B5:e | B5:q B5:e B5:q B5:e B5:q B5:e | B5:e A5:e B5:e G5:q E5:e F#5:q G#5:e | A5:q A4:e C5:q E5:e G#5:e A5:e B5:e | A5:e G#5:e A5:e E5:e D5:e E5:e C5:e E5:e A5:e | G#5:e F#5:e G#5:e E5:q G#5:e B5:e A5:e G#5:e | A5:q. r:e r:e C5:e E5:q A5:e | D5:q F4:e A4:q D5:e G4:q D5:e | D5:e C5:e D5:e G4:e B4:e D5:e F5:e E5:e D5:e | E5:q F5:e G5:q.~ G5:q B4:e | C5:q G4:e G5:q.~ G5:q A4:e | B4:q G4:e F5:q.~ F5:q D5:e | E5:q G5:e E5:q B4:e C5:e G#4:e A4:e | D5:e C5:e D5:e B5:q G#5:e A5:q B5:e | E5:e D5:e E5:e A4:e C5:e E5:e G5:e F5:e E5:e | F5:e E5:e F5:e D5:e F5:e A5:e A5:e Bb5:e D5:e | E5:e D5:e E5:e C5:e E5:e G#5:e G#5:e A5:e A4:e | D5:q D5:e D5:q D5:e D5:q D5:e | D5:e C5:e B4:e E5:q A4:e E4:q G#4:e | A4:h. r:q
+        `,
+      },
+      {
+        name: "Orchestra violin 2",
+        instrument: "violin",
+        notes: `
+          r:e | r:h. r:q. | r:h. r:q. | r:h. r:q. | r:q. r:q. r:e r:e A4:e | E5:e D5:e C5:e B4:e A4:e G4:e F#4:e G4:e A4:e | G4:e F#4:e G4:e E4:e F#4:e G4:e B3:e E4:e G4:e | F#4:e E4:e F#4:e D#4:e E4:e F#4:e B3:e F#4:e A4:e | G4:e F#4:e G4:e E4:e G4:e B4:e D5:e C5:e B4:e | C5:q. C5:e B4:e A4:e E5:q E5:e | E5:e D5:e E5:e C5:e B4:e A4:e E5:q E5:e | E5:q E5:e E5:q E5:e E5:q E5:e | E5:e D5:e E5:e C5:q A4:e B4:q C#5:e | D5:e C#5:e D5:e D4:e F4:e A4:e C5:e B4:e A4:e | B4:q B3:e D4:q G4:e C4:q G4:e | G4:q F4:e E4:q G4:e B4:e C5:e D5:e | C5:e B4:e C5:e G4:e F4:e E4:e E4:e G4:e C5:e | B4:e A4:e B4:e G4:q B4:e D5:e C5:e B4:e | C5:q. r:e r:e F4:e E4:q C5:e | B4:e A4:e B4:e E4:e G#4:e B4:e D5:e C5:e B4:e | C5:e B4:e C5:e A5:q C#5:e D5:q E5:e | A4:q. r:e r:e E5:e F5:e E5:e F5:e | E5:q. r:e r:e E5:e E5:e D5:e E5:e | D5:q D4:e F4:q D4:e B3:q G#4:e | G#4:e A4:e B4:e A4:q F4:e E4:q E4:e | E4:q r:e r:q. r:q. | r:q. G#4:e F#4:e G#4:e B3:q r:e | r:h. r:q. | r:q. C5:e B4:e C5:e E4:q r:e | r:q. F5:q r:e r:q. | r:q. E5:q r:e r:q. | r:q. D5:q r:e r:q. | r:q. D5:q r:e r:q. | r:q. C5:q r:e r:q. | r:q. C5:q r:e r:q. | r:q. B4:q r:e r:q. | r:q. B4:q r:e r:q. | r:q. A4:q r:e r:q. | r:q. A4:q r:e r:q. | r:q. G4:q r:e r:q. | r:q. A4:q r:e r:q. | r:q. B4:q r:e r:q. | r:q. B4:q r:e r:q. | r:e r:e A4:e G4:e F#4:e E4:e B4:q A4:e | B4:e A4:e B4:e G4:e F#4:e E4:e B4:q B4:e | B4:q B4:e B4:q B4:e B4:q B4:e | B4:q r:e r:q. r:q. | r:q. D#5:e C#5:e D#5:e F#4:q r:e | r:h. r:q. | r:q. G5:e F#5:e G5:e B4:q r:e | r:q. C5:q r:e r:q. | r:q. B4:q r:e r:q. | r:q. C5:q r:e r:q. | r:q. F#5:q r:e r:q. | r:q. B4:q r:e r:q. | r:q. A4:q r:e r:q. | r:q. A4:q r:e r:q. | r:q. G4:q r:e r:q. | r:q. G4:q r:e r:q. | r:q. C5:q r:e r:e r:e F4:e | C5:e B4:e A4:e G4:e F4:e E4:e D4:e E4:e F4:e | E4:e D4:e E4:e C4:e D4:e E4:e G3:e C4:e E4:e | D4:e C4:e D4:e B3:e C4:e D4:e G3:e D4:e F4:e | E4:e D4:e E4:e C4:e E4:e G4:e C5:e B4:e A4:e | B4:q.~ B4:e A4:e G4:e F#4:e G4:e A4:e | G4:e F#4:e G4:e D4:e F#4:e G4:e B3:e D4:e G4:e | F#4:e E4:e F#4:e D4:e E4:e F#4:e A3:e D4:e F#4:e | G4:e F#4:e G4:e D4:q B3:e C#4:q C#5:e | D5:q D4:e F4:e A4:e D5:e F5:e E5:e D5:e | E5:e D5:e C5:e C5:e B4:e C5:e D5:e C5:e D5:e | C5:e B4:e C5:e G4:e F4:e G4:e E4:e G4:e C5:e | D5:e E5:e F5:e F5:e E5:e F5:e F5:q D5:e | C5:e B4:e C5:e G4:q r:e C5:q r:e | C5:q r:e r:q. r:e r:e C#5:e | D5:e C#5:e D5:e A4:q r:e D5:q r:e | D5:q r:e r:q. r:e r:e D#5:e | E5:e D#5:e E5:e B4:q r:e E5:q r:e | E5:q r:e r:q. r:e r:e E5:e | F5:e E5:e F5:e C5:q r:e C5:q r:e | A4:q r:e r:q. r:e r:e F#5:e | G5:e F#5:e G5:e D5:q r:e D5:q r:e | B4:q r:e r:q. r:e r:e E5:e | E5:q A4:e E5:q A4:e E5:q A4:e | A4:q F4:e A4:q F4:e A4:q F5:e | D5:q G4:e D5:q G4:e D5:q G4:e | G4:q E4:e G4:q E4:e G4:q E5:e | C5:q F4:e C5:q F4:e C5:q F4:e | F4:q D4:e F4:q D4:e F4:q D5:e | B4:h.~ B4:q.~ | B4:h.~ B4:q.~ | B4:h. r:q. | r:e r:e A4:e A5:q E5:e G#5:e A5:e B5:e | A5:q E5:e C5:e D5:e E5:e A4:e C5:e E5:e | E5:e F5:e E5:e B4:e C5:e D5:e E5:q E4:e | A3:q r:e r:q. r:q. | r:q. G#4:e F#4:e G#4:e B3:q r:e | r:h. r:q. | r:q. C5:e B4:e C5:e E4:q r:e | r:q. F5:q r:e r:q. | r:q. E5:q r:e r:q. | r:q. G#4:q r:e r:q. | B4:e A4:e B4:e G#4:e B4:e D5:e F5:e E5:e D5:e | C5:q r:e r:q. r:q. | A4:e G4:e A4:e F#4:e A4:e C5:e Eb5:e D5:e C5:e | B4:q r:e r:q. r:q. | r:q. r:e r:e A4:e A4:e G#4:e A4:e | D4:q r:e r:e r:e B4:e B4:e A4:e B4:e | E4:q r:e r:e r:e B4:e B4:e A4:e B4:e | A4:q r:e r:e r:e A4:e A4:e G#4:e A4:e | E4:q r:e r:e r:e D4:e D4:e C4:e D4:e | C4:q. r:q. r:e r:e A4:e | D5:e C5:e B4:e A4:e G4:e F4:e E4:e F4:e D4:e | B4:q. r:q. r:e r:e B4:e | C5:e B4:e A4:e G4:e F4:e E4:e D4:e E4:e C4:e | A4:q. r:q. r:e r:e A4:e | B4:e A4:e B4:e B3:e D4:e F4:e A4:e G#4:e F#4:e | E4:q. r:q. r:q. | r:e r:e D5:e C5:e B4:e A4:e G#4:e A4:e B4:e | A4:q. r:q. r:q. | r:h. r:q. | r:q. r:q. r:e r:e A4:e | E5:e D5:e C5:e B4:e A4:e G4:e F#4:e G4:e A4:e | G4:e F#4:e G4:e E4:e F#4:e G4:e B3:e E4:e G4:e | F#4:e E4:e F#4:e D#4:e E4:e F#4:e B3:e F#4:e A4:e | G4:e F#4:e G4:e E4:e G4:e B4:e D5:e C5:e B4:e | C5:q.~ C5:e B4:e A4:e E5:q E5:e | E5:e D5:e E5:e C5:e B4:e A4:e E5:q E5:e | E5:q E5:e E5:q E5:e E5:q E5:e | E5:e D5:e E5:e C5:q A4:e B4:q C#5:e | D5:e C#5:e D5:e D4:e F4:e A4:e C5:e B4:e A4:e | B4:q B3:e D4:q G4:e C4:q G4:e | G4:q F4:e E4:q G4:e B4:e C5:e D5:e | C5:e B4:e C5:e G4:e F4:e E4:e E4:e G4:e C5:e | B4:e A4:e B4:e G4:q B4:e D5:e C5:e B4:e | C5:q. r:e r:e F4:e E4:q C5:e | B4:e A4:e B4:e E4:e G#4:e B4:e D5:e C5:e B4:e | C5:e B4:e C5:e A5:q C#5:e D5:q E5:e | A4:q. r:e r:e F5:e F5:e E5:e F5:e | E5:q. r:e r:e E5:e E5:e D5:e E5:e | D5:q D4:e F4:q D4:e B3:q G#4:e | G#4:e A4:e B4:e A4:q F4:e E4:q E4:e | E4:h. r:q
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          r:e | r:q. C4:e B3:e A3:e E4:q E4:e | E4:e D4:e E4:e C4:e B3:e A3:e E4:q E4:e | E4:q E4:e E4:q E4:e E4:q E4:e | E4:e D4:e E4:e C4:q A3:e C#4:q D#4:e | E4:q F#4:e G4:e A4:e B4:e B4:q E4:e | E4:q B3:e B3:q E4:e G4:q E4:e | B4:q F#4:e F#4:e E4:e D#4:e F#4:q B3:e | E4:q B3:e B4:q B4:e B4:q E4:e | E4:q A4:e A4:q E4:e D5:q G#4:e | A4:q E4:e A4:q E4:e A4:q E4:e | D4:e C4:e D4:e B3:e C4:e D4:e G#3:q B3:e | E4:q A3:e E4:q E4:e E4:e F4:e G4:e | A4:q D4:e F4:q F4:e E4:q A4:e | G4:q G3:e B3:q B3:e A3:q F4:e | C5:e B4:e A4:e G4:e F4:e E4:e D4:e E4:e F4:e | E4:e D4:e E4:e C4:e D4:e E4:e G3:e C4:e E4:e | D4:e C4:e D4:e B3:e C4:e D4:e G3:e D4:e F4:e | E4:e D4:e E4:e C4:e E4:e G4:e C5:e B4:e A4:e | B4:q.~ B4:q E5:e A4:q E4:e | E4:q. r:e r:e A4:e D4:q A4:e | D5:q. r:e r:e A4:e D4:q Bb4:e | Bb4:q A4:e r:e r:e E4:e C4:q A4:e | A4:q G#4:e r:e r:e G#4:e G#4:q E4:e | E4:q.~ E4:q D4:e C4:q B3:e | C4:q r:e r:q. r:q. | r:h. r:q. | r:h. r:q. | r:h. r:q. | r:q. D5:q r:e r:q. | r:q. C5:q r:e r:q. | r:q. B4:q r:e r:q. | r:q. G#4:q r:e r:q. | r:q. A4:q r:e r:q. | r:q. F#4:q r:e r:q. | r:q. G4:q r:e r:q. | r:q. E4:q r:e r:q. | r:q. F#4:q r:e r:q. | r:q. D#4:q r:e r:q. | r:q. E4:q r:e r:q. | r:q. C4:q r:e r:q. | r:q. G4:q r:e r:q. | r:q. B3:q r:e r:q. | r:q. r:e r:e C5:e B4:q F#4:e | G4:q E4:e B3:q B4:e G4:q E4:e | B4:q F#4:e F#4:e E4:e D#4:e F#4:q B3:e | E4:q r:e r:q. r:q. | r:h. r:q. | r:h. r:q. | r:h. r:q. | r:q. A4:q r:e r:q. | r:q. G4:q r:e r:q. | r:q. F#4:q r:e r:q. | r:q. D#4:q r:e r:q. | r:q. E4:q r:e r:q. | r:q. C#4:q r:e r:q. | r:q. D4:q r:e r:q. | r:q. B3:q r:e r:q. | r:q. C4:q r:e r:q. | r:q. A4:q r:e r:q. | r:q. C5:q r:e r:q. | r:q. C4:q r:e r:q. | r:q. D4:q r:e r:q. | r:q. G4:q r:e r:q. | r:q. G4:q r:e r:q. | r:q. G4:q r:e r:q. | r:q. A4:q r:e r:q. | r:q. G4:q r:e r:q. | r:q. A4:q r:e r:q. | r:q. E4:e D4:e C4:e G4:q G4:e | G4:e F4:e G4:e E4:e D4:e C4:e G4:q G4:e | G4:q G4:e G4:q G4:e G4:q G4:e | G4:e F4:e G4:e E4:q r:e C4:q r:e | F4:q r:e r:q. r:e r:e A4:e | A4:e G4:e A4:e F#4:q r:e D4:q r:e | G4:q r:e r:q. r:e r:e B4:e | B4:e A4:e B4:e G#4:q r:e E4:q r:e | A4:q r:e r:q. r:e r:e C5:e | C5:e Bb4:e C5:e A4:q r:e G4:q r:e | F#4:q r:e r:q. r:e r:e D5:e | D5:e C5:e D5:e B4:q r:e A4:q r:e | G#4:q r:e r:q. r:e r:e B4:e | A4:q. r:q. A4:q. | A4:q. r:q. D4:q. | D4:q. r:q. G4:q. | G4:q. r:q. C4:q. | C4:q. r:q. A4:q. | B4:q. r:q. D4:q. | E4:h.~ E4:q.~ | E4:h.~ E4:q.~ | E4:h. r:q. | r:q. r:e r:e A4:e B4:q G#4:e | E4:q E4:e E4:q E4:e E4:q E4:e | E4:q B3:e E4:q E4:e E4:q E4:e | E4:q r:e r:q. r:q. | r:h. r:q. | r:h. r:q. | r:h. r:q. | r:q. D5:q r:e r:q. | r:q. C5:q r:e r:q. | r:q. B4:q r:e r:q. | r:e r:e B4:e B4:q G#4:e G#4:q G#4:e | A4:q E4:e E4:q C#4:e C#4:q C#4:e | D4:q A4:e A4:q F#4:e F#4:q F#4:e | G4:q D4:e D4:q B3:e B3:q B3:e | C4:q r:e r:q. C4:q. | D4:q. r:q. D4:q. | E4:q. r:q. E4:q. | F#4:q. r:q. F#4:q. | G#4:q. r:q. G#4:q. | E4:q. r:q. r:e r:e A4:e | D5:e C5:e B4:e A4:e G4:e F4:e E4:e F4:e D4:e | B4:q. r:q. r:e r:e B4:e | C5:e B4:e A4:e G4:e F4:e E4:e D4:e E4:e C4:e | A4:q. r:q. r:e r:e A4:e | B4:e A4:e B4:e B3:e D4:e F4:e A4:e G#4:e F#4:e | E4:q. r:q. r:q. | r:q. r:e r:e E4:e E4:q E4:e | E4:e D4:e E4:e C4:e B3:e A3:e E4:q E4:e | E4:q E4:e E4:q E4:e E4:q E4:e | E4:e D4:e E4:e C4:q A3:e C#4:q D#4:e | E4:q F#4:e G4:e A4:e B4:e B4:q F#4:e | E4:q B3:e B3:q E4:e G4:q E4:e | B4:q F#4:e F#4:e E4:e D#4:e F#4:q B3:e | E4:q B3:e B4:q B4:e B4:q E4:e | E4:q A4:e A4:q E4:e D5:q G#4:e | A4:q E4:e A4:q E4:e A4:q E4:e | D4:e C4:e D4:e B3:e C4:e D4:e G#3:q B3:e | E4:q A3:e E4:q E4:e E4:e F4:e G4:e | A4:q D4:e F4:q F4:e E4:q A4:e | G4:q G3:e B3:q B3:e A3:q G4:e | C5:e B4:e A4:e G4:e F4:e E4:e D4:e E4:e F4:e | E4:e D4:e E4:e C4:e D4:e E4:e G3:e C4:e E4:e | D4:e C4:e D4:e B3:e C4:e D4:e G3:e D4:e F4:e | E4:e D4:e E4:e C4:e E4:e G4:e C5:e B4:e A4:e | B4:q.~ B4:q E5:e A4:q E4:e | E4:q. r:e r:e A4:e D4:q A4:e | D5:q. r:e r:e A4:e D4:q Bb4:e | Bb4:q A4:e r:e r:e E4:e C4:q A4:e | A4:q G#4:e r:e r:e G#4:e G#4:q E4:e | E4:q.~ E4:q D4:e C4:q B3:e | C4:h. r:q
+        `,
+      },
+      {
+        name: "Continuo",
+        instrument: "cello",
+        notes: `
+          r:e | r:q. A3:q. G#3:q. | A3:q. A2:q. A3:q. | G#3:q. E3:q. G#3:q. | A3:q. G3:q. F#3:q. | E3:q. E2:q. G#3:q. | E3:q. E2:q. E3:q. | D#3:q. B2:q. D#3:q. | E3:q. r:q. r:e r:e E3:e | A3:e G3:e F3:e E3:e D3:e C3:e B2:e C3:e D3:e | C3:e B2:e C3:e A2:e B2:e C3:e E2:e A2:e C3:e | B2:e A2:e B2:e G#2:e A2:e B2:e E2:e B2:e D3:e | C3:e B2:e C3:e A2:e C3:e E3:e G3:e F3:e E3:e | F3:q. r:e r:e D3:e E3:q F#3:e | G3:q. r:e r:e G2:e A2:q B2:e | C3:q C3:e E3:e D3:e C3:e G3:q G3:e | G3:e F3:e G3:e E3:e D3:e C3:e G3:q G3:e | G3:q G3:e G3:q G3:e G3:q G3:e | C3:q r:e r:e r:e D3:e E3:q F3:e | G#2:q r:e r:e r:e E2:e F#2:q G#2:e | A2:q. r:e r:e G3:e B3:q C#4:e | D4:q D3:e D3:q D4:e D4:e C#4:e D4:e | C4:q C3:e C3:q C4:e C4:e B3:e C4:e | B3:e A3:e B3:e G#3:e A3:e B3:e E3:e G#3:e B3:e | C3:q.~ C3:q D3:e E3:q E2:e | A2:q. C3:q. A2:q. | E3:q. E2:q. r:q. | E3:q. G#3:q. E3:q. | A3:q. A2:q. r:q. | D3:q. r:q. D3:q. | C3:q. r:q. C3:q. | B2:q. r:e r:e C3:e B2:q A2:e | G#2:q. r:e r:e G#3:e E3:q G#3:e | A3:q. r:q. G3:q. | F#3:q. r:e r:e D3:e E3:q F#3:e | G3:q. r:q. F#3:q. | E3:q. r:e r:e C3:e D3:q E3:e | F#3:q. r:q. E3:q. | D#3:q. r:e r:e B2:e C#3:q D#3:e | E3:q. r:e r:e G3:e G3:e F#3:e G3:e | C3:q. r:e r:e C4:e C4:e B3:e C4:e | G3:q. r:e r:e E3:e A3:q F#3:e | B3:q. r:e r:e D#3:e B2:q D#3:e | E3:q F#3:e G3:q A3:e B3:q B2:e | E3:q. E2:q. E3:q. | D#3:q. B2:q. D#3:q. | E3:q. G3:q. E3:q. | B3:q. B2:q. r:q. | B3:q. D#4:q. B3:q. | E4:q. E3:q. r:q. | A3:q. r:q. A3:q. | G3:q. r:q. G3:q. | F#3:q. r:e r:e G3:e A3:q F#3:e | D#3:q. r:e r:e D#3:e B2:q D#3:e | E3:q. r:q. D3:q. | C#3:q. r:e r:e A2:e B2:q C#3:e | D3:q. r:q. C3:q. | B2:q. r:e r:e G2:e A2:q B2:e | C3:q. r:e r:e C3:e E3:e D3:e E3:e | A2:q. r:e r:e G3:e A3:e G3:e A3:e | E3:q. r:q. G3:q. | C4:q. r:q. C3:q. | G3:q. r:q. G2:q. | C3:q. B2:q. A2:q. | G2:q. B2:q. D3:q. | G3:q. r:q. G2:q. | D2:q. r:q. D3:q. | G3:q. F3:q. E3:q. | D3:q. C3:q. B2:q. | A2:q. A3:q. B3:q. | C4:q. C3:q. C4:q. | B3:q. G3:q. B3:q. | C4:q r:e r:q. r:q. | r:q. A3:q E3:e C#3:q A2:e | D3:q r:e r:q. r:q. | r:q. B3:q F#3:e D#3:q B2:e | E3:q r:e r:q. r:q. | r:q. C4:q G3:e E3:q C3:e | F3:q r:e r:q. r:q. | r:q. D4:q A3:e F#3:q D3:e | G3:q r:e r:q. r:q. | r:q. E4:q B3:e G#3:q E3:e | A3:q. r:q. A2:q. | D3:q. r:q. D4:q. | G3:q. r:q. G2:q. | C3:q. r:q. C4:q. | F3:q. r:q. F3:q. | B2:q. r:q. B2:q. | E2:h.~ E2:q.~ | E2:h.~ E2:q.~ | E2:q B3:e E4:e D4:e C4:e B3:e C4:e D4:e | C4:q. C3:q. E3:q. | A3:q. A2:q. A3:q. | G#3:q. E3:q. G#3:q. | A3:q. C4:q. A3:q. | E4:q. E3:q. r:q. | E3:q. G#3:q. E3:q. | A3:q. A2:q. r:q. | D3:q. r:q. D3:q. | C3:q. r:q. C3:q. | B2:q. r:e r:e C3:e B2:q A2:e | G#2:q. r:q. E2:q. | A2:q. r:q. A2:q. | D3:q. r:q. D2:q. | G2:q. r:q. G2:q. | C3:e E3:e G3:e C4:q r:e r:q. | D3:e F#3:e A3:e D4:q r:e r:q. | E3:e G#3:e B3:e E4:q r:e r:q. | F#3:e A3:e C4:e E4:q r:e r:q. | G#3:e B3:e D4:e E4:q. r:e r:e G#3:e | A3:e G3:e F3:e E3:e D3:e C3:e B2:e C3:e A2:e | F3:q. r:q. r:e r:e F3:e | G3:e F3:e E3:e D3:e C3:e B2:e A2:e B2:e G2:e | E3:q. r:q. r:e r:e E3:e | F3:e E3:e D3:e C3:e B2:e A2:e G2:e A2:e F2:e | D3:q. r:q. r:e r:e D3:e | D3:e C3:e D3:e E2:e G#2:e B2:e D3:e C3:e B2:e | C3:q D3:e E3:q. E2:q. | A3:q. A2:q. A3:q. | G#3:q. E3:q. G#3:q. | A3:q. G3:q. F#3:q. | E3:q. E2:q. D#3:q. | E3:q. E2:q. E3:q. | D#3:q. B2:q. D#3:q. | E3:q. r:q. r:e r:e E3:e | A3:e G3:e F3:e E3:e D3:e C3:e B2:e C3:e D3:e | C3:e B2:e C3:e A2:e B2:e C3:e E2:e A2:e C3:e | B2:e A2:e B2:e G#2:e A2:e B2:e E2:e B2:e D3:e | C3:e B2:e C3:e A2:e C3:e E3:e G3:e F3:e E3:e | F3:q. r:e r:e D3:e E3:q F#3:e | G3:q. r:e r:e G2:e A2:q B2:e | C3:q D3:e E3:e D3:e C3:e G3:q G3:e | G3:e F3:e G3:e E3:e D3:e C3:e G3:q G3:e | G3:q G3:e G3:q G3:e G3:q G3:e | C3:q r:e r:e r:e D3:e E3:q F3:e | G#2:q r:e r:e r:e E2:e F#2:q G#2:e | A2:q. r:e r:e A3:e B3:q C#4:e | D4:q D3:e D3:q D4:e D4:e C#4:e D4:e | C4:q C3:e C3:q C4:e C4:e B3:e C4:e | B3:e A3:e B3:e G#3:e A3:e B3:e E3:e G#3:e B3:e | C3:q.~ C3:q D3:e E3:q E2:e | A2:h. r:q
+        `,
+      },
+    ],
+  },
+  {
+    slug: "bach-double-concerto-largo",
+    part: "Solo violin 1",
+    title: "Concerto for Two Violins in D minor, 2nd movement (Largo ma non tanto), Violin 1",
+    composer: "Johann Sebastian Bach, BWV 1043",
+    genre: "classical",
+    key: "F major",
+    fifths: -1,
+    time: [12, 8],
+    bpm: 60,
+    level: "Advanced",
+    source: "https://archive.org/details/bach-gesellschaft-ausgabe",
+    notes: `
+      r:w r:h | r:w r:h | C6:q.~ C6:e B5:e A5:e G5:q.~ G5:e F5:e E5:e | E5:e B4:e C5:e F5:q.~ F5:e E5:e G5:e C6:q Eb5:e |
+      Eb5:e D5:e F5:e Bb5:q D5:e~ D5:e C5:e E5:e A5:q C5:e~ | C5:e Bb4:e D5:e G5:q Bb4:e~ Bb4:e A4:e D5:e G5:e A5:s G5:s F5:s E5:s | F5:s E5:s F5:s D5:s A4:s D5:s G5:s F5:s G5:s E5:s C5:s E5:s A5:s G5:s A5:s F5:s D5:s F5:s Bb5:s A5:s Bb5:s G5:s A5:s Bb5:s | C#5:e A5:e D5:e~ D5:e B4:e C#5:e D5:q r:e r:e A4:q~ |
+      A4:s F#4:s G4:s A4:s Bb4:s C5:s D5:s F5:s Eb5:s D5:s C5:s Bb4:s C5:q. r:q. | Bb5:q.~ Bb5:e A5:e G5:e F5:q.~ F5:e Eb5:e D5:e | C5:e A4:e Bb4:e Eb5:q.~ Eb5:e D5:e F5:e Bb5:e C6:s Bb5:s A5:s G5:s | A5:s G5:s A5:s F5:s C5:s F5:s Bb5:s A5:s Bb5:s G5:s E5:s G5:s C6:s Bb5:s C6:s A5:s F5:s A5:s D6:s C6:s D6:s Bb5:s C6:s D6:s |
+      E5:e C6:e F5:e~ F5:e D5:e E5:e F5:s E5:s F5:s A5:s E5:s G5:s F5:s G5:s A5:s Bb5:s C6:s A5:s | F5:s Eb5:s F5:s Bb5:s D5:s F5:s E5:s F5:s G5:s A5:s Bb5:s G5:s E5:s D5:s E5:s A5:s C5:s E5:s D5:s E5:s F5:s G5:s A5:s F5:s | D5:s C5:s D5:s G5:s Bb4:s D5:s C5:s D5:s E5:s F5:s G5:s E5:s C5:s Bb4:s C5:s F5:s Bb4:e A4:e Bb4:e G4:e | F4:q r:e D4:e C4:e Bb3:e A3:s C4:s D4:s Bb3:s C4:e Bb4:e A4:e G4:e |
+      A4:e D5:q~ D5:e E5:e F5:e C5:q.~ C5:e E5:e F5:e | Bb4:q.~ Bb4:e E5:e. F5:t G5:t A4:q.~ A4:s B4:s B4:q | C5:s B4:s C5:s E5:s B4:s D5:s C5:s D5:s E5:s F5:s G5:s E5:s C5:s Bb4:s C5:s F5:s A4:s C5:s B4:s C5:s D5:s E5:s F5:s D5:s | B4:s A4:s B4:s E5:s G4:s B4:s A4:s B4:s C5:s D5:s E5:s C5:s A4:s G4:s A4:s D5:s F4:s A4:s G4:s A4:s B4:s C5:s D5:s B4:s |
+      C5:s G4:s A4:s F4:s G4:e F5:e E5:e D5:e C5:q r:e A4:e G4:e F4:e | E4:q r:e F5:q.~ F5:s E5:s B5:e C6:e E5:q.~ | E5:s D5:s B5:e C6:e D5:q.~ D5:s C5:s B5:e C6:e C5:q. | B4:s A4:s B4:s G4:s D4:s G4:s C5:s B4:s C5:s G4:s E4:s G4:s D5:s C5:s D5:s B4:s G4:s B4:s E5:s D5:s E5:s C5:s G4:s C5:s |
+      B4:q r:e r:e B4:q~ B4:s G#4:s A4:s B4:s C5:s D5:s E5:s G5:s F5:s E5:s D5:s C5:s | D5:q. r:e r:e B5:e C6:q C5:e C4:q C6:e | Bb5:q C5:e C4:q A5:e G5:s B4:s C5:s D5:s E5:s F5:s G5:s Bb5:s A5:s G5:s F5:s E5:s | F5:q. r:e F5:q~ F5:s D5:s E5:s F5:s G5:s A5:s Bb5:s D6:s C6:s Bb5:s A5:s G5:s |
+      A5:s G5:s A5:s F5:s C5:s F5:s A5:s G5:s A5:s F5:s C5:s F5:s A5:s G5:s A5:s F#5:s C5:s F#5:s A5:s G5:s A5:s F#5:s C5:s F#5:s | G5:q Bb4:e D4:q Bb5:e G#5:q B4:e E4:q B5:e | C6:s B5:s A5:s G#5:s A5:e r:q. r:h. | r:w r:h |
+      D6:q.~ D6:e C6:e Bb5:e A5:q.~ A5:e G5:e F5:e | E5:e C#5:e D5:e G5:q. G5:e F5:e r:e Bb4:e A4:e G4:e | F4:s A4:s Bb4:s G4:s A4:e G5:e F5:e E5:e D5:q r:e r:e A4:q~ | A4:s F#4:s G4:s A4:s Bb4:s C5:s D5:s E5:s Eb5:s D5:s C5:s Bb4:s C5:q r:e r:e C5:q~ |
+      C5:e Bb4:s Ab4:s G4:s F4:s Eb4:q.~ Eb4:s D4:s A4:e Bb4:e D4:q.~ | D4:s C4:s A4:e Bb4:e C4:q.~ C4:e Bb3:e D4:e F4:e Bb4:e D5:e | B4:q D4:e G3:q D5:e Eb5:s D5:s Eb5:s C5:s G4:s C5:s Eb5:s D5:s Eb5:s C5:s G4:s C5:s | E5:s D5:s E5:s C#5:s G4:s C#5:s E5:s D5:s E5:s C#5:s G4:s C#5:s D5:e F5:e Bb5:e Bb5:s D6:s C6:s Bb5:s A5:s G5:s |
+      A5:s G5:s F5:s E5:s F5:e r:q. r:h. | r:w r:h | C6:q.~ C6:e B5:e A5:e G5:q.~ G5:e F5:e E5:e | D5:e B4:e C5:e F5:q.~ F5:e E5:e G5:e C6:q Eb5:e~ |
+      Eb5:e D5:e F5:e Bb5:q D5:e~ D5:e C5:e E5:e A5:q C5:e~ | C5:e Bb4:e D5:e G5:q Bb4:e~ Bb4:e A4:e r:e D4:e C4:e Bb3:e | A3:s C4:s D4:s Bb3:s C4:e Bb4:e A4:e G4:e F4:e C6:q C6:s Bb5:s A5:s Bb5:s C6:s A5:s | F5:s Eb5:s F5:s Bb5:s D5:s F5:s E5:s F5:s G5:s A5:s Bb5:s G5:s E5:s D5:s E5:s A5:s C5:s E5:s D5:s E5:s F5:s G5:s A5:s F5:s |
+      D5:s C5:s D5:s G5:s Bb4:s D5:s C5:s D5:s E5:s F5:s G5:s E5:s C5:s Bb4:s C5:s F5:s Bb4:e A4:e Bb4:e G4:e | F4:q. r:q. r:h.
+    `,
+    accompaniment: [
+      {
+        name: "Solo violin 2",
+        instrument: "violin",
+        notes: `
+          F5:q.~ F5:e E5:e D5:e C5:q.~ C5:e Bb4:e A4:e | G4:e E4:e F4:e Bb4:q.~ Bb4:e A4:e C5:e F5:e G5:s F5:s E5:s D5:s | E5:s D5:s E5:s C5:s G4:s C5:s F5:s E5:s F5:s C5:s B4:s D5:s G5:s F5:s G5:s E5:s C5:s E5:s A5:s G5:s A5:s F5:s G5:s A5:s | B4:e G5:e C5:e C5:e A4:e B4:e C5:s B4:s C5:s G4:s E4:s G4:s F4:s G4:s A4:s Bb4:s C5:s A4:s | F4:s Eb4:s F4:s Bb4:s D4:s F4:s E4:s F4:s G4:s A4:s Bb4:s G4:s E4:s D4:s E4:s A4:s C4:s E4:s D4:s E4:s F4:s G4:s A4:s F4:s | D4:s C4:s D4:s G4:s Bb3:s D4:s C4:s D4:s E4:s F4:s G4:s E4:s F4:q r:e r:q. | D5:q.~ D5:e C5:e Bb4:e A4:q.~ A4:e G4:e F4:e | E4:e C#4:e D4:e G4:q. G4:s E4:s F#4:s G4:s A4:s Bb4:s C5:s Eb5:s D5:s C5:s Bb4:s A4:s | Bb4:q r:e r:e Bb4:q~ Bb4:s G4:s A4:s Bb4:s C5:s D5:s Eb5:s G5:s F5:s Eb5:s D5:s C5:s | D5:s C5:s D5:s Bb4:s F4:s Bb4:s Eb5:s D5:s Eb5:s C5:s A4:s C5:s F5:s Eb5:s F5:s D5:s Bb4:s D5:s G5:s F5:s G5:s Eb5:s F5:s G5:s | A4:e F5:e Bb4:e~ Bb4:e G4:e A4:e Bb4:q. r:q. | F5:q.~ F5:e E5:e D5:e C5:q.~ C5:e Bb4:e A4:e | G4:e E4:e F4:e Bb4:q.~ Bb4:e A4:e Bb4:e C5:q Eb4:e~ | Eb4:e D4:e F4:e Bb4:q D4:e~ D4:e C4:e E4:e A4:q C4:e~ | C4:e Bb3:e D4:e G4:q Bb3:e~ Bb3:e A3:e C4:e F4:e G4:e E4:e | F4:s C4:s D4:s Bb3:s C4:e Bb4:e A4:e G4:e F4:q r:e D4:e C4:e Bb3:e | A3:q r:e Bb4:q.~ Bb4:s A4:s E5:e F5:e A4:q.~ | A4:s G4:s E5:e F5:e G4:q.~ G4:s F4:s E5:e F5:e F4:q.~ | F4:e E4:e r:e G5:q Bb4:e~ Bb4:e A4:e C5:e F5:q A4:e~ | A4:e G4:e B4:e E5:q G4:e~ G4:e F4:e A4:e D5:q F4:e~ | F4:e E4:e r:e A4:e G4:e F4:e E4:s G4:s A4:s F4:s G4:e F5:e E5:e D5:e | C5:e A5:q~ A5:e B5:e C6:e G5:q.~ G5:e B5:e C6:e | F5:q.~ F5:e B5:e. C6:t D6:t E5:q.~ E5:s F#5:s F#5:q | G5:q G4:e G3:q G5:e F5:q G4:e G3:q E5:e | D5:s F#4:s G4:s A4:s B4:s C5:s D5:s F5:s E5:s D5:s C5:s B4:s C5:q. r:e C5:q~ | C5:s A4:s B4:s C5:s D5:s E5:s F5:s A5:s G5:s F5:s E5:s D5:s E5:s D5:s E5:s C5:s G4:s C5:s F5:s E5:s F5:s C5:s A4:s C5:s | G5:s F5:s G5:s E5:s C5:s E5:s A5:s G5:s A5:s F5:s C5:s F5:s E5:q r:e r:e E5:q~ | E5:s C#5:s D5:s E5:s F5:s G5:s A5:s C6:s Bb5:s A5:s G5:s F5:s G5:q. r:e r:e E5:e | F5:q A4:e C4:q A5:e F#5:q A4:e D4:q A5:e | Bb5:s A5:s Bb5:s G5:s D5:s G5:s Bb5:s A5:s Bb5:s G5:s D5:s G5:s B5:s A5:s B5:s G#5:s D5:s G#5:s B5:s A5:s B5:s G#5:s D5:s G#5:s | A5:q.~ A5:e G5:e F5:e E5:q.~ E5:e D5:e C5:e | B4:e G#4:e A4:e D5:q.~ D5:e C#5:e D5:e G5:e A5:s G5:s F5:s E5:s | F5:s E5:s F5:s D5:s A4:s D5:s G5:s F5:s G5:s E5:s C5:s E5:s A5:s G5:s A5:s F5:s D5:s F5:s Bb5:s A5:s Bb5:s G5:s A5:s Bb5:s | C#5:e A5:e D5:e~ D5:e B4:e C5:e D5:s A4:s Bb4:s G4:s A4:e G5:e F5:e E5:e | D5:q r:e Bb4:e A4:e G4:e F4:s E4:s F4:s G4:s A4:s Bb4:s C5:s Eb5:s D5:s C5:s Bb4:s A4:s | Bb4:q r:e r:e C5:q~ C5:s A4:s Bb4:s C5:s D5:s E5:s Eb5:s G5:s F5:s Eb5:s D5:s C5:s | D5:e G5:q~ G5:e A5:e Bb5:e F5:q.~ F5:e A5:e Bb5:e | Eb5:q.~ Eb5:e A5:e. Bb5:t C6:t D5:s C5:s D5:s Bb4:s F4:s Bb4:s D5:s C5:s D5:s Bb4:s F4:s Bb4:s | D5:s C5:s D5:s B4:s F4:s B4:s D5:s C5:s D5:s B4:s F4:s B4:s C5:q Eb4:e G3:q Eb5:e | C#5:q E4:e A3:q E5:e F5:s E5:s D5:s C#5:s D5:e r:q. | F5:q.~ F5:e E5:e D5:e C5:q.~ C5:e Bb4:e A4:e | G4:e E4:e F4:e Bb4:q.~ Bb4:e A4:e C5:e F5:e G5:s F5:s E5:s D5:s | E5:s D5:s E5:s C5:s G4:s C5:s F5:s E5:s F5:s D5:s B4:s D5:s G5:s F5:s G5:s E5:s C5:s E5:s A5:s G5:s A5:s F5:s G5:s A5:s | B4:e G5:e C5:e~ C5:e A4:e B4:e C5:s B4:s C5:s G4:s E4:s G4:s F4:s G4:s A4:s Bb4:s C5:s A4:s | F4:s Eb4:s F4:s Bb4:s D4:s F4:s E4:s F4:s G4:s A4:s Bb4:s G4:s E4:s D4:s E4:s A4:s C4:s E4:s D4:s E4:s F4:s G4:s A4:s F4:s | D4:s C4:s D4:s G4:s Bb3:s D4:s C4:s D4:s E4:s F4:s G4:s E4:s F4:s C4:s D4:s Bb3:s C4:e Bb4:e A4:e G4:e | F4:q r:e D4:e C4:e Bb3:e A3:s C4:s F4:s G4:s A4:s Bb4:s C5:q Eb4:e~ | Eb4:e D4:e F4:e Bb4:q D4:e~ D4:e C4:e E4:e A4:q C4:e~ | C4:e Bb3:e D4:e G4:q Bb3:e~ Bb3:e A3:e F4:e~ F4:e G4:e E4:e | F4:q. r:q. r:h.
+        `,
+      },
+      {
+        name: "Orchestra violin 1",
+        instrument: "violin",
+        notes: `
+          A4:q r:e Bb4:q r:e C5:q r:e D5:q r:e | E5:e C5:e F5:e F5:e D5:e E5:e F5:q C5:e C5:q B4:e | C5:q r:e F5:q r:e E5:q r:e C5:q r:e | G5:q G5:e F5:q D5:e C5:q r:e r:e r:e C5:e~ | C5:e Bb4:e r:e r:e r:e Bb4:e~ Bb4:e A4:e r:e r:e r:e A4:e~ | A4:e G4:e r:e r:e r:e C5:e~ C5:e F5:e D5:e D5:q C#5:e | D5:q r:e G5:q r:e C5:q r:e Bb4:q r:e | A4:q A5:e G5:q E5:e D5:q r:e r:e r:e C5:e | Bb4:q r:e r:e r:e G4:e F4:q r:e r:e r:e A4:e | Bb4:q r:e Eb5:q r:e D5:q r:e G5:q r:e | F5:q F5:e Eb5:q C5:e Bb4:q F5:e F5:q E5:e | F5:q r:e Bb4:q r:e F5:q r:e F5:q r:e | G5:q A5:e D5:q C5:e C5:q r:e r:e r:e C6:e | C6:e Bb5:e r:e r:e r:e Bb5:e~ Bb5:e A5:e r:e r:e r:e A5:e~ | A5:e G5:e r:e r:e r:e G5:e~ G5:e F5:e Bb4:e A4:e Bb4:e G4:e | F4:q r:e r:q. r:h. | r:e r:e D5:e Bb4:q F4:e r:e r:e C5:e A4:q F4:e | r:e r:e Bb4:e G4:q E4:e A4:q r:e r:q. | r:q. r:e r:e G5:e~ G5:e F5:e r:e r:e r:e F5:e~ | F5:e E5:e r:e r:e r:e E5:e~ E5:e D5:e r:e r:e r:e D5:e | C5:q r:e r:q. r:h. | r:e r:e A5:e F5:q C5:e r:e r:e G5:e E5:q C5:e | r:e r:e F5:e D5:q B4:e E5:q r:e r:q. | r:q. G5:e r:e r:e F5:e r:e r:e E5:e r:e r:e | D5:q r:e r:e r:e E5:e C5:q r:e r:e r:e F5:e | D5:q r:e r:e r:e G5:e E5:e r:e r:e C6:e r:e r:e | Bb5:e r:e r:e A5:e r:e r:e G5:q r:e r:e r:e A5:e | F5:q r:e r:e r:e Bb5:e G5:q r:e r:e r:e C6:e | A5:w. | Bb5:h. B5:h. | C6:q r:e D5:q r:e A5:q r:e F5:q r:e | G#4:e E5:e A5:e~ A5:e F#5:e G#5:e A5:q D5:e D5:q C#5:e | D5:q r:e G5:q r:e F5:q r:e D5:q r:e | A5:q A5:e G5:q E5:e D5:q r:e r:q. | r:h. r:q. r:e r:e D5:e | Bb4:q r:e r:e r:e Eb5:e C5:q r:e r:e r:e F5:e | D5:q Bb4:e Eb5:q Bb4:e r:e r:e F5:e D5:q Bb4:e | r:e r:e Eb5:e C5:q A4:e D5:h.~ | D5:h. Eb5:h. | E5:h. F5:q F5:e G5:q Bb4:e | A4:q r:e Bb4:q r:e C5:q r:e D5:q r:e | E5:e C5:e F5:e~ F5:e D5:e E5:e F5:q C5:e C5:q B4:e | C5:q r:e F5:q r:e E5:q r:e C5:q r:e | G5:q G5:e F5:q D5:e C5:q r:e r:e r:e C5:e~ | C5:e Bb4:e r:e r:e r:e Bb4:e~ Bb4:e A4:e r:e r:e r:e A4:e~ | A4:e G4:e r:e r:e r:e G4:e F4:q r:e r:q. | r:h. r:q. r:e r:e C6:e~ | C6:e Bb5:e r:e r:e r:e Bb5:e~ Bb5:e A5:e r:e r:e r:e A5:e~ | A5:e G5:e r:e r:e r:e G5:e~ G5:e F5:e Bb4:e A4:e Bb4:e G4:e | F4:q. r:q. r:h.
+        `,
+      },
+      {
+        name: "Orchestra violin 2",
+        instrument: "violin",
+        notes: `
+          F4:q r:e Bb3:q r:e F4:q r:e D4:q r:e | G4:q C5:e D5:q C5:e C5:q A4:e A4:q G4:e | G4:q r:e F4:q r:e C5:q r:e A4:q r:e | D5:q E5:e A4:q G4:e G4:q r:e r:e r:e F4:e | F4:q r:e r:e r:e E4:e E4:q r:e r:e r:e D4:e | D4:q r:e r:e r:e E4:e C4:q Bb3:e Bb4:q A4:e | A4:q r:e G4:q r:e F4:q r:e F4:q r:e | E4:q A3:e E4:q C#4:e A3:q r:e r:e r:e F#4:e | D4:q r:e r:e r:e Eb4:e Eb4:q r:e r:e r:e Eb4:e | D4:q r:e C4:q r:e F4:q r:e Bb4:q r:e | C5:q D5:e G4:q F4:e F4:q D4:e D5:q C5:e | C5:q r:e G4:q r:e C5:q r:e F4:q r:e | C5:q C5:e Bb4:q G4:e F4:q r:e r:e r:e F4:e | F4:q r:e r:e r:e E4:e E4:q r:e r:e r:e D4:e | D4:q r:e r:e r:e E4:e F4:q F4:e~ F4:e G4:e E4:e | C4:q r:e r:q. r:h. | r:e r:e Bb4:e F4:q D4:e r:e r:e A4:e F4:q C4:e | r:e r:e F4:e E4:q Bb3:e C4:q. r:q. | r:q. r:e r:e C5:e C5:q r:e r:e r:e B4:e | B4:q r:e r:e r:e A4:e A4:q r:e r:e r:e B4:e | G4:q r:e r:q. r:h. | r:e r:e F5:e C5:q A4:e r:e r:e E5:e C5:q G4:e | r:e r:e C5:e B4:q F4:e G4:q. r:q. | r:q. C5:e r:e r:e B4:e r:e r:e C5:e r:e r:e | B4:q r:e r:e r:e G#4:e E4:q r:e r:e r:e A4:e | G4:q r:e r:e r:e B4:e G4:e r:e r:e A4:e r:e r:e | Bb4:e r:e r:e C5:e r:e r:e E5:q r:e r:e r:e C#5:e | A4:q r:e r:e r:e D5:e C5:q r:e r:e r:e E5:e | C5:q. F5:q. F#5:h. | G5:h. G#5:h. | A5:q r:e F5:q r:e E5:q r:e A4:q r:e | B4:q A4:e B4:q B4:e A4:q A4:e Bb4:q A4:e | A4:q r:e G4:q r:e D5:q r:e Bb4:q r:e | E4:q F4:e Bb4:q A4:e A4:q r:e r:q. | r:h. r:q. r:e r:e F#4:e | D4:q r:e r:e r:e Bb4:e F4:q r:e r:e r:e A4:e | F4:q D4:e Bb4:q G4:e r:e r:e D5:e Bb4:q F4:e | r:e r:e Bb4:e A4:q Eb4:e F4:q. Bb4:q. | B4:h. C5:h. | C#5:h. D5:q D5:e C5:q E5:e | F5:q r:e D5:q r:e A4:q r:e F4:q r:e | C4:q C5:e D5:q C5:e C5:q A4:e A4:q G4:e | G4:q r:e F4:q r:e C5:q r:e A4:q r:e | D5:q E5:e A4:q G4:e G4:q r:e r:e r:e F4:e | F4:q r:e r:e r:e E4:e E4:q r:e r:e r:e D4:e | D4:q r:e r:e r:e E4:e C4:q r:e r:q. | r:h. r:q. r:e r:e F4:e | F4:q r:e r:e r:e E4:e E4:q r:e r:e r:e D4:e | D4:q r:e r:e r:e E4:e F4:q F4:e~ F4:e G4:e E4:e | F4:q. r:q. r:h.
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          C4:q r:e G4:q r:e C4:q r:e F3:q r:e | C4:q C4:e G4:q G4:e F4:q F4:e F4:q G4:e | E4:q r:e D4:q r:e G3:q r:e C4:q r:e | G3:q G3:e D4:q B3:e G3:q r:e r:e r:e A3:e | Bb3:q r:e r:e r:e G3:e A3:q r:e r:e r:e F3:e | G3:q r:e r:e r:e G4:e F4:q F4:e G4:q A4:e | F4:q r:e E4:q r:e A3:q r:e D4:q r:e | E4:q F4:e Bb4:q A4:e A4:q r:e r:e r:e D4:e | D4:q r:e r:e r:e D4:e C4:q r:e r:e r:e F4:e | F4:q r:e Eb4:q r:e Bb3:q r:e G3:q r:e | C4:q F3:e C4:q A3:e F3:q Bb3:e G4:q G4:e | F4:q r:e Bb4:q r:e A4:q r:e D4:q r:e | C4:q F4:e G4:q E4:e C4:q r:e r:e r:e A3:e | Bb3:q r:e r:e r:e G3:e A3:q r:e r:e r:e F3:e | G3:q r:e r:e r:e C4:e C4:q F3:e C4:q Bb3:e | A3:q r:e r:q. r:h. | r:e r:e F4:e D4:q Bb3:e r:e r:e F4:e C4:q A3:e | r:e r:e D4:e Bb3:q G3:e F3:q. r:q. | r:q. r:e r:e E4:e F4:q r:e r:e r:e D4:e | E4:q r:e r:e r:e C4:e D4:q r:e r:e r:e G4:e | G3:q r:e r:q. r:h. | r:e r:e C5:e A4:q F4:e r:e r:e C5:e G4:q E4:e | r:e r:e A4:e F4:q D4:e C4:q. r:q. | r:q. E4:e r:e r:e F4:e r:e r:e G4:e r:e r:e | G4:q r:e r:e r:e E4:e E4:q r:e r:e r:e F4:e | G4:q r:e r:e r:e G4:e G4:e r:e r:e E4:e r:e r:e | E4:e r:e r:e F4:e r:e r:e G4:q r:e r:e r:e A4:e | A4:q r:e r:e r:e Bb4:e C5:q r:e r:e r:e C4:e | C4:h. D4:h.~ | D4:h. E4:h. | E4:q r:e B3:q r:e E4:q r:e F4:q r:e | B3:q C4:e D4:q E4:e E4:q F4:e G4:q A4:e | F4:q r:e E4:q r:e A3:q r:e D4:q r:e | A3:q A3:e E4:q C#4:e A3:q r:e r:q. | r:h. r:q. r:e r:e D4:e | D4:q r:e r:e r:e G3:e A3:q r:e r:e r:e A3:e | Bb3:q Bb3:e G4:q Eb4:e r:e r:e Bb4:e F4:q D4:e | r:e r:e G4:e Eb4:q C4:e F4:h. | G4:w. | A4:h.~ A4:q Bb4:e G4:q C5:e | C4:q r:e Bb3:q r:e F4:q r:e D4:q r:e | G4:q C4:e G4:q G4:e F4:q F4:e F4:q G4:e | E4:q r:e D4:q r:e G3:q r:e C4:q r:e | G3:q G3:e D4:q B3:e G3:q r:e r:e r:e A3:e | Bb3:q r:e r:e r:e G3:e A3:q r:e r:e r:e F3:e | G3:q r:e r:e r:e C4:e C4:q r:e r:q. | r:h. r:q. r:e r:e A3:e | Bb3:q r:e r:e r:e G3:e A3:q r:e r:e r:e F3:e | G3:q r:e r:e r:e C4:e C4:q F3:e C4:q Bb3:e | A3:q. r:q. r:h.
+        `,
+      },
+      {
+        name: "Continuo",
+        instrument: "cello",
+        notes: `
+          F3:q F2:e G2:q G3:e A3:q A2:e Bb2:q Bb3:e | Bb3:q A3:e G3:q C4:e F3:q A3:e D3:q G3:e | C3:q C2:e D2:q D3:e E3:q E2:e F2:q F3:e | F3:q E3:e D3:q G3:e C3:q Bb2:e A2:q F2:e | Bb2:q A2:e G2:q E2:e A2:q G2:e F2:q D2:e | G2:q F2:e E2:q C2:e F2:q Bb2:e E2:q A2:e | D3:q D2:e E2:q E3:e F3:q F2:e G2:q G3:e | G3:q F3:e E3:q A3:e D3:q D4:e F#3:q D3:e | G3:q Eb4:e G3:q Eb3:e A3:q F4:e A3:q F3:e | Bb3:q Bb2:e C3:q C4:e D4:q D3:e Eb3:q Eb4:e | Eb4:q D4:e C4:q F3:e Bb3:q D4:e G3:q C4:e | F3:q F2:e G2:q G3:e A3:q A2:e Bb2:q Bb3:e | Bb3:q A3:e G3:q C3:e F3:q G3:e A3:q F3:e | Bb3:q A3:e G3:q E3:e A3:q G3:e F3:q D3:e | G3:q F3:e E3:q C3:e F3:q D3:e C3:q C2:e | F2:q F3:e F3:q F2:e F2:q F3:e F3:q F2:e | F2:q r:e F3:q r:e F2:q r:e F3:q r:e | F2:q r:e F3:q r:e F2:e G2:e A2:e D2:q G2:e | C3:q D3:e E3:q C3:e F3:q E3:e D3:q B2:e | E3:q D3:e C3:q A2:e D3:q C3:e B2:q G2:e | C3:q C4:e C4:q C3:e C3:q C4:e C4:q C3:e | C3:q r:e C4:q r:e C3:q r:e C4:q r:e | C3:q r:e C4:q r:e C3:e D3:e E3:e A2:q D3:e | G2:e G3:e F3:e E3:q C4:e D3:q B3:e C3:q C4:e | G3:q G2:e G#2:q E2:e A2:q F3:e A2:q F2:e | B2:q G3:e B2:q G2:e C3:e C4:e Bb3:e A3:q F4:e | G3:q E4:e F3:q F4:e C4:q C3:e C#3:q A2:e | D3:q Bb3:e D3:q Bb2:e E3:q C4:e E3:q C3:e | F3:e F3:e F3:e Eb3:e Eb3:e Eb3:e D3:q D2:e D2:q D3:e | G3:e G3:e G3:e F3:e F3:e F3:e E3:q E2:e E2:q E3:e | A3:q A2:e B2:q B3:e C4:q C3:e D3:q D4:e | D4:q C4:e B3:q E3:e A3:q F3:e E3:q A2:e | D3:q D2:e E2:q E3:e F3:q F2:e G2:q G3:e | G3:q F3:e E3:q A2:e D3:q D2:e D2:q D3:e | D3:q D2:e D2:q D3:e D3:q D4:e F#3:q D3:e | G3:q Eb4:e G3:q Eb3:e A3:q F4:e A3:q F3:e | Bb3:q r:e Bb2:q r:e Bb3:q r:e Bb2:q r:e | Bb3:q r:e Bb2:q r:e Bb3:e Bb3:e Bb3:e Ab3:e Ab3:e Ab3:e | G3:q G2:e G2:q G3:e C4:e C4:e C4:e Bb3:e Bb3:e Bb3:e | A3:q A2:e A2:q A3:e D4:q D3:e E3:q C3:e | F3:q F2:e G2:q G3:e A3:q A2:e Bb2:q Bb3:e | Bb3:q A3:e G3:q C4:e F3:q A3:e D3:q G3:e | C3:q C2:e D2:q D3:e E3:q E2:e F2:q F3:e | F3:q E3:e D3:q G3:e C3:q Bb2:e A2:q F2:e | Bb2:q A2:e G2:q E2:e A2:q G2:e F2:q D2:e | G2:q F2:e E2:q C2:e F2:q F3:e F3:q F2:e | F2:q F3:e F3:q F2:e F2:q F3:e A3:q F3:e | Bb3:q A3:e G3:q E3:e A3:q G3:e F3:q D3:e | G3:q F3:e E3:q C3:e F3:q D3:e C3:q C2:e | F2:q. r:q. r:h.
+        `,
+      },
+    ],
+  },
+  {
+    slug: "bach-brandenburg-2-andante",
+    title: "Brandenburg Concerto No. 2, 2nd movement (Andante)",
+    composer: "Johann Sebastian Bach, BWV 1047",
+    genre: "classical",
+    key: "D minor",
+    fifths: -1,
+    time: [3, 4],
+    bpm: 60,
+    level: "Intermediate",
+    source: "https://archive.org/details/bach-gesellschaft-ausgabe",
+    notes: `
+      r:q r:q A4:q | Bb4:q. A4:e G4:s Bb4:s A4:e | F4:q E4:e D4:e F5:q | F5:e E5:e r:q E5:e F5:s G5:s |
+      E5:e D5:e r:q D5:q | D5:e C#5:e r:q C#5:q | C#5:e D5:e r:q r:q | r:q r:q F4:q |
+      F4:e E4:e r:q r:q | r:h. | r:q r:q A5:q | F5:q. E5:e D5:s F5:s E5:e |
+      D5:e C5:e B4:e A4:e B4:e C5:s D5:s | C5:q. B4:e B4:e C5:e | A4:q r:q r:q | r:h. |
+      r:q r:q C5:q | D5:q. E5:s F5:s E5:s G5:s F5:e | F5:q E5:e D5:e C5:e D5:e | C5:e Bb4:e r:q Bb4:e C5:s D5:s |
+      Bb4:e A4:e r:q F5:q | F5:e E5:e A5:e G5:e F5:e G5:e | E5:q r:q G5:q | A5:q. G5:e F5:s A5:s G5:e |
+      E5:e G5:s F#5:s G5:e Bb5:s A5:s Bb5:q | Bb5:e A5:e r:q A5:e Bb5:s C6:s | A5:e G5:e r:q D6:q | D6:e C#6:e r:q C#6:q |
+      C#6:e D6:e r:q A4:q | Bb4:q. C5:s D5:s Eb5:s D5:s Eb5:e | A4:q G4:e F4:e Bb4:q | Bb4:q. C5:e A4:q |
+      A4:e Bb4:e r:q r:q | r:q C5:q F5:q | F5:e Eb5:e r:q Eb5:q | Eb5:e D5:e r:q r:q |
+      r:q r:q Bb5:q | Bb5:e A5:e r:q A5:e Bb5:s C6:s | A5:e G5:e r:q G5:q | G5:e F#5:e r:q F#5:q |
+      F#5:e G5:e r:q G5:q | G5:q. A5:e D5:s G5:s F#5:e | G5:q r:q Bb4:q | Bb4:e A4:e r:q r:q |
+      r:q r:q E5:q | E5:e D5:e r:q F4:q | F4:e E4:e r:q r:q | r:q r:q D5:q |
+      D5:e C#5:e r:q C#5:q | C#5:e D5:e r:q r:q | r:q D5:q F5:q | F5:e E5:e r:q E5:q |
+      E5:e F5:e r:q r:q | r:q F5:q A5:q | A5:e G5:e r:q Bb5:q | Bb5:e A5:e r:q r:q |
+      r:q r:q A4:q | Bb4:q. A4:e G4:s D5:s C5:e | Bb4:e A4:e G4:e F4:e E4:e D4:e | G4:q. F4:e E4:s G4:s F4:e |
+      E4:e D4:e r:q Bb5:q | Bb5:e A5:e G5:e F5:e G5:e A5:e | E5:q. F5:e D5:q~ | D5:e E5:s F5:s A4:e G4:e Bb4:e A4:e |
+      F#4:h.
+    `,
+    accompaniment: [
+      {
+        name: "Continuo",
+        instrument: "cello",
+        notes: `
+          D3:e A3:e F3:e A3:e D3:e A3:e | G3:e Bb3:e E3:e G3:e C#3:e E3:e | D3:e A3:e F3:e A3:e D3:e F3:e | G3:e E3:e C#3:e E3:e A2:e C#3:e | D3:e A2:e F2:e A2:e D2:e F2:e | G2:e Bb2:e E2:e G2:e A2:e A3:e | D3:e A3:e F3:e A3:e D3:e F3:e | G#2:e B2:e E2:e G#2:e A2:e D3:e | E3:e B3:e G#3:e B3:e A3:e C4:e | D4:e F4:e B3:e D4:e G3:e B3:e | C4:e E4:e A3:e C4:e F3:e A3:e | B3:e D4:e G#3:e B3:e E3:e E4:e | A3:e C4:e F3:e A3:e D3:e B2:e | E3:e D3:e E3:q E2:q | A2:e E3:e C3:e E3:e A2:e C3:e | Bb2:e D3:e G2:e Bb2:e C2:e C3:e | F2:e A2:e G2:e Bb2:e A2:e C3:e | Bb2:e D3:e G2:e Bb2:e C3:e C4:e | F3:e A3:e G3:e Bb3:e A3:e C4:e | Bb3:e D4:e G3:e Bb3:e C#3:e E3:e | D3:e A3:e F3:e A3:e D3:e F3:e | E3:e F3:e G3:q G2:q | C3:e E3:e D3:e F3:e E3:e G3:e | F3:e D3:e B2:e D3:e G2:e B2:e | C3:e A2:e Bb2:e F#2:e G2:e Bb2:e | C3:e Eb3:e A2:e C3:e D3:e D2:e | G2:e E3:e F3:e C#3:e D3:e F3:e | G3:e Bb3:e E3:e G3:e A3:e A2:e | D3:e A3:e F3:e A3:e D3:e F3:e | G3:e Bb3:e Eb3:e G3:e C3:e Eb3:e | F3:e A3:e D3:e F3:e Bb2:e D3:e | Eb3:e C3:e F3:q F2:q | Bb2:e F3:e D3:e F3:e Bb2:e D3:e | F2:e C4:e A3:e C4:e F3:e A3:e | C3:e G3:e Eb3:e G3:e C3:e Eb3:e | G2:e D4:e Bb3:e D4:e G3:e Bb3:e | D3:e A3:e F#3:e A3:e G3:e Bb3:e | C4:e Eb4:e A3:e C4:e F3:e A3:e | Bb3:e D4:e G3:e Bb3:e Eb3:e G3:e | A3:e C4:e F#3:e A3:e D3:e D4:e | G3:e Bb3:e Eb3:e G3:e C3:e A2:e | D3:e C3:e D3:q D2:q | G2:e D4:e Bb3:e D4:e G3:e Bb3:e | C#3:e E3:e A2:e C#3:e D3:e G2:e | A2:e E3:e C#3:e E3:e A2:e C#3:e | D2:e A3:e F3:e A3:e D3:e F3:e | A2:e E3:e C#3:e E3:e A2:e C#3:e | D2:e A3:e F3:e A3:e D3:e F3:e | A2:e E3:e C#3:e E3:e A2:e C#3:e | D2:e A3:e F#3:e A3:e D3:e F#3:e | G2:e D4:e B3:e D4:e G3:e B3:e | C3:e G3:e E3:e G3:e C3:e E3:e | F2:e C4:e A3:e C4:e F3:e A3:e | Bb2:e F3:e D3:e F3:e Bb2:e D3:e | E2:e Bb3:e G3:e Bb3:e E3:e G3:e | A2:e E3:e C#3:e E3:e A2:e C#3:e | D2:e A3:e F3:e A3:e D3:e F3:e | G3:e Bb3:e E3:e G3:e C3:e E3:e | F3:e A3:e D3:e F3:e Bb2:e D3:e | E3:e G3:e C#3:e E3:e A2:e A3:e | D3:e F3:e Bb2:e D3:e G2:e E2:e | A2:e G2:e A2:h | Bb2:h B2:q~ | B2:q A2:h | D2:h.
+        `,
+      },
+    ],
+  },
+  {
+    slug: "bach-sonata-3-largo",
+    title: "Largo from Sonata No. 3",
+    composer: "Johann Sebastian Bach, Sonata No. 3 for solo violin, BWV 1005",
+    genre: "classical",
+    key: "F major",
+    fifths: -1,
+    time: [4, 4],
+    bpm: 50,
+    level: "Advanced",
+    source: "https://digital.ulb.hhu.de/ihd/id/3818044",
+    notes: `
+      A4:s Bb4:s C5:s F5:s G5:s E5:s F5:s A4:s D5:s Bb4:s C5:e r:s Bb4:s A4:s G4:s | F4:s E4:s D4:s F4:s G4:s A4:s Bb4:s D5:s Bb4:s A4:s A4:e r:s A4:s Bb4:s C5:s | D5:s A4:s Bb4:s D5:s G5:s A5:s Bb5:s G5:s F5:s E5:s D5:s C5:s F5:s F4:s E4:s F4:s | G4:s E4:s F4:s D5:s E4:s G4:s C5:s Bb4:s A4:e G4:s F4:s D5:e D5:e |
+      D5:e C5:e F5:e F5:e F5:e E5:e~ E5:s A5:s D5:s C5:s | B4:s G4:s G5:e r:s C5:s D5:s E5:s E5:s C5:s B4:s A4:s r:s D5:s E5:s F5:s | F5:s D5:s C5:s B4:s A5:s F5:s G5:s B4:s C5:e r:s A5:s B4:e. C5:s | C5:e G4:s C5:s D5:s B4:s C5:s A4:s F4:s E4:s F4:e r:s C4:s F4:s A4:s |
+      D5:s G5:s D5:s B4:s G4:e F4:t E4:t F4:s E4:e D4:s C4:s Bb4:e Bb4:e | Bb4:s G4:s A4:s C5:t Bb4:t C5:e C5:e C5:s A4:s Bb4:s D5:s Eb5:s D5:s Eb5:s Bb5:s | A5:s G5:s A5:s C5:s D5:s C5:s D5:s Ab5:s G5:s F#5:s G5:s B4:s C5:s B4:s C5:s Eb5:s | F#4:s A4:s C5:e r:s Eb5:s D5:s C5:s Bb4:s C5:s D5:s Bb5:s A5:e G5:s F#5:t G5:t |
+      G5:e Bb5:t A5:t Bb5:s F4:s. A5:t G5:t F5:t E5:t D5:t C5:s B4:s C5:s D5:s E5:s G5:t F5:t G5:s A5:s | Bb5:s G5:s A5:e E4:s. G5:t F5:t E5:t D5:t C5:t Bb4:s A4:s Bb4:s D5:s G5:s E5:s F5:s Bb4:s | A4:s G4:s A4:s C5:s G5:s E5:s F5:s A4:s G4:s B4:s D5:s F5:s A5:s G5:t F5:t E5:s F5:s | E5:s F5:t E5:t D5:s C5:s r:s F4:s G4:s A4:s A4:s F4:s E4:s D4:s r:s G4:s A4:s Bb4:s |
+      Bb4:s G4:s F4:s E4:s D5:s Bb4:s C5:s E4:s F4:s G3:s A3:s D5:s E4:e. F4:s | F4:s G4:s A4:s C5:s Eb4:s D4:s Eb4:s C5:s D4:t F4:t G4:t A4:t Bb4:s D5:s G5:s D5:s B4:s F4:s | E4:t G4:t A4:t B4:t C5:t D5:t E5:t F5:t G5:t E5:t C5:t D5:t E5:t F5:t G5:t A5:t Bb5:t A5:t Bb5:t D6:t C6:e B4:s. E5:t F5:t E5:t D5:t C5:t | F5:s E5:t D5:t C5:s D5:s A4:e G4:t F4:t G4:s F5:s Ab5:t G5:t Ab5:e B4:s. Ab5:t G5:t F5:t E5:t F5:t |
+      C5:t E5:t F5:t Bb5:t A5:t G5:t E5:t F5:t E5:e. F5:s F5:h
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          F4:h E4:h | D4:h C4:h | Bb3:h Bb3:q A3:q | Bb3:q C4:q F3:q F4:e D4:e | A3:q D4:q C4:q. F4:e | F4:q E4:q F4:q F4:q | G4:q G3:e. G#3:s A3:e. F3:s G3:q | C3:q C4:h C4:q | B3:q r:e G3:e C3:q r:e C3:e | F3:q r:e D3:e G3:q G4:q | F4:q. Bb3:e Eb4:q Eb4:e C4:e | A3:q A3:q Bb3:e G3:e D3:q | G3:q F4:q E4:e. D4:s C4:s. D4:t E4:s C4:s | F4:q E4:q D4:h | C4:h B3:q. B3:e | Bb3:q A3:e D4:e Bb3:q Bb3:s Bb3:s A3:s G3:s | C4:q C3:e. C#3:s D3:e. Bb2:s C3:q | F2:q F3:q F3:h | F2:h. F3:q | F3:e. B2:s C3:e C4:e B2:q D4:q | C3:e. C4:s C3:q F2:h
+        `,
+      },
+    ],
+  },
+  {
+    slug: "home-sweet-home",
+    part: "Violin 1",
+    title: "Home, Sweet Home",
+    composer: "Henry Bishop (1823), transposed from E♭ to D",
+    genre: "folk",
+    key: "D major",
+    fifths: 2,
+    time: [4, 4],
+    bpm: 80,
+    pickup: 1,
+    level: "Easy",
+    source: "https://archive.org/details/mostpopularhomes00nobl/page/n8",
+    notes: `
+      D4:e E4:e | F#4:q. G4:e G4 B4 | A4:h F#4 A4 | G4:q. F#4:e G4 E4 |
+      F#4:h r D4:e E4:e | F#4:q. G4:e G4 B4 | A4:h F#4 A4 | G4:q. F#4:e G4 E4 |
+      D4:h r A4:e A4:e | D5:q. C#5:e B4 A4 | A4:h F#4 A4 | G4:q. F#4:e G4 E4 |
+      F#4:h r A4:e A4:e | D5:q. C#5:e B4 A4 | A4:h F#4 A4 | G4:q. F#4:e G4 E4 |
+      D4:h. r | A4:h G4:q. E4:e | D4:h E4:h | F#4:h r A4 |
+      D5:q. C#5:e B4 A4 | A4:h F#4 A4 | G4:q. F#4:e G4 E4 | D4:h r
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          D4:e C#4:e | D4:q. E4:e E4 G4 | F#4:h D4 F#4 | E4:q. D4:e E4 C#4 | D4:h r D4:e C#4:e | D4:q. E4:e E4 G4 | F#4:h D4 F#4 | E4:q. D4:e E4 C#4 | D4:h r F#4:e F#4:e | F#4:q. A4:e G4 F#4 | F#4:h D4 F#4 | E4:q. D4:e E4 C#4 | D4:h r F#4:e F#4:e | F#4:q. A4:e G4 F#4 | F#4:h D4 F#4 | E4:q. D4:e E4 C#4 | D4:h. r | F#4:h E4:q. C#4:e | D4:h C#4:h | D4:h r F#4 | F#4:q. A4:e G4 F#4 | F#4:h D4 F#4 | E4:q. D4:e E4 C#4 | D4:h r
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          F#3:e G3:e | A3:h A3 D4 | D4:h A3 A3 | A3:h A3 A3 | A3:h r F#3:e G3:e | A3:h A3 D4 | D4:h A3 A3 | A3:h A3 G3 | F#3:h r A3:e A3:e | A3:h D4 D4 | D4:h A3 A3 | A3:h A3 A3 | A3:h r A3:e A3:e | A3:h D4 D4 | D4:h A3 A3 | A3:h A3 G3 | F#3:h. r | A3:h A3:h | F#3:h A3:h | A3:h r A3 | A3:h D4 D4 | D4:h A3 A3 | A3:h A3 G3 | F#3:h r
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          D3 | D3:h D3 D3 | D3:h D3 D3 | A2:h A2 A2 | D3:h r D3:e D3:e | D3:h D3 D3 | D3:h D3 D3 | A2:h A2 A2 | D3:h r D3:e D3:e | D3:h D3 D3 | D3:h D3 D3 | A2:h A2 A2 | D3:h r D3:e D3:e | D3:h D3 D3 | D3:h D3 D3 | A2:h A2 A2 | D3:h. r | D3:h A2:h | B2:h A2:h | D3:h r D3 | D3:h D3 D3 | D3:h D3 D3 | A2:h A2 A2 | D3:h r
+        `,
+      },
+    ],
+  },
+  {
+    slug: "swing-low-sweet-chariot",
+    part: "Violin 1",
+    title: "Swing Low, Sweet Chariot",
+    composer: "African American spiritual",
+    genre: "folk",
+    key: "F major",
+    fifths: -1,
+    time: [2, 4],
+    bpm: 60,
+    level: "Easy",
+    source: "https://archive.org/details/heartsongsdearto00chap/page/n272",
+    notes: `
+      A4:e F4 A4:e | F4:e. F4:s D4:s C4:e. | F4:s F4:s F4:s F4:s A4:s A4:s C5:e | C5:h |
+      C5:e A4 C5:e | F4:e. F4:s D4:s C4:e. | F4:s F4:s F4:s F4:s A4:s A4:s G4:e | F4:q. A4:e |
+      C5:e F4:s D4:s G4:e G4:s G4:s | F4:s F4:s F4:e D4:s C4:e. | F4:s F4:s F4:s F4:s A4:s C5:s C5:e | C5:q. C5:e |
+      D5:s C5:s A4:e A4:e F4:e | F4:s F4:s F4:s F4:s D4:s C4:e. | F4:s F4:s F4:s F4:s A4:s A4:s G4:e | F4:h |
+      A4:e F4 A4:e | F4:e. F4:s D4:s C4:e. | F4:s F4:s F4:s F4:s A4:s A4:s C5:e | C5:h |
+      C5:e A4 C5:e | F4:e. F4:s D4:s C4:e. | F4:s F4:s F4:s F4:s A4:s A4:s G4:e | F4:q. r:e
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          F4:e C4 F4:e | C4:e. C4:s D4:s C4:e. | F4:s F4:s F4:s F4:s F4:s F4:s A4:e | A4:h | F4:e F4 F4:e | C4:e. C4:s D4:s C4:e. | F4:s F4:s F4:s F4:s F4:s F4:s E4:e | F4:q. F4:e | F4:e F4:s D4:s E4:e E4:s E4:s | C4:s C4:s C4:e D4:s C4:e. | F4:s F4:s F4:s F4:s F4:s A4:s A4:e | A4:q. F4:e | F4:e F4:e F4:e F4:e | F4:s F4:s F4:s F4:s D4:s C4:e. | F4:s F4:s F4:s F4:s F4:s F4:s E4:e | F4:h | F4:e C4 F4:e | C4:e. C4:s D4:s C4:e. | F4:s F4:s F4:s F4:s F4:s F4:s A4:e | A4:h | F4:e F4 F4:e | C4:e. C4:s D4:s C4:e. | F4:s F4:s F4:s F4:s F4:s F4:s E4:e | F4:q. r:e
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          C4:e A3 C4:e | A3:e. A3:s Bb3:s A3:e. | A3:s A3:s A3:s A3:s C4:s C4:s C4:e | C4:h | A3:e C4 A3:e | A3:e. A3:s Bb3:s A3:e. | A3:s A3:s A3:s A3:s C4:s C4:s Bb3:e | A3:q. C4:e | A3:e A3:s Bb3:s Bb3:e Bb3:s Bb3:s | A3:s A3:s A3:e Bb3:s A3:e. | A3:s A3:s A3:s A3:s C4:s C4:s C4:e | C4:q. A3:e | A3:e C4:e C4:e A3:e | A3:s A3:s A3:s A3:s Bb3:s A3:e. | A3:s A3:s A3:s A3:s C4:s C4:s Bb3:e | A3:h | C4:e A3 C4:e | A3:e. A3:s Bb3:s A3:e. | A3:s A3:s A3:s A3:s C4:s C4:s C4:e | C4:h | A3:e C4 A3:e | A3:e. A3:s Bb3:s A3:e. | A3:s A3:s A3:s A3:s C4:s C4:s Bb3:e | A3:q. r:e
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          F3:e F3 F3:e | F3:e. F3:s F3 | F3:s F3:s F3:s F3:s F3:s F3:s F3:e | F3:h | F3:e F3 F3:e | F3:e. F3:s F3 | F3:s F3:s D3:s D3:s C3:s C3:s C3:e | F3:q. F3:e | F3:e F3:s F3:s F3:e F3:s F3:s | F3:s F3:s F3:e F3 | F3:s F3:s F3:s F3:s F3:s F3:s F3:e | F3:q. F3:e | F3:e F3:e F3:e F3:e | F3:s F3:s F3:s F3:s F3 | F3:s F3:s F3:s F3:s C3:s C3:s C3:e | F3:h | F3:e F3 F3:e | F3:e. F3:s F3 | F3:s F3:s F3:s F3:s F3:s F3:s F3:e | F3:h | F3:e F3 F3:e | F3:e. F3:s F3 | F3:s F3:s D3:s D3:s C3:s C3:s C3:e | F3:q. r:e
+        `,
+      },
+    ],
+  },
+  {
+    slug: "my-old-kentucky-home",
+    part: "Violin 1",
+    title: "My Old Kentucky Home",
+    composer: "Stephen Foster (1853)",
+    genre: "folk",
+    key: "G major",
+    fifths: 1,
+    time: [4, 4],
+    bpm: 72,
+    pickup: 1,
+    level: "Easy",
+    source: "https://archive.org/details/heartsongsdearto00chap/page/n177",
+    notes: `
+      |: r:e B4:e | B4 B4 G4 A4:e. B4:s | C5:e. B4:s C5:e E5:e D5 D5:e C5:e |
+      B4:e A4:e r:e G4:e G4:e F#4:e r:e G4:e | A4:h. r:e A4:e | B4 B4 G4 A4:e. B4:s | C5:e B4:e C5:e. E5:s D5 G4:e. A4:s |
+      [1 B4 B4:e B4:e A4:e G4:e B4:e. A4:s | G4:h. :| [2 B4:e G4:e C5:e B4:e A4:q. F#4:e | G4:h. r |
+      |: D5:q. B4:e C5:q. E5:e | D5:e B4:q. r A4 | G4:q. A4:e G4:q. E4:e |
+      G4:h r G4:e A4:e | B4 B4 G4 A4:e B4:e | C5:e. B4:s C5:e E5:e D5 G4:e. A4:s | B4:e. G4:s C5:e B4:e A4 A4:e. F#4:s |
+      G4:h. :|
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          |: r:e G4:e | G4 G4 D4 F#4:e. G4:s | G4:e. G4:s G4:e G4:e G4 G4:e G4:e | G4:e D4:e r:e D4:e C#4:e C#4:e r:e C#4:e | D4:h. r:e F#4:e | G4 G4 D4 F#4:e. G4:s | G4:e G4:e G4:e. G4:s G4 G4:e. G4:s | [1 G4 G4:e G4:e F#4:e G4:e F#4:e. F#4:s | G4:h. :| [2 G4:e G4:e G4:e G4:e F#4:q. D4:e | G4:h. r | |: G4:q. G4:e G4:q. G4:e | G4:e G4:q. r F#4 | E4:q. E4:e E4:q. C4:e | D4:h r G4:e G4:e | G4 G4 G4 G4:e G4:e | G4:e. G4:s G4:e G4:e G4 D4:e. D4:s | G4:e. D4:s G4:e G4:e F#4 F#4:e. D4:s | D4:h. :|
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          |: r:e D4:e | D4 D4 B3 C4:e. D4:s | E4:e. D4:s E4:e C4:e B3 B3:e E4:e | D4:e C4:e r:e B3:e A3:e A3:e r:e G3:e | F#3:h. r:e D4:e | D4 D4 B3 C4:e. D4:s | E4:e D4:e E4:e. C4:s B3 B3:e. C#4:s | [1 D4 D4:e D4:e C4:e B3:e D4:e. C4:s | B3:h. :| [2 D4:e B3:e E4:e D4:e C4:q. C4:e | B3:h. r | |: B3:q. D4:e E4:q. C4:e | B3:e D4:q. r C4 | B3:q. B3:e C4:q. G3:e | B3:h r B3:e C4:e | D4 D4 B3 C4:e D4:e | E4:e. D4:s E4:e C4:e B3 B3:e. C4:s | D4:e. B3:s E4:e D4:e D4 C4:e. C4:s | B3:h. :|
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          |: r:e G3:e | G3 G3 G3 G3:e. G3:s | G3:e. G3:s G3:e G3:e G3 G3:e G3:e | G3:e G3:e r:e G3:e E3:e E3:e r:e E3:e | D3:h. r:e D3:e | G3 G3 G3 G3:e. G3:s | G3:e G3:e G3:e. G3:s G3 E3:e. E3:s | [1 D3 D3:e D3:e D3:e D3:e D3:e. D3:s | G3:h. :| [2 D3:e D3:e D3:e D3:e D3:q. D3:e | G3:h. r | |: G3:q. G3:e G3:q. G3:e | G3:e G3:q. r D3 | E3:q. E3:e C3:q. C3:e | G2:h r G3:e G3:e | G3 G3 G3 G3:e G3:e | G3:e. G3:s G3:e G3:e G3 G3:e. G3:s | D3:e. D3:s D3:e D3:e D3 D3:e. D3:s | G3:h. :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "battle-hymn-of-the-republic",
+    part: "Violin 1",
+    title: "Battle Hymn of the Republic",
+    composer: "William Steffe",
+    genre: "folk",
+    key: "B♭ major",
+    fifths: -2,
+    time: [4, 4],
+    bpm: 96,
+    pickup: 0.5,
+    level: "Easy",
+    source: "https://archive.org/details/mostpopularhomes00nobl/page/n97",
+    notes: `
+      F4:s F4:s | F4:e F4:e F4:e. Eb4:s D4:e. F4:s Bb4:e. C5:s | D5:e. D5:s D5:e. C5:s Bb4 r:e Bb4:s Bb4:s | G4:e. G4:s G4:e. A4:s Bb4:e. Bb4:s Bb4:e. G4:s |
+      F4:e. G4:s F4:e. D4:s F4 r:e F4:s F4:s | F4:e. F4:s F4:e. Eb4:s D4:e. F4:s Bb4:e. C5:s | D5:e. D5:s D5:e. C5:s Bb4 r:e Bb4:e | C5 C5 Bb4 A4 |
+      Bb4:h r:h | |: F4:q. Eb4:e D4:e. F4:s Bb4:e. C5:s | D5:h Bb4 r |
+      G4:q. A4:e Bb4:e. A4:s Bb4:e. G4:s | F4:q. D4:e F4:h | F4:q. Eb4:e D4:e. F4:s Bb4:e. C5:s | D5:h Bb4 r:e Bb4:e |
+      C5 C5 Bb4 A4 | Bb4:h r:h :|
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          D4:s D4:s | D4:e D4:e D4:e. C4:s Bb3:e. D4:s F4:e. F4:s | F4:e. F4:s F4:e. Eb4:s D4 r:e F4:s F4:s | Eb4:e. Eb4:s Eb4:e. F4:s G4:e. G4:s G4:e. Eb4:s | D4:e. Eb4:s D4:e. Bb3:s D4 r:e D4:s D4:s | D4:e. D4:s D4:e. C4:s Bb3:e. D4:s F4:e. F4:s | F4:e. F4:s F4:e. Eb4:s D4 r:e F4:e | G4 G4 F4 Eb4 | D4:h r:h | |: D4:q. C4:e Bb3:e. D4:s D4:e. Eb4:s | F4:h D4 r | Eb4:q. F4:e G4:e. F4:s G4:e. Eb4:s | D4:q. Bb3:e D4:h | D4:q. C4:e Bb3:e. D4:s D4:e. Eb4:s | F4:h D4 r:e F4:e | Eb4 Eb4 D4 Eb4 | D4:h r:h :|
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          Bb3:s Bb3:s | Bb3:e Bb3:e Bb3:e. F3:s F3:e. Bb3:s Bb3:e. A3:s | Bb3:e. Bb3:s Bb3:e. A3:s Bb3 r:e Bb3:s Bb3:s | Bb3:e. Bb3:s Bb3:e. Bb3:s Eb4:e. Eb4:s Eb4:e. Bb3:s | Bb3:e. Bb3:s Bb3:e. F3:s Bb3 r:e Bb3:s Bb3:s | Bb3:e. Bb3:s Bb3:e. F3:s F3:e. Bb3:s Bb3:e. A3:s | Bb3:e. Bb3:s Bb3:e. A3:s Bb3 r:e Bb3:e | G3 Eb4 D4 C4 | Bb3:h r:h | |: Bb3:q. Bb3:e F3:e. Bb3:s Bb3:e. Bb3:s | Bb3:h F3 r | Bb3:q. Bb3:e Bb3:e. Bb3:s Bb3:e. Bb3:s | Bb3:q. F3:e Bb3:h | Bb3:q. Bb3:e F3:e. F3:s F3:e. F3:s | Bb3:h F3 r:e F3:e | G3 G3 F3 F3 | D3:h r:h :|
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          Bb2:s Bb2:s | Bb2:e Bb2:e Bb2:e. Bb2:s Bb2:e. Bb2:s D3:e. F3:s | Bb3:e. Bb3:s Bb3:e. F3:s Bb2 r:e D3:s D3:s | Eb3:e. Eb3:s Eb3:e. Eb3:s Eb3:e. Eb3:s Eb3:e. Eb3:s | Bb2:e. Bb2:s Bb2:e. Bb2:s Bb2 r:e Bb2:s Bb2:s | Bb2:e. Bb2:s Bb2:e. Bb2:s Bb2:e. Bb2:s D3:e. F3:s | Bb3:e. Bb3:s Bb3:e. F3:s Bb2 r:e D3:e | Eb3 Eb3 F3 F3 | Bb2:h r:h | |: Bb2:q. Bb2:e Bb2:e. Bb2:s Bb2:e. Bb2:s | Bb2:h Bb2 r | Eb3:q. Eb3:e Eb3:e. Eb3:s Eb3:e. Eb3:s | Bb2:h Bb2:h | Bb2:q. Bb2:e Bb2:e. Bb2:s Bb2:e. Bb2:s | Bb2:h Bb2 r:e D3:e | Eb3 Eb3 F3 F3 | Bb2:h r:h :|
+        `,
+      },
+    ],
+  },
+  {
+    slug: "annie-laurie",
+    part: "Violin 1",
+    title: "Annie Laurie",
+    composer: "Lady John Scott",
+    genre: "folk",
+    key: "C major",
+    fifths: 0,
+    time: [4, 4],
+    bpm: 66,
+    pickup: 1,
+    level: "Easy",
+    source: "https://archive.org/details/mostpopularhomes00nobl/page/n42",
+    notes: `
+      E4:e. D4:s | C4:q. C4:e C5:q. B4:e | B4 A4:h A4 | G4:e E4:q. D4:q. C4:e |
+      D4:h r E4:e. D4:s | C4:q. C4:e C5:q. B4:e | B4 A4:h A4 | G4:q. E4:e D4:q. C4:e |
+      C4:h r G4 | C5:q.~ C5:s C5:s D5:q.~ D5:s D5:s | E5:h r G4:e~ G4:e | C5:q.~ C5:s C5:s D5:q.~ D5:s D5:s |
+      E5:h r E5:e. D5:s | C5:q. B4:e A4 C5:e A4:e | G4 E4:h E4:e. D4:s | C4 C5 E4:q. D4:e |
+      C4:h r
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          C4:e. B3:s | C4:q. C4:e E4:q. G4:e | G4 F4:h F4 | E4:e C4:q. B3:q. C4:e | B3:h r B3:e. B3:s | C4:q. C4:e E4:q. G4:e | G4 F4:h F4 | E4:q. C4:e B3:q. C4:e | C4:h r G4 | E4:q.~ E4:s G4:s G4:q.~ G4:s G4:s | G4:h r G4:e F4:e | E4:q.~ E4:s E4:s A4:q.~ A4:s A4:s | G#4:h r E4:e. E4:s | F4:q. F4:e F4 A4:e F4:e | E4 C4:h C4:e. B3:s | C4 E4 B3:q. B3:e | C4:h r
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          G3:e. F3:s | E3:q. E3:e G3:q. G3:e | C4 C4:h C4 | C4:e G3:q. F#3:q. F#3:e | G3:h r G3:e. F3:s | E3:q. E3:e G3:q. G3:e | C4 C4:h C4 | C4:q. G3:e F3:q. E3:e | E3:h r G3 | G3:q.~ G3:s G3:s B3:q.~ B3:s B3:s | C4:h r B3:e~ B3:e | C4:q.~ C4:s C4:s A3:q.~ A3:s A3:s | B3:h r B3:e. B3:s | C4:q. C4:e C4 C4 | C4 G3:h G3:e. F3:s | G3 G3 G3:q. F3:e | E3:h r
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          C3 | C3:q. C3:e C3:q. E3:e | F3 F3:h F3 | C3:e C3:q. D3:q. D3:e | G2:h r G2:e. G2:s | C3:q. C3:e C3:q. E3:e | F3 F3:h F3 | G3:q. G3:e G2:q. C3:e | C3:h r G3 | C3:q.~ C3:s E3:s G3:q.~ G3:s G3:s | C3:h r G3:e~ G3:e | A3:q.~ A3:s A3:s F3:q.~ F3:s F3:s | E3:h r G#3:e. G#3:s | A3:q. G3:e F3 F3:e A3:e | C4 C3:h C3 | E3 C3 G2:q. G2:e | C3:h r
+        `,
+      },
+    ],
+  },
+  {
+    slug: "drink-to-me-only-with-thine-eyes",
+    part: "Violin 1",
+    title: "Drink to Me Only with Thine Eyes",
+    composer: "Traditional (English), arranged by E. J. Biedermann",
+    genre: "folk",
+    key: "F major",
+    fifths: -1,
+    time: [6, 8],
+    bpm: 96,
+    level: "Easy",
+    source: "https://archive.org/details/mostpopularhomes00nobl/page/n37",
+    notes: `
+      A4:e A4:e A4:e Bb4 Bb4:e | C5:e Bb4:e A4:e G4:e A4:e Bb4:e | C5:e F4:e Bb4:e A4 G4:e | F4:q.~ F4 r:e |
+      A4:e A4:e A4:e Bb4 Bb4:e | C5:e Bb4:e A4:e G4:e A4:e Bb4:e | C5:e F4:e Bb4:e A4 G4:e | F4:q.~ F4:e r:e C5:e |
+      C5:e A4:e C5:e F5 C5:e | C5:e A4:e C5:e C5 C5:e | D5 C5:e C5:e Bb4:e A4:e | A4:q. G4 r:e |
+      A4:e A4:e A4:e Bb4 Bb4:e | C5:e Bb4:e A4:e G4:e A4:e Bb4:e | C5:e F4:e Bb4:e A4 G4:e | F4:q.~ F4 r:e
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          F4:e F4:e F4:e E4 E4:e | F4 F4:e G4 G4:e | F4 F4:e F4 E4:e | F4:q.~ F4 r:e | F4:e F4:e F4:e E4 E4:e | F4 F4:e G4 G4:e | F4 F4:e F4 E4:e | F4:q.~ F4:e r:e F4:e | F4 F4:e A4 F4:e | F4 F4:e E4 F4:e | F4 F4:e E4 F4:e | F4:q. E4 r:e | F4:e F4:e F4:e E4 E4:e | F4 F#4:e G4 G4:e | F4 F4:e F4 E4:e | F4:e D4:e Bb3:e C4 r:e
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          C4:e C4:e C4:e C4 C4:e | C4 C4:e D4 D4:e | C4 D4:e C4:e B3:e Bb3:e | A3:q.~ A3 r:e | C4:e C4:e C4:e C4 C4:e | C4 C4:e D4 D4:e | C4 D4:e C4:e B3:e Bb3:e | A3:q.~ A3:e r:e A3:e | A3:e C4:e A3:e D4 A3:e | A3 A3:e C4 C4:e | Bb3 C4:e C4 C4:e | C4:q.~ C4 r:e | C4:e C4:e C4:e C4 C4:e | C4 C4:e D4 D4:e | C4 D4:e C4:e B3:e Bb3:e | A3:e Bb3:e G3:e A3 r:e
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          F3:e F3:e F3:e G3 G3:e | A3 A3:e Bb3 Bb3:e | A3 Bb3:e C4 C3:e | F3:q.~ F3 r:e | F3:e F3:e F3:e G3 G3:e | A3 A3:e Bb3 Bb3:e | A3 Bb3:e C4 C3:e | F3:q.~ F3:e r:e F3:e | F3 F3:e D3 F3:e | F3 F3:e A3 A3:e | Bb3 A3:e G3 F3:e | C3:q.~ C3 r:e | F3:e F3:e F3:e G3 G3:e | A3 A3:e Bb3 Bb3:e | A3 Bb3:e C4 C3:e | F3:q.~ F3 r:e
+        `,
+      },
+    ],
+  },
+  {
+    slug: "the-last-rose-of-summer",
+    part: "Violin 1",
+    title: "The Last Rose of Summer",
+    composer: "Traditional (Irish air), words by Thomas Moore",
+    genre: "folk",
+    key: "D major",
+    fifths: 2,
+    time: [3, 4],
+    bpm: 63,
+    pickup: 1,
+    level: "Easy",
+    source: "https://archive.org/details/mostpopularhomes00nobl/page/n40",
+    notes: `
+      D4:e. E4:s | F#4 D5:e C#5:e B4:e. A4:s | A4:e F#4:q. D4:e. E4:s | F#4:e A4 F#4:e E4:e. D4:s |
+      D4:h D4:e. E4:s | F#4 D5:e C#5:e B4:e. A4:s | A4:e F#4:q. D4:e. E4:s | F#4:e A4 F#4:e E4:e. D4:s |
+      D4:h A4:e. F#4:s | D5:q. C#5:e B4:e. A4:s | A4 F#4 A4:e. F#4:s | D5:q. C#5:e B4:e A#4:e |
+      B4 D5 D4:e. E4:s | F#4 D5:e. C#5:s B4:e. A4:s | A4:e F#4:q. D4:e. E4:s | F#4:e A4 F#4:e E4:e. D4:s |
+      D4:h
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          D4:e. D4:s | D4 F#4 G4:e. F#4:s | F#4:e D4:q. D4 | D4:e F#4 D4:e C#4:e. D4:s | D4:h D4:e. C#4:s | D4 F#4 G4:e. F#4:s | F#4:e D4:q. D4 | D4:e F#4 D4:e C#4:e. D4:s | D4:h D4 | F#4:q. F#4:e D4:e. F#4:s | F#4 D4 D4 | F#4:q. E4:e D4:e C#4:e | D4:h D4:e. D4:s | D4 F#4 G4:e. F#4:s | F#4:e D4:q. D4 | D4:e F#4 D4:e C#4 | D4:h
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          F#3:e. G3:s | A3 A3 D4 | D4:e A3:q. F#3:e. G3:s | A3:e~ A3 A3:e G3:e. F#3:s | F#3:h F#3:e. G3:s | A3 A3 D4 | D4:e A3:q. F#3:e. G3:s | A3:e~ A3 A3:e G3:e. F#3:s | F#3:h F#3:e. A3:s | A3:q. A3:e B3:e. D4:s | D4 A3 F#3:e. A3:s | B3:q. G3:e F#3 | F#3:h F#3:e. G3:s | A3 A3 D4 | D4:e A3:q. F#3:e. G3:s | A3:e~ A3 A3:e G3:e. F#3:s | F#3:h
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          D3:e. D3:s | D3 D3 D3 | D3:e D3:q. D3 | A2:e~ A2 A2:e A2 | D3:h D3:e. D3:s | D3 D3 D3 | D3:e D3:q. D3 | A2:e~ A2 A2:e A2 | D3:h D3 | D3:q. G3:e G3:e. D3:s | D3 D3 D3 | B2:q. E3:e F#3 | B2:h D3:e. D3:s | D3 D3 D3 | D3:e D3:q. D3 | A2:e~ A2 A2:e A2 | D3:h
+        `,
+      },
+    ],
+  },
+  {
+    slug: "loch-lomond",
+    title: "Loch Lomond",
+    composer: "Traditional (Scottish)",
+    genre: "folk",
+    key: "F major",
+    fifths: -1,
+    time: [4, 4],
+    bpm: 76,
+    pickup: 1,
+    level: "Easy",
+    source: "https://archive.org/details/heartsongsdearto00chap/page/n423",
+    notes: `
+      C4:e E4:e | F4 F4:e G4:e A4 G4:e. F4:s | G4 G4:e F4:e D4 C4:e E4:e | F4 F4:e F4:e F4 A4:e C5:e |
+      D5:h C5 C5:e C5:e | D5:e D5:e D5:e C5:e A4 A4:e C5:e | Bb4:e A4:e G4:e F4:e D4 C4:e E4:e | F4:s F4:e. A4:s C5:e. D5 C5:e A4:e |
+      G4:h F4 C4 | F4 F4:e G4:e A4 A4:e G4:e | F4 F4:e D4:e C4 C4:e E4:e | F4 F4:e F4:e F4:e A4 C5:e |
+      D5:h C5 C5 | D5 D5:e C5:e A4 A4:e C5:e | Bb4:e A4:e G4:e F4:e D4 C4:e E4:e | F4:s F4:e. A4:s C5:e. D5 C5:e A4:e |
+      G4:h F4:h~ | F4 r r
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          C3 | F2 F2 F2 F2 | F2 F2 F2 F2 | F2 E2 D2 C2 | Bb2 G2 C2 A2 | D2:h C2:h | G2 A2 Bb2 C2 | D2 C2 Bb2 A2 | C2:h F2 E2 | F2 D2 A2 A2 | Bb2 G2 C2 Bb2 | A2 G2 F2 F2 | Bb2 G2 A2 A2 | D2 D2 C2 C2 | G2 A2 Bb2 Bb2 | A2 F2 Bb2 A2 | C2 C2 F2 C2 | F2:h r
+        `,
+      },
+    ],
+  },
+  {
+    slug: "aura-lee",
+    part: "Violin 1",
+    title: "Aura Lee",
+    composer: "George R. Poulton (1861), transposed from A♭ to G",
+    genre: "folk",
+    key: "G major",
+    fifths: 1,
+    time: [4, 4],
+    bpm: 72,
+    level: "Easy",
+    source: "https://archive.org/details/mostpopularhomes00nobl/page/n60",
+    notes: `
+      D4 G4 F#4 G4 | A4 E4 A4:h | G4:q. F#4:e E4 F#4 | G4:h D4:h |
+      D4 G4 F#4 G4 | A4:q. E4:e A4:h | G4 F#4 E4 F#4 | G4:w |
+      F#4:q. F#4:e F#4:h | G4:q. G4:e G4:h | B4:q. A4:e G4 A4 | B4:w |
+      B4 B4 C5 B4 | A4:q. E4:e A4:q. G4:e | F#4:e F#4:q. B4:q. A4:e | G4:w
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          B3 B3 B3 B3 | C4 C4 C4:h | D4:q. D4:e C4 C4 | B3:h D4:h | B3 B3 B3 B3 | C4:q. C4:e C4:h | D4 D4 C4 C4 | B3:w | B3:q. B3:e B3:h | B3:q. B3:e B3:h | D4:q. C4:e B3 C4 | D4:w | D4 D4 E4 D4 | C4:q. A3:e C4:q. B3:e | A3:e A3:q. D4:q. C4:e | B3:w
+        `,
+      },
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          G2 r D3 r | C2 r C3 r | D2 r D3 r | G2 r D3 r | G2 r D3 r | C2 r C3 r | D2 r D3 r | G2:w | B2 r B2 r | E2 r B2 r | G2 r D3 r | G2:w | G2 r D3 r | C2 r C3 r | D2 r D3 r | G2:w
+        `,
+      },
+    ],
+  },
+  {
+    slug: "believe-me-if-all-those-endearing-young-charms",
+    part: "Violin 1",
+    title: "Believe Me, If All Those Endearing Young Charms",
+    composer: "Traditional (Irish air), words by Thomas Moore, arranged by E. J. Biedermann, transposed from E♭ to D",
+    genre: "folk",
+    key: "D major",
+    fifths: 2,
+    time: [6, 8],
+    bpm: 66,
+    pickup: 0.5,
+    level: "Easy",
+    source: "https://archive.org/details/mostpopularhomes00nobl/page/n33",
+    notes: `
+      F#4:s E4:s | D4:e. E4:s D4:e D4:e F#4:e A4:e | G4:e B4:e D5:e D5 C#5:s B4:s | A4:e. G4:s F#4:e E4:e. D4:s E4:e |
+      F#4:q.~ F#4:e r:e F#4:s E4:s | D4:e. E4:s D4:e D4:e F#4:e A4:e | G4:e B4:e D5:e D5 C#5:s B4:s | A4:e D5:e F#4:e E4:e. D4:s E4:e |
+      D4:q.~ D4:e r:e A4:s G4:s | F#4:e A4:e D5:e D5 A4:s A4:s | B4:e G4:e D5:e D5 C#5:s B4:s | A4:e. G4:s F#4:e E4:e. D4:s E4:e |
+      F#4:q.~ F#4:e r:e F#4:s E4:s | D4:e. E4:s D4:e D4:e F#4:e A4:e | G4:e B4:e D5:e D5 C#5:s B4:s | A4:e D5:e F#4:e E4:e. D4:s E4:e |
+      D4:q.~ D4:e r:e
+    `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          D4:e | D4:e. D4:s D4:e D4:e D4:e D4:e | D4:e D4:e D4:e G4 A4:s G4:s | F#4:e. E4:s D4:e C#4:e. B3:s C#4:e | D4:q.~ D4:e r:e D4:s D4:s | D4:e. D4:s D4:e D4:e D4:e D4:e | D4:e D4:e D4:e F4 F4:s~ F4:s | F#4:e F#4:e D4:e C#4:e. C#4:s C#4:e | D4:q.~ D4:e r:e F#4:s E4:s | D4:e D4:e F#4:e F#4 F#4:s F#4:s | G4:e D4:e D4:e G4 A4:s G4:s | F#4:e. E4:s D4:e C#4:e. B3:s C#4:e | D4:q.~ D4:e r:e D4:s D4:s | D4:e. D4:s D4:e D4:e D4:e D4:e | D4:e D4:e D4:e F4 F4:s F4:s | F#4:e F#4:e D4:e C#4:e. C#4:s C#4:e | A3:q.~ A3:e r:e
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          A3:s G3:s | F#3:e. G3:s F#3:e F#3:e A3:e C4:e | B3:e B3:e B3:e B3 D4:s D4:s | D4:e. D4:s D4:e A3:e. A3:s A3:e | A3:q.~ A3:e r:e A3:s G3:s | F#3:e. G3:s F#3:e F#3:e A3:e C4:e | B3:e B3:e B3:e B3 C#4:s D4:s | D4:e D4:e A3:e G3:e. G3:s G3:e | F#3:q.~ F#3:e r:e F#3:s G3:s | A3:e F#3:e A3:e A3 D4:s D4:s | D4:e B3:e B3:e B3 D4:s D4:s | D4:e. D4:s D4:e A3:e. A3:s A3:e | A3:q.~ A3:e r:e A3:s G3:s | F#3:e. G3:s F#3:e F#3:e A3:e C4:e | B3:e B3:e B3:e B3 C#4:s D4:s | D4:e D4:e A3:e G3:e. G3:s G3:e | F#3:q.~ F#3:e r:e
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          D3:e | D3:e. D3:s D3:e D3:e D3:e D3:e | G3:e G3:e G3:e G3 G3:s G3:s | D3:e. D3:s D3:e A3:e. A3:s A2:e | D3:q.~ D3:e r:e D3:s D3:s | D3:e. D3:s D3:e D3:e D3:e D3:e | G3:e G3:e G3:e G#3 G#3:s G#3:s | A3:e A3:e A3:e A2:e. A2:s A2:e | D3:q.~ D3:e r:e D3:s D3:s | D3:e D3:e D3:e D3 D3:s D3:s | G3:e G3:e G3:e G3 G3:s G3:s | A3:e. A3:s A3:e A2:e. A2:s A2:e | D3:q.~ D3:e r:e D3:s D3:s | D3:e. D3:s D3:e D3:e D3:e D3:e | G3:e G3:e G3:e G#3 G#3:s G#3:s | A3:e A3:e A3:e A2:e. A2:s A2:e | D3:q.~ D3:e r:e
+        `,
+      },
+    ],
+  },
+  {
+    slug: "beautiful-dreamer",
+    title: "Beautiful Dreamer",
+    composer: "Stephen C. Foster (1864)",
+    genre: "folk",
+    key: "E♭ major",
+    fifths: -3,
+    time: [9, 8],
+    bpm: 72,
+    level: "Intermediate",
+    source: "https://archive.org/details/heartsongsdearto00chap/page/n129",
+    notes: `
+      Eb5:e D5:e Eb5:e Bb4:q. G4:q. | F4:e E4:e F4:e C5:h. | Bb4:e D5:e C5:e C5:e Bb4:e Ab4:e Ab4:e G4:e F4:e | G4:h.~ G4:q. |
+      Eb5:e D5:e Eb5:e Bb4:q. G4:q. | F4:e E4:e F4:e C5:h. | Bb4:e D5:e C5:e C5:e Bb4:e Ab4:e Ab4:e G4:e F4:e | Eb4:h.~ Eb4:q. |
+      Bb4:e Ab4:e F4:e D4:q. C5:q. | C5:e Bb4:e G4:e Eb4:h. | Eb5:e D5:e Eb5:e C5:q. F5 Eb5:e | D5:e Eb5:e C5:e Bb4:h. |
+      Eb5:e D5:e Eb5:e Bb4:q. G4:q. | F4:e E4:e F4:e C5:h. | Bb4:e D5:e C5:e C5:e Bb4:e Ab4:e Ab4:e G4:e F4:e | G4:h.~ G4:q. |
+      C5:e D5:e Eb5:e Eb5:e Bb4:e G4:e Ab4:e G4:e F4:e | Eb4:h. r:q.
+    `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          Eb2:h. r:q. | Ab2:h. r:q. | Bb2:h. r:q. | Eb2:h. r:q. | Eb2:h. r:q. | Ab2:h. r:q. | Bb2:h. r:q. | Eb2:h. r:q. | Bb2:q. F3:q. Bb2:q. | Eb3:q. G3:q. Eb3:q. | F3:q. A3:q. F3:q. | Bb3:q. Bb2:q. r:q. | Eb2:h. r:q. | Ab2:h. r:q. | Bb2:h. r:q. | Eb2:q. D2:q. C2:q. | Ab2:q. Bb2:q. Bb2:q. | Eb2:h. r:q.
+        `,
+      },
+    ],
+  },
 ];
 
 /** Every page the player can show: the tunes plus the generated scales. */
