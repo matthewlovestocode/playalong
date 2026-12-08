@@ -198,6 +198,7 @@ export const tunes: (Tune & { genre: Genre })[] = [
   },
   {
     slug: "amazing-grace",
+    part: "Violin 1",
     title: "Amazing Grace",
     composer: "Traditional (“New Britain”, 1829)",
     genre: "holiday",
@@ -214,6 +215,30 @@ export const tunes: (Tune & { genre: Genre })[] = [
       D5:q. B4:e D5:e B4:e | G4:h D4 | E4:q. G4:e G4:e E4:e | D4:h D4 |
       G4:h B4:e G4:e | B4:h A4 | G4:h. | G4:h
     `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          B3 | B3:h D4 | D4:h C4 | B3:h C4 | B3:h B3 | B3:h B3 | D4:h D4 | D4:h. | D4:h D4 | D4:h D4:e B3:e | D4:h D4 | C4:q. D4:e C4 | B3:h D4 | B3:h D4 | D4:h C4 | B3:h. | B3:h
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          G3 | D3:h G3 | G3:h F#3 | G3:h G3 | G3:h G3 | D3:h G3 | G3:h F#3 | G3:h. | G3:h G3 | B3:h B3 | G3:h G3 | G3:h E3:e G3:e | G3:h G3 | G3:h G3:e B3:e | G3:h F#3 | G3:h. | G3:h
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          G2 | G2:h G2:e B2:e | D3:h D3 | E3:h C3 | G2:h G2 | G2:h G2:e B2:e | D3:h C3 | B2:h. | B2:h G2 | G3:h G3 | B2:h B2 | C3:q. B2:e C3 | G2:h B2 | E3:h D3 | D3:h D3 | G2:h. | G2:h
+        `,
+      },
+    ],
   },
   {
     slug: "petzold-minuet-in-g",
@@ -1068,6 +1093,15 @@ export const tunes: (Tune & { genre: Genre })[] = [
       A5:q. E6:e | A5:q. C#6:e | A5:e C#6:e A5:e E6:e | A5 A5 |
       A5 r
     `,
+    accompaniment: [
+      {
+        name: "Bass",
+        instrument: "cello",
+        notes: `
+          r | A3:h | A3:h | A3 A3 | A3:h | E3:h | E3:h | E3 B2:e B3:e | E3 :|: r | C3:e C4:e E3:e E4:e | G3 r | C3:e C4:e E3:e E4:e | G3 r | A2:e A3:e C3:e C4:e | E3 r | A2:e A3:e C3:e C4:e | E3 r | A3:h | A3:h | A3 A3 | F3:h | E3 D3 | C3 D3 | E3 E3 | A2 :|: r | A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | D3:e D3:e D#3:e D#3:e | E3:e E3:e E3:e E3:e | A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | D3:e D3:e E3:e E3:e | A2 :|: r | F#3:h | G#3:h | F#3:h | E#3:h | F#3:h | G#3:h | G#3:h | C#4 :|: r | A3:h | B3 G#3 | A3:h | E3:h | A3:h | B3 G#3 | A3:e F#3:e D3:e E3:e | A2:e A3:e r | F#3:h | G#3:h | F#3:h | C#3 F#3 | B2:h | B2:h | C#3 C#3 | F#3 :|: r | A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | D3:e D3:e D#3:e D#3:e | E3:e E3:e E3:e E3:e | A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | D3:e D3:e E3:e E3:e | A2 :|: r | A3:h | A3:h | A3 A3 | A3:h | E3:h | E3:h | E3 B2:e B3:e | E3 :|: r | C3:e C4:e E3:e E4:e | G3 r | C3:e C4:e E3:e E4:e | G3 r | A2:e A3:e C3:e C4:e | E3 r | A2:e A3:e C3:e C4:e | E3 r | A3:h | A3:h | A3 A3 | F3:h | E3 D3 | C3 D3 | E3 E3 | A2 :|: r | A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | D3:e D3:e D#3:e D#3:e | E3:e E3:e E3:e E3:e | A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | D3:e D3:e E3:e E3:e | [1 A2 :| [2 A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | D3:e D3:e D3:e D3:e | A3:e A3:e A3:e A3:e | E3:e E3:e E3:e E3:e | A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | D3:e D3:e D3:e D3:e | A3:e A3:e A3:e A3:e | E3:e E3:e E3:e E3:e | A3:h | A3:h | A3:h | A3:h | A3:h | A3:h | E3:h | A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | D3:e D3:e D3:e D3:e | A3:e A3:e A3:e A3:e | E3:e E3:e E3:e E3:e | A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | A3:e A3:e A3:e A3:e | A2 A2 | A2 r
+        `,
+      },
+    ],
   },
   {
     slug: "mozart-minuet-in-f-k2",
@@ -5651,6 +5685,7 @@ export const tunes: (Tune & { genre: Genre })[] = [
   },
   {
     slug: "away-in-a-manger",
+    part: "Violin 1",
     title: "Away in a Manger",
     composer: "James R. Murray",
     genre: "holiday",
@@ -5664,6 +5699,30 @@ export const tunes: (Tune & { genre: Genre })[] = [
       D5 | D5:q. C5:e B4 | B4 A4 G4 | G4 F#4 E4 | D4:h D4 | D4:q. E4:e D4 | D4 A4 F#4 | E4 D4 G4 | B4:h D5 |
       D5:q. C5:e B4 | B4 A4 G4 | G4 F#4 E4 | D4:h D4 | C5:q. B4:e A4 | B4 A4 G4 | A4 E4 F#4 | G4:h
     `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          G4 | G4:q. A4:e G4 | G4 D4 D4 | E4 D4 C4 | B3:h B3 | C4:q. C4:e C4 | C4 C4 C4 | C4 B3 D4 | G4:h G4 | G4:q. A4:e G4 | G4 D4 D4 | E4 D4 C4 | B3:h D4 | F#4:q. G4:e F#4 | G4 D4 D4 | E4 C4 D4 | D4:h
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          B3 | B3:q. E4:e D4 | D4 C4 B3 | C4 G3 G3 | G3:h G3 | F#3:q. F#3:e F#3 | F#3 F#3 A3 | G3 G3 B3 | D4:h B3 | B3:q. E4:e D4 | D4 C4 B3 | C4 G3 G3 | G3:h G3 | A3:q. D4:e D4 | D4 C4 B3 | A3 A3 C4 | B3:h
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          G3 | G3:q. G3:e G3 | G3 G3 G3 | C3 C3 C3 | G2:h G2 | D3:q. D3:e D3 | D3 D3 D3 | G3 G3 G3 | G3:h G3 | G3:q. G3:e G3 | G3 G3 G3 | C3 C3 C3 | G2:h B2 | D3:q. D3:e D3 | G3 G3 G3 | C3 A2 D3 | G3:h
+        `,
+      },
+    ],
   },
   {
     slug: "bridal-chorus",
@@ -5697,6 +5756,7 @@ export const tunes: (Tune & { genre: Genre })[] = [
   },
   {
     slug: "good-king-wenceslas",
+    part: "Violin 1",
     title: "Good King Wenceslas",
     composer: "Traditional (Piae Cantiones, 1582)",
     genre: "holiday",
@@ -5709,6 +5769,42 @@ export const tunes: (Tune & { genre: Genre })[] = [
       G4 G4 G4 A4 | G4 G4 D4:h | E4 D4 E4 F#4 | G4:h G4:h | G4 G4 G4 A4 | G4 G4 D4:h | E4 D4 E4 F#4 | G4:h G4:h |
       D5 C5 B4 A4 | B4 A4 G4:h | E4 D4 E4 F#4 | G4:h G4:h | D4 D4 E4 F#4 | G4 G4 A4:h | D5 C5 B4 A4 | G4:h C5:h | G4:w
     `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          D4 D4 E4 D4 | D4 E4 A3:h | C4 D4 C4 C4 | D4:h D4:h |
+          D4 D4 E4 D4 | D4 E4 A3:h | C4 D4 C4 C4 | D4:h D4:h |
+          G4 G4 G4 F#4 | G4 F#4 E4:h | G3 D4 C4 C4 | D4:h D4:h |
+          D4 D4 C4 C4 | B3 B3 D4:h | D4 G4 G4 F#4 | G4:h E4:h |
+          D4:w
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          B3 B3 B3 A3 | B3 C4 F#3:h | G3 G3 G3 A3 | B3:h B3:h |
+          B3 B3 B3 A3 | B3 C4 F#3:h | G3 G3 G3 A3 | B3:h B3:h |
+          D4 E4 D4 D4 | D4 D4 B3:h | C4 G3 G3 A3 | B3:h B3:h |
+          G3 G3 G3 A3 | G3 G3 F#3:h | G3 E4 D4 D4 | B3:h C4:h |
+          B3:w
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          G3 G3 E3 F#3 | G3 C3 D3:h | C3 B2 C3 A2 | G2:h G2:h |
+          G3 G3 E3 F#3 | G3 C3 D3:h | C3 B2 C3 A2 | G2:h G2:h |
+          B2 C3 D3 D3 | G3 D3 E3:h | C3 B2 C3 A2 | G2:h G2:h |
+          B2 B2 C3 A2 | E3 E3 D3:h | B2 C3 D3 D3 | E3:h C3:h |
+          G3:w
+        `,
+      },
+    ],
   },
   {
     slug: "happy-birthday-to-you",
@@ -5775,6 +5871,7 @@ export const tunes: (Tune & { genre: Genre })[] = [
   },
   {
     slug: "silent-night",
+    part: "Violin 1",
     title: "Silent Night",
     composer: "Franz Xaver Gruber",
     genre: "holiday",
@@ -5788,6 +5885,45 @@ export const tunes: (Tune & { genre: Genre })[] = [
       A4:h A4 | C5:q. B4:e A4 | G4:q. A4:e G4 | E4:h. | A4:h A4 | C5:q. B4:e A4 | G4:q. A4:e G4 | E4:h. |
       D5:h D5 | F5:q. D5:e B4 | C5:h. | E5:h. | C5 G4 E4 | G4:q. F4:e D4 | C4:h.~ | C4:h.
     `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          E4:q. F4:e E4 | C4:h. | E4:q. F4:e E4 | C4:h. |
+          F4:h F4 | D4:h. | E4:h E4 | E4:h. |
+          F4:h F4 | A4:q. G4:e F4 | E4:q. F4:e E4 | C4:h. |
+          F4:h F4 | A4:q. G4:e F4 | E4:q. F4:e E4 | C4:h. |
+          F4:h F4 | B4:q. F4:e D4 | E4:h. | G4:h. |
+          E4:q. G4:e C4 | E4:q. D4:e B3 | C4:h.~ | C4:h.
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          C4:h C4 | G3:h. | C4:h C4 | G3:h. |
+          B3:h B3 | G3:h. | G3:h G3 | C4:h. |
+          C4:h C4 | A3:q. B3:e C4 | C4:q. C4:e C4 | G3:h. |
+          C4:h C4 | A3:q. B3:e C4 | C4:q. C4:e C4 | G3:h. |
+          B3:h B3 | D4:q. B3:e G3 | G3:h. | C4:h. |
+          C4:h G3 | G3:q. G3:e F3 | E3:h.~ | E3:h.
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          C3:h C3 | C3:h. | C3:h C3 | C3:h. |
+          G3:h G3 | G3:h. | C3:h C3 | C3:h. |
+          F3:h F3 | F3:q. F3:e F3 | C3:q. C3:e C3 | C3:h. |
+          F3:h F3 | F3:q. F3:e F3 | C3:q. C3:e C3 | C3:h. |
+          G3:h G3 | G3:q. G3:e G3 | C3:h.~ | C3:h. |
+          G3:h G3 | G2:q. G2:e G2 | C3:h.~ | C3:h.
+        `,
+      },
+    ],
   },
   {
     slug: "angels-we-have-heard-on-high",
@@ -5859,6 +5995,7 @@ export const tunes: (Tune & { genre: Genre })[] = [
   },
   {
     slug: "joy-to-the-world",
+    part: "Violin 1",
     title: "Joy to the World",
     composer: "Lowell Mason (attr. Handel)",
     genre: "holiday",
@@ -5873,6 +6010,42 @@ export const tunes: (Tune & { genre: Genre })[] = [
       F#4 F#4 F#4 F#4:e G4:e | A4:h. G4:e F#4:e | E4 E4 E4 E4:e F#4:e | G4:h. F#4:e E4:e |
       D4 D5:h B4 | A4:q. G4:e F#4 G4 | F#4:h E4:h | D4:w
     `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          F#4:h A4:q. G4:e | F#4:h. E4 | D4:h C#4:h | D4:h. A4 |
+          G4:h. G4 | E4:h. E4 | F#4:h. F#4 | F#4 A4 G4 F#4 |
+          F#4:q. E4:e F#4 F#4 | F#4 A4 G4 F#4 | F#4:q. E4:e D4 D4 | D4 D4 D4 D4:e E4:e |
+          F#4:h. E4:e D4:e | C#4 C#4 C#4 C#4:e D4:e | E4:h. D4:e C#4:e | D4 F#4:h G4 |
+          F#4:q. E4:e D4 E4 | D4:h C#4:h | D4:w
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          D4:h D4:q. D4:e | D4:h. B3 | A3:h. A3 | F#3:h. D4 |
+          D4:h. D4 | A3:h. A3 | A3:h. A3 | A3:h D4:h |
+          D4:h A3 A3 | A3:h D4:h | D4:h A3 r | r:h. A3 |
+          A3 A3 A3 A3 | A3:w | A3 A3 A3 A3 | F#3 A3:h D4 |
+          D4:h. B3 | A3:h A3 G3 | F#3:w
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          D3:h D3:q. D3:e | D3:h. G2 | A2:w | D3:h. F#3 |
+          G3:h. G3 | A3:h. A3 | D3:h. D3 | D3:h D3:h |
+          D3:h. D3 | D3:h D3:h | D3:h. r | r:h. D3 |
+          D3 D3 D3 D3 | A3:h. A2~ | A2:h A2 A2 | D3:h. D3 |
+          D3:h. G2 | A2:h A2:h | D3:w
+        `,
+      },
+    ],
   },
   {
     slug: "londonderry-air",
@@ -5910,6 +6083,7 @@ export const tunes: (Tune & { genre: Genre })[] = [
   },
   {
     slug: "o-come-all-ye-faithful",
+    part: "Violin 1",
     title: "O Come, All Ye Faithful",
     composer: "John Francis Wade (attr.)",
     genre: "holiday",
@@ -5924,9 +6098,34 @@ export const tunes: (Tune & { genre: Genre })[] = [
       D5:h C5 B4 | C5:h B4:h | A4 B4 G4 A4 | F#4:q. E4:e D4 G4 | G4 F#4 G4 A4 | G4:h D4 B4 |
       B4 A4 B4 C5 | B4:h A4 B4 | C5 B4 A4 G4 | F#4:h G4 C5 | B4:h A4:q. G4:e | G4:h.
     `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          D4 | D4:h D4 B3 | D4:h D4:h | D4 D4 D4 E4 | D4:h D4 B3 | B3 C#4 D4 C#4 | D4 D4 D4 D4 | D4:h C#4:q. D4:e | D4:w | D4:h E4:e F#4:e G4 | E4 F#4 G4:h | D4 D4 E4 E4 | D4:h D4 G4 | G4 F#4 G4 A4 | G4:h D4 D4 | D4 D4 D4 F#4 | G4:h F#4 G4 | E4:e F#4:e G4 D4 C#4 | D4:h D4 E4 | D4:h D4:q. B3:e | B3:h.
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          B3 | B3:h G3 G3 | F#3:h A3:h | G3 A3 G3 G3 | G3:h F#3 G3 | G3:h A3 A3 | D3 B3 F#3 E3 | A3:h G3:q. F#3:e | F#3:w | B3:h C4 D4 | C4:h D4:h | D4 G3 B3 C4 | A3:q. G3:e F#3 r | r:w | r:w | r:w | r:h r D4 | C4 D4 A3 A3 | A3:h G3:h | G3:h F#3:q. G3:e | G3:h.
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          G2 | G2:h B2 G2 | D3:h F#3:h | G3 F#3 G3 C3 | D3:h D3 E3 | E3:h D3 A2 | A2 G2 F#2 G2 | A2:h A2:q. D3:e | D3:w | B3:h A3 G3 | A3:h G3:h | F#3 G3 E3 C3 | D3:h D3 r | r:w | r:w | r:w | r:h r G3 | A3 G3 F#3 E3 | D3 C3 B2 C3 | D3:h D3:q. G2:e | G2:h.
+        `,
+      },
+    ],
   },
   {
     slug: "o-little-town-of-bethlehem",
+    part: "Violin 1",
     title: "O Little Town of Bethlehem",
     composer: "Lewis H. Redner",
     genre: "holiday",
@@ -5940,6 +6139,30 @@ export const tunes: (Tune & { genre: Genre })[] = [
       B4 | B4 B4 A#4 B4 | D5 C5 E4 A4 | G4 F#4:e G4:e A4 D4 | B4:h. B4 | B4 B4 E5 D5 | D5 C5 E4 A4 | G4 F#4:e G4:e B4:q. A4:e | G4:h. B4 |
       B4 B4 A4 G4 | F#4:h F#4 F#4 | E4 F#4 G4 A4 | B4:h. B4 | B4 B4 A#4 B4 | D5 C5 E4 E5 | D5 G4 B4:q. A4:e | G4:h.
     `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          D4 | D4 D4 C#4 D4 | F4 E4 C4 E4 | D4 D4 D4 D4 | D4:h. D4 | D4 G4 G#4 G#4 | A4 E4 C4 E4 | D4 D4 F#4:q. F#4:e | G4:h. G4 | G4 G4 F#4 E4 | Eb4:h Eb4 Eb4 | E4 F#4 G4 E4 | F#4:h. G4 | D4 D4 C#4 D4 | E4 E4 C4 E4:e F#4:e | G4 C#4 D4:q. C4:e | B3:h.
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          G3 | G3 G3 G3 G3 | G#3 A3 A3 C4 | B3 A3:e B3:e C4 C4 | B3:h. G3 | G3 B3 B3 E4 | E4 E4 E4 C4 | B3 A#3:e B3:e D4:q. C4:e | B3:h. D4 | D4 B3 C4 C#4 | Eb4:h Eb4 B3 | E3 F#3 G3 E4 | Eb4:h. D4 | D4 B3 G3 G3 | G#3 A3 A3 C4 | B3 A3:e G3:e G3:q. F#3:e | G3:h.
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          G3 | G3 G3 G3 G3 | C3 C3 C3 C3 | D3 D3 D3 D3 | G3:h. G3 | G3 F3 E3 E3 | A3 A3 A2 C3 | D3:q. D3:e D3:q. D3:e | G3:h. G3 | G3 G3 A3 A#3 | B3:h B3 B2 | E3 F#3 G3 C4 | B3:h. G3 | G3 G3 G3 G3 | C3 C3 C3 C3 | D3 E3 D3:q. D3:e | G2:h.
+        `,
+      },
+    ],
   },
   {
     slug: "skye-boat-song",
@@ -5959,6 +6182,7 @@ export const tunes: (Tune & { genre: Genre })[] = [
   },
   {
     slug: "the-first-noel",
+    part: "Violin 1",
     title: "The First Noel",
     composer: "Traditional (English carol)",
     genre: "holiday",
@@ -5972,6 +6196,33 @@ export const tunes: (Tune & { genre: Genre })[] = [
       F#4:e E4:e |: D4:q. E4:e F#4:e G4:e | A4:h B4:e C#5:e | D5 C#5 B4 | A4:h B4:e C#5:e | D5 C#5 B4 | A4 B4 C#5 | D5 A4 G4 | F#4:h F#4:e E4:e :|
       D4:q. E4:e F#4:e G4:e | A4:h D5:e C#5:e | B4:h B4 | A4:h. | D5 C#5 B4 | A4 B4 C#5 | D5 A4 G4 | F#4:h
     `,
+    accompaniment: [
+      {
+        name: "Violin 2",
+        instrument: "violin",
+        notes: `
+          D4 |: A3:h D4 | E4:h E4 | A4 A4 G4 | F#4:h D4:e E4:e | A4 F#4 G4 | A4 D4 G4 | F#4 F#4 E4 | D4:h C#4 :|
+          A3:h D4 | C#4:h F#4 | G4:h G4 | F#4:h A4 | F#4 F#4 G4 | F#4:h G4 | F#4:h E4 | D4:h
+        `,
+      },
+      {
+        name: "Viola",
+        instrument: "cello",
+        clef: "alto",
+        notes: `
+          A3:e G3:e |: F#3:h D4 | C#4:h B3 | A3 A3 B3:e C#4:e | D4:h B3:e A3:e | A3 A3 C#4 | D4 B3 G3 | A3 D4 A3 | A3:h A3:e G3:e :|
+          F#3:h B3 | A3:h A3 | B3:q. C#4:e D4:e E4:e | F#4:h E4 | D4 D4 D4 | D4:h G3 | A3:h. | A3:h
+        `,
+      },
+      {
+        name: "Cello",
+        instrument: "cello",
+        notes: `
+          D3 |: D3:h B2 | A2 A3 G3 | F#3 F#3 G3 | D3:h G3:e G3:e | F#3 D3 E3 | F#3 G3 E3 | F#3:e G3:e A3 A3 | D3:h A2 :|
+          D3:h B2 | F#3:h D3 | G3:q. A3:e B3:e C#4:e | D4:h C#4 | B3 A3 G3 | D4 D3 E3 | F#3:e G3:e A3 A2 | D3:h
+        `,
+      },
+    ],
   },
   {
     slug: "we-three-kings",

@@ -95,7 +95,7 @@ export default function AboutPage() {
         </p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2">
           {[
-            ["Print a class set", "Use the Print button on any piece, as the full score or one part at a time. Make as many copies as you have students."],
+            ["Print a class set", "Use the Print button on any piece. Choose which parts to show first: the full score, or one part for each player. Make as many copies as you have students."],
             ["Hand it out and share it", "Email it to parents, put it in a shared folder, post it on your studio’s website."],
             ["Change it", "Download the MusicXML and open it in MuseScore, Finale, Sibelius or Dorico to add fingerings, bowings or a simpler version."],
             ["Sell or publish it, if you want", "Use it in your own method book or workbook. You don’t have to credit us."],
@@ -134,7 +134,7 @@ export default function AboutPage() {
           {[
             ["Follows you through the music", "Real engraved notation. The sounding note lights up and the page scrolls for you, through repeats and first and second endings."],
             ["Slows down", "Any tempo from 30 to 200 beats a minute, changed while it plays. Loop a passage, or count in a bar first."],
-            ["Plays with you", `Recorded violin, viola and cello. ${stats.accompanied} pieces have the other parts of the original, from second violin to continuo, with a mixer to set each one’s volume.`],
+            ["Plays with you", `Recorded violin, viola and cello. ${stats.accompanied} pieces have accompaniment: the other string parts of the original, from second violin to continuo, four-part harmony for carols, or a bass line from the piano part, with a mixer to set each one’s volume.`],
             ["Lets you play alone", "Mute the melody and play it yourself over the accompaniment or a metronome."],
             ["Grades each note", "“Check me” listens through your microphone and marks every note as right, early, late, sharp, flat, wrong or not heard, with a tally at the end. Hover a note to see how far off it was."],
             ["Teaches the basics", "Six lessons on reading music and holding the bow, a tuner, and scales and arpeggios in every key."],

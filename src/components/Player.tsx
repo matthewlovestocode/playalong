@@ -22,7 +22,38 @@ import {
   verdictOf,
 } from "@/lib/practice";
 import { extractScore, type PartInfo } from "@/lib/score";
-import { PRINT_PARTS_EVENT, type PrintPartsDetail } from "./PrintParts";
+
+/**
+ * How the score is drawn on screen: its size, and whether it wraps into
+ * lines or runs as one long line that scrolls sideways. Saved in the browser.
+ */
+type Layout = { zoom: number; oneLine: boolean };
+const LAYOUT_KEY = "score-layout";
+const MIN_ZOOM = 0.4;
+const MAX_ZOOM = 1.6;
+
+function savedLayout(): Layout {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LAYOUT_KEY) ?? "null") as Partial<Layout> | null;
+    if (saved && typeof saved.zoom === "number") {
+      return { zoom: clampZoom(saved.zoom), oneLine: Boolean(saved.oneLine) };
+    }
+  } catch {
+    // No storage, or something unreadable in it: use the defaults.
+  }
+  // On a phone, start smaller, so a line holds more than one bar.
+  return { zoom: window.innerWidth < 640 ? 0.6 : 1, oneLine: false };
+}
+
+function clampZoom(zoom: number) {
+  return Math.round(Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom)) * 10) / 10;
+}
+
+/** Sets the layout on the score, for the next render(). */
+function applyLayout(osmd: OpenSheetMusicDisplay, layout: Layout) {
+  osmd.Zoom = layout.zoom;
+  osmd.EngravingRules.RenderSingleHorizontalStaffline = layout.oneLine;
+}
 
 const MIN_BPM = 30;
 const MAX_BPM = 200;
@@ -42,28 +73,46 @@ function partSlug(name: string) {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-/** The part named in the address (?part=…), as an index into `names`. */
-function partFromAddress(names: string[]): number | null {
-  const wanted = new URLSearchParams(window.location.search).get("part");
-  const index = wanted ? names.findIndex((name) => partSlug(name) === wanted) : -1;
-  return index >= 0 ? index : null;
-}
-
 /**
- * Shows every part, or only the chosen one, engraves the score, and reads
- * it with that part as yours (the first part when showing them all).
+ * Which part is yours (played as the melody, highlighted and graded) and
+ * which parts are drawn. Hidden parts still play. Indexes are score order.
  */
-function engraveParts(osmd: OpenSheetMusicDisplay, chosen: number | null) {
-  showParts(osmd, chosen === null ? null : [chosen]);
-  osmd.render();
-  return extractScore(osmd, chosen ?? 0);
+type PartView = { yours: number; shown: boolean[] };
+
+/** The view the address asks for: ?part=viola&show=violin-1,viola */
+function viewFromAddress(names: string[]): PartView {
+  const params = new URLSearchParams(window.location.search);
+  const find = (slug: string) => names.findIndex((name) => partSlug(name) === slug);
+  const yours = Math.max(0, find(params.get("part") ?? ""));
+  const listed = params.get("show")?.split(",").map(find).filter((index) => index >= 0);
+  const shown = names.map((_, index) => (listed?.length ? listed.includes(index) : true));
+  shown[yours] = true;
+  return { yours, shown };
 }
 
-/** Shows only the parts listed (by index in the score), or every part with null. */
-function showParts(osmd: OpenSheetMusicDisplay, shown: number[] | null) {
+/** Puts the view in the address, so a link opens the same way. */
+function viewToAddress(view: PartView, names: string[]) {
+  const url = new URL(window.location.href);
+  if (view.yours === 0) url.searchParams.delete("part");
+  else url.searchParams.set("part", partSlug(names[view.yours]));
+  if (view.shown.every(Boolean)) url.searchParams.delete("show");
+  else {
+    url.searchParams.set(
+      "show",
+      names.filter((_, index) => view.shown[index]).map(partSlug).join(","),
+    );
+  }
+  // Commas read better in a shared link than %2C.
+  window.history.replaceState(window.history.state, "", url.toString().replace(/%2C/g, ","));
+}
+
+/** Shows the parts in the view, engraves the score and reads it with your part first. */
+function engraveParts(osmd: OpenSheetMusicDisplay, view: PartView | null) {
   osmd.Sheet.Instruments.forEach((instrument, index) => {
-    instrument.Visible = shown === null || shown.includes(index);
+    instrument.Visible = !view || view.shown[index] || index === view.yours;
   });
+  osmd.render();
+  return extractScore(osmd, view?.yours ?? 0);
 }
 
 const verdicts: { id: Verdict; label: string; color: string }[] = [
@@ -127,13 +176,9 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
   /** Names of the score's parts, in score order, for choosing one. */
   const [partNames, setPartNames] = useState<string[]>([]);
   /** The one part shown and played as yours, or null for the full score. */
-  const [chosenPart, setChosenPart] = useState<number | null>(null);
-  const chosenRef = useRef<number | null>(null);
-  useEffect(() => {
-    chosenRef.current = chosenPart;
-  }, [chosenPart]);
-  /** The parts to print, while printing a selection from the page's buttons. */
-  const printPartsRef = useRef<number[] | null>(null);
+  const [view, setView] = useState<PartView | null>(null);
+  const [layout, setLayout] = useState<Layout | null>(null);
+  const layoutRef = useRef<Layout | null>(null);
   /** Volume of each part, 0 to 1, yours first. */
   const [volumes, setVolumes] = useState<number[]>([]);
   const [clickVolume, setClickVolume] = useState(1);
@@ -194,10 +239,14 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
         const instruments = osmd.Sheet.Instruments;
         osmd.setOptions({ drawPartNames: instruments.length > 1 });
         const names = instruments.map((instrument) => instrument.Name);
-        const chosen = instruments.length > 1 ? partFromAddress(names) : null;
-        const score = engraveParts(osmd, chosen);
+        const initialView = instruments.length > 1 ? viewFromAddress(names) : null;
+        const initialLayout = savedLayout();
+        layoutRef.current = initialLayout;
+        setLayout(initialLayout);
+        applyLayout(osmd, initialLayout);
+        const score = engraveParts(osmd, initialView);
         setPartNames(names);
-        setChosenPart(chosen);
+        setView(initialView);
         osmd.cursor.show();
         cursorStep.current = 0;
         const highlighter = new NoteHighlighter(osmd);
@@ -310,10 +359,9 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
       container.style.width = pages ? `${PRINT_WIDTH_PX}px` : "";
       if (pages) osmd.setCustomPageFormat(PRINT_WIDTH_PX, PRINT_WIDTH_PX * PRINT_PAGE_RATIO);
       else osmd.setPageFormat("Endless");
-      // Printing a selection of parts shows just those; otherwise the view.
-      const printing = pages ? printPartsRef.current : null;
-      const chosen = chosenRef.current;
-      showParts(osmd, printing ?? (chosen === null ? null : [chosen]));
+      // Print at full size in wrapped lines, whatever the screen shows.
+      const screen = layoutRef.current ?? { zoom: 1, oneLine: false };
+      applyLayout(osmd, pages ? { zoom: 1, oneLine: false } : screen);
       osmd.render();
       elementsRef.current.clear();
       setHover(null);
@@ -323,10 +371,7 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
       else highlighterRef.current?.refresh();
     };
     const before = () => engrave(true);
-    const after = () => {
-      printPartsRef.current = null;
-      engrave(false);
-    };
+    const after = () => engrave(false);
     window.addEventListener("beforeprint", before);
     window.addEventListener("afterprint", after);
     return () => {
@@ -334,6 +379,31 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
       window.removeEventListener("afterprint", after);
     };
   }, [markNote, status]);
+
+  /** Draws the score at another size or layout, keeping marks and the highlight. */
+  const changeLayout = useCallback(
+    (next: Layout) => {
+      const osmd = osmdRef.current;
+      if (!osmd) return;
+      const tidy = { zoom: clampZoom(next.zoom), oneLine: next.oneLine };
+      layoutRef.current = tidy;
+      setLayout(tidy);
+      try {
+        localStorage.setItem(LAYOUT_KEY, JSON.stringify(tidy));
+      } catch {
+        // Not saved: it still applies to this page.
+      }
+      applyLayout(osmd, tidy);
+      osmd.render();
+      elementsRef.current.clear();
+      setHover(null);
+      for (const [index, result] of resultsRef.current) markNote(index, result);
+      highlighterRef.current?.refresh();
+      // Bring the playing note back into view.
+      osmd.cursor.update();
+    },
+    [markNote],
+  );
 
   /** Shows the details of the judged note under the pointer, if any. */
   const showDetail = useCallback((event: React.PointerEvent | React.MouseEvent) => {
@@ -391,14 +461,15 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
     setTally(emptyTally());
   }, [markNote]);
 
-  /** Shows only one part (or every part, with null) and makes it yours. */
-  const choosePart = useCallback(
-    (chosen: number | null) => {
+  /** Changes which part is yours and which parts are drawn. */
+  const changeView = useCallback(
+    (next: PartView) => {
       const osmd = osmdRef.current;
       const engine = engineRef.current;
       if (!osmd || !engine) return;
+      engine.pause();
       clearMarks();
-      const score = engraveParts(osmd, chosen);
+      const score = engraveParts(osmd, next);
       osmd.cursor.reset();
       cursorStep.current = 0;
       engine.setScore(score);
@@ -406,31 +477,19 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
       highlighterRef.current?.refresh();
       setStep(0);
       setStepCount(Math.max(1, score.steps.length));
+      // The mixer lists your part first: keep the other parts' volumes by name.
+      setVolumes(
+        score.parts.map((part, index) => {
+          const old = parts.findIndex((p) => p.name === part.name);
+          return index > 0 && old > 0 ? (volumes[old] ?? defaultVolume(index)) : defaultVolume(index);
+        }),
+      );
       setParts(score.parts);
-      setVolumes(score.parts.map((_, part) => defaultVolume(part)));
-      setChosenPart(chosen);
-      // Keep the choice in the address, so a link opens on that part.
-      const url = new URL(window.location.href);
-      if (chosen === null) url.searchParams.delete("part");
-      else url.searchParams.set("part", partSlug(osmd.Sheet.Instruments[chosen].Name));
-      window.history.replaceState(window.history.state, "", url);
+      setView(next);
+      viewToAddress(next, osmd.Sheet.Instruments.map((instrument) => instrument.Name));
     },
-    [clearMarks],
+    [clearMarks, parts, volumes],
   );
-
-  // The page's "Print parts" buttons: print just the parts ticked there.
-  // The score goes back to what was showing once printing is done.
-  useEffect(() => {
-    const onPrintParts = (event: Event) => {
-      if (status !== "ready") return;
-      const { parts: shown } = (event as CustomEvent<PrintPartsDetail>).detail;
-      engineRef.current?.pause();
-      printPartsRef.current = shown;
-      window.print();
-    };
-    window.addEventListener(PRINT_PARTS_EVENT, onPrintParts);
-    return () => window.removeEventListener(PRINT_PARTS_EVENT, onPrintParts);
-  }, [status]);
 
   const togglePlay = useCallback(() => {
     const engine = engineRef.current;
@@ -557,34 +616,13 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
           onClear={clearMarks}
         />
       )}
-      {partNames.length > 1 && (
-        <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm print:hidden">
-          <label className="flex items-center gap-2">
-            <span className="font-medium">Part</span>
-            <select
-              value={chosenPart ?? ""}
-              disabled={!ready}
-              onChange={(event) =>
-                choosePart(event.target.value === "" ? null : Number(event.target.value))
-              }
-              className="rounded-full border border-line bg-white px-3 py-1.5 text-ink"
-            >
-              <option value="">Full score</option>
-              {partNames.map((name, index) => (
-                <option key={index} value={index}>
-                  {name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <span className="text-muted">
-            {chosenPart === null
-              ? "Pick a part to see, print and be graded on it alone. The others still play along."
-              : `Showing and printing the ${partNames[chosenPart]} part alone. The other parts still play along.`}
-          </span>
-        </div>
+      {view && partNames.length > 1 && (
+        <PartsPanel names={partNames} view={view} disabled={!ready} onChange={changeView} />
       )}
-      <div className="rounded-xl border border-line bg-white p-2 shadow-sm sm:p-6 print:border-0 print:p-0 print:shadow-none">
+      <div className="relative rounded-xl border border-line bg-white p-2 shadow-sm sm:p-6 print:border-0 print:p-0 print:shadow-none">
+        {layout && (
+          <LayoutControls layout={layout} disabled={!ready} onChange={changeLayout} />
+        )}
         {status === "loading" && (
           <p className="p-6 text-center text-muted print:hidden">
             Engraving the score…
@@ -685,7 +723,7 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
 
             <div className="flex flex-wrap gap-2">
               <Toggle
-                label={chosenPart === null ? "Melody" : (parts[0]?.name ?? "Melody")}
+                label={!view || view.yours === 0 ? "Melody" : (parts[0]?.name ?? "Melody")}
                 on={melody}
                 onChange={setMelody}
               />
@@ -710,6 +748,193 @@ export default function Player({ source, bpm: initialBpm, compact }: Props) {
         </div>
       </div>
     </div>
+  );
+}
+
+/** Zoom and line layout, at the top of the score. */
+function LayoutControls({
+  layout,
+  disabled,
+  onChange,
+}: {
+  layout: Layout;
+  disabled: boolean;
+  onChange: (layout: Layout) => void;
+}) {
+  const button =
+    "flex h-8 min-w-8 items-center justify-center rounded-full px-2 text-sm font-medium transition hover:bg-paper disabled:opacity-40";
+  return (
+    <div
+      role="toolbar"
+      aria-label="Score view"
+      className="mb-2 flex flex-wrap items-center justify-end gap-x-3 gap-y-2 text-sm print:hidden"
+    >
+      <div className="flex items-center rounded-full border border-line">
+        <button
+          type="button"
+          aria-label="Zoom out"
+          title="Zoom out"
+          disabled={disabled || layout.zoom <= MIN_ZOOM}
+          onClick={() => onChange({ ...layout, zoom: layout.zoom - 0.1 })}
+          className={button}
+        >
+          −
+        </button>
+        <button
+          type="button"
+          title="Reset zoom"
+          disabled={disabled}
+          onClick={() => onChange({ ...layout, zoom: 1 })}
+          className={`${button} w-14 tabular-nums`}
+        >
+          {Math.round(layout.zoom * 100)}%
+        </button>
+        <button
+          type="button"
+          aria-label="Zoom in"
+          title="Zoom in"
+          disabled={disabled || layout.zoom >= MAX_ZOOM}
+          onClick={() => onChange({ ...layout, zoom: layout.zoom + 0.1 })}
+          className={button}
+        >
+          +
+        </button>
+      </div>
+      <div className="flex items-center rounded-full border border-line p-0.5" role="group" aria-label="Layout">
+        {[
+          { oneLine: false, label: "Lines" },
+          { oneLine: true, label: "One line" },
+        ].map((option) => (
+          <button
+            key={option.label}
+            type="button"
+            aria-pressed={layout.oneLine === option.oneLine}
+            disabled={disabled}
+            onClick={() => onChange({ ...layout, oneLine: option.oneLine })}
+            className={`rounded-full px-3 py-1 font-medium transition disabled:opacity-40 ${
+              layout.oneLine === option.oneLine ? "bg-ink text-paper" : "hover:bg-paper"
+            }`}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * For a score with several parts: which one you play, and which are drawn
+ * (on screen and in print). Hidden parts still play along.
+ */
+function PartsPanel({
+  names,
+  view,
+  disabled,
+  onChange,
+}: {
+  names: string[];
+  view: PartView;
+  disabled: boolean;
+  onChange: (view: PartView) => void;
+}) {
+  const shownCount = view.shown.filter(Boolean).length;
+  const setShown = (shown: boolean[]) => onChange({ ...view, shown });
+  return (
+    <section
+      aria-label="Parts"
+      className="mb-3 flex flex-col gap-3 rounded-xl border border-line bg-white p-3 text-sm shadow-sm sm:p-4 print:hidden"
+    >
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-6">
+        <label className="flex shrink-0 items-center gap-2">
+          <span className="font-semibold">You play</span>
+          <select
+            value={view.yours}
+            disabled={disabled}
+            onChange={(event) => {
+              const yours = Number(event.target.value);
+              // Showing just your part keeps showing just your (new) part.
+              const justMine = shownCount === 1;
+              onChange({
+                yours,
+                shown: view.shown.map((on, i) => i === yours || (on && !justMine)),
+              });
+            }}
+            className="rounded-full border border-line bg-paper px-3 py-1.5 text-ink"
+          >
+            {names.map((name, index) => (
+              <option key={index} value={index}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <fieldset className="flex min-w-0 flex-wrap items-center gap-1.5" disabled={disabled}>
+          <legend className="sr-only">Parts shown on the score</legend>
+          <span aria-hidden="true" className="mr-1 font-semibold">
+            Show
+          </span>
+          {names.map((name, index) => {
+            const yours = index === view.yours;
+            const on = view.shown[index] || yours;
+            return (
+              <label
+                key={index}
+                title={yours ? "Your part is always shown" : undefined}
+                className={`flex items-center gap-1.5 rounded-full border px-3 py-1 font-medium transition ${
+                  yours
+                    ? "cursor-default border-accent bg-accent/10 text-accent"
+                    : on
+                      ? "cursor-pointer border-ink bg-white"
+                      : "cursor-pointer border-line text-muted hover:border-ink/40"
+                }`}
+              >
+                {yours ? (
+                  <span
+                    aria-hidden="true"
+                    className="flex size-3.5 items-center justify-center rounded-[3px] bg-accent text-[10px] leading-none text-white"
+                  >
+                    ✓
+                  </span>
+                ) : (
+                  <input
+                    type="checkbox"
+                    checked={on}
+                    onChange={(event) =>
+                      setShown(view.shown.map((v, i) => (i === index ? event.target.checked : v)))
+                    }
+                    className="size-3.5 accent-accent"
+                  />
+                )}
+                {name}
+                {yours && <span className="text-xs font-normal">(you)</span>}
+              </label>
+            );
+          })}
+          <span className="mx-1 h-4 w-px bg-line" aria-hidden="true" />
+          <button
+            type="button"
+            onClick={() => setShown(names.map(() => true))}
+            disabled={shownCount === names.length}
+            className="rounded-full px-2.5 py-1 font-medium text-accent hover:bg-paper disabled:text-muted disabled:opacity-60"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            onClick={() => setShown(names.map((_, i) => i === view.yours))}
+            disabled={shownCount === 1}
+            className="rounded-full px-2.5 py-1 font-medium text-accent hover:bg-paper disabled:text-muted disabled:opacity-60"
+          >
+            Just mine
+          </button>
+        </fieldset>
+      </div>
+      <p className="text-xs text-muted">
+        Hidden parts still play: set their volume, or turn them off, in Mix. Print
+        prints the parts shown.
+      </p>
+    </section>
   );
 }
 

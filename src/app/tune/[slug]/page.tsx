@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Player from "@/components/Player";
 import PrintButton from "@/components/PrintButton";
-import PrintParts from "@/components/PrintParts";
 import { licenceOf, rightsNotice } from "@/lib/licence";
 import { tuneToMusicXml } from "@/lib/musicxml";
 import { allTunes, genres, getTune } from "@/lib/tunes";
@@ -137,18 +136,9 @@ async function TuneView({ params }: { params: Promise<{ slug: string }> }) {
             >
               Download MusicXML
             </a>
-            {!tune.accompaniment?.length && (
-              <PrintButton className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper transition hover:bg-ink/85" />
-            )}
+            <PrintButton className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper transition hover:bg-ink/85" />
           </div>
         </div>
-        {tune.accompaniment?.length ? (
-          <div className="mt-4">
-            <PrintParts
-              parts={[tune.part ?? "Violin", ...tune.accompaniment.map((part) => part.name)]}
-            />
-          </div>
-        ) : null}
       </div>
       <Player source={tuneToMusicXml(tune, rightsNotice(tune))} bpm={tune.bpm} />
       {/* The licence in each printed page's bottom-left margin. */}
