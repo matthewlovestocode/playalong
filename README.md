@@ -11,16 +11,16 @@ page explains the project and where each book comes from.
   [OpenSheetMusicDisplay](https://opensheetmusicdisplay.org/)
 - Playback with recordings of a real violin, and the notes lit up as they
   play while the page scrolls for you
-- Accompaniment on 91 pieces: the other string parts (violins,
+- Accompaniment on 95 pieces: the other string parts (violins,
   viola, cello, continuo) of the Pachelbel Canon, Eine kleine Nachtmusik, the
   Haydn "Emperor", Bach's Air, Beethoven's Romances, violin concertos and
-  Brandenburgs, Vivaldi's L'estro armonico, Grieg's Peer Gynt and more, and a
-  cello bass line from the piano part of pieces like Für Elise, Träumerei and
-  the Ave Marias, four-part hymn harmony for eight carols, and bass lines for
-  19 old-time and 17 Celtic fiddle tunes transcribed from 19th-century piano
-  editions, O'Neill's piano book (1910) and Burchenal's dance books (1918,
-  1924), each on its own
-  staff, played by recorded strings, with a switch to turn them off
+  Brandenburgs, Vivaldi's Spring and L'estro armonico, Grieg's Peer Gynt and
+  more, and a cello bass line from the piano part of pieces like Für Elise,
+  Träumerei and the Ave Marias, four-part hymn harmony for eight carols, and
+  bass lines for 19 old-time and 17 Celtic fiddle tunes transcribed from
+  19th-century piano editions, O'Neill's piano book (1910) and Burchenal's
+  dance books (1918, 1924), each on its own staff, played by recorded
+  strings, with a switch to turn them off
 - A mixer with a volume slider for each part and for the metronome
 - Tempo control from 30 to 200 bpm, changeable while playing
 - Metronome, one-bar count-in, loop, and a switch to mute the melody so you
