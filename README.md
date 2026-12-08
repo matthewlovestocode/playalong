@@ -11,12 +11,14 @@ page explains the project and where each book comes from.
   [OpenSheetMusicDisplay](https://opensheetmusicdisplay.org/)
 - Playback with recordings of a real violin, and the notes lit up as they
   play while the page scrolls for you
-- Accompaniment on 55 pieces: the other string parts (violins,
+- Accompaniment on 74 pieces: the other string parts (violins,
   viola, cello, continuo) of the Pachelbel Canon, Eine kleine Nachtmusik, the
   Haydn "Emperor", Bach's Air, Beethoven's Romances, violin concertos and
   Brandenburgs, Vivaldi's L'estro armonico, Grieg's Peer Gynt and more, and a
   cello bass line from the piano part of pieces like Für Elise, Träumerei and
-  the Ave Marias, and four-part hymn harmony for eight carols, each on its own
+  the Ave Marias, four-part hymn harmony for eight carols, and bass lines for
+  19 old-time fiddle tunes transcribed from 19th-century piano editions and
+  Burchenal's *American Country-Dances* (1918), each on its own
   staff, played by recorded strings, with a switch to turn them off
 - A mixer with a volume slider for each part and for the metronome
 - Tempo control from 30 to 200 bpm, changeable while playing
