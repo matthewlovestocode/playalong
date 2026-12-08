@@ -1,11 +1,31 @@
-# Render blueprint: a free static site built from this repository.
-# https://render.com/docs/blueprint-spec
+# Render blueprint: https://render.com/docs/blueprint-spec
+#
+# The whole site is exported as static files (next.config.ts sets
+# output: "export"), so it runs as a Render static site. Static sites are
+# served from Render's CDN and never spin down; they have no compute plan to
+# choose. Usage counts against the workspace's bandwidth and build minutes.
 services:
   - type: web
     name: playalong
     runtime: static
+    branch: main
+    autoDeployTrigger: commit
     buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build
     staticPublishPath: out
     envVars:
       - key: NODE_VERSION
         value: "22"
+    # Render adds www.musicteacher.tech and redirects it here. Point DNS at
+    # Render as described in README.md under "Deploying".
+    domains:
+      - musicteacher.tech
+    headers:
+      # Next.js puts a content hash in every file name under /_next/static,
+      # so these can be cached for good.
+      - path: /_next/static/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      # The instrument recordings never change once added.
+      - path: /samples/*
+        name: Cache-Control
+        value: public, max-age=2592000

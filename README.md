@@ -122,10 +122,28 @@ so are modern fakebook and website transcriptions of traditional tunes.
 `pnpm build` exports the whole site as static files in `out/`; there is no
 server, so any static host works.
 
-**Render (free static site).** The repository includes a
-[`render.yaml`](render.yaml) blueprint. In the Render dashboard choose
-**New → Blueprint**, pick this repository, and apply. To set it up by hand
-instead, create a **Static Site** with build command
+**Render.** The live site, <https://musicteacher.tech>, is a Render static
+site set up by the [`render.yaml`](render.yaml) blueprint. Static sites are
+served from Render's CDN and never spin down, so they need no paid instance.
+
+1. In the Render dashboard choose **New → Blueprint**, connect this GitHub
+   repository and apply. Render builds the site, deploys every push to
+   `main`, and gives it a `*.onrender.com` address (shown on the service's
+   page, e.g. `playalong.onrender.com`).
+2. The blueprint adds the custom domain `musicteacher.tech`; Render adds
+   `www.musicteacher.tech` and redirects it to the root domain.
+3. At IONOS, open **Domains & SSL → musicteacher.tech → DNS** and:
+   - delete the existing `A` and `AAAA` records for `@` and `www` (IONOS
+     parks new domains on its own servers, and Render does not use IPv6);
+   - add an `A` record: host `@`, points to `216.24.57.1` (IONOS has no
+     ALIAS records, so the root domain uses Render's load-balancer IP);
+   - add a `CNAME` record: host `www`, points to the site's
+     `*.onrender.com` address from step 1.
+4. Back in Render, open the site's **Settings → Custom Domains** and click
+   **Verify** on each domain. Render then issues the HTTPS certificates.
+   DNS changes can take up to a few hours to be seen.
+
+To set it up by hand instead, create a **Static Site** with build command
 `corepack enable && pnpm install --frozen-lockfile && pnpm build` and publish
 directory `out`.
 
